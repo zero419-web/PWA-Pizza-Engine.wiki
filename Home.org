@@ -2,13 +2,11 @@
 
 Benvenuti nella documentazione tecnica ufficiale del progetto. Questo motore è stato sviluppato applicando la filosofia **Zero Trust** alla connettività di rete, garantendo la continuità operativa dei servizi anche in contesti totalmente isolati o degradati.
 
-La documentazione è strutturata in sezioni dedicate per facilitare il riuso del codice da parte dei tecnici della Pubblica Amministrazione (Art. 69 CAD) e degli sviluppatori indipendenti.
-
 ## 🗂️ Indice della Documentazione
 
 Clicca sui collegamenti sottostanti per accedere ai capitoli di dettaglio:
 
-* [📄 Capitolo 1: Introduzione alla PWA ed EUPL-1.2](introduzione)
-* [⚙️ Capitolo 2: Architettura e Funzionamento (Bunker Mode)](funzionamento)
-* [💡 Capitolo 3: Note Finali ed Esempi di Utilizzo nella PA](utilizzo)
-* [🏛️ Perché la PA deve adottare l'Architettura Panzer v7](vantaggi-pa)
+* [📄 Capitolo 1: Introduzione alla PWA ed EUPL-1.2](1.-introduzione)
+* [⚙️ Capitolo 2: Architettura e Funzionamento (Bunker Mode)](2.-funzionamento)
+* [💡 Capitolo 3: Note Finali ed Esempi di Utilizzo nella PA](3.-utilizzo)
+* [🏛️ Perché la PA deve adottare l'Architettura Panzer v7](4.-vantaggi-pa)
