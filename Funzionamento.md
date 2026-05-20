@@ -13,6 +13,7 @@ Per evitare attacchi informatici (come il *Cache Poisoning*) o il caricamento di
 
 ## 🛠️ Diagramma di Flusso delle Richieste
 
+[↩ Torna alla Home](home)
 ```text
 [ UTENTE / BROWSER ]
        │
