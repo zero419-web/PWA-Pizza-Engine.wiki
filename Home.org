@@ -2,7 +2,7 @@
 
 Clicca sui collegamenti sottostanti per accedere ai capitoli di dettaglio:
 
-* [📄 Capitolo 1: Introduzione alla PWA ed EUPL-1.2](introduzione)
-* [⚙️ Capitolo 2: Architettura e Funzionamento (Bunker Mode)](funzionamento)
-* [💡 Capitolo 3: Note Finali ed Esempi di Utilizzo nella PA](utilizzo)
-* [🏛️ Perché la PA deve adottare l'Architettura Panzer v7](vantaggi-pa)
+* [📄 Capitolo 1: Introduzione alla PWA ed EUPL-1.2](Introduzione)
+* [⚙️ Capitolo 2: Architettura e Funzionamento (Bunker Mode)](Funzionamento)
+* [💡 Capitolo 3: Note Finali ed Esempi di Utilizzo nella PA](Utilizzo)
+* [🏛️ Perché la PA deve adottare l'Architettura Panzer v7](Vantaggi-pa)
