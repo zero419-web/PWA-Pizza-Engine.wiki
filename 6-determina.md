@@ -1,4 +1,4 @@
-# 📑 6. Determina di Adozione Immediata (Pronta da Stampare)
+# 📑 Capitolo 5: Determina di Adozione Immediata (Pronta da Stampare)
 
 Questa pagina nasce per azzerare la burocrazia ed eliminare l'ultimo scoglio che separa l'Ente Pubblico dall'adozione dell'architettura **Panzer v7**. 
 
