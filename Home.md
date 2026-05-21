@@ -10,3 +10,4 @@ Clicca sui collegamenti sottostanti per accedere ai capitoli di dettaglio:
 * [⚙️ Capitolo 2: Architettura e Funzionamento (Bunker Mode)](2-funzionamento)
 * [💡 Capitolo 3: Note Finali ed Esempi di Utilizzo nella PA](3-utilizzo)
 * [🏛️ Perché la PA deve adottare l'Architettura Panzer v7](4-vantaggi-pa)
+* [🔥 Capitolo 4: La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)
