@@ -1,4 +1,4 @@
-### ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
+# ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
 
 Il funzionamento del motore *Panzer v7*
 si basa su tre pilastri architetturali rigidi progettati per la massima resilienza.
