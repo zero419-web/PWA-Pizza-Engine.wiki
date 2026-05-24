@@ -1,31 +1,28 @@
-# 🔥 Capitolo 4: La Prova del Battesimo di Fuoco (Procedura di Collaudo via DevTools)
+# 🔥 Capitolo 4: La Prova del Battesimo di Fuoco (Debug & Log)
 
-Per verificare in tempo reale l'efficacia dell'algoritmo di Network Resiliency e l'effettivo comportamento del Service Worker, è possibile eseguire un debug guidato utilizzando gli strumenti per sviluppatori di Google Chrome Desktop. Questa procedura simula le reali condizioni di guasto o degrado di rete che si verificano sul campo.
+Il collaudo e la manutenzione del motore *Panzer v7.1* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite la console dei moduli di sviluppo del browser (F12 / DevTools).
 
----
+## 📊 Tassonomia dei Log di Logistica e Storage
 
-### 📑 1. Ispezione dello Scope e Stato di Attivazione
-1. Aprire l'applicazione live sul browser Google Chrome.
-2. Premere il tasto `F12` sulla tastiera (oppure fare click con il tasto destro in un punto qualsiasi della pagina e selezionare **Ispeziona**) per aprire i **DevTools**.
-3. Nella barra superiore dei DevTools, spostarsi sulla scheda **Application** (Applicazione).
-4. Nel menu laterale a sinistra, sotto la voce *Application*, cliccare su **Service Workers**.
-5. **Verifica di conformità:** Accertarsi che il file `sw.js` mostri lo stato con il bollino verde `activated and is running` e che il parametro *Scope* sia impostato sulla cartella radice del dominio (`/`), confermando il controllo globale sul traffico.
+Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimento alla seguente mappatura semantica delle stringhe generate nativamente dal Service Worker:
 
----
+### 📦 Identificazione dei Magazzini di Memoria
+*   `📦🛡 (Bunker)`: Indica operazioni di lettura, scrittura o ripristino di un asset di sistema. Questa zona è protetta, isolata e vitale per il funzionamento offline.
+*   `📦🔓 (Magazzino)`: Indica la gestione delle risorse utente sussidiarie. È un'area di storage dinamica, volatile e sacrificabile in caso di emergenza.
 
-### 💻 2. Monitoraggio dei Log in Console e Validazione Binaria
-1. Spostarsi sulla scheda **Console** dei DevTools.
-2. Eseguire un aggiornamento forzato della pagina premendo il tasto `F5`.
-3. **Verifica di conformità:** Osservare i log personalizzati stampati a schermo dal motore *Panzer v7*. Il Service Worker intercetta il caricamento degli elementi strutturali ed esegue il controllo esadecimale dei *Magic Numbers* sui file multimediali e logici, certificando l'integrità dei dati e l'assenza di file corrotti in cache.
+### 🚨 Gestione delle Emergenze e Stati Critici
+In presenza di anomalie hardware sul client o di degrado severo dei canali di comunicazione, la console registrerà i seguenti comportamenti automatici di sicurezza:
 
----
+1. **`🚨 SW: Storage Pieno! Emergency Clean...`**
+   * **Causa:** Il dispositivo client ha esaurito lo spazio disco allocato dal browser per l'applicazione (`QuotaExceededError`).
+   * **Azione del software:** Il Service Worker avvia immediatamente una purga selettiva del `Magazzino` volatile (cache utente), preservando l'integrità assoluta dei file ospitati nel `Bunker`.
 
-### ⚡ 3. Simulazione del Degrado di Rete (Test di Resilienza e Timeout)
-1. Spostarsi sulla scheda **Network** (Rete) dei DevTools.
-2. Individuare il menu a tendina dedicato al throttling della velocità (di default impostato su *No throttling*).
-3. Selezionare la voce **Offline** per simulare un blackout totale, oppure impostare un profilo personalizzato **Slow 3G** per simulare una connettività fortemente degradata (fenomeno della *Lie-Fi*).
-4. Provare a ricaricare la pagina o a effettuare operazioni di inserimento dati sull'interfaccia.
-5. **Risultato atteso in Console:** I log mostreranno l'attivazione immediata del timer software interno. Al superamento del timeout prefissato, la fetch verso il server remoto viene abortita chirurgicamente prima che possa bloccare la UI, e il flusso viene deviato istantaneamente sulle risorse locali memorizzate nel Bunker. L'applicazione continua a girare senza mostrare alcuna schermata di errore.
+2. **`🚨 Errore Grave in Intercettazione / Vault:`**
+   * **Causa:** Fallimento critico nel recupero della chiave crittografica all'interno di IndexedDB o corruzione fisica dei descrittori di sistema.
+   * **Stato logico:** Il motore entra nello stato di blocco **`VAULT_LOCKED_NO_KEY`**. Ogni funzionalità logica interattiva viene interrotta per prevenire la corruzione dei dati, isolando l'applicazione in modalità *Stealth*.
 
----
+## 🛠️ Protocollo di Debug Consigliato
+
+Per forzare la verifica delle routine di rete, si raccomanda di configurare il pannello *Network* dei DevTools emulando profili di connessione degradati (es. *Fast 3G* o *Slow 3G*). Questo permette di validare visivamente il corretto funzionamento della routine `getNetworkProfile` e lo scatto automatico dei relativi timeout dinamici.
+
 [↩ Torna alla Home](home)
