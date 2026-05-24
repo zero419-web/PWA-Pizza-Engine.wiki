@@ -2,7 +2,7 @@
 
 ---
 
-## 🌐 Wiki Ufficiale: PWA-Pizza-Engine (Core: Panzer v7)
+# 🌐 Wiki Ufficiale: PWA-Pizza-Engine (Core: Panzer v7)
 
 Benvenuti nella documentazione tecnica ufficiale del progetto. Questo motore è stato sviluppato applicando la filosofia **Zero Trust** alla connettività di rete, garantendo la continuità operativa dei servizi anche in contesti totalmente isolati o degradati.
 
