@@ -27,6 +27,28 @@ Benvenuti nella documentazione tecnica ufficiale del progetto. Questo motore è 
    * Rilascio sotto licenza **EUPL-1.2**, che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.
    * Metadati nativi integrati tramite file `publiccode.yml` per l'indicizzazione automatica nei motori di ricerca AgID.
 
+```mermaid
+mindmap
+  root((Panzer v7))
+    Scope Globale
+      CONFIG.ROOT
+      Intercettazione Proxy
+    Network Resilient
+      getNetworkProfile
+      Timeout Dinamici
+      Asincronia Background
+    SW Forensics
+      isValidBlob
+      CONFIG.minSizeMap
+      Magic Numbers DNA
+    Vault Sec
+      AES GCM 256 bit
+      IndexedDB PWA Vault
+      Canary Check KANARY
+    Storage Logico
+      📦🛡️ Bunker Core
+      📦🔓 Magazzino Volatile
+```
 ---
 
 ### 📊 Stato del Progetto e Inserimento a Catalogo
