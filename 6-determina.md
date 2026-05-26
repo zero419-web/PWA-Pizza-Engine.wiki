@@ -12,6 +12,9 @@ Spesso l'Istruttore Informatico e il Responsabile per la Transizione Digitale (R
 ***
 ## 📄 Schema di Determina Dirigenziale
 
+> [!NOTE]
+> ➡️ **Istruzioni per il Riuso**: Questo schema di determina adempie agli obblighi dell'Art. 68 del CAD. Ricordati di protocollare il documento inserendo il codice CIG o CUP ove richiesto dalle normative finanziarie del tuo Ente.
+
 ```text
 COMUNE DI [INSERIRE NOME DEL COMUNE]
 Provincia di [INSERIRE PROVINCIA]
