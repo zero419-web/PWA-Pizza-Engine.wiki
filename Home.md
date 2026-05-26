@@ -1,14 +1,5 @@
-# 🗺️ Mappa di Navigazione del Progetto
-```mermaid
-graph TD
-    A[Home] --> B(2 funzionamento)
-    
-    %% URL CORRETTO SENZA SPAZI PER EVITARE IL CRASH
-    click B "2%20funzionamento" "Vai alla pagina di funzionamento"
-```
-
 > [!NOTE]
-> ➡️ Benvenuto nella documentazione ufficiale di PWA Pizza Engine. Usa la mappa qui sopra per navigare tra le sezioni tecniche.
+> ➡️ Benvenuto nella documentazione ufficiale. Se riscontri crash visivi, pulisci la cache del browser...
 
  ![LOGO](https://img.shields.io/badge/PANZER_ENGINE_v7-Logo-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7 Core Logo"></p>
