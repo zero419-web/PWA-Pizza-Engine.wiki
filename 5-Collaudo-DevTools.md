@@ -5,6 +5,9 @@ Il collaudo e la manutenzione del motore *Panzer v7* all'interno delle infrastru
 ## 📊 Tassonomia dei Log di Logistica e Storage
 
 Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimento alla seguente mappatura semantica delle stringhe generate nativamente dal Service Worker nei log di console:
+<details>
+<summary><b>🔹Log</b></summary>
+<br>
 
 | Log del Sistema in Console | Livello | Significato Operativo e Innesco Codice |
 | :--- | :--- | :--- |
@@ -14,6 +17,8 @@ Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimen
 | `🚨 SW: Storage Pieno! Emergency Clean...` | `WARNING` | Scattato `QuotaExceededError`. Pulizia automatica del Magazzino volatile. |
 | `⚠️ SW: ErrorPage B64 Not Blob...` | `ERROR` | Eccezione o fallimento logico nella gestione dei flussi binari o dei fallback del database. |
 | `ACTIVATION_ABORTED_SECURITY_BREACH` | `CRITICAL` | Fallimento del Canary Check sul vettore statico. Wipe totale dell'IndexedDB `PWA_Vault`. |
+
+</details>
 
 ***
 ### 📊 Mappa Visiva dei Log di Console
@@ -50,19 +55,36 @@ graph LR
 
 ***
 ### 📦 Identificazione dei Magazzini di Memoria
-* `📦🛡️ (Bunker)` (mappato in `CONFIG.cacheName`): Indica operazioni di lettura, scrittura o ripristino di un asset di sistema core. Questa zona è protetta da cifratura hardware-assisted AES-GCM, isolata e vitale per il funzionamento offline. Il frontend riceve queste risorse marchiate dall'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
-* `📦🔓 (Magazzino)` (mappato in `CONFIG.userCacheName`): Indica la gestione delle risorse utente sussidiarie. È un'area di storage dinamica, volatile, non cifrata e sacrificabile in caso di emergenza, vincolata al ciclo di vita di `CONFIG.userCacheTTL`.
+
+<details>
+<summary><b>🔹`📦🛡️ (Bunker)` (mappato in `CONFIG.cacheName`)</b></summary>
+<br>Indica operazioni di lettura, scrittura o ripristino di un asset di sistema core. Questa zona è protetta da cifratura hardware-assisted AES-GCM, isolata e vitale per il funzionamento offline. Il frontend riceve queste risorse marchiate dall'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
+</details>
+<details>
+<summary><b>🔹`📦🔓 (Magazzino)` (mappato in `CONFIG.userCacheName`)</b></summary>
+<br>Indica la gestione delle risorse utente sussidiarie. È un'area di storage dinamica, volatile, non cifrata e sacrificabile in caso di emergenza, vincolata al ciclo di vita di `CONFIG.userCacheTTL`.
+</details>
+
 ***
 ### 🚨 Gestione delle Emergenze e Stati Critici
 In presenza di anomalie hardware sul client o di degrado severo dei canali di comunicazione, la console registrerà i seguenti comportamenti automatici di sicurezza:
 
-1. **`🚨 SW: Storage Pieno! Emergency Clean...`**
-   * **Causa:** Il dispositivo client ha esaurito lo spazio disco allocato dal browser per l'applicazione (`QuotaExceededError`).
-   * **Azione del software:** Il Service Worker avvia immediatamente una purga selettiva del magazzino volatile `CONFIG.userCacheName` (cache utente), preservando l'integrità assoluta dei file ospitati nel bunker `CONFIG.cacheName`.
-
-2. **`ACTIVATION_ABORTED_SECURITY_BREACH` o Eccezione Critica del Vault**
-   * **Causa:** Rilevata corruzione irreversibile, alterazione strutturale, fallimento del test sul vettore di controllo binario (Canary Data "KANARY") o totale assenza delle chiavi logiche del Vault all'interno di IndexedDB (`PWA_Vault`).
-   * **Azione del software (Wipe, Messaggistica & Refresh):** Il Service Worker attiva un protocollo distruttivo-rigenerativo immediato (Factory Reset). Esegue un wipe totale cancellando istantaneamente tutte le cache attive legate a `CONFIG.cacheName` e `CONFIG.userCacheName`, rasa al suolo l'IndexedDB e invia una notifica broadcast via `postMessage` a tutte le finestre aperte del frontend. L'interfaccia intercetta il segnale e forza un ricaricamento immediato della pagina (`window.location.reload()`).
+<details>
+<summary><b>🔹`🚨 SW: Storage Pieno! Emergency Clean...`</b></summary>
+<br> Causa: Il dispositivo client ha esaurito lo spazio disco allocato dal browser per l'applicazione (`QuotaExceededError`).
+</details>
+<details>
+<summary><b>🔹Azione del software:</b></summary>
+<br>Il Service Worker avvia immediatamente una purga selettiva del magazzino volatile `CONFIG.userCacheName` (cache utente), preservando l'integrità assoluta dei file ospitati nel bunker `CONFIG.cacheName`.
+</details>
+<details>
+<summary><b>🔹`ACTIVATION_ABORTED_SECURITY_BREACH` o Eccezione Critica del Vault</b></summary>
+<br> Causa: Rilevata corruzione irreversibile, alterazione strutturale, fallimento del test sul vettore di controllo binario (Canary Data "KANARY") o totale assenza delle chiavi logiche del Vault all'interno di IndexedDB (`PWA_Vault`).
+</details>
+<details>
+<summary><b>🔹Azione del software (Wipe, Messaggistica & Refresh):</b></summary>
+<br>Il Service Worker attiva un protocollo distruttivo-rigenerativo immediato (Factory Reset). Esegue un wipe totale cancellando istantaneamente tutte le cache attive legate a `CONFIG.cacheName` e `CONFIG.userCacheName`, rasa al suolo l'IndexedDB e invia una notifica broadcast via `postMessage` a tutte le finestre aperte del frontend. L'interfaccia intercetta il segnale e forza un ricaricamento immediato della pagina (`window.location.reload()`).
+</details>
 
 ```mermaid
 sequenceDiagram
@@ -81,7 +103,11 @@ sequenceDiagram
     Note over FE: Il browser riparte da zero come prima installazione pulita
 ```
 
-* **Effetto Nuova Installazione:** Il browser si ritrova davanti a una tabula rasa assoluta e avvia un ciclo di re-installazione ex-novo. Se la comunicazione diretta con il frontend dovesse fallire durante la crisi, l'effetto si concretizza in modo deterministico alla primissima riapertura o aggiornamento manuale dell'applicazione da parte dell'utente, costringendo il sistema a ripartire da uno stato nativo pulito e a riscaricare tutti gli asset core integri direttamente dal server d'origine. Nel caso limite in cui la rete sia totalmente assente e il re-fetch fallisca, il motore si isolerà definitivamente nello stato logico protetto **`VAULT_LOCKED_NO_KEY`**, dirottando l'erogazione verso `CONFIG.fallbackImage` o stampando la pagina d'emergenza HTML 503.
+<details>
+<summary><b>🔹Effetto Nuova Installazione:</b></summary>
+<br>Il browser si ritrova davanti a una tabula rasa assoluta e avvia un ciclo di re-installazione ex-novo. Se la comunicazione diretta con il frontend dovesse fallire durante la crisi, l'effetto si concretizza in modo deterministico alla primissima riapertura o aggiornamento manuale dell'applicazione da parte dell'utente, costringendo il sistema a ripartire da uno stato nativo pulito e a riscaricare tutti gli asset core integri direttamente dal server d'origine. Nel caso limite in cui la rete sia totalmente assente e il re-fetch fallisca, il motore si isolerà definitivamente nello stato logico protetto **`VAULT_LOCKED_NO_KEY`**, dirottando l'erogazione verso `CONFIG.fallbackImage` o stampando la pagina d'emergenza HTML 503.
+</details>
+
 ***
 ### 🛠️ Protocollo di Debug Consigliato
 
