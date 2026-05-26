@@ -1,6 +1,11 @@
 # 🔥 Capitolo 4: La Prova del Battesimo di Fuoco (Debug & Log)
 
 Il collaudo e la manutenzione del motore *Panzer v7* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite la console dei moduli di sviluppo del browser (F12 / DevTools) applicando un approccio Zero Trust.
+
+> [!WARNING]
+> ➡️ **Falsi Positivi in Debug**:
+Quando i DevTools di Chrome sono aperti con l'opzione "Disable cache" attiva, il Service Worker potrebbe ignorare le logiche di caching del Bunker Mode. Disattiva l'opzione per i test reali offline.
+
 ***
 ## 📊 Tassonomia dei Log di Logistica e Storage
 
