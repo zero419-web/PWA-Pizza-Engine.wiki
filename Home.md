@@ -1,11 +1,4 @@
-> [!NOTE]
-> ➡️ Benvenuto nella documentazione ufficiale. Se riscontri crash visivi, pulisci la cache del browser...
-
-> [!NOTE]
-> 🤝 Contribuire al Progetto
-Se trovi bug o vuoi proporre miglioramenti per la conformità CAD, apri una [Segnalazione (Issue)](https://github.com) o invia una Pull Request nel repository principale.
-
- ![LOGO](https://img.shields.io/badge/PANZER_ENGINE_v7-Logo-1f4e79)
+![LOGO](https://img.shields.io/badge/PANZER_ENGINE_v7-Logo-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7 Core Logo"></p>
 
 ---
@@ -19,11 +12,19 @@ Benvenuti nella documentazione tecnica ufficiale del progetto. Questo motore è 
    ![PA Compliance](https://img.shields.io/badge/Conformità-CAD_Art._68_/_69-orange?style=for-the-badge)
    ![Security](https://img.shields.io/badge/Crypto-AES--GCM_256bit-red?style=for-the-badge&logo=json-web-tokens)
 
+> [!NOTE]
+> ➡️ Benvenuto nella documentazione ufficiale. Se riscontri crash visivi, pulisci la cache del browser...
+
+> [!NOTE]
+> 🤝 Contribuire al Progetto
+Se trovi bug o vuoi proporre miglioramenti per la conformità CAD, apri una [Segnalazione (Issue)](https://github.com) o invia una Pull Request nel repository principale.
+
 ---
 
 # ⚖️ Licenza della Documentazione
 Il codice sorgente di PWA Pizza Engine è rilasciato sotto licenza [EUPL-1.2].
 I testi e i diagrammi contenuti in questa Wiki sono distribuiti in modalità aperta secondo le linee guida nazionali per il riuso della Pubblica Amministrazione.
+***
 
 ```mermaid
 timeline
