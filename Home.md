@@ -1,6 +1,9 @@
 > [!NOTE]
 > ➡️ Benvenuto nella documentazione ufficiale. Se riscontri crash visivi, pulisci la cache del browser...
 
+> 🤝 Contribuire al Progetto
+Se trovi bug o vuoi proporre miglioramenti per la conformità CAD, apri una [Segnalazione (Issue)](https://github.com) o invia una Pull Request nel repository principale.
+
  ![LOGO](https://img.shields.io/badge/PANZER_ENGINE_v7-Logo-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7 Core Logo"></p>
 
