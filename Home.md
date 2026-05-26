@@ -83,12 +83,12 @@ graph LR
     W --> C5["🔥 Cap 4: Debug & Logistica dei Log"]
     W --> C6["📑 Cap 5: Determina di Adozione"]
 
-    click C1 "1 introduzione" "Vai al Capitolo 1"
-    click C2 "2 funzionamento" "Vai al Capitolo 2"
-    click C3 "3 utilizzo" "Vai al Capitolo 3"
-    click C4 "4 vantaggi-pa" "Vai alla sezione PA"
-    click C5 "5 collaudo-devtools" "Vai al Capitolo 4"
-    click C6 "6 determina" "Vai alla Determina"
+    click C1 "1%20introduzione" "Vai al Capitolo 1"
+    click C2 "2%20funzionamento" "Vai al Capitolo 2"
+    click C3 "3%20utilizzo" "Vai al Capitolo 3"
+    click C4 "4%20vantaggi%20pa" "Vai alla sezione PA"
+    click C5 "5%20collaudo%20devtools" "Vai al Capitolo 4"
+    click C6 "6%20determina" "Vai alla Determina"
 
     style W fill:#1f4e79,stroke:#112e47,color:#fff,stroke-width:2px
     style C1 fill:#f5f5f5,stroke:#ccc,color:#000
