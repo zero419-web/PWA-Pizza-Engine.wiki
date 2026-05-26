@@ -100,19 +100,19 @@ Il sistema opera una separazione netta dello storage logico, tracciato nei log d
 > ➡️ **Isolamento della Memoria**: Le chiavi crittografiche derivate non vengono mai salvate nel `localStorage` standard. Rimangono isolate all'interno dello stato di runtime della PWA e distrutte alla chiusura del tab.
 
 <details>
-<summary><b>🔹`📦🛡 (Bunker)` (mappato in `CONFIG.cacheName`</b></summary>
+<summary><b>🔹📦🛡 (Bunker), (mappato in `CONFIG.cacheName`</b></summary>
 <br>Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API e serve la risorsa iniettando l'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
 </details>
 <details>
-<summary><b>🔹`📦🔓 (Magazzino)` (mappato in `CONFIG.userCacheName`</b></summary>
+<summary><b>🔹📦🔓 (Magazzino), (mappato in `CONFIG.userCacheName`</b></summary>
 <br>Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal Time-To-Live definito in `CONFIG.userCacheTTL` (pari a 7 giorni).
 </details>
 
 ```mermaid
 pie title Allocazione Logica dello Storage nel Client
-    "📦🛡️ CONFIG.cacheName (Bunker Core - Cifrato AES-GCM)" : 45
+    "📦🛡️ CONFIG.cacheName (Bunker - Cifrato AES-GCM)" : 55
     "📦🔓 CONFIG.userCacheName (Magazzino Asset Volatili - TTL 7d)" : 35
-    "🚨 Buffer di Sicurezza (QuotaExceededError Emergency Reserve)" : 20
+    "🚨 Buffer di Sicurezza (QuotaExceededError Emergency Reserve)" : 10
 ```
 
 ***
@@ -133,8 +133,8 @@ Il motore implementa una logica di tolleranza ai guasti di tipo distruttivo-rige
 </details>
 <details>
 <summary><b>🔹Forzatura del Refresh e Re-Installazione:</b></summary>
-<br>Il frontend forza un ricaricamento immediato. Se l'applicazione si satura o solleva un `QuotaExceededError`, si attiva la routine d'emergenza **`🚨 SW: Storage Pieno! Emergency Clean...`** che avvia la pulizia automatica del magazzino volatile (`CONFIG.userCacheName`) per salvaguardare i file vitali custoditi nel Bunker di sistema (`CONFIG.cacheName`). 
-
+<br>Il frontend forza un ricaricamento immediato. Se l'applicazione si satura o solleva un `QuotaExceededError`, si attiva la routine d'emergenza:<br>🚨 SW: Storage Pieno! - Emergency Clean...<br>che avvia la pulizia automatica del magazzino volatile (`CONFIG.userCacheName`) per salvaguardare i file vitali custoditi nel Bunker di sistema (`CONFIG.cacheName`). 
+<br>
 In assenza dei prerequisiti minimi di sicurezza o delle chiavi logiche in IndexedDB, il sistema si isola in modalità protetta (**`VAULT_LOCKED_NO_KEY`**), restituendo risposte di errore o intercettando i file multimediali mancanti per sostituirli con il fallback binario configurato in `CONFIG.fallbackImage`.
 </details>
 
