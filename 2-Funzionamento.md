@@ -41,6 +41,30 @@ Il motore adotta un algoritmo avanzato di tolleranza ai guasti di rete per scong
 <br>Il sistema monitora le variazioni dell'HTML principale tracciando la versione globale. Se viene rilevato un disallineamento di versione, il Service Worker esegue autonomamente una tabula rasa delle vecchie cache per prevenire conflitti logici o disallineamenti tra i moduli core.
 </details>
 
+```mermaid
+sequenceDiagram
+    autonumber
+    
+    %% Definizione obbligatoria degli attori per evitare conflitti con parentesi e spazi
+    participant C as Client (PWA)
+    participant SW as Service Worker
+    participant V as Crypto Vault (IndexedDB)
+    participant S as Server PA
+
+    C->>+SW: Richiesta risorsa (Fetch)
+    Note over SW: Controllo stato rete (Online/Offline)
+    
+    alt Stato: Offline (Bunker Mode)
+        SW->>+V: Richiesta record cifrato
+        V-->>-SW: Ritorna payload AES-GCM
+        SW-->>C: Renderizza pagina localmente
+    else Stato: Online
+        SW->>+S: Sincronizzazione sicura
+        S-->>-SW: Risposta 200 OK
+        SW-->>-C: Aggiorna interfaccia
+    end
+```
+
 ***
 ### 🔄 3. Ciclo di Sincronizzazione Intelligente (`sync`)
 Quando il sistema rileva il ripristino della connettività o riceve un evento di sincronizzazione, si attiva la logica di popolamento/allineamento controllata:
