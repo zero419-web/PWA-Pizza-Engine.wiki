@@ -70,35 +70,6 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
 * **Repository Sorgente:** Ospitato su GitHub con pipeline pronte per il deployment.
 * **Canale di Validazione:** Tracciato tramite la Issue ufficiale di inserimento nel catalogo di Developers Italia.
 ***
-## 🗺️ Struttura della Documentazione e Indice di Navigazione
-
-Usa questo schema logico per esplorare tutti i moduli della Wiki ufficiale:
-
-```mermaid
-graph LR
-    W["📖 Wiki Core"] --> C1["📄 Cap 1: Introduzione ed EUPL"]
-    W --> C2["⚙️ Cap 2: Architettura e Bunker Mode"]
-    W --> C3["💡 Cap 3: Note ed Esempi PA"]
-    W --> C4["🏛️ Perché la PA deve adottare Panzer v7"]
-    W --> C5["🔥 Cap 4: Debug & Logistica dei Log"]
-    W --> C6["📑 Cap 5: Determina di Adozione"]
-
-    click C1 "1%20introduzione" "Vai al Capitolo 1"
-    click C2 "2%20funzionamento" "Vai al Capitolo 2"
-    click C3 "3%20utilizzo" "Vai al Capitolo 3"
-    click C4 "4%20vantaggi%20pa" "Vai alla sezione PA"
-    click C5 "5%20collaudo%20devtools" "Vai al Capitolo 4"
-    click C6 "6%20determina" "Vai alla Determina"
-
-    style W fill:#1f4e79,stroke:#112e47,color:#fff,stroke-width:2px
-    style C1 fill:#f5f5f5,stroke:#ccc,color:#000
-    style C2 fill:#f5f5f5,stroke:#ccc,color:#000
-    style C3 fill:#f5f5f5,stroke:#ccc,color:#000
-    style C4 fill:#f5f5f5,stroke:#ccc,color:#000
-    style C5 fill:#f5f5f5,stroke:#ccc,color:#000
-    style C6 fill:#f5f5f5,stroke:#ccc,color:#000
-```
-***
 ## 🗂️ Indice Rapido delle Pagine
 
 * 📄 **[Capitolo 1: Introduzione alla PWA ed EUPL-1.2](1-introduzione)** - Analisi dei requisiti legali, conformità al CAD (Art. 68/69) e filosofia dello sviluppo Vanilla JS senza framework esterni.
