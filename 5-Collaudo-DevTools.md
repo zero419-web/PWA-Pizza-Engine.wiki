@@ -4,7 +4,11 @@ Il collaudo e la manutenzione del motore *Panzer v7* all'interno delle infrastru
 
 > [!WARNING]
 > ➡️ **Falsi Positivi in Debug**:
-Quando i DevTools di Chrome sono aperti con l'opzione "Disable cache" attiva, il Service Worker potrebbe ignorare le logiche di caching del Bunker Mode. Disattiva l'opzione per i test reali offline.
+Quando i DevTools di Chrome sono aperti con l'opzione "Disable cache" attiva, il Service Worker potrebbe ignorare le logiche di caching del Bunker Mode. Disattiva l'opzione per i test reali offline.<br>
+> ⚠️ **Configurazione**: `getNetworkProfile` richiede monitoraggio RTT. Non disabilitare le API di rete.
+
+> [!CAUTION]
+> 🛑 **Variabile [ encryptionKey ]**: non portare nel codice questa variabile a null altrimenti scattano le protezioni...
 
 ***
 ## 📊 Tassonomia dei Log di Logistica e Storage
