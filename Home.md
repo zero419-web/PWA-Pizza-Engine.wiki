@@ -5,19 +5,20 @@
 
 # 🌐 Wiki Ufficiale: PWA-Pizza-Engine (Core: Panzer v7)
 
-Benvenuti nella documentazione tecnica ufficiale del progetto. Questo motore è stato sviluppato applicando la filosofia **Zero Trust** alla connettività di rete, garantendo la continuità operativa dei servizi anche in contesti totalmente isolati o degradati.
-
-   ![Stato](https://img.shields.io/badge/PANZER_ENGINE-v7-1f4e79?style=for-the-badge&logo=sublime-text)
-   ![Licenza](https://img.shields.io/badge/Licenza-EUPL--1.2-green?style=for-the-badge)
-   ![PA Compliance](https://img.shields.io/badge/Conformità-CAD_Art._68_/_69-orange?style=for-the-badge)
-   ![Security](https://img.shields.io/badge/Crypto-AES--GCM_256bit-red?style=for-the-badge&logo=json-web-tokens)
-
 > [!NOTE]
-> ➡️ Benvenuto nella documentazione ufficiale. Se riscontri crash visivi, pulisci la cache del browser...
+> ℹ️ **Stato Progetto**:<br>Stable Engine v7.1
+> * 📄 **Licenza**:<br>EUPL-1.2 Compliance.
+> * 🏛️ **PA Compliance**:<br>AgID / CAD Art. 68-69.
+> * 🔒 **Security**:<br>AES-GCM 256-bit Certified.
 
-> [!NOTE]
-> 🤝 Contribuire al Progetto
-Se trovi bug o vuoi proporre miglioramenti per la conformità CAD, apri una [Segnalazione (Issue)](https://github.com) o invia una Pull Request nel repository principale.
+Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia **Zero Trust** alla connettività di rete, garantendo continuità in contesti isolati.
+
+> [!TIP]
+> ➡️ Benvenuto! Se riscontri crash, pulisci la cache o forza l'aggiornamento dei Service Worker.
+
+> [!IMPORTANT]
+> 🤝 **Contribuire**:
+Per bug o migliorie CAD, apri una [Issue](https://github.com) o una Pull Request.
 
 ---
 
