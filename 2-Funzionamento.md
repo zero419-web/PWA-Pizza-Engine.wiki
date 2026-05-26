@@ -95,6 +95,9 @@ Per evitare attacchi informatici (come il *Cache Poisoning*), pagine di login di
 ### 📦 Gestione dei Magazzini e della Memoria (Crittografia AES-GCM)
 Il sistema opera una separazione netta dello storage logico, tracciato nei log di console con marcatori specifici e protetto da cifratura hardware-assisted:
 
+> [!IMPORTANT]
+> ➡️ **Isolamento della Memoria**: Le chiavi crittografiche derivate non vengono mai salvate nel `localStorage` standard. Rimangono isolate all'interno dello stato di runtime della PWA e distrutte alla chiusura del tab.
+
 <details>
 <summary><b>🔹`📦🛡 (Bunker)` (mappato in `CONFIG.cacheName`</b></summary>
 <br>Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API e serve la risorsa iniettando l'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
