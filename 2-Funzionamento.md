@@ -1,6 +1,13 @@
 # ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
 
 Il funzionamento del motore *Panzer v7* si basa su tre pilastri architetturali rigidi progettati per la massima resilienza.
+
+> [!NOTE]
+> La profilazione dinamica della rete si aggiorna a ogni singola richiesta dell'utente, ricalcolando i parametri di timeout in background senza bloccare il thread principale della PWA.
+
+> [!WARNING]
+> In caso di fallimento del test crittografico sul Canary Data ("KANARY"), il Service Worker attiverà la routine distruttiva immediata, cancellando l'intero IndexedDB per prevenire violazioni di tipo Cache Poisoning.
+
 ***
 ### 🌐 1. Scope Globale (`sw.js` nella Root)
 Il file del Service Worker (`sw.js`) è posizionato chirurgicamente nella cartella radice (root) del dominio tramite la costante `CONFIG.ROOT` (derivata dinamicamente da `self.location.pathname`). Questo permette al software di intercettare ogni singola richiesta di rete dell'intera applicazione, agendo come un proxy locale installato nel browser dell'utente.
