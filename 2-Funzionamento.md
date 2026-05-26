@@ -15,7 +15,9 @@ Il file del Service Worker (`sw.js`) è posizionato chirurgicamente nella cartel
 ### ⚡ 2. Strategia di Fetch: Network-First con Profilazione Dinamica e Autorigenerazione
 Il motore adotta un algoritmo avanzato di tolleranza ai guasti di rete per scongiurare il blocco dell'interfaccia in caso di connettività degradata (fenomeno della "Lie-Fi"), orchestrato dai parametri configurati in `CONFIG.networkResilient`:
 
-1. **Profilazione Dinamica della Rete (`getNetworkProfile`):** Il sistema non si limita a verificare lo stato online/offline. Calcola in tempo reale un punteggio di efficienza basato sui parametri `navigator.connection` (downlink e RTT), mappando dinamicamente i limiti estratti dall'oggetto `CONFIG.networkResilient.profiles` secondo la tabella sottostante:
+<details>
+<summary><b>🔹Profilazione Dinamica della Rete (`getNetworkProfile`):</b></summary>
+<br>Il sistema non si limita a verificare lo stato online/offline. Calcola in tempo reale un punteggio di efficienza basato sui parametri `navigator.connection` (downlink e RTT), mappando dinamicamente i limiti estratti dall'oggetto `CONFIG.networkResilient.profiles` secondo la tabella sottostante:
 
 | Profilo Rete | Limite Download Simultanei (`limit`) | Timeout di Connessione (`timeout`) | Comportamento Bunker |
 | :--- | :--- | :--- | :--- |
@@ -25,41 +27,89 @@ Il motore adotta un algoritmo avanzato di tolleranza ai guasti di rete per scong
 | **Low** | 2 file | 90 secondi | Controllo HEAD esteso |
 | **Verylow** | 1 file | 120 secondi | **Blocco preventivo del Sync** |
 
-2. **Network-First con Race Condition:** Ogni richiesta dinamica intercetta la rete per garantire la massima freschezza del dato, applicando i secondi di `timeout` definiti dal profilo di rete attivo all'interno di `CONFIG.networkResilient.profiles`. Se la rete fallisce, il sistema effettua fino a un massimo di `CONFIG.networkResilient.maxRetries` tentativi distanziati da `CONFIG.networkResilient.timeWaitSec` secondi.
-3. **Cache Fallback & Hot Update:** In caso di timeout o fallimento dei tentativi, il Service Worker rilascia immediatamente la risorsa locale memorizzata nel Bunker. Se invece la rete risponde entro i limiti, il sistema aggiorna la cache in background (Hot Update).
-4. **Radar degli Aggiornamenti (`ver_site`):** Il sistema monitora le variazioni dell'HTML principale tracciando la versione globale. Se viene rilevato un disallineamento di versione, il Service Worker esegue autonomamente una tabula rasa delle vecchie cache per prevenire conflitti logici o disallineamenti tra i moduli core.
+</details>
+<details>
+<summary><b>🔹Network-First con Race Condition:</b></summary>
+<br>Ogni richiesta dinamica intercetta la rete per garantire la massima freschezza del dato, applicando i secondi di `timeout` definiti dal profilo di rete attivo all'interno di `CONFIG.networkResilient.profiles`. Se la rete fallisce, il sistema effettua fino a un massimo di `CONFIG.networkResilient.maxRetries` tentativi distanziati da `CONFIG.networkResilient.timeWaitSec` secondi.
+</details>
+<details>
+<summary><b>🔹Cache Fallback & Hot Update:</b></summary>
+<br>In caso di timeout o fallimento dei tentativi, il Service Worker rilascia immediatamente la risorsa locale memorizzata nel Bunker. Se invece la rete risponde entro i limiti, il sistema aggiorna la cache in background (Hot Update).
+</details>
+<details>
+<summary><b>🔹Radar degli Aggiornamenti (`ver_site`):</b></summary>
+<br>Il sistema monitora le variazioni dell'HTML principale tracciando la versione globale. Se viene rilevato un disallineamento di versione, il Service Worker esegue autonomamente una tabula rasa delle vecchie cache per prevenire conflitti logici o disallineamenti tra i moduli core.
+</details>
+
 ***
 ### 🔄 3. Ciclo di Sincronizzazione Intelligente (`sync`)
 Quando il sistema rileva il ripristino della connettività o riceve un evento di sincronizzazione, si attiva la logica di popolamento/allineamento controllata:
-1. **Controllo dei Vincoli del Profilo:** Il motore interroga `getNetworkProfile`. Se il profilo è *Verylow*, il ciclo impone un blocco preventivo (`syncAbortController.abort()`) per non saturare la banda degradata dell'utente.
-2. **Download in Parallelo Limitato:** Se il profilo lo consente, il motore avvia lo scaricamento delle risorse core rispettando rigorosamente il tetto massimo di file simultanei (`limit`) definito per quel profilo, evitando crash del browser o congestioni di rete.
+
+<details>
+<summary><b>🔹Controllo dei Vincoli del Profilo:</b></summary>
+<br>Il motore interroga `getNetworkProfile`. Se il profilo è *Verylow*, il ciclo impone un blocco preventivo (`syncAbortController.abort()`) per non saturare la banda degradata dell'utente.
+</details>
+<details>
+<summary><b>🔹Download in Parallelo Limitato:</b></summary>
+<br>Se il profilo lo consente, il motore avvia lo scaricamento delle risorse core rispettando rigorosamente il tetto massimo di file simultanei (`limit`) definito per quel profilo, evitando crash del browser o congestioni di rete.
+</details>
+
 ***
 ### 🔍 4. Validazione Strict via SW Forensics (`isValidBlob`)
 Per evitare attacchi informatici (come il *Cache Poisoning*), pagine di login di hotspot Wi-Fi (captive portal) o file corrotti, ogni risorsa subisce una validazione rigorosa prima dell'ingresso nello storage:
 
-1. **Controllo Dimensionale:** Verifica della dimensione minima del file iniettando come sbarramento la mappa delle specifiche interne definita in `CONFIG.minSizeMap`.
-2. **Firma Magica (DNA del File):** Analisi dei primi byte binari (i *Magic Numbers*) per verificare la reale identità e integrità del dato prima di elaborarlo, rifiutando file con estensioni falsificate.
+<details>
+<summary><b>🔹Controllo Dimensionale:</b></summary>
+<br>Verifica della dimensione minima del file iniettando come sbarramento la mappa delle specifiche interne definita in `CONFIG.minSizeMap`.
+</details>
+<details>
+<summary><b>🔹Firma Magica (DNA del File):</b></summary>
+<br>Analisi dei primi byte binari (i *Magic Numbers*) per verificare la reale identità e integrità del dato prima di elaborarlo, rifiutando file con estensioni falsificate.
+</details>
+
 ***
 ### 📦 Gestione dei Magazzini e della Memoria (Crittografia AES-GCM)
 Il sistema opera una separazione netta dello storage logico, tracciato nei log di console con marcatori specifici e protetto da cifratura hardware-assisted:
-* `📦🛡 (Bunker)` (mappato in `CONFIG.cacheName` : Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API e serve la risorsa iniettando l'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
-* `📦🔓 (Magazzino)` (mappato in `CONFIG.userCacheName` : Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal Time-To-Live definito in `CONFIG.userCacheTTL` (pari a 7 giorni).
+
+<details>
+<summary><b>🔹`📦🛡 (Bunker)` (mappato in `CONFIG.cacheName`</b></summary>
+<br>Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API e serve la risorsa iniettando l'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
+</details>
+<details>
+<summary><b>🔹`📦🔓 (Magazzino)` (mappato in `CONFIG.userCacheName`</b></summary>
+<br>Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal Time-To-Live definito in `CONFIG.userCacheTTL` (pari a 7 giorni).
+</details>
+
 ```mermaid
 pie title Allocazione Logica dello Storage nel Client
     "📦🛡️ CONFIG.cacheName (Bunker Core - Cifrato AES-GCM)" : 45
     "📦🔓 CONFIG.userCacheName (Magazzino Asset Volatili - TTL 7d)" : 35
     "🚨 Buffer di Sicurezza (QuotaExceededError Emergency Reserve)" : 20
 ```
+
 ***
 ### 🧬 Routine di Factory Reset, Messaggistica Frontend e Re-Installazione Totale (Canary Check)
 Il motore implementa una logica di tolleranza ai guasti di tipo distruttivo-rigenerativo sincronizzata con l'interfaccia utente:
 
-1. **Canary Vault Check (`deepVaultValidation`):** All'attivazione del Service Worker, viene eseguito un test crittografico di controllo sul vettore statico binario (Canary Data). Se l'operazione fallisce o le chiavi logiche risultano manomesse, il sistema solleva un blocco di sicurezza immediato (`ACTIVATION_ABORTED_SECURITY_BREACH`) ed esegue un wipe preventivo dell'IndexedDB `PWA_Vault`.
-2. **Tabula Rasa Immediata:** Se il database del Vault o le chiavi logiche in IndexedDB risultano corrotti durante i cicli operativi, il Service Worker cancella istantaneamente tutte le istanze di cache attive legate a `CONFIG.cacheName` e `CONFIG.userCacheName`.
-3. **Notifica di Emergenza via postMessage:** Il Service Worker invia immediatamente un segnale di notifica broadcast a tutte le finestre aperte del frontend per segnalare lo stato di emergenza.
-4. **Forzatura del Refresh e Re-Installazione:** Il frontend forza un ricaricamento immediato. Se l'applicazione si satura o solleva un `QuotaExceededError`, si attiva la routine d'emergenza **`🚨 SW: Storage Pieno! Emergency Clean...`** che avvia la pulizia automatica del magazzino volatile (`CONFIG.userCacheName`) per salvaguardare i file vitali custoditi nel Bunker di sistema (`CONFIG.cacheName`). 
+<details>
+<summary><b>🔹Canary Vault Check (`deepVaultValidation`):</b></summary>
+<br>All'attivazione del Service Worker, viene eseguito un test crittografico di controllo sul vettore statico binario (Canary Data). Se l'operazione fallisce o le chiavi logiche risultano manomesse, il sistema solleva un blocco di sicurezza immediato (`ACTIVATION_ABORTED_SECURITY_BREACH`) ed esegue un wipe preventivo dell'IndexedDB `PWA_Vault`.
+</details>
+<details>
+<summary><b>🔹Tabula Rasa Immediata:</b></summary>
+<br>Se il database del Vault o le chiavi logiche in IndexedDB risultano corrotti durante i cicli operativi, il Service Worker cancella istantaneamente tutte le istanze di cache attive legate a `CONFIG.cacheName` e `CONFIG.userCacheName`.
+</details>
+<details>
+<summary><b>🔹Notifica di Emergenza via postMessage:</b></summary>
+<br>Il Service Worker invia immediatamente un segnale di notifica broadcast a tutte le finestre aperte del frontend per segnalare lo stato di emergenza.
+</details>
+<details>
+<summary><b>🔹Forzatura del Refresh e Re-Installazione:</b></summary>
+<br>Il frontend forza un ricaricamento immediato. Se l'applicazione si satura o solleva un `QuotaExceededError`, si attiva la routine d'emergenza **`🚨 SW: Storage Pieno! Emergency Clean...`** che avvia la pulizia automatica del magazzino volatile (`CONFIG.userCacheName`) per salvaguardare i file vitali custoditi nel Bunker di sistema (`CONFIG.cacheName`). 
 
 In assenza dei prerequisiti minimi di sicurezza o delle chiavi logiche in IndexedDB, il sistema si isola in modalità protetta (**`VAULT_LOCKED_NO_KEY`**), restituendo risposte di errore o intercettando i file multimediali mancanti per sostituirli con il fallback binario configurato in `CONFIG.fallbackImage`.
+</details>
+
 ```mermaid
 graph LR
     A[Avvio PWA / SW] --> B(deepVaultValidation)
@@ -78,6 +128,7 @@ graph LR
     style F fill:#c00000,stroke:#fff,color:#fff
     style G fill:#ffc000,stroke:#000,color:#000
 ```
+
 ***
 ## 🛠️ Diagramma Globale (Fetch & Sync Engine)
 
