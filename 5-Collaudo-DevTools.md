@@ -66,11 +66,11 @@ graph LR
 ### 📦 Identificazione dei Magazzini di Memoria
 
 <details>
-<summary><b>🔹`📦🛡️ (Bunker)` (mappato in `CONFIG.cacheName`)</b></summary>
+<summary><b>🔹📦🛡️ (Bunker), (mappato in `CONFIG.cacheName`)</b></summary>
 <br>Indica operazioni di lettura, scrittura o ripristino di un asset di sistema core. Questa zona è protetta da cifratura hardware-assisted AES-GCM, isolata e vitale per il funzionamento offline. Il frontend riceve queste risorse marchiate dall'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
 </details>
 <details>
-<summary><b>🔹`📦🔓 (Magazzino)` (mappato in `CONFIG.userCacheName`)</b></summary>
+<summary><b>🔹📦🔓 (Magazzino), (mappato in `CONFIG.userCacheName`)</b></summary>
 <br>Indica la gestione delle risorse utente sussidiarie. È un'area di storage dinamica, volatile, non cifrata e sacrificabile in caso di emergenza, vincolata al ciclo di vita di `CONFIG.userCacheTTL`.
 </details>
 
@@ -79,7 +79,7 @@ graph LR
 In presenza di anomalie hardware sul client o di degrado severo dei canali di comunicazione, la console registrerà i seguenti comportamenti automatici di sicurezza:
 
 <details>
-<summary><b>🔹`🚨 SW: Storage Pieno! Emergency Clean...`</b></summary>
+<summary><b>🔹🚨 SW: Storage Pieno! Emergency Clean...</b></summary>
 <br> Causa: Il dispositivo client ha esaurito lo spazio disco allocato dal browser per l'applicazione (`QuotaExceededError`).
 </details>
 <details>
@@ -124,6 +124,6 @@ Per forzare la verifica delle routine di rete, si raccomanda di configurare il p
 
 > [!TIP]
 > **SIMULAZIONE DEL TOTAL BLACKOUT NEI TEST DI COLLAUDO:**
-> Nel pannello *Application* -> *Service Workers* dei DevTools, spunta la casella **"Offline"** e monitora i log. Se il sistema è a regime, vedrai comparire esclusivamente stringhe con il marcatore `📦🛡️ [Bunker-Decrypted] Serviced:`, a testimonianza del fatto che la PWA sta girando in totale isolamento dal server e decifrando le risorse al volo via Web Crypto API.
+> Nel pannello *Application* -> *Service Workers* dei DevTools, spunta la casella **"Offline"** e monitora i log. Se il sistema è a regime, vedrai comparire esclusivamente stringhe con il marcatore 📦🛡️ [Bunker-Decrypted], a testimonianza del fatto che la PWA sta girando in totale isolamento dal server e decifrando le risorse al volo via Web Crypto API.
 
 [↩ Torna alla Home](home)
