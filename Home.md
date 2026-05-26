@@ -12,6 +12,17 @@ Benvenuti nella documentazione tecnica ufficiale del progetto. Questo motore è 
    ![PA Compliance](https://img.shields.io/badge/Conformità-CAD_Art._68_/_69-orange)
    ![Security](https://img.shields.io/badge/Crypto-AES--GCM_256bit-red)
 
+```mermaid
+timeline
+    title Ciclo Operativo di PWA-Pizza-Engine (Core panzer v7)
+    Fase 1 : Caricamento della Root : Identificazione di CONFIG.ROOT : Intercettazione Proxy Globale
+    Fase 2 : Attivazione del SW : deepVaultValidation : Canary Check (Vettore KANARY) : Sblocco Master Key AES-GCM
+    Fase 3 : Navigazione Utente : getNetworkProfile (Analisi RTT/Downlink) : Fetch asincrona parallela
+    Fase 4 : Operazioni di Sfondo : Validazione isValidBlob : Cifratura Hardware : Hot Update / TTL 7d
+    Fase 5 : Scenario d'Emergenza : Bunker Mode immediato : Decrittazione ArrayBuffer : Fallback su Error Page 503
+
+```
+
 ### ⚙️ I Tre Pilastri Tecnologici
 
 1. **Progressive Web App (PWA) Nativa**
