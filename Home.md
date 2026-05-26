@@ -1,3 +1,4 @@
+ ![LOGO](https://img.shields.io/badge/PANZER_ENGINE_v7-Logo-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7 Core Logo"></p>
 
 ---
@@ -5,6 +6,11 @@
 # 🌐 Wiki Ufficiale: PWA-Pizza-Engine (Core: Panzer v7)
 
 Benvenuti nella documentazione tecnica ufficiale del progetto. Questo motore è stato sviluppato applicando la filosofia **Zero Trust** alla connettività di rete, garantendo la continuità operativa dei servizi anche in contesti totalmente isolati o degradati.
+
+   ![Stato](https://img.shields.io/badge/PANZER_ENGINE-v7-1f4e79)
+   ![Licenza](https://img.shields.io/badge/Licenza-EUPL--1.2-green)
+   ![PA Compliance](https://img.shields.io/badge/Conformità-CAD_Art._68_/_69-orange)
+   ![Security](https://img.shields.io/badge/Crypto-AES--GCM_256bit-red)
 
 ### ⚙️ I Tre Pilastri Tecnologici
 
