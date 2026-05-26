@@ -37,6 +37,12 @@ Per evitare attacchi informatici (come il *Cache Poisoning*), pagine di login di
 Il sistema opera una separazione netta dello storage logico, tracciato nei log di console con marcatori specifici e protetto da cifratura hardware-assisted:
 * `📦🛡 (Bunker)` (mappato in `CONFIG.cacheName` : Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API e serve la risorsa iniettando l'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
 * `📦🔓 (Magazzino)` (mappato in `CONFIG.userCacheName` : Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal Time-To-Live definito in `CONFIG.userCacheTTL` (pari a 7 giorni).
+```mermaid
+pie title Allocazione Logica dello Storage nel Client
+    "📦🛡️ CONFIG.cacheName (Bunker Core - Cifrato AES-GCM)" : 45
+    "📦🔓 CONFIG.userCacheName (Magazzino Asset Volatili - TTL 7d)" : 35
+    "🚨 Buffer di Sicurezza (QuotaExceededError Emergency Reserve)" : 20
+```
 ***
 ### 🧬 Routine di Factory Reset, Messaggistica Frontend e Re-Installazione Totale (Canary Check)
 Il motore implementa una logica di tolleranza ai guasti di tipo distruttivo-rigenerativo sincronizzata con l'interfaccia utente:
@@ -47,6 +53,24 @@ Il motore implementa una logica di tolleranza ai guasti di tipo distruttivo-rige
 4. **Forzatura del Refresh e Re-Installazione:** Il frontend forza un ricaricamento immediato. Se l'applicazione si satura o solleva un `QuotaExceededError`, si attiva la routine d'emergenza **`🚨 SW: Storage Pieno! Emergency Clean...`** che avvia la pulizia automatica del magazzino volatile (`CONFIG.userCacheName`) per salvaguardare i file vitali custoditi nel Bunker di sistema (`CONFIG.cacheName`). 
 
 In assenza dei prerequisiti minimi di sicurezza o delle chiavi logiche in IndexedDB, il sistema si isola in modalità protetta (**`VAULT_LOCKED_NO_KEY`**), restituendo risposte di errore o intercettando i file multimediali mancanti per sostituirli con il fallback binario configurato in `CONFIG.fallbackImage`.
+```mermaid
+graph LR
+    A[Avvio PWA / SW] --> B(deepVaultValidation)
+    B --> C{Canary Check: KANARY}
+    
+    C -->|VALIDATO| D[Vault Sbloccato]
+    D --> E[Erogazione e Decrittazione AES-GCM]
+    
+    C -->|FALLITO / MANOMESSO| F[🚨 SECURITY BREACH]
+    F --> G[Wipe di PWA_Vault & Caches]
+    G --> H[postMessage Broadcast ai Frontend]
+    H --> I[Forzatura Refresh / Re-Installazione Totale]
+    I --> J[Riscaricamento Asset Puliti dal Server]
+
+    style D fill:#70ad47,stroke:#fff,color:#fff
+    style F fill:#c00000,stroke:#fff,color:#fff
+    style G fill:#ffc000,stroke:#000,color:#000
+```
 ***
 ## 🛠️ Diagramma Globale (Fetch & Sync Engine)
 
