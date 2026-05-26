@@ -14,4 +14,4 @@
   <sub><br>Modello pronto ed esecutivo per i dirigenti</sub>
 
 ---
-<sub>*Panzer Engine v7*</sub>
+<sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7-a67c52)</sub>
