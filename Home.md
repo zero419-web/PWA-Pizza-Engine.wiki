@@ -28,23 +28,25 @@ timeline
 ### ⚙️ I Tre Pilastri Tecnologici
 
 <details>
-<summary><b>🔹1. **Progressive Web App (PWA) Nativa**</b></summary>
-<br>
-   * Sviluppo puro (Vanilla JavaScript) da zero, senza l'ausilio di framework di terze parti, per garantire il massimo controllo del ciclo di vita del software, assenza di debito tecnologico e prestazioni ottimali anche su dispositivi datati.
-   * Installazione nativa cross-platform senza intermediazione o dipendenza dagli store proprietari.
+<summary><b>🔹1. Progressive Web App (PWA) Nativa</b></summary>
+<br>* Sviluppo puro (Vanilla JavaScript) da zero, senza l'ausilio di framework di terze parti, per garantire il massimo controllo del ciclo di vita del software, assenza di debito tecnologico e prestazioni ottimali anche su dispositivi datati.
+<br><br>
+* Installazione nativa cross-platform senza intermediazione o dipendenza dagli store proprietari.
 </details>
 <details>
-<summary><b>🔹2. **Bunker Mode (Resilienza Network-First con Profilazione Dinamica e SW Forensics)**</b></summary>
+<summary><b>🔹2. Bunker Mode (Resilienza Network-First con Profilazione Dinamica e SW Forensics)</b></summary>
 <br>
-   * **Network-First con Race Condition:** Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
-   * **SW Forensics & Validazione Strict:** Controllo dimensionale preventivo e analisi binaria dei file (*Magic Numbers*) tramite la routine `isValidBlob` per bloccare sul nascere attacchi di Cache Poisoning o corruzioni da captive portal.
-   * **Separazione dei Magazzini:** Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡️ Bunker`) e quella volatile delle risorse utente (`📦🔓 Magazzino`), con routine automatiche di auto-rigenerazione e tabula rasa controllata via `postMessage` in caso di corruzione del Vault.
+* Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
+<br><br>
+* SW Forensics & Validazione Strict: Controllo dimensionale preventivo e analisi binaria dei file (*Magic Numbers*) tramite la routine `isValidBlob` per bloccare sul nascere attacchi di Cache Poisoning o corruzioni da captive portal.
+* Separazione dei Magazzini:
+Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡️ Bunker`) e quella volatile delle risorse utente (`📦🔓 Magazzino`), con routine automatiche di auto-rigenerazione e tabula rasa controllata via `postMessage` in caso di corruzione del Vault.
 </details>
 <details>
-<summary><b>🔹3. **Conformità e Riuso Open Source**</b></summary>
+<summary><b>🔹3. Conformità e Riuso Open Source</b></summary>
 <br>
-   * Rilascio sotto licenza **EUPL-1.2**, che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.
-   * Metadati nativi integrati tramite file `publiccode.yml` per l'indicizzazione automatica nei motori di ricerca AgID.
+* Rilascio sotto licenza [EUPL-1.2], che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.<br><br>
+* Metadati nativi integrati tramite file `publiccode.yml` per l'indicizzazione automatica nei motori di ricerca AgID.
 </details>
 
 ```mermaid
