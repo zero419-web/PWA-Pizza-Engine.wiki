@@ -1,5 +1,7 @@
 ### 🗂️ Indice Rapido Wiki
 
+* 🏠 **[Home](home)**
+  <sub><br>Pagina principale del progetto</sub>
 * 📄 **[Capitolo 1: Introduzione](1-introduzione)**
   <sub><br>Requisiti legali e conformità CAD (Art. 68/69)</sub>
 * ⚙️ **[Capitolo 2: Architettura](2-funzionamento)**
