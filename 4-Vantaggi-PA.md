@@ -10,7 +10,7 @@ Per un Ente Pubblico, adottare un'applicazione basata sul motore `PWA-Pizza-Engi
 </details>
 <details>
 <summary><b>🔹La soluzione Panzer v7</b></summary>
-<br>Rilasciato sotto licenza **EUPL-1.2**, il codice è di proprietà pubblica. Il Comune non paga nessuna licenza d'uso. Adempie nativamente agli obblighi di **valutazione comparativa (Art. 68 CAD)** e **riuso (Art. 69 CAD)**, predisponendo l'applicativo per l'inserimento nel catalogo di Developers Italia per l'RTD.
+<br>Rilasciato sotto licenza <b>EUPL-1.2</b>, il codice è di proprietà pubblica. Il Comune non paga nessuna licenza d'uso. Adempie nativamente agli obblighi di <b>valutazione comparativa (Art. 68 CAD)</b> e <b>riuso (Art. 69 CAD)</b>, predisponendo l'applicativo per l'inserimento nel catalogo di Developers Italia per l'RTD.
 </details>
 
 ***
@@ -34,7 +34,7 @@ Per un Ente Pubblico, adottare un'applicazione basata sul motore `PWA-Pizza-Engi
 
 <details>
 <summary><b>🔹Resistenza ai guasti e Continuità Operativa:</b></summary>
-<br>Se il server centrale va in crash o la connettività del Comune si interrompe, il **Bunker Mode** mantiene la PWA attiva. I dati vengono raccolti localmente su IndexedDB e sincronizzati automaticamente tramite Background Sync non appena la rete torna disponibile, senza bloccare lo sportello al cittadino.
+<br>Se il server centrale va in crash o la connettività del Comune si interrompe, il <b>Bunker Mode</b> mantiene la PWA attiva. I dati vengono raccolti localmente su IndexedDB e sincronizzati automaticamente tramite Background Sync non appena la rete torna disponibile, senza bloccare lo sportello al cittadino.
 </details>
 <details>
 <summary><b>🔹Sovranità Digitale (Per l'RTD):</b></summary>
