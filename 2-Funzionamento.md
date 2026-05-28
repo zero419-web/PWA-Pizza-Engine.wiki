@@ -32,6 +32,8 @@ Il motore adotta un algoritmo avanzato di tolleranza ai guasti di rete per scong
 <details>
 <summary><b>🔹Network-First con Race Condition:</b></summary>
 <br>Ogni richiesta dinamica intercetta la rete per garantire la massima freschezza del dato, applicando i secondi di `timeout` definiti dal profilo di rete attivo all'interno di `CONFIG.networkResilient.profiles`. Se la rete fallisce, il sistema effettua fino a un massimo di `CONFIG.networkResilient.maxRetries` tentativi distanziati da `CONFIG.networkResilient.timeWaitSec` secondi.
+<br><br>
+In fase di intercettazione nell'evento fetch, il sistema inietta programmaticamente header di sicurezza e tag vincolanti alla Response decrittata, impedendo matematicamente alla risorsa di evadere dall'ambiente di isolamento (Sandbox) del browser o di essere catturata da script estranei
 </details>
 <details>
 <summary><b>🔹Cache Fallback & Hot Update:</b></summary>
@@ -76,7 +78,9 @@ Quando il sistema rileva il ripristino della connettività o riceve un evento di
 </details>
 <details>
 <summary><b>🔹Download in Parallelo Limitato:</b></summary>
-<br>Se il profilo lo consente, il motore avvia lo scaricamento delle risorse core rispettando rigorosamente il tetto massimo di file simultanei (`limit`) definito per quel profilo, evitando crash del browser o congestioni di rete.
+<br>Se il profilo lo consente, il motore avvia lo scaricamento delle risorse, rispettando il tetto massimo di file simultanei (limit). L'attesa dei download eseguiti a blocchi paralleli, è legata a un dispositivo di sblocco immediato tramite Promise.race competitivo agganciato al segnale di abort. Al minimo comando di annullamento, l'esecuzione si interrompe all'istante, neutralizzando i memory leak e sbloccando i thread su dispositivi mobili datati.
+<br><br>
+Qualsiasi interruzione lancia un errore controllato (throw) verso un unico catch globale, che si occupa di azzerare in sicurezza lo stato operativo (isSyncing = false). Al termine del ciclo, il sistema espone nei log il conteggio reale e veritiero delle sole risorse effettivamente scaricate ex-novo da rete rispetto a quelle lette dalla cache.
 </details>
 
 ***
@@ -97,11 +101,11 @@ Per evitare attacchi informatici (come il *Cache Poisoning*), pagine di login di
 Il sistema opera una separazione netta dello storage logico, tracciato nei log di console con marcatori specifici e protetto da cifratura hardware-assisted:
 
 > [!IMPORTANT]
-> ➡️ **Isolamento della Memoria**: Le chiavi crittografiche derivate non vengono mai salvate nel `localStorage` standard. Rimangono isolate all'interno dello stato di runtime della PWA e distrutte alla chiusura del tab.
+> ➡️ **Isolamento della Memoria**: Le chiavi crittografiche derivate rimangono isolate all'interno dello stato di runtime della PWA. Le funzioni crittografiche azzerano e distruggono le tracce in transito: il Blob temporaneo contenente il dato decrittato in RAM viene intercettato e serializzato a 0 immediatamente dopo l'uso per azzerare i rischi di Memory Inspection
 
 <details>
 <summary><b>🔹📦🛡 (Bunker), (mappato in `CONFIG.cacheName`</b></summary>
-<br>Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API e serve la risorsa iniettando l'header personalizzato `X-PWA-Source: Bunker-Decrypted`.
+<br>Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API, distrugge il Blob volatile in RAM e serve la risorsa iniettando l'header personalizzato X-PWA-Source: Bunker-Decrypted e i tag Sandbox di contenimento.
 </details>
 <details>
 <summary><b>🔹📦🔓 (Magazzino), (mappato in `CONFIG.userCacheName`</b></summary>
