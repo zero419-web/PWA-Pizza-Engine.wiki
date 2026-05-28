@@ -18,8 +18,9 @@ Per un Ente Pubblico, adottare un'applicazione basata sul motore `PWA-Pizza-Engi
 
 <details>
 <summary><b>🔹Sostenibilità Hardware:</b></summary>
-<br>Non richiede il rinnovo del parco macchine del Comune. Girando in Vanilla JS nativo, funziona alla massima velocità anche su PC vecchi o tablet datati.
+<br>Non richiede il rinnovo del parco macchine del Comune. Girando in Vanilla JS nativo, funziona alla massima velocità anche su PC vecchi o tablet datati. L'introduzione di un  `Promise.race` competitivo interrompe istantaneamente i download in background al minimo segnale di abort o interruzione, azzerando i memory leak e impedendo il congelamento della CPU anche su dispositivi mobili obsoleti dei dipendenti o dei cittadini.
 </details>
+
 <details>
 <summary><b>🔹Zero-Framework Dependency (Per l'Istruttore Informatico):</b></summary>
 <br>L'assenza di build step complessi (no React, Angular o npm) elimina il debito tecnologico. Gli standard W3C stabili garantiscono un ciclo di vita decennale senza rotture dovute ad aggiornamenti esterni.
@@ -34,12 +35,14 @@ Per un Ente Pubblico, adottare un'applicazione basata sul motore `PWA-Pizza-Engi
 
 <details>
 <summary><b>🔹Resistenza ai guasti e Continuità Operativa:</b></summary>
-<br>Se il server centrale va in crash o la connettività del Comune si interrompe, il <b>Bunker Mode</b> mantiene la PWA attiva. I dati vengono raccolti localmente su IndexedDB e sincronizzati automaticamente tramite Background Sync non appena la rete torna disponibile, senza bloccare lo sportello al cittadino.
+<br>Se il server centrale va in crash o la connettività si interrompe, il <b>Bunker Mode</b> mantiene la PWA attiva senza interrompere lo sportello al cittadino. I dati vengono raccolti localmente nel Vault cifrato AES-GCM e sincronizzati automaticamente non appena la rete torna disponibile.
 </details>
+
 <details>
-<summary><b>🔹Sovranità Digitale (Per l'RTD):</b></summary>
-<br>L'architettura offline-first garantisce la piena conformità al GDPR; l'assenza di script di terze parti azzera i rischi di telemetria e trasferimento dati verso server extra-UE.
+<summary><b>🔹Sovranità Digitale ed Elevata Sicurezza (Per l'RTD):</b></summary>
+<br>L'architettura offline-first garantisce la piena conformità al GDPR. Il motore applica il principio di <b>Accountability</b> isolando la memoria volatile: il Blob temporaneo contenente il dato decrittato in RAM viene intercettato e serializzato a 0 immediatamente dopo l'uso, azzerando i rischi di Memory Inspection hardware o software in caso di furto o smarrimento del dispositivo dell'Ente. Inoltre, ogni risorsa viene erogata iniettando tag vincolanti di <b>Sandbox alla Response</b>, impedendo matematicamente al dato di evadere dal perimetro sicuro del browser.
 </details>
+
 <details>
 <summary><b>🔹Diagnostica Nativa (Per l'Istruttore Informatico):</b></summary>
 <br>Il troubleshooting e il debug non dipendono da costose licenze software terze, ma avvengono interamente a costo zero tramite i DevTools nativi del browser.
