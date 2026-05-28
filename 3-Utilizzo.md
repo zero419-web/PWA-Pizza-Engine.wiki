@@ -16,7 +16,7 @@ Un tecnico dell'Azienda Sanitaria (es. controlli ispettivi ASP) o dell'Ufficio T
 
 <details>
 <summary><b>🔹Utilizzo del motore:</b></summary>
-<br>Il tecnico compila i moduli di verifica e ispezione direttamente dall'interfaccia della PWA in totale assenza di rete. Il Service Worker garantisce l'erogazione istantanea di tutti gli asset di sistema recuperandoli decifrati dal contenitore blindato `CONFIG.cacheName` (`📦🛡 Bunker`). La PWA convalida l'integrità dei dati inseriti tramite JavaScript locale e preserva lo stato della sessione operativa, impedendo la perdita del report in caso di spegnimento o chiusura accidentale del browser grazie al mantenimento delle chiavi nel database `PWA_Vault` in IndexedDB.
+<br>Il tecnico compila i moduli ispettivi (es. controlli ASP) direttamente dalla PWA in totale assenza di segnale. Il Service Worker garantisce l'erogazione istantanea degli asset prelevandoli dal contenitore blindato `CONFIG.cacheName` (`📦🛡 Bunker`). Per garantire l'inviolabilità dei dati sensibili sul campo, l'architettura applica <b>l'Isolamento della Memoria (Zero-Traces)</b>: il Blob temporaneo generato in RAM per la decrittazione AES-GCM viene azzerato e serializzato a 0 immediatamente dopo l'uso, annullando i rischi di Memory Inspection hardware o software in caso di smarrimento del dispositivo. Inoltre, la risorsa viene servita al client iniettando programmaticamente tag vincolanti di <b>Sandbox alla Response</b>, impedendo matematicamente al dato decrittato di evadere dal perimetro protetto del browser.
 </details>
 
 ***
@@ -30,6 +30,11 @@ Per gli sviluppatori della Pubblica Amministrazione che intendono implementare i
 <details>
 <summary><b>🔹Integrità dei File standard:</b></summary>
 <br>Configurare accuratamente la mappa delle dimensioni in `CONFIG.minSizeMap` e aggiornare la stringa di tracciamento della versione globale (`ver_site`) a ogni rilascio di Major Update per forzare la routine di Factory Reset e prevenire conflitti logici nei dispositivi dei dipendenti o dei cittadini.
+</details>
+
+<details>
+<summary><b>🔹Gestione Flusso Errori (Zero-Trust):</b></summary>
+<br>Nel riutilizzare il codice per altri applicativi dell'Ente, implementare sempre l'architettura gerarchica di sblocco basata sul rilancio controllato (`throw`) verso un `catch` globale. Questo garantisce il reset atomico immediato dello stato di sincronizzazione (`isSyncing = false`) in caso di anomalie, evitando l'insorgere di *Unhandled Promise Rejections* che potrebbero compromettere la stabilità del browser su smartphone datati dei cittadini.
 </details>
 
 [↩ Torna alla Home](home)
