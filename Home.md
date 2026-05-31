@@ -1,9 +1,9 @@
-![LOGO](https://img.shields.io/badge/Core_PANZER_v7-Logo-1f4e79)
+![LOGO](https://img.shields.io/badge/Core_PANZER_v7.3-Logo-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7 Core Logo"></p>
 
 ---
 
-# 🌐 Wiki Ufficiale: PWA-Pizza-Engine (Core: Panzer v7)
+# 🌐 Wiki Ufficiale: PWA-Pizza-Engine (Core: Panzer v7.3)
 
 <p align="center">
   <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
@@ -12,15 +12,15 @@
 </p>
 
 > [!NOTE]
-> ℹ️ **Stato Progetto**:<br>Stable Engine v7.2
+> ℹ️ **Stato Progetto**:<br>Stable Engine v7.3 (U-Boot - Stealth Edition)
 > * 📄 **Licenza**:<br>[EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) Compliance.
 > * 🏛️ **PA Compliance**:<br>AgID / CAD Art. 68-69.
-> * 🔒 **Security**:<br>AES-GCM 256-bit Certified.
+> * 🔒 **Security**:<br>AES-GCM 256-bit Certified (RAM Isolation).
 
-Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia **Zero Trust** alla connettività di rete, garantendo continuità in contesti isolati.
+Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia **Zero Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
 
 > [!TIP]
-> ➡️ Benvenuto! Se riscontri crash, pulisci la cache o forza l'aggiornamento dei Service Worker.
+> ➡️ Benvenuto! Se riscontri crash, pulisci la cache o forza l'aggiornamento dei Service Worker per riallineare la stiva alla v7.3.
 
 > [!IMPORTANT]
 > 🤝 **Contribuire**:
@@ -75,21 +75,21 @@ Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡�
 
 ```mermaid
 mindmap
-  root((Panzer v7))
+  root((Panzer v7.3))
     Scope Globale
       CONFIG.ROOT
       Intercettazione Proxy
     Network Resilient
-      getNetworkProfile
-      Timeout Dinamici
-      Asincronia Background
+      assegnaFlussoPolimorfo
+      Timeout Profili Hardware
+      Smart Sync Differito
     SW Forensics
-      isValidBlob
+      DNA Check
       CONFIG.minSizeMap
-      Magic Numbers DNA
+      Magic Numbers Hex
     Vault Sec
-      AES GCM 256 bit
-      IndexedDB PWA Vault
+      AES GCM 256 bit RAM
+      Bonifica fill(0)
       Canary Check KANARY
     Storage Logico
       📦🛡️ Bunker Core
