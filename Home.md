@@ -119,7 +119,7 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
  - Studio comparativo sul risparmio economico, indipendenza tecnologica (No Vendor Lock-in) e sicurezza dei dati dei cittadini.
 
 👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)**
- - Telemetria di console, tassonomia dei log (`📦🛡️`, `📦🔓`, `⚙️`, `🟢`) e diagrammi di sequenza per la gestione delle emergenze.
+ - Telemetria di console, log (`📦🛡️`, `📦🔓`, ... ) e diagrammi di sequenza per la gestione delle emergenze.
 
 👉 📑 **[Capitolo 5:<br>Determina di Adozione Immediata](6-determina)**
  - Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
