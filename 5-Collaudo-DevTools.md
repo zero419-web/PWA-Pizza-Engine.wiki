@@ -15,56 +15,23 @@ Quando i DevTools di Chrome sono aperti con l'opzione "Disable cache" attiva, il
 
 Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimento alla seguente mappatura semantica delle stringhe generate nativamente dal Service Worker nei log di console:
 <details>
-<summary><b>🔹Log</b></summary>
+<summary><b>🔹📄 Log</b></summary>
 <br>
 
-| Log del Sistema in Console | Livello | Significato Operativo e Innesco Codice |
-| :--- | :--- | :--- |
-| `🟢 SW: Fetching from Network ->` | `SUCCESS` | La rete risponde entro i timeout del profilo attivo. Rilascio immediato al frontend. |
-| `⚙️ SW: Background Caching Execution...` | `ASYNC` | Esecuzione asincrona di `isValidBlob` e cifratura senza bloccare il thread dell'utente. |
-| `📦🛡️ [Bunker-Decrypted] Serviced:` | `OFFLINE` | Subentro del Bunker. Risorsa core estratta, decifrata in AES-GCM 256-bit e servita. |
-| `🗄️⚠️ SW: Accesso al Vault momentaneamente posticipato` | `WARNING` | Scattato blocco hardware o latenza di I/O. Il Vault si congela temporaneamente senza purga. |
-| `❌ SW: Errore decriptazione placeholder:` | `ERROR` | Eccezione nella gestione dei fallback crittografici. Intercettato e deviato su asset in chiaro. |
-| `🗄️🚨 SW: COMPROMISSIONE RILEVATA!` | `CRITICAL` | Fallimento del Canary Check o chiave master sparita/corrotta. Avvio immediato della purga atomica. |
+| Alcuni esempi di Log di Console (SW Panzer v7.3) | Innesco Operativo |
+| :--- | :--- |
+| `✅ SW: Inizializzazione Bunker completata.` | Startup del sistema. |
+| `📦🛡️ SW: Risorsa validata e salvata: ${targetUrl}` | Successo cache. |
+| `🛡️ SW: Risorsa estratta dal Bunker: ${url}` | Decrittazione in RAM. |
+| `⚠️ SW Security: Firma fallita per ${url}` | Errore firma. |
+| `📄❌ SW: Fallimento validazione/download su: ${url}` | Violazione soglie/dimensioni. |
+| `🌐❌ SW: Offline in ${mode} (Profilo: ${profileName})` | Stato resilienza. |
+| `🔄 SW: Background Sync avviato...` | Sincronizzazione async. |
+| `🚨 SW: Storage Pieno! - Emergency Clean...` | Gestione QuotaExceeded. |
+| `⚠️ SW: ErrorPage B64 Not Blob...` | Errore fallback grafico. |
+| `🗄️🚨 SW: COMPROMISSIONE RILEVATA! ACTIVATION_ABORTED_SECURITY_BREACH` | Purga atomica. |
 
 </details>
-
-***
-### 📊 Mappa Visiva dei Log di Console
-
-```mermaid
-graph LR
-    subgraph DevTools ["Ispezione Console F12"]
-        L1["🟢 SW: Fetching from Network"]
-        L2["⚙️ SW: Background Caching"]
-        L3["📦🛡️  Bunker-Decrypted  Serviced"]
-        L4["🗄️⚠️ SW: Accesso Posticipato"]
-        L5["❌ SW: Errore Decriptazione"]
-        L6["🗄️🚨 SW: COMPROMISSIONE RILEVATA"]
-    end
-
-    subgraph Provenienza ["Infrastruttura Client / Server"]
-        Server["☁️ Server Remoto"]
-        Cache["💾 Cache Locale"]
-        Bunker["📦🛡️ CONFIG.cacheName"]
-        Lock["🔒 VAULT_TEMPORARILY_LOCKED"]
-        Plain["📄 Asset d'Emergenza in Chiaro"]
-        Wipe["🗄️🔥 Purga Atomica Totale"]
-    end
-
-    L1 --> Server
-    L2 --> Cache
-    L3 --> Bunker
-    L4 --> Lock
-    L5 --> Plain
-    L6 --> Wipe
-
-    style L1 fill:#e2f0d9,stroke:#385723,color:#000
-    style L3 fill:#fff2cc,stroke:#d6b656,color:#000
-    style L4 fill:#fff2cc,stroke:#b25900,color:#000
-    style L5 fill:#fce4d6,stroke:#c00000,color:#000
-    style L6 fill:#fce4d6,stroke:#c00000,color:#000
-```
 
 ***
 ### 📦 Identificazione dei Magazzini di Memoria
@@ -79,8 +46,8 @@ graph LR
 </details>
 
 ***
-### 🚨 Gestione delle Emergenze e Stati Critici
-In presenza di anomalie hardware sul client o di degrado severo dei canali di comunicazione, la console registrerà i seguenti comportamenti automatici di sicurezza:
+## 🚨 Protocollo di Emergenza e Purga
+In presenza di anomalie hardware o tentativi di manipolazione (es. iniezione di chiavi corrotte), il motore esegue il protocollo distruttivo definito nel diagramma sottostante:
 
 <details>
 <summary><b>🔹Scattato `QuotaExceededError` (Memoria Piena)</b></summary>
@@ -89,26 +56,25 @@ In presenza di anomalie hardware sul client o di degrado severo dei canali di co
 </details>
 
 <details>
-<summary><b>🔹`VAULT_SECURITY_BREACH_INTEGRITY` / `VAULT_EMPTY_TEMPORARY` (Purga Atomica)</b></summary>
+<summary><b>🔹🗄️🚨💣 `VAULT_SECURITY_BREACH_INTEGRITY` / `VAULT_EMPTY_TEMPORARY` (Purga Atomica)</b></summary>
 <br> Causa: Rilevata alterazione strutturale dei byte della chiave master, fallimento del test crittografico di decrittazione sul Canary Data, oppure totale e inspiegabile assenza del record della chiave da IndexedDB a Service Worker già inizializzato.
 <br> Azione del software (Tabula Rasa & Reset): Il Service Worker attiva il protocollo distruttivo immediato. Esegue una cancellazione radicale di tutte le cache (`CONFIG.cacheName` e `CONFIG.userCacheName`), rasa al suolo l'intera struttura di IndexedDB (`PWA_Vault`), azzera le variabili in RAM ed emette un segnale broadcast.
-</details>
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant DB as 🗄️ IndexedDB (PWA_Vault)
-    participant SW as ⚙️ Service Worker (sw.js)
-    participant CA as 💾 Caches (Bunker/Magazzino)
-    participant FE as 🖥️ Frontend (Finestre Aperte)
+    participant SW as ⚙️ Guardiano (SW)
+    participant CA as 💾 Magazzino (Cache)
+    participant DB as 🗄️ Caveau (DB)
+    participant FE as 🖥️ Schermo (App)
 
-    Note over SW: deepVaultValidation(): Fallimento Canarino o Chiave Rimossa
-    SW->>CA: Svuotamento istantaneo di tutte le Cache (Destroy_ALL_Caches)
-    SW->>DB: deleteDatabase('PWA_Vault')
-    SW->>SW: Azzeramento RAM (encryptionKey = null)
-    SW->>FE: postMessage ('VAULT_COMPROMISED_AND_CLEANED')
-    Note over FE: Intercettazione segnale e window.location.reload()
+    Note over SW: Rilevato pericolo/corruzione
+    SW->>CA: 🧹 "Butta via tutto!"
+    SW->>DB: 🧨 "Distruggi il caveau!"
+    SW->>SW: 🧠 "Pulisci la memoria RAM"
+    SW->>FE: 📢 "Ricarica tutto da zero!"
 ```
+
+</details>
 
 <details>
 <summary><b>🔹Effetto Nuova Installazione:</b></summary>
