@@ -43,6 +43,12 @@ timeline
     Fase 5 : Scenario d'Emergenza : Bunker Mode immediato : Decrittazione ArrayBuffer : Fallback su Error Page 503
 ```
 
+## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
+A partire dalla versione 7.3, l'engine introduce la protezione dei dati a livello locale ai massimi standard previsti dal CAD e dall'AgID per la gestione delle informazioni nei servizi pubblici digitali:
+
+* **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il Bunker Core cifrato.
+* **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software (Art. 69 CAD), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
+
 ### ⚙️ I Tre Pilastri Tecnologici
 
 <details>
