@@ -11,7 +11,7 @@
 * 🏛️ **[Perché Panzer v7](4-vantaggi-pa)**
   <sub><br>Indipendenza ed eliminazione del Vendor Lock-in</sub>
 * 🔥 **[Capitolo 4: Collaudo](5-collaudo-devtools)**
-  <sub><br>Battesimo di Fuoco, Debug e Tassonomia Log</sub>
+  <sub><br>Battesimo di Fuoco, Debug e Log</sub>
 * 📑 **[Capitolo 5: Determina](6-determina)**
   <sub><br>Modello pronto ed esecutivo per i dirigenti</sub>
 
