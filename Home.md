@@ -12,7 +12,7 @@
 </p>
 
 > [!NOTE]
-> ℹ️ **Stato Progetto**:<br>Stable Engine v7.3 (U-Boot - Stealth Edition)
+> ℹ️ **Stato Progetto**:<br>Stable: CORE v7.3
 > * 📄 **Licenza**:<br>[EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) Compliance.
 > * 🏛️ **PA Compliance**:<br>AgID / CAD Art. 68-69.
 > * 🔒 **Security**:<br>AES-GCM 256-bit Certified (RAM Isolation).
