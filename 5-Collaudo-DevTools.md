@@ -20,7 +20,6 @@ Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimen
 
 | Alcuni esempi di Log di Console (SW Panzer v7.3) | Innesco Operativo |
 | :--- | :--- |
-| `✅ SW: Inizializzazione Bunker completata.` | Startup del sistema. |
 | `📦🛡️ SW: Risorsa validata e salvata: ${targetUrl}` | Successo cache. |
 | `🛡️ SW: Risorsa estratta dal Bunker: ${url}` | Decrittazione in RAM. |
 | `⚠️ SW Security: Firma fallita per ${url}` | Errore firma. |
@@ -30,6 +29,16 @@ Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimen
 | `🚨 SW: Storage Pieno! - Emergency Clean...` | Gestione QuotaExceeded. |
 | `⚠️ SW: ErrorPage B64 Not Blob...` | Errore fallback grafico. |
 | `🗄️🚨 SW: COMPROMISSIONE RILEVATA! ACTIVATION_ABORTED_SECURITY_BREACH` | Purga atomica. |
+| `🗄️🔥 SW: Tabula rasa completata con successo.` | Risultato della Purga atomica. |
+| `⚠️💣 ANOMALIA CRITICA: Vault compromesso, chiave sparita!` | DB presente ma chiave assente... |
+| `❌🛡️ SW: Errore durante la cifratura del file.` | Errore di Cifratura con (throw err).per il chiamante try/catch |
+| `❌🛡️ SW: Fallimento decrittazione. Dati non integri o chiave errata.` | throw new Error("VAULT_LOCKED_DECRYPTION", { cause: err }. |
+| `📜📦 SW: TTL Scaduto, Del: ${request.url}` | Pulizia dei dati non cifrati ogni X giorni. |
+| `🧹 SW: UserCache svuotata, recupera spazio critico.` | Usata quado interviene: QuotaExceeded |
+| `🔑 SW: Primo avvio, inizializzazione chiave.` | Creazione Della Key_master. |
+| `🛡️🔍 SW: Check di Sicurezza...` | Avvio Controllo di Integrità sulla Key_master . |
+| `🛡️✅ SW: Integrità Bunker confermata.` | Controllo di Integrità sulla Key_master, Riscontro negativo di Manipolazione/Corruzione. |
+| `🌐👮‍♂️ SW: Rete Degradata, [ ${profileName} ].\n SWR(Sate-While-Revlidate), ON per continuità operativa...` | profili di rete degradati Low & VeryLow forzati ad usare SWR come strategia di resilienza... |
 
 </details>
 
