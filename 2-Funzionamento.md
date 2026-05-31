@@ -1,6 +1,6 @@
 # ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
 
-Il funzionamento del motore *Panzer v7* si basa su tre pilastri architetturali rigidi progettati per la massima resilienza.
+Il funzionamento del motore *Panzer v7.3* si basa su cinque sezioni di instradamento rigide e su pilastri di sicurezza progettati per garantire la massima tolleranza ai guasti e la protezione dei dati.
 
 > [!NOTE]
 > La profilazione dinamica della rete si aggiorna a ogni singola richiesta dell'utente, ricalcolando i parametri di timeout in background senza bloccare il thread principale della PWA.
@@ -10,15 +10,19 @@ Il funzionamento del motore *Panzer v7* si basa su tre pilastri architetturali r
 > ⚠️ **Configurazione**: `getNetworkProfile` richiede monitoraggio RTT. Non disabilitare le API di rete.
 
 ***
+
 ### 🌐 1. Scope Globale (`sw.js` nella Root)
-Il file del Service Worker (`sw.js`) è posizionato chirurgicamente nella cartella radice (root) del dominio tramite la costante `CONFIG.ROOT` (derivata dinamicamente da `self.location.pathname`). Questo permette al software di intercettare ogni singola richiesta di rete dell'intera applicazione, agendo come un proxy locale installato nel browser dell'utente.
+Il file del Service Worker (`sw.js`) è posizionato nella cartella radice (root) del dominio tramite la costante `CONFIG.ROOT` (derivata dinamicamente da `self.location.pathname`). Questo permette al software di intercettare ogni singola richiesta di rete dell'intera applicazione, agendo come un gateway o proxy locale installato direttamente all'interno del browser.
+
 ***
-### ⚡ 2. Strategia di Fetch: Network-First con Profilazione Dinamica e Autorigenerazione
-Il motore adotta un algoritmo avanzato di tolleranza ai guasti di rete per scongiurare il blocco dell'interfaccia in caso di connettività degradata (fenomeno della "Lie-Fi"), orchestrato dai parametri configurati in `CONFIG.networkResilient`:
+
+### ⚡ 2. Strategia di Fetch: Profilazione Dinamica e Autorigenerazione a 5 Sezioni
+Il motore adotta un algoritmo avanzato per scongiurare il blocco dell'interfaccia in caso di connettività degradata (fenomeno della "Lie-Fi"), orchestrato dai parametri di `CONFIG.networkResilient` e strutturato in **5 Sezioni operative distinte**:
 
 <details>
 <summary><b>🔹Profilazione Dinamica della Rete (`getNetworkProfile`):</b></summary>
-<br>Il sistema non si limita a verificare lo stato online/offline. Calcola in tempo reale un punteggio di efficienza basato sui parametri `navigator.connection` (downlink e RTT), mappando dinamicamente i limiti estratti dall'oggetto `CONFIG.networkResilient.profiles` secondo la tabella sottostante:
+<br>Il sistema non si limita a verificare se il dispositivo è online o offline. Calcola in tempo reale un punteggio di efficienza basato sui parametri hardware di <code>navigator.connection</code> (downlink e RTT), mappando dinamicamente i limiti estratti da <code>CONFIG.networkResilient.profiles</code>:
+<br><br>
 
 | Profilo Rete | Limite Download Simultanei (`limit`) | Timeout di Connessione (`timeout`) | Comportamento Bunker |
 | :--- | :--- | :--- | :--- |
@@ -29,43 +33,67 @@ Il motore adotta un algoritmo avanzato di tolleranza ai guasti di rete per scong
 | **Verylow** | 1 file | 120 secondi | **Blocco preventivo del Sync** |
 
 </details>
-<details>
-<summary><b>🔹Network-First con Race Condition:</b></summary>
-<br>Ogni richiesta dinamica intercetta la rete per garantire la massima freschezza del dato, applicando i secondi di `timeout` definiti dal profilo di rete attivo all'interno di `CONFIG.networkResilient.profiles`. Se la rete fallisce, il sistema effettua fino a un massimo di `CONFIG.networkResilient.maxRetries` tentativi distanziati da `CONFIG.networkResilient.timeWaitSec` secondi.
-<br><br>
-In fase di intercettazione nell'evento fetch, il sistema inietta programmaticamente header di sicurezza e tag vincolanti alla Response decrittata, impedendo matematicamente alla risorsa di evadere dall'ambiente di isolamento (Sandbox) del browser o di essere catturata da script estranei
-</details>
-<details>
-<summary><b>🔹Cache Fallback & Hot Update:</b></summary>
-<br>In caso di timeout o fallimento dei tentativi, il Service Worker rilascia immediatamente la risorsa locale memorizzata nel Bunker. Se invece la rete risponde entro i limiti, il sistema aggiorna la cache in background (Hot Update).
-</details>
-<details>
-<summary><b>🔹Radar degli Aggiornamenti (`ver_site`):</b></summary>
-<br>Il sistema monitora le variazioni dell'HTML principale tracciando la versione globale. Se viene rilevato un disallineamento di versione, il Service Worker esegue autonomamente una tabula rasa delle vecchie cache per prevenire conflitti logici o disallineamenti tra i moduli core.
-</details>
 
 ```mermaid
-sequenceDiagram
-    autonumber
-    
-    %% Definizione obbligatoria degli attori per evitare conflitti con parentesi e spazi
-    participant C as Client (PWA)
-    participant SW as Service Worker
-    participant V as Crypto Vault (IndexedDB)
-    participant S as Server PA
+graph TD
+    %% Definizione degli stili visivi per massima leggibilità
+    classDef inizio stili,fill:#1f4e79,stroke:#113355,stroke-width:2px,color:#fff;
+    classDef sezione stili,fill:#f5f5f5,stroke:#333,stroke-width:2px,color:#000;
+    classDef successo stili,fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724;
+    classDef recupero stili,fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404;
+    classDef errore stili,fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
 
-    C->>+SW: Richiesta risorsa (Fetch)
-    Note over SW: Controllo stato rete (Online/Offline)
+    %% FLUSSO DEL COLO DELLE 5 SEZIONI
+    A[L'utente clicca o chiede una pagina] --> B(Sezione I: Pulizia del Percorso)
+    class A inizio;
+    class B sezione;
+
+    B --> C{Sezione II: C'è Internet?}
+    class C sezione;
+
+    %% RAMO INTERNET PRESENTE
+    C -- Sì, Internet Funziona --> D[Scarica i dati freschi dal Server]
+    D --> E[Salva una copia protetta in Cassaforte]
+    E --> F[Mostra la pagina aggiornata all'utente]
+    class D successo;
+    class E successo;
+    class F successo;
+
+    %% RAMO INTERNET FALLITO / LIE-FI
+    C -- No / Internet Troppo Lento --> G(Sezione III: Fallback in Cassaforte)
+    G --> H[Prende la copia cifrata dal database locale]
+    H --> I[Decifra i dati in memoria RAM e pulisce le tracce]
+    I --> J[Mostra la pagina salvata all'utente]
+    class G recupero;
+    class H recupero;
+    class I recupero;
+    class J recupero;
+
+    %% GESTIONE IMMAGINI (SEZIONE IV)
+    A --> K(Sezione IV: Controllo Immagini)
+    class K sezione;
     
-    alt Stato: Offline (Bunker Mode)
-        SW->>+V: Richiesta record cifrato
-        V-->>-SW: Ritorna payload AES-GCM
-        SW-->>C: Renderizza pagina localmente
-    else Stato: Online
-        SW->>+S: Sincronizzazione sicura
-        S-->>-SW: Risposta 200 OK
-        SW-->>-C: Aggiorna interfaccia
-    end
+    K --> L{L'immagine principale si carica?}
+    class L sezione;
+    
+    L -- No, errore caricamento --> M{Esiste un'immagine alternativa variata?}
+    L -- Sì --> N[Mostra l'immagine originale]
+    class N successo;
+    
+    M -- Sì --> O[Mostra la variante alternativa]
+    M -- No --> P[Inietta l'immagine di cortesia standard in Base64]
+    class O recupero;
+    class P recupero;
+
+    %% AVARIA TOTALE (SEZIONE V)
+    J --> Q{Sia Internet che Cassaforte hanno fallito?}
+    F --> Q
+    class Q sezione;
+    
+    Q -- Sì, Blocco Totale --> R(Sezione V: Schermata di Cortesia)
+    R --> S[Mostra Pagina d'Errore 503 Sterile con bordo rosso]
+    class R errore;
+    class S errore;
 ```
 
 ***
@@ -96,20 +124,43 @@ Per evitare attacchi informatici (come il *Cache Poisoning*), pagine di login di
 <br>Analisi dei primi byte binari (i *Magic Numbers*) per verificare la reale identità e integrità del dato prima di elaborarlo, rifiutando file con estensioni falsificate.
 </details>
 
+```mermaid
+graph LR
+    classDef gabbia fill:#f5f5f5,stroke:#333,stroke-width:2px;
+    classDef ok fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724;
+    classDef ko fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
+
+    A[File Scaricato da Internet] --> B{Sezione I: Firma Corretta?<br>es. 25504446 per PDF singed}
+    class B gabbia;
+    
+    B -- No, non corrisponde --> C[File Corrotto / Alterato: RIFIUTATO]
+    class C ko;
+    
+    B -- Sì, valida --> D{Sezione II: Peso in Byte<br>supera CONFIG.minSizeMap?}
+    class D gabbia;
+    
+    D -- No, file vuoto --> E[File Vuoto / Errore: RIFIUTATO]
+    class E ko;
+    
+    D -- Sì, superato --> F[DNA Check OK: Ammesso in Cache]
+    class F ok;
+```
+
 ***
 ### 📦 Gestione dei Magazzini e della Memoria (Crittografia AES-GCM)
 Il sistema opera una separazione netta dello storage logico, tracciato nei log di console con marcatori specifici e protetto da cifratura hardware-assisted:
 
 > [!IMPORTANT]
-> ➡️ **Isolamento della Memoria**: Le chiavi crittografiche derivate rimangono isolate all'interno dello stato di runtime della PWA. Le funzioni crittografiche azzerano e distruggono le tracce in transito: il Blob temporaneo contenente il dato decrittato in RAM viene intercettato e serializzato a 0 immediatamente dopo l'uso per azzerare i rischi di Memory Inspection
+> ➡️ **Isolamento della Memoria**: Le chiavi crittografiche non sono esportabili (extractable: false) e rimangono isolate nello stato di runtime del worker via Structured Clone API. Tutte le funzioni crittografiche azzerano le tracce in transito: il buffer temporaneo in RAM contenente i dati decrittati viene sovrascritto a 0 tramite il comando .fill(0) subito dopo l'uso, neutralizzando i rischi di Memory Inspection.
 
 <details>
 <summary><b>🔹📦🛡 (Bunker), (mappato in `CONFIG.cacheName`</b></summary>
-<br>Area protetta e isolata per gli asset Core + Manifest asset, di sistema. Se lo sblocco del Vault ha esito positivo, le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo via Web Crypto API, distrugge il Blob volatile in RAM e serve la risorsa iniettando l'header personalizzato X-PWA-Source: Bunker-Decrypted e i tag Sandbox di contenimento.
+<br>Area protetta per i file core e d'infrastruttura dell'applicazione. Le risorse destinate a questa stiva subiscono una cifratura simmetrica AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo, pulisce la RAM e serve il file iniettando l'header personalizzato X-PWA-Source: Bunker-Decrypted.
 </details>
+
 <details>
 <summary><b>🔹📦🔓 (Magazzino), (mappato in `CONFIG.userCacheName`</b></summary>
-<br>Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal Time-To-Live definito in `CONFIG.userCacheTTL` (pari a 7 giorni).
+<br>Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal Time-To-Live definito in CONFIG.userCacheTTL (pari a 7 giorni).
 </details>
 
 ```mermaid
