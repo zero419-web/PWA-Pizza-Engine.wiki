@@ -20,7 +20,9 @@
 Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia **Zero Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
 
 > [!TIP]
-> ➡️ Benvenuto! Se riscontri crash, pulisci la cache o forza l'aggiornamento dei Service Worker per riallineare la stiva alla v7.3.
+> ➡️ Benvenuto! Se riscontri crash 
+> 
+> pulisci la cache o forza l'aggiornamento dei Service Worker per riallineare la stiva alla v7.3.
 
 > [!IMPORTANT]
 > 🤝 **Contribuire**:
