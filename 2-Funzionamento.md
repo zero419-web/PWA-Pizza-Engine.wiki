@@ -1,47 +1,47 @@
 # ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
 
-Il funzionamento del motore *Panzer v7.3* si basa su cinque sezioni di instradamento rigide e su pilastri di sicurezza progettati per garantire la massima tolleranza ai guasti e la protezione dei dati.
+Il funzionamento del motore *Panzer v7.3* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa** basata sui profili hardware della rete e su pilastri di sicurezza "Zero Trust" progettati per garantire la massima tolleranza ai guasti.
 
 > [!NOTE]
-> La profilazione dinamica della rete si aggiorna a ogni singola richiesta dell'utente, ricalcolando i parametri di timeout in background senza bloccare il thread principale della PWA.
+> Il Regolatore di Flusso Polimorfo si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (SWR) in base ai profili hardware.
 
 > [!WARNING]
-> In caso di fallimento del test crittografico sul Canary Data ("KANARY"), il Service Worker attiverà la routine distruttiva immediata, cancellando l'intero IndexedDB per prevenire violazioni di tipo Cache Poisoning.<br>
-> ⚠️ **Configurazione**: `getNetworkProfile` richiede monitoraggio RTT. Non disabilitare le API di rete.
+> In caso di fallimento del test crittografico a runtime sul Canary Data (`CONFIG.vaultCanaryText`), il Service Worker attiva la routine distruttiva di Emergency Wipe, cancellando l'intera stiva per prevenire violazioni di tipo Cache Poisoning o corruzioni strutturali.<br>
+> ⚠️ **Configurazione**: L'algoritmo esegue campionamenti RTT e downlink tramite `navigator.connection`. Non disabilitare le API di telemetria di rete.
 
 ***
 
 ### 🌐 1. Scope Globale (`sw.js` nella Root)
-Il file del Service Worker (`sw.js`) è posizionato nella cartella radice (root) del dominio tramite la costante `CONFIG.ROOT` (derivata dinamicamente da `self.location.pathname`). Questo permette al software di intercettare ogni singola richiesta di rete dell'intera applicazione, agendo come un gateway o proxy locale installato direttamente all'interno del browser.
+Il file del Service Worker (`sw.js`) è posizionato stabilmente nella cartella radice (root) del dominio tramite la costante `CONFIG.ROOT` (derivata dinamicamente da `self.location.pathname`). Questo permette al software di intercettare ogni singola richiesta di rete dell'intera applicazione, agendo come un gateway o proxy locale isolato installato direttamente all'interno del browser.
 
 ***
 
-### ⚡ 2. Strategia di Fetch: Profilazione Dinamica e Autorigenerazione a 5 Sezioni
-Il motore adotta un algoritmo avanzato per scongiurare il blocco dell'interfaccia in caso di connettività degradata (fenomeno della "Lie-Fi"), orchestrato dai parametri di `CONFIG.networkResilient` e strutturato in **5 Sezioni operative distinte**:
+### ⚡ 2. Strategia di Fetch: Regolatore di Flusso Polimorfo a 5 Sezioni
+Il motore adotta un algoritmo dinamico gestito dalla routine `assegnaFlussoPolimorfo` per scongiurare il blocco dell'interfaccia in caso di connettività degradata (fenomeno della "Lie-Fi"), orchestrato dai parametri di `CONFIG.networkResilient.profiles` e strutturato in **5 Sezioni operative distinte**:
 
 <details>
-<summary><b>🔹Profilazione Dinamica della Rete (`getNetworkProfile`):</b></summary>
-<br>Il sistema non si limita a verificare se il dispositivo è online o offline. Calcola in tempo reale un punteggio di efficienza basato sui parametri hardware di <code>navigator.connection</code> (downlink e RTT), mappando dinamicamente i limiti estratti da <code>CONFIG.networkResilient.profiles</code>:
+<summary><b>🔹 Profilazione Hardware della Rete (`assegnaFlussoPolimorfo`):</b></summary>
+<br>Il sistema calcola in tempo reale un punteggio di efficienza basato sui parametri hardware di <code>navigator.connection</code> (downlink e RTT), commutando istantaneamente la strategia di erogazione e mappando i limiti estratti dal dizionario dei profili:
 <br><br>
 
-| Profilo Rete | Limite Download Simultanei (`limit`) | Timeout di Connessione (`timeout`) | Comportamento Bunker |
+| Profilo Rete | Limite Parallelismo (`limit`) | Timeout di Connessione (`timeout`) | Strategia ed Erogazione Polimorfa |
 | :--- | :--- | :--- | :--- |
-| **Ultrafast** | 12 file | 15 secondi | Sincronizzazione aggressiva |
-| **Fast** | 8 file | 20 secondi | Sincronizzazione standard |
-| **Medium** | 4 file | 45 secondi | Sincronizzazione standard |
-| **Low** | 2 file | 90 secondi | Controllo HEAD esteso |
-| **Verylow** | 1 file | 120 secondi | **Blocco preventivo del Sync** |
+| **Ultrafast** | 12 file | 15 secondi | Forza `Network-First` (Massima freschezza asset dal server) |
+| **Fast** | 8 file | 20 secondi | Forza `Network-First` (Massima freschezza asset dal server) |
+| **Medium** | 4 file | 45 secondi | `Network-First` se cache vuota, altrimenti commuta su `SWR` |
+| **Low** | 2 file | 90 secondi | Forza `Stale-While-Revalidate` (Continuità via stiva locale) |
+| **Verylow** | 1 file | 120 secondi | **Blocco d'ufficio dello Smart Sync** / Solo erogazione locale |
 
 </details>
 
 ```mermaid
 graph TD
     %% Definizione degli stili visivi per massima leggibilità
-    classDef inizio stili,fill:#1f4e79,stroke:#113355,stroke-width:2px,color:#fff;
-    classDef sezione stili,fill:#f5f5f5,stroke:#333,stroke-width:2px,color:#000;
-    classDef successo stili,fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724;
-    classDef recupero stili,fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404;
-    classDef errore stili,fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
+    classDef inizio fill:#1f4e79,stroke:#113355,stroke-width:2px,color:#fff;
+    classDef sezione fill:#f5f5f5,stroke:#333,stroke-width:2px,color:#000;
+    classDef successo fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724;
+    classDef recupero fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404;
+    classDef errore fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
 
     %% FLUSSO DEL COLO DELLE 5 SEZIONI
     A[L'utente clicca o chiede una pagina] --> B(Sezione I: Pulizia del Percorso)
@@ -98,7 +98,7 @@ graph TD
 
 ***
 ### 🔄 3. Ciclo di Sincronizzazione Intelligente (`sync`)
-Quando il sistema rileva il ripristino della connettività o riceve un evento di sincronizzazione, si attiva la logica di popolamento/allineamento controllata:
+Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizzazione esegue una bonifica e un allineamento predittivo degli asset tramite logiche combinate:
 
 <details>
 <summary><b>🔹Controllo dei Vincoli del Profilo:</b></summary>
@@ -113,7 +113,7 @@ Qualsiasi interruzione lancia un errore controllato (throw) verso un unico catch
 
 ***
 ### 🔍 4. Validazione Strict via SW Forensics (`isValidBlob`)
-Per evitare attacchi informatici (come il *Cache Poisoning*), pagine di login di hotspot Wi-Fi (captive portal) o file corrotti, ogni risorsa subisce una validazione rigorosa prima dell'ingresso nello storage:
+Per impedire attacchi di Cache Poisoning, pagine ingannevoli di captive portal o file corrotti di rete, ogni blob subisce una validazione rigorosa (strict) prima dell'ammissione in stiva:
 
 <details>
 <summary><b>🔹Controllo Dimensionale:</b></summary>
@@ -130,7 +130,7 @@ graph LR
     classDef ok fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724;
     classDef ko fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
 
-    A[File Scaricato da Internet] --> B{Sezione I: Firma Corretta?<br>es. 25504446 per PDF singed}
+    A[File Scaricato da Internet] --> B{Sezione I: Firma Corretta?<br>es. 25504446 per PDF signed}
     class B gabbia;
     
     B -- No, non corrisponde --> C[File Corrotto / Alterato: RIFIUTATO]
@@ -148,10 +148,10 @@ graph LR
 
 ***
 ### 📦 Gestione dei Magazzini e della Memoria (Crittografia AES-GCM)
-Il sistema opera una separazione netta dello storage logico, tracciato nei log di console con marcatori specifici e protetto da cifratura hardware-assisted:
+Il sistema opera una separazione netta dello storage logico locale, tracciato nei log di console con marcatori dedicati e protetto da crittografia hardware-assisted:
 
 > [!IMPORTANT]
-> ➡️ **Isolamento della Memoria**: Le chiavi crittografiche non sono esportabili (extractable: false) e rimangono isolate nello stato di runtime del worker via Structured Clone API. Tutte le funzioni crittografiche azzerano le tracce in transito: il buffer temporaneo in RAM contenente i dati decrittati viene sovrascritto a 0 tramite il comando .fill(0) subito dopo l'uso, neutralizzando i rischi di Memory Inspection.
+> ➡️ **Sicurezza Volatile in RAM**: La Master Key è un'istanza crittografica non esportabile (extractable: false) isolata nello stato di runtime del worker. Subito dopo l'elaborazione dei pacchetti binari, i buffer temporanei di transito vengono sovrascritti forzatamente tramite Uint8Array.fill(0) per eliminare ogni residuo crittografico o dato in chiaro dalla RAM del browser (Anti-Memory Inspection).
 
 <details>
 <summary><b>🔹📦🛡 (Bunker), (mappato in `CONFIG.cacheName`</b></summary>
@@ -172,7 +172,7 @@ pie title Allocazione Logica dello Storage nel Client
 
 ***
 ### 🧬 Routine di Factory Reset, Messaggistica Frontend e Re-Installazione Totale (Canary Check)
-Il motore implementa una logica di tolleranza ai guasti di tipo distruttivo-rigenerativo sincronizzata con l'interfaccia utente:
+Il motore implementa una logica di tolleranza ai guasti di tipo distruttivo-rigenerativo interamente sincronizzata con l'interfaccia utente del frontend:
 
 <details>
 <summary><b>🔹Canary Vault Check (`deepVaultValidation`):</b></summary>
@@ -219,37 +219,37 @@ graph LR
 graph TD
     subgraph FLUSSO_FETCH [1. Evento Fetch: Gestione Richieste Client]
         A[Richiesta Utente / Browser] --> B[Proxy SW CONFIG.ROOT]
-        B --> C[getNetworkProfile]
-        C -->|Rete Rilevata| D{checkRealOnline: C'È RETE?}
+        B --> C[assegnaFlussoPolimorfo]
+        C -->|Profilo Canale Rilevato| D{checkRealOnline: C'È RETE?}
         
         D -->|SÌ| E[Fetch con Timeout e Retries]
         E -->|Risposta Server OK| F[RILASCIO IMMEDIATO al Frontend]
         E -->|Risposta Server OK| G[Operazione Asincrona in BACKGROUND]
         
-        G --> H_async{isValidBlob Check via CONFIG.minSizeMap}
+        G --> H_async{DNA Check via CONFIG.minSizeMap & Magic Numbers Hex}
         H_async -->|Superato| I{shouldBeEncrypted: Asset Core?}
         I -->|SÌ| J[Cifratura AES-GCM + Salva in CONFIG.cacheName 📦🛡️]
         I -->|NO| K[Salva in CONFIG.userCacheName 📦🔓]
         H_async -->|Fallito/Corrotto| L[Ignora Risposta / Non Salvare]
 
-        D -->|NO / Timeout Rete / 404| M[Bunker Mode Fallback]
+        D -->|NO / Timeout / Lie-Fi| M[Bunker Mode Fallback]
         M --> N{Match in Cache trovato?}
         N -->|SÌ| O{X-PWA-Encrypted == true?}
         O -->|SÌ| P[verifyVaultIntegrity + decryptBuffer]
-        P -->|Successo| Q[Rilascia file decifrato Bunker-Decrypted]
+        P -->|Successo| Q[Rilascia file decifrato Bunker-Decrypted + Bonifica fill]
         P -->|Errore/Manomissione| R[Wipe CONFIG.cacheName & CONFIG.userCacheName]
         O -->|NO| S[Rilascia file in chiaro da CONFIG.userCacheName]
         N -->|NO| T{Richiesta Immagine o HTML?}
-        T -->|SÌ| U[Eroga CONFIG.fallbackImage o Error Page 503]
+        T -->|SÌ| U[Eroga CONFIG.fallbackImage o Error Page 503 Sterile]
         T -->|NO| V[Ritorna Errore Plain Text Offline 503]
     end
 
     subgraph FLUSSO_SYNC [2. Evento Sync: Allineamento e Pre-Cache]
-        X[Trigger Event: sync / Connessione Ripristinata] --> Y[getNetworkProfile]
+        X[Trigger Event: INIT_DB / Connessione Ripristinata] --> Y[assegnaFlussoPolimorfo]
         Y --> Z{Profilo == Verylow?}
         Z -->|SÌ| AA[syncAbortController.abort: Blocco Preventivo Sync]
-        Z -->|NO| AB[Estrae limiti e parallelizzazione download]
-        AB --> AC[Download asincrono controllato dei file core]
+        Z -->|NO| AB[Universal Object Scanner: Profondità 12 livelli]
+        AB --> AC[Download varianti estensione controllato]
         AC --> H_async
     end
 
