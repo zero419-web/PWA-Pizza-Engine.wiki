@@ -12,7 +12,9 @@
   <sub><br>Indipendenza ed eliminazione del Vendor Lock-in</sub>
 * 🔥 **[Capitolo 4: Collaudo](5-collaudo-devtools)**
   <sub><br>Battesimo di Fuoco, Debug e Log</sub>
-* 📑 **[Capitolo 5: Determina](6-determina)**
+* 🛡️ **[Capitolo 5: Paradigma Difensivo](6-paradigma-difensivo)**
+  <sub><br>Logiche di anti-tampering e Zeroization</sub>
+* 📑 **[Capitolo 6: Determina](7-determina)**
   <sub><br>Modello pronto ed esecutivo per i dirigenti</sub>
 
 ---
