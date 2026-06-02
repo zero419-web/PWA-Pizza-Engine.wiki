@@ -17,11 +17,11 @@ Il framework adotta una filosofia *Zero Trust* spinta alle estreme conseguenze a
 
 - Nel contesto PWA, questo si traduce nel tentativo di iniettare script malevoli (XSS avanzati o estensioni malevole del browser) per modificare le funzioni di validazione del client.
 
-- * 🛡️ **Schermatura Panzer v7:** Controllo di integrità atomico guidato dal Service Worker immutabile. Ogni transizione di stato logico dell'applicazione è deterministica e isolata dal contesto globale del window object.
+- 🛡️ **Schermatura Panzer v7:** Controllo di integrità atomico guidato dal Service Worker immutabile. Ogni transizione di stato logico dell'applicazione è deterministica e isolata dal contesto globale del window object.
 
 ### 🟥 Vettore: Esfiltrazione dalla RAM / Storage Carving 🗄️
 - I software che centralizzano le sessioni sul server o salvano dati in chiaro nei cookie o nel LocalStorage espongono l'utente al furto dei token e delle informazioni sensibili residenti fisicamente sul disco.
-- * 🛡️ **Schermatura Panzer v7:** Implementazione dell'approccio *Zero-Knowledge*.
+- 🛡️ **Schermatura Panzer v7:** Implementazione dell'approccio *Zero-Knowledge*.
 I dati risiedono in locale all'interno di `IndexedDB` ma sono accessibili unicamente previa cifratura simmetrica autenticata **AES-GCM** (128/256 bit) eseguita tramite `Web Crypto API` nativa. Le chiavi non vengono mai salvate ed esposte in chiaro sul file system.
 
 ---
@@ -58,15 +58,16 @@ graph TD
     B --> E[🛡️ Auto-Isolamento Client<br>Ripristino Stato Sterile]
 ```
 
-
 ---
 
 ## 🏛️ 4. Conformità Strutturale per l'Ente Locale (AGID / ACN / GDPR) 💼
 
 L'introduzione di questo paradigma risponde direttamente agli obblighi normativi che i Responsabili della Transizione Digitale (RTD) e i dirigenti della PA devono garantire per legge ⚖️:
 
-- 1. 🇪🇺 **Articolo 32 GDPR (Sicurezza dei Trattamenti):** La purga atomica garantisce la protezione del dato sensibile dei cittadini anche in caso di smarrimento o furto fisico del dispositivo del dipendente comunale. Se il dispositivo viene violato, il dato locale si auto-distrugge 💥.
-- 2. 🇮🇹 **Direttiva NIS2 e Linee Guida AgID:** Sposta la conformità dalle mere checklist burocratiche alla resilienza matematica 📐. L'Ente non deve più "sperare" che l'infrastruttura sia sicura; l'applicazione si difende da sola in modo autonomo e distribuito sul territorio 🗺️.
-- 3. 🔓 **Assenza di Vendor Lock-in:** Essendo scritto in puro *Vanilla JavaScript*, questo impianto di sicurezza non dipende da librerie esterne che potrebbero subire attacchi alla Supply Chain ⛓️, garantendo indipendenza tecnologica totale allo Stato 🇮🇹.
+- 🇪🇺 **Articolo 32 GDPR (Sicurezza dei Trattamenti):** La purga atomica garantisce la protezione del dato sensibile dei cittadini anche in caso di smarrimento o furto fisico del dispositivo del dipendente comunale. Se il dispositivo viene violato, il dato locale si auto-distrugge 💥.
+
+- 🇮🇹 **Direttiva NIS2 e Linee Guida AgID:** Sposta la conformità dalle mere checklist burocratiche alla resilienza matematica 📐. L'Ente non deve più "sperare" che l'infrastruttura sia sicura; l'applicazione si difende da sola in modo autonomo e distribuito sul territorio 🗺️.
+
+- 🔓 **Assenza di Vendor Lock-in:** Essendo scritto in puro *Vanilla JavaScript*, questo impianto di sicurezza non dipende da librerie esterne che potrebbero subire attacchi alla Supply Chain ⛓️, garantendo indipendenza tecnologica totale allo Stato 🇮🇹.
 
 [↩ Torna alla Home](home)
