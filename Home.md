@@ -123,5 +123,8 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
 👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)**
  - Telemetria di console, log (`📦🛡️`, `📦🔓`, ... ) e diagrammi di sequenza per la gestione delle emergenze.
 
-👉 📑 **[Capitolo 5:<br>Determina di Adozione Immediata](6-determina)**
+👉 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato e Logiche di Autodifesa](6-paradigma-difensivo)**
+ - Ingegneria inversa del rischio applicata al web. Analisi dei vettori d'attacco client-side, mitigazione del tampering e protocolli di Zeroization (Purga Atomica).
+
+👉 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
  - Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
