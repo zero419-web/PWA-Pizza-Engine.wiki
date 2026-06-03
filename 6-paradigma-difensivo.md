@@ -22,7 +22,7 @@ Il framework adotta una filosofia *Zero Trust* spinta alle estreme conseguenze a
 ### 🟥 Vettore: Esfiltrazione dalla RAM / Storage Carving 🗄️
 - I software che centralizzano le sessioni sul server o salvano dati in chiaro nei cookie o nel LocalStorage espongono l'utente al furto dei token e delle informazioni sensibili residenti fisicamente sul disco.
 - 🛡️ **Schermatura Panzer v7:** Implementazione dell'approccio *Zero-Knowledge*.
-I dati risiedono in locale all'interno di `IndexedDB` ma sono accessibili unicamente previa cifratura simmetrica autenticata **AES-GCM** (128/256 bit) eseguita tramite `Web Crypto API` nativa. Le chiavi non vengono mai salvate ed esposte in chiaro sul file system.
+I dati risiedono in locale all'interno di `IndexedDB` ma sono accessibili unicamente previa cifratura simmetrica autenticata **AES-GCM** (256 bit) eseguita tramite `Web Crypto API` nativa. Le chiavi non vengono mai salvate ed esposte in chiaro sul file system.
 
 ---
 
@@ -44,9 +44,9 @@ graph TD
 ```
 ---
 
-## 🚨 3. Protocollo di Zeroization (La Purga Atomica) 🧹
+## 🚨 3. Protocollo di ZEROIZATION (La Purga Atomica) 🧹
 
-Al manifestarsi dell'anomalia sul controllo di integrità, scatta istantaneamente il meccanismo di **Zeroization software** 💥, progettato secondo logiche di protezione degli apparati crittografici **Militari.**
+Al manifestarsi dell'anomalia sul controllo di integrità, scatta istantaneamente il meccanismo di **ZEROIZATION software** 💥, progettato secondo logiche di protezione degli apparati crittografici **Militari.**
 
 Il motore interrompe immediatamente i flussi applicativi e avvia tre processi distruttivi paralleli a tutela del dato:
 
@@ -60,7 +60,7 @@ graph TD
 
 ---
 
-## 🏛️ 4. Conformità Strutturale per l'Ente Locale (AGID / ACN / GDPR) 💼
+## 🏛️ 4. Conformità Strutturale per l'Ente Locale (AgID / ACN / GDPR) 💼
 
 L'introduzione di questo paradigma risponde direttamente agli obblighi normativi che i Responsabili della Transizione Digitale (RTD) e i dirigenti della PA devono garantire per legge ⚖️:
 
