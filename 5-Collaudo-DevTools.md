@@ -38,7 +38,7 @@ Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimen
 | `🔑 SW: Primo avvio, inizializzazione chiave.` | Creazione Della Key_master. |
 | `🛡️🔍 SW: Check di Sicurezza...` | Avvio Controllo di Integrità sulla Key_master . |
 | `🛡️✅ SW: Integrità Bunker confermata.` | Controllo di Integrità sulla Key_master, Riscontro negativo di Manipolazione/Corruzione. |
-| `🌐👮‍♂️ SW: Rete Degradata, [ ${profileName} ].\n SWR(Sate-While-Revlidate), ON per continuità operativa...` | profili di rete degradati Low & VeryLow forzati ad usare SWR come strategia di resilienza... |
+| `🌐👮‍♂️ SW: Rete Degradata, [ ${profileName} ].\n SWR(Stale-While-Revalidate), ON per continuità operativa...` | profili di rete degradati Low & VeryLow forzati ad usare SWR come strategia di resilienza... |
 
 </details>
 
