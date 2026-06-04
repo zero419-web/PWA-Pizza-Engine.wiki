@@ -12,23 +12,31 @@
 </p>
 
 > [!NOTE]
-> ℹ️ **Stato Progetto**:<br>Stable: ⚙️ CORE v7.3
-> * 📄 **Licenza**:<br>🇪🇺📜 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) Compliance.
+> ℹ️ **Stato del Progetto**:
+>   - Stable:
+>     - ⚙️ CORE v7.3
+> - 📄 **Licenza**:
+>   - 🇪🇺📜 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
-> * 🏛️ **PA Compliance**:<br>AgID / CAD Art. 68-69.
+> - 🏛️ **PA Compliance**:
+>   - AgID / CAD Art. 68-69.
 >
-> * 🔒 **Security**:<br>( 🔑 AES-GCM 256-bit Certified ).<br>( 🧹 RAM Isolation ).<br>( 🐤 Canary String 💎 ).
+> - 🔒 **Security**:
+>   - 🔑 AES-GCM 256-bit
+>   - 🧹 RAM Isolation
+>   - 🐤 Canary String 💎
+>
 
 Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia **Zero Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
 
 > [!TIP]
-> ➡️ Benvenuto! Se riscontri crash 
-> 
-> pulisci la cache o forza l'aggiornamento dei Service Worker per riallineare la stiva alla v7.3.
+> ➡️ Benvenuto!
+> - Se riscontri crash...
+>   - pulisci la cache o forza l'aggiornamento dei Service Worker per riallineare la stiva alla v7.3.
 
 > [!IMPORTANT]
 > 🤝 **Contribuire**:
-Per bug o migliorie CAD, apri una [Issue](https://github.com) o una Pull Request.
+> - Per bug o migliorie CAD <br> apri una [Issue](https://github.com) o una Pull Request.
 
 ---
 
