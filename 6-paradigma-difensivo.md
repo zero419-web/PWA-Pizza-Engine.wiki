@@ -26,7 +26,7 @@ I dati risiedono in locale all'interno di `IndexedDB` ma sono accessibili unicam
 
 ---
 
-## 🧪 2. Il Canarino Volatile (Atomic Integrity Control) 🦜
+## 🧪 2. Il Canarino Volatile (Atomic Integrity Control) 🐤
 
 - Per rilevare anomalie strutturali, manipolazioni della RAM o tentativi di manomissione dei dati (*tampering*), il framework introduce una costante logica immutabile in memoria volatile: la **Canary String** 💎. 
 
