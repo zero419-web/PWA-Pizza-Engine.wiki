@@ -3,13 +3,20 @@
 Questa pagina nasce per azzerare la burocrazia ed eliminare l'ultimo scoglio che separa l'Ente Pubblico dall'adozione dell'architettura **Panzer v7.x**. 
 
 Spesso l'Istruttore Informatico e il Responsabile per la Transizione Digitale (RTD) sono sovraccarichi di lavoro ordinario e non hanno il tempo materiale per redigere la complessa documentazione amministrativa. Fornendo un atto pronto da copiare, incollare e firmare, permettiamo all'ente di adottare l'applicativo a **costo zero** e in **piena conformità di legge** in meno di cinque minuti.
+
 ***
+
 ## 🚀 Istruzioni Rapide per l'Ufficio IT
-1. Copia l'intero testo del modulo inserito nella casella sottostante.
-2. Incollalo nel sistema di gestione atti in uso presso il tuo Comune (es. Halley, Saga, Urbi, Towns, CiviliaNext, ecc.).
-3. Compila i campi personalizzabili contrassegnati dalle parentesi quadre `[ ... ]`.
-4. Sottoponi l'atto alla firma digitale del Dirigente o dell'RTD.
+- 1. 📄 Copia l'intero testo del modulo inserito nella casella sottostante.
+
+- 2. 📋 Incollalo nel sistema di gestione atti in uso presso il tuo Comune (es. Halley, Saga, Urbi, Towns, CiviliaNext, ecc.).
+
+- 3. ✍️ Compila i campi personalizzabili contrassegnati dalle parentesi quadre `[ ... ]`.
+
+- 4. 🖋️ Sottoponi l'atto alla firma digitale del Dirigente o dell'RTD.
+
 ***
+
 ## 📄 Schema di Determina Dirigenziale
 
 > [!NOTE]
@@ -22,7 +29,7 @@ Area / Settore: Innovazione Tecnologica - Transizione Digitale
 
 DETERMINA DIRIGENZIALE / REGISTRO GENERALE N. [______] del [___________]
 
-OGGETTO: Presa d'atto, acquisizione e adozione tramite riuso della soluzione software "PWA-Pizza-Engine" (Core: Panzer v7) ai sensi degli artt. 68 e 69 del D.Lgs. 82/2005 (Codice dell'Amministrazione Digitale). Attestazione di invarianza finanziaria.
+OGGETTO: Presa d'atto, acquisizione e adozione tramite riuso della soluzione software "PWA-Pizza-Engine" (Core: Panzer v7.x) ai sensi degli artt. 68 e 69 del D.Lgs. 82/2005 (Codice dell'Amministrazione Digitale). Attestazione di invarianza finanziaria.
 
 IL RESPONSABILE PER LA TRANSIZIONE DIGITALE / IL DIRIGENTE DI SETTORE
 
@@ -68,5 +75,7 @@ DETERMINA
 IL RESPONSABILE PER LA TRANSIZIONE DIGITALE / IL DIRIGENTE
 [Firmato digitalmente ai sensi del CAD]
 ```
+
 ***
+
 [↩ Torna alla Home](home)
