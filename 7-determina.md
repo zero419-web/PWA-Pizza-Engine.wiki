@@ -7,20 +7,20 @@ Spesso l'Istruttore Informatico e il Responsabile per la Transizione Digitale (R
 ***
 
 ## 🚀 Istruzioni Rapide per l'Ufficio IT
-- 1. 📄 Copia l'intero testo del modulo inserito nella casella sottostante.
+- 📄 Copia l'intero testo del modulo inserito nella casella sottostante.
 
-- 2. 📋 Incollalo nel sistema di gestione atti in uso presso il tuo Comune (es. Halley, Saga, Urbi, Towns, CiviliaNext, ecc.).
+- 📋 Incollalo nel sistema di gestione atti in uso presso il tuo Comune (es. Halley, Saga, Urbi, Towns, CiviliaNext, ecc.).
 
-- 3. ✍️ Compila i campi personalizzabili contrassegnati dalle parentesi quadre `[ ... ]`.
+- ✍️ Compila i campi personalizzabili contrassegnati dalle parentesi quadre `[ ... ]`.
 
-- 4. 🖋️ Sottoponi l'atto alla firma digitale del Dirigente o dell'RTD.
+- 📑🖋️ Sottoponi l'atto alla firma digitale del Dirigente o dell'RTD.
 
 ***
 
 ## 📄 Schema di Determina Dirigenziale
 
 > [!NOTE]
-> ➡️ **Istruzioni per il Riuso**: Questo schema di determina adempie agli obblighi dell'Art. 68 del CAD. Ricordati di protocollare il documento inserendo il codice CIG o CUP ove richiesto dalle normative finanziarie del tuo Ente.
+> 📑 ➡️ **Istruzioni per il Riuso**: Questo schema di determina adempie agli obblighi dell'Art. 68 del CAD. Ricordati di protocollare il documento inserendo il codice CIG o CUP ove richiesto dalle normative finanziarie del tuo Ente.
 
 ```text
 COMUNE DI [INSERIRE NOME DEL COMUNE]
