@@ -86,7 +86,7 @@ sequenceDiagram
 </details>
 
 <details>
-<summary><b>🔹Effetto Nuova Installazione:</b></summary>
+<summary><b>🔹🏗️⚙️ Effetto Nuova Installazione:</b></summary>
 <br>Il browser si ritrova davanti a una tabula rasa assoluta e avvia un ciclo di re-installazione ex-novo. Se la comunicazione diretta con il frontend dovesse fallire durante la crisi, l'effetto si concretizza in modo deterministico alla primissima riapertura o aggiornamento manuale dell'applicazione da parte dell'utente, costringendo il sistema a ripartire da uno stato nativo pulito e a riscaricare tutti gli asset core integri direttamente dal server d'origine. Nel caso limite in cui la rete sia totalmente assente e il re-fetch fallisca, il motore si isolerà definitivamente nello stato logico protetto <b>`VAULT_LOCKED_NO_KEY`</b>, dirottando l'erogazione verso `CONFIG.fallbackImage` o stampando la pagina d'emergenza HTML 503.
 </details>
 
@@ -95,7 +95,7 @@ sequenceDiagram
 Chiunque può testare la reattività e l'affidabilità del sistema seguendo questa batteria di test guidati direttamente dai DevTools del browser.
 
 <details>
-<summary><b>🔹1. Test di Stabilità Asincrona (Cold Start)</b></summary>
+<summary><b>🔹1. 🏋️‍♂️ Test di Stabilità Asincrona (Cold Start)</b></summary>
 <br>Verifica che il riavvio forzato del motore non provochi perdite di dati o falsi positivi.
 <br>1. Apri i DevTools (`F12`) -> scheda <b>Application</b> -> <b>Service Workers</b>.
 <br>2. Clicca sul pulsante <b>Stop</b> (il pallino verde diventerà bianco, svuotando la RAM del Worker).
@@ -104,7 +104,7 @@ Chiunque può testare la reattività e l'affidabilità del sistema seguendo ques
 </details>
 
 <details>
-<summary><b>🔹2. Test di Isolamento per Spazio Pieno (Quota Exceeded)</b></summary>
+<summary><b>🔹2. ⚠️📦 Test di Isolamento per Spazio Pieno (Quota Exceeded)</b></summary>
 <br>Verifica che la saturazione della memoria non inneschi per errore la purga.
 <br>1. Nei DevTools, vai sulla scheda <b>Application</b> -> menu <b>Storage</b> (Archiviazione).
 <br>2. Spunta la casella <b>"Simulate custom storage quota"</b> e imposta il limite a <b>1 MB</b>.
@@ -113,7 +113,7 @@ Chiunque può testare la reattività e l'affidabilità del sistema seguendo ques
 </details>
 
 <details>
-<summary><b>🔹3. Test di Violazione per Chiave Rimossa</b></summary>
+<summary><b>🔹3. 🗝️ Test di Violazione per Chiave Rimossa</b></summary>
 <br>Verifica la reazione del sistema se la chiave master viene rimossa dal disco.
 <br>1. Nei DevTools, vai su <b>Application</b> -> <b>IndexedDB</b> -> `PWA_Vault` -> `keys`.
 <br>2. Seleziona il record della riga `master_key` e premi il tasto <b>Canc</b> sulla tastiera per eliminarlo.
@@ -122,7 +122,7 @@ Chiunque può testare la reattività e l'affidabilità del sistema seguendo ques
 </details>
 
 <details>
-<summary><b>🔹4. Test di Violazione per Chiave Corrotta (Iniezione di Codice)</b></summary>
+<summary><b>🔹4. 🪱🔑 Test di Violazione per Chiave Corrotta (Iniezione di Codice)</b></summary>
 <br>Verifica la reazione se i byte della chiave vengono manipolati dall'esterno. Poiché la chiave è protetta nativamente in sandbox hardware/software con `extractable: false`, per simulare la corruzione è necessario iniettare un oggetto sostitutivo fasullo tramite console.
 <br><br>
 <br>1. Nei DevTools, posizionati sulla scheda <b>Console</b>.
@@ -137,7 +137,7 @@ req.onsuccess = function(e) {
     let tx = db.transaction("keys", "readwrite");
     let putReq = tx.objectStore("keys").put({ finta_chiave: "dati_corrotti_12345" }, "master_key");
     putReq.onsuccess = function() {
-        console.log("🔥 Chiave corrotta iniettata con successo nel DB!");
+        console.log("🪱🔑🎯 Chiave corrotta iniettata con successo nel DB!");
         db.close();
     };
 };
@@ -149,7 +149,8 @@ req.onsuccess = function(e) {
 Per forzare la verifica delle routine di rete, si raccomanda di configurare il pannello *Network* dei DevTools emulando profili di connessione degradati (es. *Fast 3G* o *Slow 3G*). Questo permette di validare visivamente il corretto funzionamento della routine `getNetworkProfile`, l'estrazione dei limiti da `CONFIG.networkResilient.profiles` e lo scatto automatico dei relativi timeout dinamici.
 
 > [!TIP]
+> 🌌🛡️
 > **SIMULAZIONE DEL TOTAL BLACKOUT NEI TEST DI COLLAUDO:**
-> Nel pannello *Application* -> *Service Workers* dei DevTools, spunta la casella **"Offline"** e monitora i log. Se il sistema è a regime, vedrai comparire esclusivamente stringhe con il marcatore 📦🛡️ [Bunker-Decrypted], a testimonianza del fatto che la PWA sta girando in totale isolamento dal server e decifrando le risorse al volo via Web Crypto API.
+> 🎚️ Nel pannello *Application* -> *Service Workers* dei DevTools, spunta la casella **"Offline"** e monitora i log. Se il sistema è a regime, vedrai comparire esclusivamente stringhe con il marcatore 📦🛡️ [Bunker-Decrypted], a testimonianza del fatto che la PWA sta girando in totale isolamento dal server e decifrando le risorse al volo via Web Crypto API.
 
 [↩ Torna alla Home](home)
