@@ -17,7 +17,7 @@
 >
 > * 🏛️ **PA Compliance**:<br>AgID / CAD Art. 68-69.
 >
-> * 🔒 **Security**:<br>( 🔑 AES-GCM 256-bit Certified ).<br>( 🧹 RAM Isolation ).<br>( 🦜 Canary String 💎 ).
+> * 🔒 **Security**:<br>( 🔑 AES-GCM 256-bit Certified ).<br>( 🧹 RAM Isolation ).<br>( 🐤 Canary String 💎 ).
 
 Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia **Zero Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
 
@@ -39,12 +39,12 @@ I testi e i diagrammi contenuti in questa Wiki sono distribuiti in modalità ape
 
 ```mermaid
 timeline
-    title Ciclo Operativo di PWA-Pizza-Engine (Core panzer v7)
-    Fase 1 : Caricamento della Root : Identificazione di CONFIG.ROOT : Intercettazione Proxy Globale
-    Fase 2 : Attivazione del SW : deepVaultValidation : Canary Check (Vettore KANARY) : Sblocco Master Key AES-GCM
-    Fase 3 : Navigazione Utente : getNetworkProfile (Analisi RTT/Downlink) : Fetch asincrona parallela
-    Fase 4 : Operazioni di Sfondo : Validazione isValidBlob : Cifratura Hardware : Hot Update / TTL 7d
-    Fase 5 : Scenario d'Emergenza : Bunker Mode immediato : Decrittazione ArrayBuffer : Fallback su Error Page 503
+    title ⚡ Ciclo Operativo di PWA-Pizza-Engine (Core panzer v7) 📦
+    Fase 1 : 🌐 Caricamento della Root : ⚙️ Identificazione di CONFIG.ROOT : 🚷 Intercettazione Proxy Globale
+    Fase 2 : 🔄 Attivazione del SW : 🔬 deepVaultValidation : 🛡️ Canary Check (Vettore KANARY) : 🔐 Sblocco Master Key AES-GCM
+    Fase 3 : 📱 Navigazione Utente : 🚥 getNetworkProfile (Analisi RTT/Downlink) : 🏎️ Fetch asincrona parallela
+    Fase 4 : 🏭 Operazioni di Sfondo : 🎯 Validazione isValidBlob : 🔑 Cifratura Hardware : ⏳ Hot Update / TTL 7d
+    Fase 5 : 🪨 Scenario d'Emergenza : 🏦 Bunker Mode immediato : 📜 Decrittazione ArrayBuffer : ❌ Fallback su Error Page 503
 ```
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
@@ -65,7 +65,7 @@ A partire dalla versione 7.3, l'engine introduce la protezione dei dati a livell
 <details>
 <summary><b>🔹2. 📦🛡️ Bunker Mode (Resilienza Network-First con Profilazione Dinamica e SW Forensics)</b></summary>
 <br>
-- Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
+- 🌐🏎️ Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
 <br><br>
 - 🕵️‍♂️🔬 SW Forensics & Validazione Strict: Controllo dimensionale preventivo e analisi binaria dei file (*Magic Numbers*) tramite la routine `isValidBlob` per bloccare sul nascere attacchi di Cache Poisoning o corruzioni da captive portal.
 - 🗄️ Separazione dei Magazzini:
