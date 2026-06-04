@@ -50,51 +50,52 @@ timeline
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
 A partire dalla versione 7.3, l'engine introduce la protezione dei dati a livello locale ai massimi standard previsti dal CAD e dall'AgID per la gestione delle informazioni nei servizi pubblici digitali:
 
-* **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il Bunker Core cifrato.
-* **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software (Art. 69 CAD), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
+- 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il Bunker Core cifrato.
+
+- 🇪🇺📜 **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software (Art. 69 CAD), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
 
 ### ⚙️ I Tre Pilastri Tecnologici
 
 <details>
-<summary><b>🔹1. Progressive Web App (PWA) Nativa</b></summary>
+<summary><b>🔹1. 📱💻 Progressive Web App (PWA) Nativa</b></summary>
 <br>* Sviluppo puro (Vanilla JavaScript) da zero, senza l'ausilio di framework di terze parti, per garantire il massimo controllo del ciclo di vita del software, assenza di debito tecnologico e prestazioni ottimali anche su dispositivi datati.
 <br><br>
 * Installazione nativa cross-platform senza intermediazione o dipendenza dagli store proprietari.
 </details>
 <details>
-<summary><b>🔹2. Bunker Mode (Resilienza Network-First con Profilazione Dinamica e SW Forensics)</b></summary>
+<summary><b>🔹2. 📦🛡️ Bunker Mode (Resilienza Network-First con Profilazione Dinamica e SW Forensics)</b></summary>
 <br>
-* Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
+- Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
 <br><br>
-* SW Forensics & Validazione Strict: Controllo dimensionale preventivo e analisi binaria dei file (*Magic Numbers*) tramite la routine `isValidBlob` per bloccare sul nascere attacchi di Cache Poisoning o corruzioni da captive portal.
-* Separazione dei Magazzini:
+- 🕵️‍♂️🔬 SW Forensics & Validazione Strict: Controllo dimensionale preventivo e analisi binaria dei file (*Magic Numbers*) tramite la routine `isValidBlob` per bloccare sul nascere attacchi di Cache Poisoning o corruzioni da captive portal.
+- 🗄️ Separazione dei Magazzini:
 Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡️ Bunker`) e quella volatile delle risorse utente (`📦🔓 Magazzino`), con routine automatiche di auto-rigenerazione e tabula rasa controllata via `postMessage` in caso di corruzione del Vault.
 </details>
 <details>
 <summary><b>🔹3. Conformità e Riuso Open Source</b></summary>
 <br>
-* Rilascio sotto licenza [EUPL-1.2], che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.<br><br>
-* Metadati nativi integrati tramite file `publiccode.yml` per l'indicizzazione automatica nei motori di ricerca AgID.
+- 🇪🇺📜 Rilascio sotto licenza [EUPL-1.2], che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.<br><br>
+- 🏷️ Metadati nativi integrati tramite file `publiccode.yml` per l'indicizzazione automatica nei motori di ricerca AgID.
 </details>
 
 ```mermaid
 mindmap
-  root((Panzer v7.3))
-    Scope Globale
-      CONFIG.ROOT
-      Intercettazione Proxy
-    Network Resilient
-      assegnaFlussoPolimorfo
-      Timeout Profili Hardware
-      Smart Sync Differito
-    SW Forensics
-      DNA Check
-      CONFIG.minSizeMap
-      Magic Numbers Hex
-    Vault Sec
-      AES GCM 256 bit RAM
-      Bonifica fill(0)
-      Canary Check KANARY
+  root((⚡ Panzer v7.3 📦))
+    🌐 Scope Globale
+      ⚙️ CONFIG.ROOT
+      🚷 Intercettazione Proxy
+    🔄 Network Resilient
+      🧬 assegnaFlussoPolimorfo
+      ⏳ Timeout Profili Hardware
+      📥 Smart Sync Differito
+    🕵️‍♂️ SW Forensics
+      🔬🛡️ DNA Check
+      📊 CONFIG.minSizeMap
+      📜 Magic Numbers Hex
+    🏦 Vault Sec
+      🔑 AES GCM 256 bit RAM
+      🧹 Bonifica fill(0)
+      🐤🛡️ Canary Check KANARY
     Storage Logico
       📦🛡️ Bunker Core
       📦🔓 Magazzino Volatile
@@ -105,8 +106,8 @@ mindmap
 
 Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati pubblicamente:
 
-* **Repository Sorgente:** Ospitato su GitHub con pipeline pronte per il deployment.
-* **Canale di Validazione:** Tracciato tramite la [Issue ufficiale di inserimento nel catalogo di Developers Italia.](https://github.com/italia/developers.italia.it/issues/1678)
+- 🔀 **Repository Sorgente:** Ospitato su GitHub con pipeline pronte per il deployment.
+- 📣 **Canale di Validazione:** Tracciato tramite la [Issue ufficiale di inserimento nel catalogo di Developers Italia.](https://github.com/italia/developers.italia.it/issues/1678)
 ***
 ## 🗂️ Indice Rapido delle Pagine
 
