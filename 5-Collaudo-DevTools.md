@@ -97,27 +97,39 @@ Chiunque può testare la reattività e l'affidabilità del sistema seguendo ques
 <details>
 <summary><b>🔹1. 🏋️‍♂️ Test di Stabilità Asincrona (Cold Start)</b></summary>
 <br>Verifica che il riavvio forzato del motore non provochi perdite di dati o falsi positivi.
+<br>
 <br>1. Apri i DevTools (`F12`) -> scheda <b>Application</b> -> <b>Service Workers</b>.
+<br>
 <br>2. Clicca sul pulsante <b>Stop</b> (il pallino verde diventerà bianco, svuotando la RAM del Worker).
+<br>
 <br>3. Torna sulla pagina e premi <b>`F5`</b> per ricaricare.
+<br>
 <br>4. <b>Risultato atteso:</b> Il Service Worker si riavvia, rileva `lastVaultCheck = 0`, esegue immediatamente `deepVaultValidation()`, estrae la chiave intatta dal disco e convalida il canarino. L'applicazione si avvia normalmente senza alcun errore crittografico.
 </details>
 
 <details>
 <summary><b>🔹2. ⚠️📦 Test di Isolamento per Spazio Pieno (Quota Exceeded)</b></summary>
 <br>Verifica che la saturazione della memoria non inneschi per errore la purga.
+<br>
 <br>1. Nei DevTools, vai sulla scheda <b>Application</b> -> menu <b>Storage</b> (Archiviazione).
+<br>
 <br>2. Spunta la casella <b>"Simulate custom storage quota"</b> e imposta il limite a <b>1 MB</b>.
+<br>
 <br>3. Svuota la cache e ricarica la pagina (`F5`) per forzare la sincronizzazione `performSync`.
+<br>
 <br>4. <b>Risultato atteso:</b> La scrittura dei file pesanti fallisce generando un'eccezione, ma la console mostra che il Vault è stato promosso come integro. <b>Nessun log di purga compare</b>, le vecchie cache non vengono toccate.
 </details>
 
 <details>
 <summary><b>🔹3. 🗝️ Test di Violazione per Chiave Rimossa</b></summary>
 <br>Verifica la reazione del sistema se la chiave master viene rimossa dal disco.
+<br>
 <br>1. Nei DevTools, vai su <b>Application</b> -> <b>IndexedDB</b> -> `PWA_Vault` -> `keys`.
+<br>
 <br>2. Seleziona il record della riga `master_key` e premi il tasto <b>Canc</b> sulla tastiera per eliminarlo.
+<br>
 <br>3. Spostati su **Service Workers**, clicca su **Stop** per scaricare la RAM, e ricarica la pagina con <b>`F5`</b>.
+<br>
 <br>4. <b>Risultato atteso:</b> Al riavvio, il sistema rileva l'assenza della chiave (`VAULT_EMPTY_TEMPORARY`), attiva all'istante la purga e pialla completamente il Cache Storage.
 </details>
 
@@ -126,7 +138,9 @@ Chiunque può testare la reattività e l'affidabilità del sistema seguendo ques
 <br>Verifica la reazione se i byte della chiave vengono manipolati dall'esterno. Poiché la chiave è protetta nativamente in sandbox hardware/software con `extractable: false`, per simulare la corruzione è necessario iniettare un oggetto sostitutivo fasullo tramite console.
 <br><br>
 <br>1. Nei DevTools, posizionati sulla scheda <b>Console</b>.
+<br>
 <br>2. <b>Sblocco del Browser (Protezione Self-XSS):</b> Se la console blocca l'incolla, digita manualmente a schermo la stringa <b>`consenti incolla`</b> (o <b>`allow pasting`</b> se il browser è in inglese) e premi <b>Invio</b>.
+<br>
 <br>3. Copia e incolla il seguente script d'iniezione e premi <b>Invio</b>:
 <br>
 
