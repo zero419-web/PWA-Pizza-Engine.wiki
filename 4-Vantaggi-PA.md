@@ -22,17 +22,17 @@ Per un Ente Pubblico, l'adozione dell'architettura basata sul motore core **Panz
 ## 2. ⚡ Piena Rispondenza alle Linee Guida AgID e PNRR
 
 <details>
-<summary><b>🔹 Sostenibilità Hardware ed Efficienza Energetica:</b></summary>
+<summary><b>🔹 🔋 Sostenibilità Hardware ed Efficienza Energetica:</b></summary>
 <br>L'architettura non richiede il rinnovo o il potenziamento del parco macchine dell'ufficio comunale. Girando in Vanilla JS nativo, garantisce la massima velocità computazionale anche su PC o tablet datati. L'introduzione di un <code>Promise.race</code> competitivo interrompe istantaneamente i download dello Smart Sync in background al minimo segnale di annullamento lanciato dall'<code>AbortController</code>, azzerando i memory leak e impedendo il congelamento della CPU anche sui dispositivi mobili meno performanti dei dipendenti o dei cittadini.
 </details>
 
 <details>
-<summary><b>🔹 Zero-Framework Dependency (Per l'Istruttore Informatico):</b></summary>
+<summary><b>🔹 🔩 Zero-Framework Dependency (Per l'Istruttore Informatico):</b></summary>
 <br>L'assenza di build step complessi (nessun utilizzo di React, Angular, Vue o canali npm di terze parti) elimina alla radice il debito tecnologico e le vulnerabilità della supply chain. L'utilizzo degli standard W3C stabili garantiscono un ciclo di vita decennale del software, indipendente dalle continue rotture e deprecazioni tipiche dei framework commerciali.
 </details>
 
 <details>
-<summary><b>🔹 Green IT ed Efficientamento dei Server (Per l'RTD):</b></summary>
+<summary><b>🔹 🍃 Green IT ed Efficientamento dei Server (Per l'RTD):</b></summary>
 <br>Delegando la logica di controllo, i vincoli della <code>minSizeMap</code> e la stiva di cache direttamente al browser del client (edge computing), si riduce drasticamente il consumo di banda internet e il carico computazionale sui server dell'Ente, ottimizzando le spese di allocazione delle infrastrutture Cloud e riducendo l'impatto energetico complessivo.
 </details>
 
@@ -40,31 +40,31 @@ Per un Ente Pubblico, l'adozione dell'architettura basata sul motore core **Panz
 ## 3. 🛡️ Sicurezza "Zero Trust" e Integrità dei Dati dei Cittadini
 
 <details>
-<summary><b>🔹 Immunità ai Disservizi e Continuità Operativa:</b></summary>
+<summary><b>🔹 🩺🔀 Immunità ai Disservizi e Continuità Operativa:</b></summary>
 <br>Se la connettività del Comune subisce micro-interruzioni o cali di performance (fenomeno del *Lie-Fi*), la routine di instradamento <code>assegnaFlussoPolimorfo</code> devia istantaneamente il carico applicativo sul flusso <code>Stale-While-Revalidate (SWR)</code>. L'interfaccia dell'applicazione rimane così totalmente attiva e consultabile, evitando il blocco dello schermo e garantendo la continuità operativa dello sportello al cittadino anche in condizioni di totale isolamento della linea.
 </details>
 
 <details>
-<summary><b>🔹 Protezione Volatile dei Dati (Anti-Memory Inspection):</b></summary>
+<summary><b>🔹 🛡️💨 Protezione Volatile dei Dati (Anti-Memory Inspection):</b></summary>
 <br>Il motore applica il principio di <i>Accountability</i> e di minimizzazione del rischio previsto dal GDPR. La Master Key di cifratura simmetrica AES-GCM a 256 bit è memorizzata in IndexedDB in formato nativo non esportabile (<code>extractable: false</code>) e isolata nello stato di runtime. Subito dopo l'erogazione degli asset core protetti (contrassegnati dall'header reale <code>X-PWA-Source: Bunker-Decrypted</code>), i buffer temporanei in memoria RAM vengono sovrascritti forzatamente tramite <code>Uint8Array.fill(0)</code>, azzerando i rischi di ispezione della memoria a seguito di furto o smarrimento del dispositivo dell'Ente.
 </details>
 
 <details>
-<summary><b>🔹 Diagnostica Nativa a Costo Zero (Per l'Istruttore Informatico):</b></summary>
+<summary><b>🔹 📊📄 Diagnostica Nativa a Costo Zero (Per l'Istruttore Informatico):</b></summary>
 <br>La tassonomia rigorosa dei log di console e il monitoraggio dei flussi (<code>📦🛡️</code> per il Bunker Core, <code>📦🔓</code> per il Magazzino Volatile) consentono il debugging e il collaudo dell'infrastruttura di rete interamente tramite i DevTools nativi del browser, senza richiedere l'acquisto di costose licenze software terze.
 </details>
 
 ***
 ## 📊 Tabella Comparativa di Sostenibilità
 
-| Funzionalità | Software PA Tradizionale | Motore PWA Core Panzer v7.3 |
+| 🧠 Funzionalità | 🏛️ Software PA Tradizionale | ​⚙️🪖 Motore PWA Core Panzer v7.3 |
 | :--- | :--- | :--- |
-| **Costo Licenza** | Canone Annuo Ricorrente ❌ | Gratis al 100% (Codice e Wiki sotto EUPL-1.2) |
-| **Comportamento in Digital Divide** | Crash o blocco immediato dell'app ❌ | Erogazione Polimorfa e Continuità Operativa |
-| **Requisiti Hardware** | Richiede hardware recente e frequenti upgrade ❌ | Ottimizzato per dispositivi obsoleti e CPU datate |
-| **Manutenzione e Dipendenze** | Aggiornamenti continui di framework e patch obbligatorie ❌ | **Zero-Framework** (Codice nativo standard a debito zero) |
-| **Conformità Normativa** | Relazioni di valutazione complesse e rischio lock-in ❌ | Piena aderenza agli **Artt. 68 e 69 del CAD** (Pronto al Riuso) |
-| **Sicurezza a Runtime** | Persistenza dati sensibili in chiaro nella cache locale ❌ | Cifratura AES-GCM 256-bit e bonifica RAM attiva via `fill(0)` |
+| **💰 Costo Licenza** | Canone Annuo Ricorrente ❌ | 🟢 Gratis al 100% (Codice e Wiki sotto licenza copyleft **EUPL-1.2**) |
+| **📡 Digital Divide & Rete** | Crash o blocco immediato dell'app / Schermo Bianco ❌ | 🔀🎭 **Erogazione Polimorfa** e Continuità Operativa in *Bunker Mode* 🏰🛡️ |
+| **🔋 Sostenibilità Hardware** | Richiede hardware recente e frequenti upgrade forzati ❌ | 🍃 Ottimizzato per dispositivi obsoleti, smartphone vecchi e CPU datate |
+| **🔩 Manutenzione & Dipendenze** | Aggiornamenti continui di framework pesanti e patch obbligatorie ❌ | **Zero-Framework** (Codice nativo standard Vanilla JS a debito zero 🧪) |
+| **📜 Conformità Normativa** | Relazioni di valutazione complesse e rischio lock-in tecnologico ❌ | Piena aderenza agli **Artt. 68 e 69 del CAD** (Pronto per il Riuso PA 📋) |
+| **🔐 Sicurezza a Runtime** | Persistenza dati sensibili in chiaro nella cache del browser ❌ | Cifratura **AES-GCM 256-bit** e bonifica RAM attiva via `.fill(0)` 🧼💨 |
 
 ***
 >[!NOTE]
