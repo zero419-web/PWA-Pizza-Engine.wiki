@@ -23,7 +23,8 @@ Il collaudo e la manutenzione del motore *Panzer v7* all'interno delle infrastru
 | Alcuni esempi di Log di Console (SW Panzer v7.3) | Innesco Operativo |
 | :--- | :--- |
 | `📦🛡️ SW: Risorsa validata e salvata: ${targetUrl}` | Successo cache. |
-| `🛡️ SW: Risorsa estratta dal Bunker: ${url}` | Decrittazione in RAM. |
+| `💾🛡️ SW: Risorsa estratta dal, ${targetCache}` | Decrittazione in RAM. |
+| `🛡️🧹 SW: Bonifica RAM eseguita per: ${finalPath}` | fill(0) anti Memory ispection |
 | `⚠️ SW Security: Firma fallita per ${url}` | Errore firma. |
 | `📄❌ SW: Fallimento validazione/download su: ${url}` | Violazione soglie/dimensioni. |
 | `🌐❌ SW: Offline in ${mode} (Profilo: ${profileName})` | Stato resilienza. |
@@ -79,13 +80,13 @@ Il collaudo e la manutenzione del motore *Panzer v7* all'interno delle infrastru
 </details>
 
 <details>
-<summary><b>🔹🗄️🚨💣 `VAULT_SECURITY_BREACH_INTEGRITY` / `VAULT_EMPTY_TEMPORARY` (Purga Atomica)</b></summary>
+<summary><b>🔹🗄️🚨💣 `VAULT_SECURITY_BREACH_INTEGRITY` (Purga Atomica)</b></summary>
 <br>
 🔹 Causa: Rilevata alterazione strutturale dei byte della chiave master, fallimento del test crittografico di decrittazione sul Canary Data, oppure totale e inspiegabile assenza del record della chiave da IndexedDB a Service Worker già inizializzato.
 <br><br>
-🔹 Azione del software (Tabula Rasa & Reset): Il Service Worker attiva il protocollo distruttivo immediato.
+🔹 Azione del software (Tabula Rasa & Reset): Il Service Worker attiva il protocollo distruttivo immediato:
 <br>
-Esegue una cancellazione radicale di tutte le cache (`CONFIG.cacheName` e `CONFIG.userCacheName`), rasa al suolo l'intera struttura di IndexedDB (`PWA_Vault`), azzera le variabili in RAM ed emette un segnale broadcast.
+Cancellazione radicale di tutte le cache (`CONFIG.cacheName` e `CONFIG.userCacheName`), rasa al suolo l'intera struttura di IndexedDB (`PWA_Vault`), azzera le variabili in RAM ed emette un segnale broadcast.
 
 ```mermaid
 sequenceDiagram
