@@ -30,7 +30,7 @@ Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti
 
 <details>
 <summary><b>🔹 Utilizzo del motore:</b></summary>
-<br><br>
+<br>
 🔹 Il tecnico apre l'applicazione e visualizza l'intera infrastruttura software in totale assenza di segnale di rete. Il Service Worker garantisce l'erogazione istantanea di tutta l'interfaccia prelevando gli asset core dal contenitore blindato <code>CONFIG.cacheName</code> (<code>📦🛡️ Bunker Core</code>).
 <br><br>
 🔹 Per garantire l'inviolabilità assoluta dei dati d'ufficio memorizzati sul dispositivo, l'architettura applica l'<b>Isolamento della Memoria (Anti-Memory Inspection)</b>
@@ -49,7 +49,7 @@ Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti
 <details>
 <summary><b>🔹 Scope e Intercettazione Proxy:</b></summary>
 <br>Assicurarsi che il file <code>sw.js</code> sia posizionato rigorosamente nella cartella radice (root) del mondo d'interesse.
-<br>
+<br><br>
 🔹 Questo garantisce la corretta mappatura dello scope globale tramite la costante dinamica <code>CONFIG.ROOT</code>, permettendo al Service Worker di agire come proxy locale su ogni singola richiesta di rete ed evitare pericolosi bypass orizzontali.
 </details>
 
@@ -68,7 +68,7 @@ Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti
 <details>
 <summary><b>🔹 Gestione Deterministica degli Errori:</b></summary>
 <br>🔹 Nel riutilizzare l'engine per altri applicativi dell'Ente, implementare sempre l'architettura gerarchica di sblocco basata sul rilancio controllato (<code>throw</code>) verso l'unico <code>catch</code> globale.
-<br>
+<br><br>
 🔹 Questo garantisce il reset atomico immediato dello stato operativo (<code>isSyncing = false</code>) e l'interruzione pulita dei download paralleli tramite il segnale <code>AbortController</code> in caso di anomalie di rete, evitando l'insorgere di <i>Unhandled Promise Rejections</i> che potrebbero compromettere la stabilità del browser su smartphone datati dei cittadini.
 </details>
 
