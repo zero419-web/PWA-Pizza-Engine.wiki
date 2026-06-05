@@ -3,7 +3,7 @@
 
 ---
 
-# 🌐 Wiki Ufficiale: PWA-Pizza-Engine ( ⚙️ Core: Panzer v7.3)
+# 🌐 Wiki Ufficiale: PWA-Pizza-Engine ( ⚙️🪖 Core: Panzer v7.3)
 
 <p align="center">
   <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
@@ -16,10 +16,10 @@
 >   - Stable:
 >     - ⚙️ CORE v7.3
 > - 📄 **Licenza**:
->   - 🇪🇺📜 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
+>   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
 > - 🏛️ **PA Compliance**:
->   - AgID / CAD Art. 68-69.
+>   - 📜 AgID / CAD Art. 68-69.
 >
 > - 🔒 **Security**:
 >   - 🔑 AES-GCM 256-bit
@@ -27,7 +27,7 @@
 >   - 🐤 Canary String 💎
 >
 
-Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia **Zero Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
+Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia 🔐 **Zero Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
 
 > [!TIP]
 > ➡️ Benvenuto!
@@ -47,7 +47,7 @@ I testi e i diagrammi contenuti in questa Wiki sono distribuiti in modalità ape
 
 ```mermaid
 timeline
-    title ⚡ Ciclo Operativo di PWA-Pizza-Engine (Core panzer v7) 📦
+    title ⚡ Ciclo Operativo di PWA-Pizza-Engine (⚙️🪖 Core panzer v7) 📦
     Fase 1 : 🌐 Caricamento della Root : ⚙️ Identificazione di CONFIG.ROOT : 🚷 Intercettazione Proxy Globale
     Fase 2 : 🔄 Attivazione del SW : 🔬 deepVaultValidation : 🛡️ Canary Check (Vettore KANARY) : 🔐 Sblocco Master Key AES-GCM
     Fase 3 : 📱 Navigazione Utente : 🚥 getNetworkProfile (Analisi RTT/Downlink) : 🏎️ Fetch asincrona parallela
@@ -65,22 +65,24 @@ A partire dalla versione 7.3, l'engine introduce la protezione dei dati a livell
 ### ⚙️ I Tre Pilastri Tecnologici
 
 <details>
-<summary><b>🔹1. 📱💻 Progressive Web App (PWA) Nativa</b></summary>
+<summary><b>🔹📱💻 Progressive Web App (PWA) Nativa</b></summary>
 <br>* Sviluppo puro (Vanilla JavaScript) da zero, senza l'ausilio di framework di terze parti, per garantire il massimo controllo del ciclo di vita del software, assenza di debito tecnologico e prestazioni ottimali anche su dispositivi datati.
 <br><br>
 🔹 Installazione nativa cross-platform senza intermediazione o dipendenza dagli store proprietari.
 </details>
+
 <details>
-<summary><b>🔹2. 📦🛡️ Bunker Mode (Resilienza Network-First con Profilazione Dinamica e SW Forensics)</b></summary>
+<summary><b>🔹 📦🛡️ Bunker Mode (Resilienza Network-First con Profilazione Dinamica e SW Forensics)</b></summary>
 <br>
 🔹 🌐🏎️ Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
 <br><br>
 🔹 🕵️‍♂️🔬 SW Forensics & Validazione Strict: Controllo dimensionale preventivo e analisi binaria dei file (*Magic Numbers*) tramite la routine `isValidBlob` per bloccare sul nascere attacchi di Cache Poisoning o corruzioni da captive portal.
+<br><br>
 🔹 🗄️ Separazione dei Magazzini:
 Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡️ Bunker`) e quella volatile delle risorse utente (`📦🔓 Magazzino`), con routine automatiche di auto-rigenerazione e tabula rasa controllata via `postMessage` in caso di corruzione del Vault.
 </details>
 <details>
-<summary><b>🔹3. Conformità e Riuso Open Source</b></summary>
+<summary><b>🔹Conformità e Riuso Open Source</b></summary>
 <br>
 🔹 🇪🇺📜 Rilascio sotto licenza [EUPL-1.2], che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.<br><br>
 🔹 🏷️ Metadati nativi integrati tramite file `publiccode.yml` per l'indicizzazione automatica nei motori di ricerca AgID.
@@ -88,7 +90,7 @@ Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡�
 
 ```mermaid
 mindmap
-  root((⚡ Panzer v7.3 📦))
+  root((⚙️🪖 Panzer v7.3))
     🌐 Scope Globale
       ⚙️ CONFIG.ROOT
       🚷 Intercettazione Proxy
