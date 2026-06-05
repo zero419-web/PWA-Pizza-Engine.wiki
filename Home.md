@@ -115,8 +115,11 @@ mindmap
 Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati pubblicamente:
 
 - 🔀 **Repository Sorgente:** Ospitato su GitHub con pipeline pronte per il deployment.
+
 - 📣 **Canale di Validazione:** Tracciato tramite la [Issue ufficiale di inserimento nel catalogo di Developers Italia.](https://github.com/italia/developers.italia.it/issues/1678)
+
 ***
+
 ## 🗂️ Indice Rapido delle Pagine
 
 👉 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
