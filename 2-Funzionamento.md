@@ -151,7 +151,9 @@ graph LR
 Il sistema opera una separazione netta dello storage logico locale, tracciato nei log di console con marcatori dedicati e protetto da crittografia hardware-assisted:
 
 > [!IMPORTANT]
-> ➡️ **Sicurezza Volatile in RAM**: La Master Key è un'istanza crittografica non esportabile (extractable: false) isolata nello stato di runtime del worker. Subito dopo l'elaborazione dei pacchetti binari, i buffer temporanei di transito vengono sovrascritti forzatamente tramite Uint8Array.fill(0) per eliminare ogni residuo crittografico o dato in chiaro dalla RAM del browser (Anti-Memory Inspection).
+> ➡️ **Sicurezza Volatile in RAM**:
+>
+> - 🔑 La **Master Key** è un'istanza crittografica non esportabile **(extractable: false)** isolata nello stato di runtime del worker. Subito dopo l'elaborazione dei **Pacchetti Binari** 📦, i buffer temporanei di transito vengono sovrascritti **forzatamente tramite Uint8Array.fill(0)** 🧹 per eliminare ogni residuo crittografico o dato in chiaro dalla **RAM del browser** (Anti-Memory Inspection).
 
 <details>
 <summary><b>🔹📦🛡 (Bunker), (mappato in `CONFIG.cacheName`</b></summary>
