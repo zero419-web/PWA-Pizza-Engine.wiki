@@ -3,7 +3,7 @@
 
 ---
 
-# 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine<br>( ⚙️🪖 Core: Panzer v7.3 )
+# 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
 <p align="center">
   <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
@@ -14,7 +14,9 @@
 > [!NOTE]
 > ℹ️ **Stato del Progetto**:
 >   - Stable:
->     - ⚙️ CORE v7.3
+>     - **Service Worker:**
+>       - ⚙️ **CORE:**
+>          - 🪖 Panzer v7.3
 > - 📄 **Licenza**:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
@@ -47,7 +49,7 @@ I testi e i diagrammi contenuti in questa Wiki sono distribuiti in modalità ape
 
 ```mermaid
 timeline
-    title ⚡ Ciclo Operativo di PWA-Pizza-Engine (⚙️🪖 Core panzer v7) 📦
+    title ⚡ Ciclo Operativo di 🍕 PWA-Pizza-Engine (⚙️ Core: 🪖 panzer v7) 📦
     Fase 1 : 🌐 Caricamento della Root : ⚙️ Identificazione di CONFIG.ROOT : 🚷 Intercettazione Proxy Globale
     Fase 2 : 🔄 Attivazione del SW : 🔬 deepVaultValidation : 🛡️ Canary Check (Vettore KANARY) : 🔐 Sblocco Master Key AES-GCM
     Fase 3 : 📱 Navigazione Utente : 🚥 getNetworkProfile (Analisi RTT/Downlink) : 🏎️ Fetch asincrona parallela
@@ -90,7 +92,7 @@ Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡�
 
 ```mermaid
 mindmap
-  root((⚙️🪖 Panzer v7.3))
+  root((⚙️ Core: 🪖 Panzer v7.3))
     🌐 Scope Globale
       ⚙️ CONFIG.ROOT
       🚷 Intercettazione Proxy
