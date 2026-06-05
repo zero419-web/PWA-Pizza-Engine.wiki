@@ -128,7 +128,11 @@ sequenceDiagram
 <br><br>
 🔹 Torna sulla pagina e premi <b>`F5`</b> per ricaricare.
 <br><br>
-🔹 <b>Risultato atteso:</b> Il Service Worker si riavvia, rileva `lastVaultCheck = 0`, esegue immediatamente `deepVaultValidation()`, estrae la chiave intatta dal disco e convalida il canarino. L'applicazione si avvia normalmente senza alcun errore crittografico.
+🔹 <b>Risultato atteso:</b>
+<br>
+Il Service Worker si riavvia, rileva `lastVaultCheck = 0`, esegue immediatamente `deepVaultValidation()`, estrae la 🔑 chiave intatta dal disco e convalida il canarino.
+<br>
+L'applicazione si avvia normalmente senza alcun errore crittografico.
 </details>
 
 <details>
@@ -141,7 +145,9 @@ sequenceDiagram
 <br><br>
 🔹 Svuota la cache e ricarica la pagina (`F5`) per forzare la sincronizzazione `performSync`.
 <br><br>
-🔹 <b>Risultato atteso:</b> La scrittura dei file pesanti fallisce generando un'eccezione, ma la console mostra che il Vault è stato promosso come integro. <b>Nessun log di purga compare</b>, le vecchie cache non vengono toccate.
+🔹 <b>Risultato atteso:</b>
+<br>
+La scrittura dei file pesanti fallisce generando un'eccezione, ma la console mostra che il Vault è stato promosso come integro. <b>Nessun log di purga compare</b>, le vecchie cache non vengono toccate.
 </details>
 
 <details>
@@ -152,20 +158,24 @@ sequenceDiagram
 <br><br>
 🔹 Seleziona il record della riga `master_key` e premi il tasto <b>Canc</b> sulla tastiera per eliminarlo.
 <br><br>
-🔹 Spostati su **Service Workers**, clicca su **Stop** per scaricare la RAM, e ricarica la pagina con <b>`F5`</b>.
+🔹 Spostati su <b>Service Workers</b>, clicca su <b>Stop</b> per scaricare la RAM, e ricarica la pagina con <b>`F5`</b>.
 <br><br>
-🔹 <b>Risultato atteso:</b> Al riavvio, il sistema rileva l'assenza della chiave (`VAULT_EMPTY_TEMPORARY`), attiva all'istante la purga e pialla completamente il Cache Storage. 🧹
+🔹 <b>Risultato atteso:</b>
+<br>
+Al riavvio, il sistema rileva l'assenza della chiave 🔑(`VAULT_EMPTY_TEMPORARY`), attiva all'istante la purga e pialla completamente il Cache Storage. 🧹
 </details>
 
 <details>
 <summary><b>🔹4. 🪱🔑 Test di Violazione per Chiave Corrotta (Iniezione di Codice)</b></summary>
 <br>🔹 Verifica la reazione se i byte della chiave vengono manipolati dall'esterno.
 <br>
-Poiché la chiave è <b>protetta nativamente in sandbox hardware/software con `extractable: false`</b>, per simulare la corruzione è necessario iniettare un oggetto sostitutivo fasullo tramite console.
+Poiché la chiave è <b>protetta nativamente in sandbox hardware/software con `extractable: false`</b>, per simulare la corruzione è necessario iniettare un <b>Oggetto sostitutivo fasullo tramite console.</b>
 <br><br>
 🔹 Nei DevTools, posizionati sulla scheda <b>Console</b>
 <br><br>
-🔹 <b>Sblocco del Browser (Protezione Self-XSS):</b> Se la console è blocca l'incolla, <b>digita manualmente a schermo</b> la stringa <b>`consenti incolla`</b> (o <b>`allow pasting`</b> se il browser è in inglese) e premi <b>Invio</b>.
+🔹 <b>Sblocco del Browser (Protezione Self-XSS):</b>
+<br>
+Se la console è blocca l'incolla, <b>digita manualmente a schermo</b> la stringa <b>`consenti incolla`</b> (o <b>`allow pasting`</b> se il browser è in inglese) e premi <b>Invio</b>.
 <br><br>
 🔹 Copia e incolla il seguente script d'iniezione e premi <b>Invio</b>:
 <br>
@@ -193,7 +203,9 @@ req.onsuccess = function(e) {
 > [!TIP]
 > 🌌🛡️
 > **SIMULAZIONE DEL TOTAL BLACKOUT NEI TEST DI COLLAUDO:**
+>
 > 🎚️ Nel pannello **Application** -> **Service Workers** dei **DevTools**, spunta la casella **"Offline"** e monitora i log.
+>
 > Se il sistema è a regime, vedrai comparire esclusivamente stringhe con il marcatore 📦🛡️ [Bunker-Decrypted], a testimonianza del fatto che la **PWA** sta girando in **Totale isolamento** dal server e decifrando le risorse al volo via **Web Crypto API.**
 
 [↩ Torna alla Home](home)
