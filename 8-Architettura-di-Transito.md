@@ -1,5 +1,8 @@
 # 🧞 Capitolo 7: Estensione Architetturale Zero-Trust per Moduli Pubblici (Smart Upload)
 
+> [!NOTE]
+> 🌀🧪 **Questo è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
+
 ---
 
 ## 🏛️ Nota Forense di Accompagnamento per l'Istruttore Informatico dell'Ente
@@ -7,13 +10,13 @@
 > [!IMPORTANT]
 > **Linee Guida per il Responsabile della Transizione Digitale (RTD) e l'Istruttore Informatico**
 > 
-> In conformità con il quadro normativo nazionale ed 🇪🇺 **Europeo** che disciplina la digitalizzazione della **Pubblica Amministrazione** e la tutela dei **dati personali**, l'intero ciclo di vita del dato gestito dal modulo *Smart Upload* di *Panzer v7* è progettato secondo i principi di **Privacy by Design** e **Privacy by Default** (Art. 25 del Regolamento UE 2016/679 - GDPR).
+> 📜 In conformità con il quadro normativo nazionale 🇮🇹 ed 🇪🇺 **Europeo** che disciplina la digitalizzazione della **Pubblica Amministrazione** e la tutela dei **dati personali**, l'intero ciclo di vita del dato gestito dal modulo *Smart Upload* di *Panzer v7* è progettato secondo i principi di **Privacy by Design** e **Privacy by Default** (Art. 25 del Regolamento UE 2016/679 - GDPR).
 >
-> **L'Istruttore Informatico** è tenuto a vigilare sull'adozione delle seguenti **buone pratiche** e sul rispetto dei relativi riferimenti di legge:
+> 🏛️💻👨 **L'Istruttore Informatico** è tenuto a vigilare sull'adozione delle seguenti **buone pratiche** e sul rispetto dei relativi riferimenti di legge:
 
 #### 1. 🧼 Annichilimento Obbligatorio della RAM e Forensics anti-Memory Inspection
 
-- **🔹 Buona pratica:** L'uso sistematico del metodo `.fill(0)` sugli ArrayBuffer contenenti il plaintext decifrato è una misura tecnica imperativa. L'Istruttore Informatico deve verificare che nessuna eccezione o crash a runtime lasci residui informativi nella memoria volatile del browser, bloccando preventivamente attacchi di tipo *memory scraping*.
+- **🔹 🧹 Buona pratica:** L'uso sistematico del metodo `.fill(0)` sugli ArrayBuffer contenenti il plaintext decifrato è una misura tecnica imperativa. L'Istruttore Informatico deve verificare che nessuna eccezione o crash a runtime lasci residui informativi nella memoria volatile del browser, bloccando preventivamente attacchi di tipo *memory scraping*.
 
 - **⚖️ Riferimento di Legge:** **Art. 5, par. 1, lett. f) del GDPR** (Integrità e riservatezza) e l'**Art. 51 del CAD (Codice dell'Amministrazione Digitale - D.Lgs. 82/2005)** riguardante la sicurezza dei dati e dei sistemi delle PA.
 
@@ -25,13 +28,13 @@
 
 #### 3. 🛡️ Minimizzazione e Separazione dei Ruoli (Data Minimization)
 
-- **🔹 Buona pratica:** I dati dei dipendenti pubblici e dei cittadini intercettati dal modulo `fetch` non devono mai essere persistiti sul dispositivo client in chiaro, nemmeno in strutture di storage temporanee o di log applicativo. La crittografia asincrona non esportabile e volatile (AES-GCM 256-bit) deve attivarsi *prima* di qualsiasi operazione di scrittura sul disco (Cache Storage).
+- **🔹 🧹 Buona pratica:** I dati dei dipendenti pubblici e dei cittadini intercettati dal modulo `fetch` non devono mai essere persistiti sul dispositivo client in chiaro, nemmeno in strutture di storage temporanee o di log applicativo. La crittografia asincrona non esportabile e volatile (AES-GCM 256-bit) deve attivarsi *prima* di qualsiasi operazione di scrittura sul disco (Cache Storage).
 
 - **⚖️ Riferimento di Legge:** **Art. 5, par. 1, lett. c) del GDPR** (Principio di minimizzazione dei dati) e **Art. 22 del D.Lgs. 196/2003 (Codice Privacy)** in materia di misure di sicurezza per i dati sensibili trattati dai soggetti pubblici.
 
 #### 4. 🤝 Integrità e Rotazione delle Chiavi Volatili (Handshake & Zero-Trust)
 
-- **🔹 Buona pratica:** Il meccanismo di trans-cifratura (Handshake) impone l'adozione di chiavi effimere fornite dal server dell'Ente per ogni singola sessione di trasmissione. L'Istruttore Informatico deve assicurarsi che gli endpoint dell'Ente (`/api/crypto-handshake`) rigenerino i token di trasferimento ed eliminino le chiavi simmetriche mono-uso lato server non appena la richiesta HTTP 200 OK viene completata.
+- **🔹 🧹 Buona pratica:** Il meccanismo di trans-cifratura (Handshake) impone l'adozione di chiavi effimere fornite dal server dell'Ente per ogni singola sessione di trasmissione. L'Istruttore Informatico deve assicurarsi che gli endpoint dell'Ente (`/api/crypto-handshake`) rigenerino i token di trasferimento ed eliminino le chiavi simmetriche mono-uso lato server non appena la richiesta HTTP 200 OK viene completata.
 
 - **⚖️ Riferimento di Legge:** **Art. 32 del GDPR** (Sicurezza del trattamento - cifratura dei dati personali) e linee guida **AgID (Agenzia per l'Italia Digitale)** sulle Raccomandazioni di Sicurezza per le Pubbliche Amministrazioni.
 
