@@ -557,4 +557,254 @@ document.getElementById('allegato_modulo').addEventListener('change', async (eve
 
 ***
 
+## 🏎️ 7. Concept di Feedback Visivo Adattivo (Resilient UI Progress)
+
+- Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
+
+```mermaid
+graph TD
+    A[🧠 SW: performSync esegue chunk di invio] -->|💬 postMessage: UPLOAD_PROGRESS| B[📄 Frontend: Ricezione stato avanzamento]
+    B --> C[📊 Aggiornamento Barra UI & Testo Adattivo basato su netProfile.limit]
+```
+<details>
+<summary><b>🔹Example ( SW Core Layer Extension )</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * @function notificaAvanzamentoUI
+ * @description Spedisce un broadcast a tutti i client frontend controllati dal Service Worker
+ * per aggiornare lo stato di avanzamento della coda di Smart Upload in tempo reale.
+ * @param {number} inviati - Numero di moduli inviati e bonificati con successo.
+ * @param {number} totali - Numero totale di moduli rilevati nella coda di stivaggio.
+ * @param {number} limiteConcorrenza - Valore fisico di netProfile.limit applicato al blocco.
+ */
+async function notificaAvanzamentoUI(inviati, totali, limiteConcorrenza) {
+    const allClients = await self.clients.matchAll({ type: 'window' });
+    for (const client of allClients) {
+        client.postMessage({
+            action: 'UPLOAD_PROGRESS',
+            payload: {
+                inviati: inviati,
+                totali: totali,
+                limiteConcorrenza: limiteConcorrenza,
+                percentuale: Math.round((inviati / totali) * 100)
+            }
+        });
+    }
+}
+
+// 💡 AGGANCIO CHIRURGICO DENTRO IL LOOP DI performSync('upload'):
+// All'interno del for (let i = 0; i < codaSpedizione.length; i += maxParallelRequests) visto al Punto 4:
+//
+// await Promise.all(chunk.map(async (req) => { ... }));
+// let completati = Math.min(i + maxParallelRequests, codaSpedizione.length);
+// await notificaAvanzamentoUI(completati, codaSpedizione.length, maxParallelRequests);
+```
+
+</details>
+<details>
+<summary><b>🔹Example UX Frontend ( Script Client )</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * @fileoverview Ricevitore degli Stati di Avanzamento Telematico
+ * @description Ascolta i messaggi di broadcast inviati dal Service Worker durante le routine
+ * di svuotamento del Bunker Cache. Aggiorna gli elementi del DOM modificando la barra di progressione
+ * e iniettando messaggi testuali tecnici che riflettono il profilo di rete strutturato.
+ */
+navigator.serviceWorker.addEventListener('message', (event) => {
+    const { action, payload } = event.data;
+
+    if (action === 'UPLOAD_PROGRESS') {
+        const barraProgressione = document.getElementById('pwa_upload_bar');
+        const testoStato = document.getElementById('pwa_upload_status');
+        
+        if (!barraProgressione || !testoStato) return;
+
+        // 📈 Aggiornamento immediato degli attributi grafici della barra HTML5
+        barraProgressione.value = payload.percentuale;
+        
+        // 📊 Generazione del feedback semantico basato sulla concorrenza reale dei canali
+        let etichettaRete = "Ottimale";
+        if (payload.limiteConcorrenza <= 4) etichettaRete = "Degradata / Instabile";
+        if (payload.limiteConcorrenza === 1) etichettaRete = "Critica (Modalità Canale Singolo)";
+
+        testoStato.innerHTML = `
+            <span>🚀 <b>Stato Invio Moduli:</b> ${payload.inviati} di ${payload.totali} completati (${payload.percentuale}%).</span><br>
+            <span>📡 <b>Profilo di Rete Rilevato:</b> ${etichettaRete} (Allocazione: ${payload.limiteConcorrenza} slot paralleli).</span>
+        `;
+
+        // 🗑️ Pulizia visiva automatica a sblocco completato
+        if (payload.inviati === payload.totali) {
+            setTimeout(() => {
+                testoStato.innerHTML = "🟢 <b>Sincronizzazione completata:</b> Tutti i moduli sono stati depositati e trans-cifrati nei server dell'Ente.";
+                barraProgressione.value = 100;
+            }, 1500);
+        }
+    }
+});
+```
+
+</details>
+
+***
+
+## 📊 8. Concept di Ispezione Forense della Coda Locale (Bunker Cache Inventory)
+
+- Al fine di garantire la piena trasparenza dell'azione amministrativa e la certezza della trasmissione telematica (Linee Guida AgID), il frontend può richiedere un inventario in tempo reale dei moduli correntemente congelati all'interno dello storage di resilienza offline (`RET_DB` Layer). Il Service Worker esegue una scansione forense delle chiavi di cache senza esporre i dati sensibili, restituendo solo i metadati di tracciamento utili alla UI per popolare un pannello di controllo delle pratiche in coda.
+
+```mermaid
+graph TD
+    A[📄 Frontend: Richiesta Stato Coda] -->|💬 postMessage: GET_BUNKER_INVENTORY| B[🧠 SW: Scansione chiavi caches.keys]
+    B -->|🔍 Isolamento record| C[🧼 Estrazione ID Forensi e Timestamp]
+    C -->|📲 Invio Array Metadati| A
+```
+
+<details>
+<summary><b>🔹Example ( SW Core Layer )</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * @fileoverview Scanner di Inventario per il Bunker Cache Locale
+ * @description Intercetta la richiesta del frontend, esegue il parsing delle chiavi 
+ * memorizzate nella cache dei moduli e ne estrae unicamente i metadati di tracking 
+ * (ID pratica, Timestamp e Tipo Modulo) azzerando i rischi di data leakage sul canale.
+ */
+self.addEventListener('message', (event) => {
+    // 🛡️ Verifica di sicurezza sull'origine del messaggio per prevenire Cross-Origin Message Attacks
+    if (!event.origin || !event.origin.includes(self.location.origin)) return;
+
+    const { action, trackingId } = event.data;
+
+    if (action === 'GET_BUNKER_INVENTORY') {
+        event.waitUntil((async () => {
+            const replyPort = event.ports[0];
+            if (!replyPort) return;
+
+            try {
+                // 🔍 Accesso diretto al magazzino di memorizzazione temporanea offline
+                const cacheStorage = await caches.open('PWA_OFFLINE_MODULES_V1');
+                const richiesteInCoda = await cacheStorage.keys();
+                
+                // 🧼 Mappatura dei metadati estraendoli dalle URL strutturate delle richieste
+                const inventarioMetadati = richiesteInCoda.map(request => {
+                    const urlObj = new URL(request.url);
+                    return {
+                        idPratica: urlObj.searchParams.get('idPratica') || 'N/D',
+                        tipoModulo: urlObj.searchParams.get('tipoModulo') || 'Generico',
+                        timestampStivaggio: urlObj.searchParams.get('ts') || Date.now()
+                    };
+                });
+
+                console.debug(`📊 SW Inventory: Rilevati ${inventarioMetadati.length} elementi protetti in coda.`);
+
+                // 📲 Spedizione dell'inventario al frontend tramite il canale dedicato
+                replyPort.postMessage({
+                    trackingId: trackingId,
+                    success: true,
+                    count: inventarioMetadati.length,
+                    items: inventarioMetadati
+                });
+
+            } catch (err) {
+                console.error(`🚨 RET_DB: Fallimento durante la generazione dell'inventario:`, err.message);
+                replyPort.postMessage({
+                    trackingId: trackingId,
+                    success: false,
+                    error: `Impossibile scansionare il Bunker Cache: ${err.message}`
+                });
+            }
+        })());
+    }
+});
+```
+
+</details>
+<details>
+<summary><b>🔹Example ( Script Client UI )</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * @function ottieniInventarioBunker
+ * @description Interroga asincronamente il Service Worker per ottenere la lista
+ * delle istanze amministrative congelate sul dispositivo in attesa di uplink.
+ * @returns {Promise<Object>} Elenco strutturato dei metadati dei moduli offline.
+ */
+function ottieniInventarioBunker() {
+    return new Promise((resolve, reject) => {
+        if (!navigator.serviceWorker.controller) {
+            return reject(new Error("Service Worker non attivo."));
+        }
+
+        const canale = new MessageChannel();
+        const trackingId = `INV_${Date.now()}`;
+
+        canale.port1.onmessage = (event) => {
+            if (event.data.trackingId === trackingId) {
+                canale.port1.close();
+                canale.port2.close();
+                resolve(event.data);
+            }
+        };
+
+        navigator.serviceWorker.controller.postMessage({
+            action: 'GET_BUNKER_INVENTORY',
+            trackingId: trackingId
+        }, [canale.port2]);
+    });
+}
+
+/**
+ * @function aggiornaPannelloNotificheUI
+ * @description Esegue la scansione e inietta nel DOM gli indicatori visivi di presenza file in coda.
+ */
+async function aggiornaPannelloNotificheUI() {
+    const badgeCoda = document.getElementById('bunker_badge_counter');
+    const listaPratiche = document.getElementById('bunker_items_list');
+    
+    if (!badgeCoda) return;
+
+    try {
+        const inventario = await ottieniInventarioBunker();
+
+        if (inventario.success && inventario.count > 0) {
+            // ⚠️ Presenza di dati offline: attivazione indicatori visivi di allerta resiliente
+            badgeCoda.textContent = inventario.count;
+            badgeCoda.style.display = 'inline-block';
+            badgeCoda.className = 'badge-warning-active';
+
+            if (listaPratiche) {
+                listaPratiche.innerHTML = inventario.items.map(item => `
+                    <li class="bunker-item-row">
+                        📦 <b>${item.tipoModulo}</b> - ID: <code>${item.idPratica}</code> 
+                        <br><small>🕒 Congelato il: ${new Date(parseInt(item.timestampStivaggio)).toLocaleTimeString()}</small>
+                    </li>
+                `).join('');
+            }
+        } else {
+            // 🟢 Coda vuota: tutto sincronizzato nei server centrali dell'Ente
+            badgeCoda.style.display = 'none';
+            if (listaPratiche) listaPratiche.innerHTML = '<li>🟢 Nessuna pratica pendente nel dispositivo locale.</li>';
+        }
+    } catch (error) {
+        console.warn("⚠️ Impossibile aggiornare l'inventario UI di rete:", error.message);
+    }
+}
+
+// ⏱️ Polling di controllo periodico locale ogni 30 secondi per mantenere la UI sincronizzata
+setInterval(aggiornaPannelloNotificheUI, 30000);
+// 🚀 Esecuzione immediata al caricamento della pagina del portale della PA
+document.addEventListener('DOMContentLoaded', aggiornaPannelloNotificheUI);
+```
+
+***
+
 [↩ Torna alla Home](home)
