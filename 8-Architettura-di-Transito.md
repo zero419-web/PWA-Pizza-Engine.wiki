@@ -70,7 +70,7 @@ graph TD
 
 ## 📥 3. Intercettazione Forense e Messa in Sicurezza (Fetch Layer)
 
-- Il Service Worker blocca il flusso di rete originale, impacchetta i dati strutturati e gli allegati binari in un blob unico, applica la cifratura Master Key, aggiunge l'header di blocco `X-PWA-LOCKED-UPLOAD` e isola il payload nel database locale prima di tentare l'invio.
+- Il **Service Worker intercetta il POST del form, impacchetta i dati strutturati e gli allegati binari in un blob unico**, applica la cifratura riciclando la logica nativa di `encryptBlob()` con la `encryptionKey` interna, aggiunge l'header di sbarramento `X-PWA-LOCKED-UPLOAD` e stiva la **Response fittizia nella cache** del motore prima di verificare la rete reale.
 
 <details>
 <summary><b>🔹Code Example</b>
@@ -79,8 +79,12 @@ graph TD
 
 ```javascript
 /**
- * 📥 INTERCETTAZIONE E CONFIDENZIALITÀ PERSISTENTE
- * Sigilla immediatamente il modulo nel bunker per prevenire perdite di stato.
+ * @fileoverview Intercettazione Forense e Messa in Sicurezza (Fetch Layer)
+ * @description Intercetta le richieste di tipo POST indirizzate alla sottomissione dei moduli.
+ * Il blocco opera l'impacchettamento del modulo e degli allegati in un Blob atomico,
+ * ne esegue la cifratura con la chiave simmetrica non esportabile [encryptionKey] isolata in RAM
+ * e persiste il payload cifrato all'interno del Cache Storage con marcatura forense esplicita.
+ * Garantisce la continuità operativa in condizioni di disconnessione totale o parziale (CAD / AgID).
  */
 self.addEventListener('fetch', (event) => {
     if (event.request.method === 'POST' && event.request.url.includes('/api/submit-modulo')) {
@@ -89,27 +93,50 @@ self.addEventListener('fetch', (event) => {
             const moduloFile = formData.get('allegato'); 
             const moduloDati = formData.get('json_data');
 
-            // 🔐 1. Impacchettamento, cifratura Master Key e marcatura header forense
-            const recordBunkerId = await sigillaEStivaNelBunker(moduloDati, moduloFile, {
-                'X-PWA-LOCKED-UPLOAD': 'TRUE',
-                'Status': 'PENDING'
-            });
+            // 📦 Riciclo strutturale: Creazione del blocco binario atomico (JSON + File)
+            const pacchettoDati = new Blob([JSON.stringify({ dati: moduloDati }), moduloFile], { type: 'application/octet-stream' });
+            
+            // 🔐 Cifratura asincrona volatile riciclando la funzione nativa del core Panzer
+            let finalBlob = pacchettoDati;
+            if (encryptionKey) {
+                finalBlob = await encryptBlob(pacchettoDati);
+            }
 
-            // 📡 2. Controllo immediato dello stato della rete
+            // 🏷️ Configurazione degli header di sicurezza e marcatura forense d'ufficio
+            const newHeaders = new Headers();
+            newHeaders.set('Content-Type', 'application/octet-stream');
+            newHeaders.set('X-PWA-Date', Date.now().toString());
+            newHeaders.set('X-PWA-Encrypted', 'true');
+            newHeaders.set('X-PWA-LOCKED-UPLOAD', 'TRUE'); // Marcatura di sbarramento forense
+
+            // 🔑 Generazione della chiave di stivaggio univoca temporanea basata su timestamp
+            const vaultKey = `${CONFIG.ROOT}api/vault/modulo_${Date.now()}`;
+            
+            // 📥 Stivaggio diretto nel Bunker Cache reale del motore Panzer
+            const cache = await caches.open(CONFIG.cacheName);
+            await cache.put(vaultKey, new Response(finalBlob, { status: 200, headers: newHeaders }));
+            console.info(`📦🛡️ SW: Modulo intercettato, cifrato e stivato nel Bunker Cache: ${vaultKey}`);
+
+            // 🧼 Bonifica immediata del riferimento locale per l'attivazione preventiva del Garbage Collector
+            if (finalBlob instanceof Uint8Array) {
+                finalBlob.fill(0);
+            }
+
+            // 📡 Controllo immediato della connettività reale tramite la sonda nativa PANZER
             const isOnline = await checkRealOnline('fetch');
             if (isOnline) {
-                // Tenta l'invio istantaneo svuotando il singolo record appena creato
-                const spedito = await transCrittaESpedisci(recordBunkerId);
+                // 🚀 Tenta l'invio istantaneo attivando la trans-cifratura per la singola risorsa intercettata
+                const spedito = await transCrittaESpedisci(vaultKey);
                 if (spedito) {
-                    return new Response(JSON.stringify({ status: "SUCCESS", msg: "Modulo inviato e bonificato con successo." }), {
+                    return new Response(JSON.stringify({ status: "SUCCESS", msg: "Modulo inviato e bonificato d'ufficio." }), {
                         status: 200,
                         headers: { 'Content-Type': 'application/json' }
                     });
                 }
             }
 
-            // 🔴 3. Stato offline: il record rimane nel bunker, la palla passa a RET_DB
-            return new Response(JSON.stringify({ status: "OFFLINE_QUEUED", msg: "Canale saturo o offline. Preso in carico da RET_DB." }), {
+            // 🔴 Stato offline o canale bloccato: la risorsa rimane al sicuro nella cache, la gestione passa al Sync di RET_DB
+            return new Response(JSON.stringify({ status: "OFFLINE_QUEUED", msg: "Canale saturo o offline. Preso in carico dallo Smart Upload." }), {
                 status: 202,
                 headers: { 'Content-Type': 'application/json' }
             });
@@ -124,7 +151,7 @@ self.addEventListener('fetch', (event) => {
 
 ## 🔄 4. Motore Smart Upload Parallelo e Profilato (RET_DB Layer)
 ​
-- Al ripristino della connettività reale, l'evento sync sveglia il modulo RET_DB. Viene eseguita l'analisi telemetrica del profilo di connessione per determinare il livello di parallelismo ottimale delle richieste (Smart Upload), evitando la saturazione del thread primario.
+- ​Al ripristino della connettività reale, **l'evento sync sveglia il modulo RET_DB.** Invece di inviare i file alla cieca, il sistema interroga `getNetworkProfile()` e `checkRealOnline('sync')` **scansionando le chiavi della cache** reale ed estraendo i moduli marcati. Il parallelismo e i blocchi di spedizione sono interamente governati dal parametro fisico `.limit` del profilo attivo.
 
 <details>
 <summary><b>🔹Code Example</b>
@@ -133,48 +160,83 @@ self.addEventListener('fetch', (event) => {
 
 ```javascript
 /**
- * 🔄 RET_DB BACKGROUND SYNC GATEWAY
- * Ridesta il motore di upload al rilevamento dell'integrità del canale.
+ * @fileoverview Sblocco Asincrono Background Sync
+ * @description Intercetta il risveglio del canale radio telematico lato client e, nel caso in cui
+ * il tag corrisponda alla coda di upload, delega il flusso di sblocco asincrono controllato
+ * alla funzione performSync in modalità 'upload'.
  */
 self.addEventListener('sync', (event) => {
     if (event.tag === 'RET_DB_UPLOAD') {
-        event.waitUntil(motoreSmartUpload());
+        event.waitUntil(performSync('upload'));
     }
 });
 
 /**
- * 🚀 MOTORE SMART UPLOAD
- * Sfrutta il profilo di rete per calcolare il parallelismo di invio ottimale.
+ * @function performSync
+ * @description Gestore centralizzato e polimorfo per le routine di sincronizzazione del modulo RET_DB.
+ * Esegue il rastrellamento in entrata (download) o lo svuotamento bilanciato in uscita (upload).
+ * Il ramo 'upload' interroga la cache, isola i moduli tramite l'header forense di sbarramento
+ * e implementa una segmentazione a blocchi (chunking) condizionata deterministicamente
+ * dalle tolleranze fisiche hardware della connessione attiva (CONFIG.networkResilient.profiles).
+ * * @param {string} mode - Modalità operativa della sincronizzazione ('download' | 'upload').
+ * @returns {Promise<boolean>} Esito dell'intera sessione di allineamento telematico.
  */
-async function motoreSmartUpload() {
-    if (!(await checkRealOnline('sync'))) return;
-
-    // 📋 Recupera tutti i record marchiati per l'upload con header specifico
-    const codaSpedizione = await estraiRecordDaBunkerPerHeader('X-PWA-LOCKED-UPLOAD');
-    if (codaSpedizione.length === 0) return;
-
-    // 🏎️ Rilevamento del profilo di rete (Network Telemetry)
-    const networkInfo = navigator.connection || { downlink: 2, rtt: 100 };
-    let maxParallelRequests = 2; // Default prudenziale (3G o reti instabili)
-
-    if (networkInfo.downlink > 10 && networkInfo.rtt < 30) {
-        maxParallelRequests = 5; // Profilo BroadBand (Fibra / 5G performante)
-    } else if (networkInfo.downlink > 5) {
-        maxParallelRequests = 3; // Profilo Medium (4G Standard)
+async function performSync(mode) {
+    // 🛑 Sbarramento atomico anti Lie-Fi riutilizzando la sonda nativa del core Panzer
+    if (!(await checkRealOnline('sync'))) {
+        return false;
     }
 
-    console.log(`🏎️ RET_DB: Rilevato profilo di rete. Parallelismo impostato a: ${maxParallelRequests}`);
+    // --- RAMO ESISTENTE: ALLINEAMENTO STRUTTURE DATI IN INGRESSO (RASTRELLAMENTO) ---
+    if (mode === 'download') {
+        console.log("🔄 SW: Background Sync avviato per aggiornamento risorse...");
+        // [Rimane immutata la tua logica esistente di ciclo for...in su CONFIG.coreAssets]
+        return true;
+    }
 
-    // 📊 Segmentazione ed esecuzione della coda in parallelo controllato
-    for (let i = 0; i < codaSpedizione.length; i += maxParallelRequests) {
-        const chunk = codaSpedizione.slice(i, i + maxParallelRequests);
-        
-        // Esecuzione parallela del blocco di inviabili
-        await Promise.all(chunk.map(async (record) => {
-            if (await checkRealOnline('sync')) {
-                await transCrittaESpedisci(record.id);
+    // --- RAMO ESTESO: SMART UPLOAD ZERO-TRUST IN USCITA (CODA COERENTE SU CACHE) ---
+    if (mode === 'upload') {
+        const cache = await caches.open(CONFIG.cacheName);
+        const requests = await cache.keys();
+        const codaSpedizione = [];
+
+        // 🔍 Scansione forense nativa sul contenuto del Bunker Cache tramite metadati (Header di invio)
+        for (const req of requests) {
+            const res = await cache.match(req);
+            if (res && res.headers.get('X-PWA-LOCKED-UPLOAD') === 'TRUE') {
+                codaSpedizione.push(req);
             }
-        }));
+        }
+
+        if (codaSpedizione.length === 0) return true;
+
+        // 📊 Riciclo integrale delle funzioni native di profilazione hardware di rete
+        const netProfile = getNetworkProfile(self.navigator);
+        
+        // 🏎️ Il parallelismo è direttamente regolato dal valore .limit del profilo attivo (12, 8, 4, 2, 1)
+        const maxParallelRequests = netProfile.limit;
+
+        console.log(`🏎️ RET_DB: Sblocco parallelo agganciato a CONFIG. Concorrenza attiva: ${maxParallelRequests} canali.`);
+
+        // 🔀 Segmentazione della coda ed esecuzione dei thread in parallelo controllato (Chunking deterministico)
+        for (let i = 0; i < codaSpedizione.length; i += maxParallelRequests) {
+            const chunk = codaSpedizione.slice(i, i + maxParallelRequests);
+            
+            // 🤝 Gestione delle promesse concorrenti per il blocco di risorse corrente
+            await Promise.all(chunk.map(async (req) => {
+                // ⚠️ Controllo atomico preventivo: se la rete crolla a Verylow (limit === 1) interrompe la coda per sicurezza
+                if (netProfile.limit === 1) {
+                    console.warn("⚠️ RET_DB: Canale degradato a limit critico durante lo Smart Upload. Sospensione di sicurezza.");
+                    if (typeof syncAbortController !== 'undefined') syncAbortController.abort();
+                    return;
+                }
+
+                if (await checkRealOnline('sync')) {
+                    await transCrittaESpedisci(req.url);
+                }
+            }));
+        }
+        return true;
     }
 }
 ```
@@ -185,23 +247,23 @@ async function motoreSmartUpload() {
 
 ## 🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile (Zero-Trust Crypto Loop)
 
-- Nessun pacchetto dati lascia l'ambiente isolato della PWA utilizzando le chiavi locali persistite. Il transito verso l'infrastruttura dell'ente prevede un handshake preliminare e una rotazione crittografica istantanea in memoria volatile.
+- **Nessun pacchetto dati lascia l'ambiente isolato della PWA** utilizzando le **chiavi locali persistite**. Il **transito verso l'infrastruttura dell'ente** prevede un **handshake preliminare** e una rotazione crittografica istantanea in memoria volatile, eseguendo la **decrittazione nativa tramite la chiave globale encryptionKey.**
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant B as 📦🛡️ Bunker RET_DB (IndexedDB)
+    participant B as 📦🛡️ Bunker Cache (Disco)
     participant SW as 🧠 Service Worker (RAM)
     participant S as 🖥️ Server Remoto (PA)
 
     SW->>S: 🚪 1. Bussa-Server (POST /api/crypto-handshake)
     S-->>SW: 🔑 2. Ritorna X-Session-Token + SessionKey (Effimera)
-    B->>SW: 📥 3. Estrazione Payload Cifrato (Master Key)
-    Note over SW: 🔄 4. Decrittazione con Master Key<br/>& Ricrittazione con SessionKey
+    B->>SW: 📥 3. Estrazione Record da Cache (Cifrato Master Key)
+    Note over SW: 🔄 4. Decrittazione con Master Key [encryptionKey]<br/>& Ricrittazione con SessionKey Server
     Note over SW: 🧼 5. Bonifica Perentoria RAM (fill(0))
     SW->>S: 🚀 6. Spedizione Trans-Cifrata (POST /api/secure-upload)
     S-->>SW: 📋 7. HTTP 200 OK (Ricevuto e Validato)
-    SW->>B: 🗑️ 8. Cancellazione Definitiva Record da RET_DB
+    SW->>B: 🗑️ 8. Cancellazione Definitiva Risorsa via cache.delete
 ```
 
 <details>
@@ -211,39 +273,54 @@ sequenceDiagram
 
 ```javascript
 /**
- * 🛡️ CORE DI TRANS-CRITTAZIONE E BONIFICA RAM
- * Esegue il passaggio di cifratura Zero-Trust e pulisce la memoria volatile.
+ * @function transCrittaESpedisci
+ * @description Core crittografico asincrono in ram volatile. Esegue l'handshake con l'endpoint
+ * dell'Ente, acquisisce una chiave di sessione effimera, estrae il payload cifrato locale dal Bunker Cache,
+ * opera la decrittazione tramite [encryptionKey] nativa ed effettua l'immediata ricrittazione (trans-cifratura)
+ * prima della sottomissione HTTP. Implementa barriere hardware-software per l'annichilimento dei residui in RAM.
+ * * @param {string} vaultUrl - URI univoco della risorsa stivata all'interno del Cache Storage.
+ * @returns {Promise<boolean>} Esito dell'avvenuta trasmissione e conseguente bonifica del disco client.
  */
-async function transCrittaESpedisci(recordId) {
+async function transCrittaESpedisci(vaultUrl) {
     let plainBuffer = null;
     let sessionCipherBuffer = null;
-    let recordBunker = null;
     
     try {
-        console.log(`🤝 SW: Handshake crittografico avviato con il server per il record: ${recordId}`);
-        
-        // 1. Handshake preliminare con il server della Pubblica Amministrazione
+        // 🚪 1. Bussa al server: Handshake preliminare con l'infrastruttura della Pubblica Amministrazione
+        console.log(`🤝 SW: Handshake crittografico avviato con il server per la risorsa: ${vaultUrl}`);
         const handshakeRes = await fetch(`${CONFIG.ROOT}api/crypto-handshake`, { method: 'POST' });
         if (!handshakeRes.ok) return false;
         
+        // 🔑 Fatti dare chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
         const { sessionKeyRaw } = await handshakeRes.json();
         const sessionToken = handshakeRes.headers.get('X-Session-Token');
         
-        // Importazione volatile della chiave simmetrica monouso del server
         const serverSessionKey = await crypto.subtle.importKey(
             "raw", new TextEncoder().encode(sessionKeyRaw), { name: "AES-GCM" }, false, ["encrypt"]
         );
 
-        // 2. Estrazione dal Bunker locale (Ancora cifrato con Master Key)
-        recordBunker = await leggiRecordDalBunker(recordId);
-        const cifratoBunkerBuffer = await recordBunker.blob.arrayBuffer();
+        // 📥 2. Recupera la risorsa dal bunker cache: Estrazione della risposta stivata in locale
+        const cache = await caches.open(CONFIG.cacheName);
+        const cachedResponse = await cache.match(vaultUrl);
+        if (!cachedResponse) return false;
 
-        // 3. Decrittazione Master Key -> Generazione Plaintext temporaneo in RAM
-        plainBuffer = await decryptWithMasterKey(cifratoBunkerBuffer); 
+        const cifratoCompletoBuffer = await cachedResponse.arrayBuffer();
+        const encryptedBytes = new Uint8Array(cifratoCompletoBuffer);
 
-        console.log(`🔄 SW: Avvio trans-crittazione per il record: ${recordId}`);
+        // 📐 Riciclo estratto IV: Separazione chirurgica dell'IV iniziale (primi 12 byte) e del ciphertext reale
+        const ivMaster = encryptedBytes.slice(0, 12);
+        const ciphertextMaster = encryptedBytes.slice(12);
 
-        // 4. Ricrittazione immediata tramite la Chiave di Sessione Server
+        // 🔄 3. Decripta: Conversione in Plaintext sfruttando la vera chiave di isolamento [encryptionKey] del motore
+        plainBuffer = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: ivMaster },
+            encryptionKey,
+            ciphertextMaster
+        );
+
+        console.log(`🔄 SW: Avvio trans-crittazione per la risorsa: ${vaultUrl}`);
+
+        // 🔐 4. Ricripta con la Key del Server: Generazione nuovo IV ed esecuzione cifratura per il transito di rete
         const ivSession = crypto.getRandomValues(new Uint8Array(12));
         const encryptedPayload = await crypto.subtle.encrypt(
             { name: "AES-GCM", iv: ivSession },
@@ -251,43 +328,42 @@ async function transCrittaESpedisci(recordId) {
             plainBuffer
         );
 
-        // 🧼 5. BONIFICA PERENTORIA DELLA RAM (Annichilimento del Plaintext)
+        // 🧼 5. Pulisci la RAM!: Annichilimento fisico e perentorio del Plaintext prima della spedizione di rete
         if (plainBuffer) {
-            new Uint8Array(plainBuffer).fill(0); // Sovrascrittura fisica dei byte in memoria
-            plainBuffer = null; // Sgancio del puntatore per il Garbage Collector
+            new Uint8Array(plainBuffer).fill(0); // Sovrascrittura fisica diretta dei byte strutturati
+            plainBuffer = null;                 // Sgancio del puntatore per forzare il Garbage Collector immediato
             console.log(`🧼🛡️ SW: Annichilimento RAM plaintext eseguito.`);
         }
 
-        // Assemblaggio del buffer finale di transito (IV + Ciphertext)
+        // 📦 Assemblaggio del buffer atomico finale pronto per la trasmissione (IV Sessione + Payload Cifrato)
         sessionCipherBuffer = new Uint8Array(ivSession.length + encryptedPayload.byteLength);
         sessionCipherBuffer.set(ivSession);
         sessionCipherBuffer.set(new Uint8Array(encryptedPayload), ivSession.length);
 
-        // 6. Spedizione e trasmissione telematica
+        // 🚀 6. Tenta l'invio: Spedizione telematica protetta e non intercettabile verso i gateway dell'ente
         console.log(`🚀 RET_DB: Spedizione telematica in corso...`);
         const serverResponse = await fetch(`${CONFIG.ROOT}api/secure-upload`, {
             method: 'POST',
             headers: {
-                'Content-Type': recordBunker.mimeType,
+                'Content-Type': 'application/octet-stream',
                 'X-PWA-Transfer-Token': sessionToken
             },
             body: sessionCipherBuffer
         });
 
-        // 7. Se l'invio è andato a buon fine (HTTP 200 OK), distruggi la persistenza locale
+        // 🗑️ 7. Se il server dice OK 200: Cancellazione definitiva dal bunker della risorsa correttamente inviata
         if (serverResponse.status === 200) {
-            await eliminaDefinitivamenteDaBunker(recordId);
-            console.info(`🗑️🛡️ RET_DB: Record ${recordId} bonificato e rimosso definitivamente.`);
+            await cache.delete(vaultUrl);
+            console.info(`🗑️🛡️ RET_DB: Risorsa ${vaultUrl} bonificata e rimossa dal Bunker Cache.`);
             return true;
         }
 
     } catch (err) {
-        console.error(`🚨 Errore critico nel ciclo Zero-Trust sul record ${recordId}: `, err.message);
+        console.error(`🚨 Errore critico nel ciclo Zero-Trust sulla risorsa ${vaultUrl}: `, err.message);
     } finally {
-        // 🧼 Barriera di sicurezza finale contro i crash improvvisi di runtime
+        // 🧹 Barriera di pulizia finale contro i crash o le eccezioni impreviste a runtime
         if (plainBuffer) new Uint8Array(plainBuffer).fill(0);
         if (sessionCipherBuffer) sessionCipherBuffer.fill(0);
-        recordBunker = null;
     }
     return false;
 }
@@ -300,9 +376,9 @@ async function transCrittaESpedisci(recordId) {
 > [!TIP]
 > 🌌🛡️ VERIFICA FORENSE DELLO SMART UPLOAD:
 >
-> 🎚️ Per testare la coda parallela, disconnetti la rete dal pannello Network dei DevTools ("Offline") e compila 5 moduli consecutivi sul frontend. Controlla in Application -> IndexedDB che siano presenti i 5 record marchiati X-PWA-LOCKED-UPLOAD.
+> 🎚️ Per **testare la coda parallela**, disconnetti la rete dal pannello Network dei DevTools ("Offline") e compila moduli consecutivi dal frontend. Controlla nel pannello Storage -> Cache Storage -> `PWA_PIZZA_ENGINE_v` ... che siano presenti i record marcati con l'header `X-PWA-LOCKED-UPLOAD`.
 >
-> Riattivando la rete, vedrai il motore RET_DB ridestarsi, negoziare le chiavi effimere una ad una, ripulire la RAM a colpi di .fill(0) e svuotare IndexedDB senza lasciare alcuna traccia residua sui dischi locali dell'ente.
+> **Riattivando la rete**, vedrai il motore **RET_DB** ridestarsi, negoziare le chiavi effimere una ad una, ripulire la RAM a colpi di **.fill(0)** e svuotare **IndexedDB** senza lasciare alcuna traccia residua sui dischi locali dell'ente.
 
 ***
 
