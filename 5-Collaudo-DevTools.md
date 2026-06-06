@@ -176,7 +176,7 @@ Poiché la chiave è <b>protetta nativamente in sandbox hardware/software con `e
 <br><br>
 🔹 <b>Sblocco del Browser (Protezione Self-XSS):</b>
 <br>
-Se la console è blocca l'incolla, <b>digita manualmente a schermo</b> la stringa <b>`consenti incolla`</b> (o <b>`allow pasting`</b> se il browser è in inglese) e premi <b>Invio</b>.
+Se la console blocca l'incolla, <b>digita manualmente a schermo</b> la stringa <b>`consenti incolla`</b> (o <b>`allow pasting`</b> se il browser è in inglese) e premi <b>Invio</b>.
 <br><br>
 🔹 Copia e incolla il seguente script d'iniezione e premi <b>Invio</b>:
 <br>
