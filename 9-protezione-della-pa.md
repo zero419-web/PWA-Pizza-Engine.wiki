@@ -101,4 +101,27 @@ Ogni onere di validazione forense è a carico dell'aggiudicatario."
 
 ---
 
+# 🚨🛡️ NOTA DI SICUREZZA: Controllo Centralizzato della Telemetria Forense
+
+> [!WARNING]
+> 📦🚨 PROTOCOLLO DI BLINDATURA PRODUZIONE (OVERRIDE NATIVO).
+> 
+> Al fine di garantire la massima conformità al paradigma 🔐 **Zero-Trust** e impedire operazioni di **Reverse Engineering** o la fuga di informazioni sensibili tramite la **console del browser** in ambiente di produzione, il Disciplinare Tecnico prevede la centralizzazione di tutti i flussi di log (`console.log`, `alert`, notifiche di errore).
+> 
+> Per evitare la manipolazione manuale del sorgente approvato e mantenere l'integrità assoluta del codice **Vanilla JS** 100% nativo 🧠, l'architettura prevede che l'Ente in fase di deployment implementi questo interruttore di inibizione globale. Questo consente all'Istruttore Informatico dell'Ente o ai tecnici ispettivi di **AgID / Developers Italia** 🏛️ di eseguire il collaudo visivo completo nei DevTools 🛠️ e, successivamente, applicare il codice per blindare l'applicazione per l'esercizio pubblico.
+> 
+> **⚙️ Logica di inibizione a carico dell'Ente (Override):**
+> ```javascript
+> function disabilitaTelemetria() {
+>     console.log = function() {};
+>     console.info = function() {};
+>     console.warn = function() {};
+>
+> 🚨 A discrezione del Ente omettere questo blocco finale:
+>     console.error = function() {};
+> }
+> 
+
+---
+
 [↩ Torna alla Home](home)
