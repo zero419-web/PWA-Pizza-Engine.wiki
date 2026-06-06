@@ -149,3 +149,7 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
 
 👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust](8-architettura-di-transito)**
  - Concept architetturale e framework di sicurezza per le **Pubbliche Amministrazioni** intenzionate ad adottare il modello.
+
+
+👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
+ - Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.
