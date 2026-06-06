@@ -148,4 +148,4 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
  - Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
 
 👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust](8-architettura-di-transito)**
- - Modello documentale e framework di sicurezza per gli Istruttori Informatici della Pubblica Amministrazione.
+ - Concept architetturale e framework di sicurezza per le **Pubbliche Amministrazioni** intenzionate ad adottare il modello.
