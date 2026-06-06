@@ -110,6 +110,35 @@ graph TD
 
 - Il **Service Worker intercetta il POST del form, impacchetta i dati strutturati e gli allegati binari in un blob unico**, applica la cifratura riciclando la logica nativa di `encryptBlob()` con la `encryptionKey` interna, aggiunge l'header di sbarramento `X-PWA-LOCKED-UPLOAD` e stiva la **Response fittizia nella cache** del motore prima di verificare la rete reale.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    %% Definizione delle tre corsie orizzontali
+    participant UI as 📱 1. Client / Form Frontend
+    participant SW as 🧠 2. Service Worker (RAM Layer)
+    participant BC as 🗄️ 3. Bunker Cache Storage
+
+    %% INTERCETTAZIONE E IMPACCHETTAMENTO
+    Note over UI, SW: 📥 Intercettazione della Sottomissione e Creazione Blocco Atomico
+    UI->>SW: 🚪 Invia modulo (POST /api/submit-modulo)
+    Note over SW: Estrae FormData (JSON + Allegato)<br/>Impacchetta in un Blob atomico unico<br/>🔐 Cifra il Blob via encryptBlob() con la chiave in RAM
+
+    %% STIVAGGIO SECURE
+    Note over SW, BC: 🏷️ Marcatura Forense d'Ufficio e Isolamento Singolo Modulo
+    SW->>BC: 📥 Salva in Cache (Response con X-PWA-LOCKED-UPLOAD = TRUE)
+    Note over SW: 🧼 Bonifica immediata RAM volatile (finalBlob.fill(0))<br/>Attivazione preventiva del Garbage Collector
+
+    %% CONTROLLO RETE E VERIFICA
+    Note over SW, UI: 📡 Verifica Sonda di Connettività Reale (checkRealOnline)
+    alt Il canale radio è ONLINE 🟢
+        Note over SW: Innesca transCrittaESpedisci(vaultKey)<br/>(Handshake effimero ed invio al server)
+        SW-->>UI: 📋 Ritorna HTTP 200 (Inviato e bonificato d'ufficio)
+    else Il canale radio è OFFLINE / SATURO 🔴
+        Note over SW: Mantiene il pacchetto al sicuro nel Bunker Cache
+        SW-->>UI: ⏳ Ritorna HTTP 202 (Preso in carico dallo Smart Upload)
+    end
+```
+
 <details>
 <summary><b>🔹Code Example</b>
 </summary>
@@ -190,6 +219,36 @@ self.addEventListener('fetch', (event) => {
 ## 🔄 4. Motore Smart Upload Parallelo e Profilato (RET_DB Layer)
 ​
 - ​Al ripristino della connettività reale, **l'evento sync sveglia il modulo RET_DB.** Invece di inviare i file alla cieca, il sistema interroga `getNetworkProfile()` e `checkRealOnline('sync')` **scansionando le chiavi della cache** reale ed estraendo i moduli marcati. Il parallelismo e i blocchi di spedizione sono interamente governati dal parametro fisico `.limit` del profilo attivo.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    %% Definizione delle tre corsie orizzontali
+    participant OS as 📡 1. Canale Radio (Event Sync)
+    participant RET as ⚙️ 2. Modulo RET_DB (Service Worker)
+    participant BC as 🗄️ 3. Bunker Cache Storage
+
+    %% RISVEGLIO E SCANSIONE FORENSE
+    OS->>RET: 🔄 Sveglia il canale tramite Evento 'sync' (RET_DB_UPLOAD)
+    Note over RET: 🧪 Sbarramento anti Lie-Fi: checkRealOnline('sync')<br/>Interroga caches.open(CONFIG.cacheName)
+    RET->>BC: 🔍 Scansione metadati su tutte le chiavi (cache.keys)
+    BC-->>RET: 📋 Estrazione dei soli moduli con 'X-PWA-LOCKED-UPLOAD' == 'TRUE'
+
+    %% PROFILAZIONE HARDWARE E CHUNKING
+    Note over RET: 📊 Interroga getNetworkProfile() per misurare le tolleranze hardware<br/>🏎️ Estrae il parametro fisico di concorrenza (.limit dell'Ente)
+    
+    %% CICLO DI SPEDIZIONE PARALLELO CONTROLLATO
+    Note over RET, BC: 🔀 Segmentazione della Coda (Chunking deterministico)
+    loop Per ogni blocco di richieste fino alla concorrenza massima (maxParallelRequests)
+        alt Profilo di Rete Critico 🔴 (netProfile.limit == 1)
+            Note over RET: ⚠️ Canale saturo/degradato: Sospensione di sicurezza<br/>Attiva syncAbortController.abort()
+        else Profilo di Rete Idoneo 🟢 (netProfile.limit > 1)
+            Note over RET: Esegue Promise.all(chunk.map) per invii paralleli<br/>Innesca transCrittaESpedisci(req.url) per ogni modulo
+            RET->>BC: 🗑️ Distruzione fisica della risorsa locale (cache.delete) dopo OK del server
+        end
+    end
+    Note over RET, OS: 📋 Allineamento telematico completato con successo
+```
 
 <details>
 <summary><b>🔹Code Example</b>
