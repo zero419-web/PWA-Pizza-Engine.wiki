@@ -1,9 +1,9 @@
 # ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
 
-Il funzionamento del motore *Panzer v7.3* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa** basata sui profili hardware della rete e su pilastri di sicurezza "Zero Trust" progettati per garantire la massima tolleranza ai guasti.
+- Il funzionamento del Motore 🪖 *Panzer v7.3* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
 
 > [!NOTE]
-> 🔀🎭 Il Regolatore di Flusso Polimorfo si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (SWR) in base ai profili hardware.
+> 🔀🎭 Il Regolatore di Flusso Polimorfo si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (**SWR**) in base ai profili hardware.
 
 > [!WARNING]
 > In caso di fallimento del test crittografico a runtime sul Canary Data (`CONFIG.vaultCanaryText`), il Service Worker attiva la routine distruttiva di Emergency Wipe, cancellando l'intera stiva per prevenire violazioni di tipo Cache Poisoning o corruzioni strutturali.<br>
@@ -11,12 +11,15 @@ Il funzionamento del motore *Panzer v7.3* si basa sull'**Isolamento dei Flussi**
 
 ***
 
-### 🌐 1. Scope Globale (`sw.js` nella Root)
-Il file del Service Worker (`sw.js`) è posizionato stabilmente nella cartella radice (root) del dominio tramite la costante `CONFIG.ROOT` (derivata dinamicamente da `self.location.pathname`). Questo permette al software di intercettare ogni singola richiesta di rete dell'intera applicazione, agendo come un gateway o proxy locale isolato installato direttamente all'interno del browser.
+## ⚖️ Analisi Comparativa: Standard Minimi vs. 🪖 Panzer v7.3
+
+```mermaid
+
+```
 
 ***
 
-### ⚡ 2. Strategia di Fetch: Regolatore di Flusso Polimorfo a 5 Sezioni
+### ⚡ Strategia di Fetch: Regolatore di Flusso Polimorfo a 5 Sezioni
 Il motore adotta un algoritmo dinamico gestito dalla routine `assegnaFlussoPolimorfo` per scongiurare il blocco dell'interfaccia in caso di connettività degradata (fenomeno della "Lie-Fi"), orchestrato dai parametri di `CONFIG.networkResilient.profiles` e strutturato in **5 Sezioni operative distinte**:
 
 <details>
@@ -97,7 +100,7 @@ graph TD
 ```
 
 ***
-### 🔄 3. Ciclo di Sincronizzazione Intelligente (`sync`)
+### 🔄 Ciclo di Sincronizzazione Intelligente (`sync`)
 Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizzazione esegue una bonifica e un allineamento predittivo degli asset tramite logiche combinate:
 
 <details>
@@ -112,7 +115,7 @@ Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizza
 </details>
 
 ***
-### 🔍 4. Validazione Strict via SW Forensics (`isValidBlob`)
+### 🔍 Validazione Strict via SW Forensics (`isValidBlob`)
 Per impedire attacchi di Cache Poisoning, pagine ingannevoli di captive portal o file corrotti di rete, ogni blob subisce una validazione rigorosa (strict) prima dell'ammissione in stiva:
 
 <details>
