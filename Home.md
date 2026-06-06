@@ -24,6 +24,7 @@
 >   - 📜 AgID / CAD Art. 68-69.
 >
 > - 🔒 **Security**:
+>   - 🔐 Zero-Trust
 >   - 🔑 AES-GCM 256-bit
 >   - 🧹 RAM Isolation
 >   - 🐤 Canary String 💎
