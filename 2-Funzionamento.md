@@ -14,8 +14,47 @@
 
 ## ⚖️ Analisi Comparativa: Standard Minimi vs. 🪖 Panzer v7.3
 
-```mermaid
 
+```mermaid
+graph LR
+    %% Stili Generali
+    classDef default fill:#1a1a1a,stroke:#333,stroke-width:2px,color:#fff;
+    classDef pa fill:#2b1d1d,stroke:#ff5555,stroke-width:2px,color:#ff9999;
+    classDef panzer fill:#1d2b1d,stroke:#55ff55,stroke-width:3px,color:#99ff99;
+    classDef root fill:#2d2d3d,stroke:#8888ff,stroke-width:2px,color:#ccccff;
+
+    %% Nodo Radice
+    ROOT[🥊Vs🥊 Confronto Standard di Sicurezza]:::root
+
+    %% Ramo Standard Minimi PA
+    ROOT --> PA[❌ Software PA Standard<br>Livello Commerciale Comune]:::pa
+    
+    PA --> PA_MEM[🧠 Gestione Memoria Volatile]:::pa
+    PA_MEM --> PA_MEM_VULN[🔓 Dati sensibili in chiaro nella RAM<br>Soggetti a Memory Scraping fino al Garbage Collector]:::pa
+    
+    PA --> PA_NET[🌐 Resilienza di Rete]:::pa
+    PA_NET --> PA_NET_VULN[🛑 Dipendenza totale da connettività attiva<br>UI bloccata o errore 404 in caso di blackout]:::pa
+    
+    PA --> PA_INTEG[📦 Integrità Applicativa]:::pa
+    PA_INTEG --> PA_INTEG_VULN[⚠️ Cache del browser vulnerabile<br>Nessun controllo binario sui file iniettati]:::pa
+
+    PA --> PA_TELE[📊 Telemetria e Log]:::pa
+    PA_TELE --> PA_TELE_VULN[💬 Log di debug dispersi e attivi in produzione<br>Briciole di pane informative per reverse engineering]:::pa
+
+    %% Ramo Architettura Panzer v7.3
+    ROOT --> PZ[🪖 Motore Panzer v7.3<br>Architettura Zero-Trust Resiliente]:::panzer
+    
+    PZ --> PZ_MEM[🧠 Gestione Memoria Volatile]:::panzer
+    PZ_MEM --> PZ_MEM_SEC[🔐 Zero-Trust Memory: Sovrascrittura dei buffer<br>con fill 0 e purga atomica ☢️ immediata dei dati]:::panzer
+    
+    PZ --> PZ_NET[🌐 Resilienza di Rete]:::panzer
+    PZ_NET --> PZ_NET_SEC[🛡️ Offline Bunker Mode: Dynamic Adaptive Network Resiliency<br>con UI di fallback native a prova di isolamento]:::panzer
+    
+    PZ --> PZ_INTEG[📦 Integrità Applicativa]:::panzer
+    PZ_INTEG --> PZ_INTEG_SEC[🔍 **Validazione Binaria**: Controllo tramite Magic Numbers<br>per impedire la manipolazione della cache]:::panzer
+
+    PZ --> PZ_TELE[📊 Telemetria e Log]:::panzer
+    PZ_TELE --> PZ_TELE_SEC[⚙️ Telemetria Forense]:::panzer
 ```
 
 ***
