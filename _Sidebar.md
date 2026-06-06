@@ -1,7 +1,7 @@
 ### 🗂️ Indice Rapido Wiki
 
 * 🏠 **[Home](home)**
-  <sub><br>Pagina principale del progetto</sub>
+  <sub><br>Pagina principale del Progetto</sub>
 * 📄 **[Capitolo 1: Introduzione](1-introduzione)**
   <sub><br>Requisiti legali e conformità CAD (Art. 68/69)</sub>
 * ⚙️ **[Capitolo 2: Architettura](2-funzionamento)**
@@ -17,5 +17,9 @@
 * 📑 **[Capitolo 6: Determina](7-determina)**
   <sub><br>Modello pronto ed esecutivo per i dirigenti</sub>
 
+* 🧞 **[Capitolo 7: Estensione Zero-Trust](8-architettura-di-transito)**
+<sub><br>Concept Architetturale e Framework di Sicurezza per le PA</sub>
+
 ---
+
 <sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7-a67c52)</sub>
