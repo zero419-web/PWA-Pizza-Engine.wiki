@@ -20,6 +20,9 @@
 * 🧞 **[Capitolo 7: Estensione Zero-Trust](8-architettura-di-transito)**
 <sub><br>Concept Architetturale e Framework di Sicurezza per le PA</sub>
 
+* 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
+<sub><br>Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.</sub>
+
 ---
 
 <sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7-a67c52)</sub>
