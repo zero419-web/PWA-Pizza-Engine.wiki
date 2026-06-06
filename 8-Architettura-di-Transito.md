@@ -1,7 +1,7 @@
 # 🧞 Capitolo 7: Estensione Architetturale Zero-Trust per Moduli Pubblici (Smart Upload)
 
 > [!NOTE]
-> 🌀🧪 **Questo è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
+> 🌀🧪 **Questo Capitolo: è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 
 ---
 
@@ -420,7 +420,7 @@ async function transCrittaESpedisci(vaultUrl) {
 
 ***
 
-## 🧪 6. Concept di Pre-Validazione Allegati via postMessage (Frontend Linkage)
+## 🧪 6. Pre-Validazione Allegati via postMessage (Frontend Linkage)
 
 - Al fine di ottimizzare l'esperienza utente e garantire l'integrità dei flussi documentali prima della fase di sottomissione telematica, il motore *Panzer v7* espone un canale di verifica preventiva. Il frontend può delegare il controllo strutturale dei file selezionati (es. conformità dei documenti PDF) al Service Worker sfruttando l'interfaccia nativa `postMessage` e riciclando la funzione del core `isValidBlob`.
 
@@ -557,7 +557,7 @@ document.getElementById('allegato_modulo').addEventListener('change', async (eve
 
 ***
 
-## 🏎️ 7. Concept di Feedback Visivo Adattivo (Resilient UI Progress)
+## 🏎️ 7. Feedback Visivo Adattivo (Resilient UI Progress)
 
 - Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
 
@@ -653,7 +653,7 @@ navigator.serviceWorker.addEventListener('message', (event) => {
 
 ***
 
-## 📊 8. Concept di Ispezione Forense della Coda Locale (Bunker Cache Inventory)
+## 📊 8. Ispezione Forense della Coda Locale (Bunker Cache Inventory)
 
 - Al fine di garantire la piena trasparenza dell'azione amministrativa e la certezza della trasmissione telematica (Linee Guida AgID), il frontend può richiedere un inventario in tempo reale dei moduli correntemente congelati all'interno dello storage di resilienza offline (`RET_DB` Layer). Il Service Worker esegue una scansione forense delle chiavi di cache senza esporre i dati sensibili, restituendo solo i metadati di tracciamento utili alla UI per popolare un pannello di controllo delle pratiche in coda.
 
