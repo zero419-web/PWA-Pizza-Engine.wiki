@@ -5,11 +5,17 @@
 
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
+- Benvenuti nella documentazione tecnica ufficiale. Questo **Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
+
 <p align="center">
   <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
     📱 Prova la Demo Live
   </a>
 </p>
+
+> [!IMPORTANT]
+> 🤝 **Contribuire**:
+> - Per bug o migliorie CAD <br> apri una [Issue](https://github.com) o una Pull Request.
 
 > [!NOTE]
 > ℹ️ **Stato del Progetto**:
@@ -30,22 +36,39 @@
 >   - 🐤 Canary String 💎
 >
 
-Benvenuti nella documentazione tecnica ufficiale. Questo motore applica la filosofia 🔐 **Zero Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
+> [!WARNING]
+> 📦🚨 PROTOCOLLO DI BLINDATURA PRODUZIONE (OVERRIDE NATIVO).
+> 
+> Al fine di garantire la massima conformità al paradigma 🔐 **Zero-Trust** e impedire operazioni di **Reverse Engineering** o la fuga di informazioni sensibili tramite la **console del browser** in ambiente di produzione.
+>
+> Che l'Ente in fase di deployment implementi questo interruttore di inibizione globale. Questo consente all'Istruttore Informatico dell'Ente o ai tecnici ispettivi di **AgID / Developers Italia** 🏛️ di eseguire il collaudo visivo completo nei DevTools 🛠️ e, successivamente, applicare il codice per blindare l'applicazione per l'esercizio pubblico.
+> 
+> **⚙️ Logica di inibizione a carico dell'Ente (Override):**
+> ```javascript
+> function disabilitaTelemetria() {
+>     console.log = function() {};
+>     console.info = function() {};
+>     console.warn = function() {};
+>
+> 🚨 A discrezione del Ente omettere questo blocco finale:
+>     console.error = function() {};
+> }
+>
 
 > [!TIP]
 > ➡️ Benvenuto!
 > - Se riscontri crash...
 >   - pulisci la cache o forza l'aggiornamento dei Service Worker per riallineare la stiva alla v7.3.
 
-> [!IMPORTANT]
-> 🤝 **Contribuire**:
-> - Per bug o migliorie CAD <br> apri una [Issue](https://github.com) o una Pull Request.
+***
 
----
+# ⚖️ Licenza della: 📚 Wiki
 
-# ⚖️ Licenza della Documentazione
-Il codice sorgente di PWA Pizza Engine è rilasciato sotto licenza [EUPL-1.2].
-I testi e i diagrammi contenuti in questa Wiki sono distribuiti in modalità aperta secondo le linee guida nazionali per il riuso della Pubblica Amministrazione.
+> [!CAUTION]
+> Il codice sorgente di **PWA Pizza Engine** è rilasciato sotto licenza [**EUPL-1.2**].
+>
+> 📜 I **testi e i diagrammi contenuti in questa Wiki 📚** sono distribuiti in modalità aperta secondo le **linee guida Nazionali 🇮🇹 per il riuso della Pubblica Amministrazione.**
+
 ***
 
 ```mermaid
@@ -59,7 +82,8 @@ timeline
 ```
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
-A partire dalla versione 7.3, l'engine introduce la protezione dei dati a livello locale ai massimi standard previsti dal CAD e dall'AgID per la gestione delle informazioni nei servizi pubblici digitali:
+
+- A partire dalla v7.3, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
 
 - 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il Bunker Core cifrato.
 
