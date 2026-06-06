@@ -420,4 +420,141 @@ async function transCrittaESpedisci(vaultUrl) {
 
 ***
 
+## 🧪 6. Concept di Pre-Validazione Allegati via postMessage (Frontend Linkage)
+
+- Al fine di ottimizzare l'esperienza utente e garantire l'integrità dei flussi documentali prima della fase di sottomissione telematica, il motore *Panzer v7* espone un canale di verifica preventiva. Il frontend può delegare il controllo strutturale dei file selezionati (es. conformità dei documenti PDF) al Service Worker sfruttando l'interfaccia nativa `postMessage` e riciclando la funzione del core `isValidBlob`.
+
+```mermaid
+graph LR
+    A[📄 Frontend: input type=file] -->|💬 postMessage: FILE_CHECK| B[🧠 Service Worker: Event Message]
+    B -->|🔍 Riciclo Funzione| C[🧪 isValidBlob: DNA Magic Numbers]
+    C -->|📲 Risposta Canale Bi-direzionale| A
+```
+
+<details>
+<summary><b>🔹Code Example</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * @fileoverview Canale di Comunicazione ed Ispezione File su Richiesta
+ * @description Intercetta i messaggi standard provenienti dai contesti controllati (Frontend).
+ * Se l'azione corrisponde a 'VERIFY_ATTACHMENT', estrae il file binario, invoca la routine
+ * nativa di controllo molecolare [isValidBlob] e restituisce un verdetto atomico al client
+ * prima che venga tentata qualsiasi operazione di cifratura o instradamento di rete.
+ */
+self.addEventListener('message', (event) => {
+    // 🛡️ Verifica di sicurezza sull'origine del messaggio per prevenire Cross-Origin Message Attacks
+    if (!event.origin || !event.origin.includes(self.location.origin)) return;
+
+    const { action, payload, trackingId } = event.data;
+
+    if (action === 'VERIFY_ATTACHMENT' && payload.file) {
+        event.waitUntil((async () => {
+            // Ricezione del canale di risposta dedicato (MessagePort)
+            const replyPort = event.ports[0];
+            if (!replyPort) return;
+
+            try {
+                const targetFile = payload.file; // Oggetto File / Blob inviato dal frontend
+                const contentType = targetFile.type || 'application/octet-stream';
+                const expectedSize = targetFile.size;
+
+                console.debug(`🔍 SW Message: Richiesta ispezione DNA per allegato: ${targetFile.name} (${expectedSize} byte)`);
+
+                // 🧪 Riciclo integrale della funzione nativa del motore per il controllo dei Magic Numbers
+                // Viene generata una Response fittizia per alimentare la firma di isValidBlob
+                const dummyResponse = new Response(targetFile, { headers: { 'Content-Length': expectedSize.toString() } });
+                const checkResult = await isValidBlob(dummyResponse, contentType, expectedSize, false);
+
+                // 📲 Trasmissione del verdetto forense al frontend
+                replyPort.postMessage({
+                    trackingId: trackingId,
+                    valid: checkResult.valid,
+                    mimeDetected: contentType,
+                    error: checkResult.valid ? null : "Struttura binaria non conforme ai Magic Numbers richiesti (es. PDF corrotto o contraffatto)."
+                });
+
+            } catch (err) {
+                console.error(`🚨 RET_DB: Errore durante l'ispezione preventiva via message:`, err.message);
+                replyPort.postMessage({
+                    trackingId: trackingId,
+                    valid: false,
+                    error: `Fallimento critico runtime nell'analisi dell'allegato: ${err.message}`
+                });
+            }
+        })());
+    }
+});
+```
+
+</details>
+<details>
+<summary><b>🔹Example Frontend (Script Client UI)</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * @function inviaFileAVerificaPWA
+ * @description Sottopone un file locale all'ispezione molecolare del Service Worker prima del submit del form.
+ * Utilizza un canale MessageChannel isolato per ricevere la risposta in modalità asincrona (Promise).
+ * @param {File} fileOggetto - L'istanza del file estratta dall'elemento input HTML.
+ * @returns {Promise<Object>} Promessa contenente l'esito della validazione strutturale.
+ */
+function inviaFileAVerificaPWA(fileOggetto) {
+    return new Promise((resolve, reject) => {
+        if (!navigator.serviceWorker.controller) {
+            return reject(new Error("Service Worker non attivo o non controllante la pagina corrente."));
+        }
+
+        // 🔗 Creazione del canale di comunicazione bi-direzionale temporaneo
+        const canale = new MessageChannel();
+        const trackingId = `CHECK_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+
+        // 📥 Configurazione del ricevitore di risposta sul canale client
+        canale.port1.onmessage = (event) => {
+            if (event.data.trackingId === trackingId) {
+                // Sgancio dei canali per evitare memory leak nel thread della UI
+                canale.port1.close();
+                canale.port2.close();
+                resolve(event.data);
+            }
+        };
+
+        // 📤 Spedizione del pacchetto binario grezzo verso il Service Worker
+        navigator.serviceWorker.controller.postMessage({
+            action: 'VERIFY_ATTACHMENT',
+            payload: { file: fileOggetto },
+            trackingId: trackingId
+        }, [canale.port2]);
+    });
+}
+
+// 🎛️ Esempio pratico di aggancio all'evento change dell'interfaccia utente
+document.getElementById('allegato_modulo').addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const feedbackStruttura = document.getElementById('feedback_validazione');
+    feedbackStruttura.textContent = "⌛ Analisi molecolare dell'allegato in corso nel Bunker PWA...";
+
+    const esitoForense = await inviaFileAVerificaPWA(file);
+
+    if (esitoForense.valid) {
+        feedbackStruttura.innerHTML = `🟢 <b>Struttura Valida:</b> Il file è un vero ${esitoForense.mimeDetected} conforme alle specifiche AgID.`;
+        document.getElementById('btn_submit_modulo').disabled = false;
+    } else {
+        feedbackStruttura.innerHTML = `🔴 <b>Blocco di Sicurezza:</b> ${esitoForense.error}`;
+        document.getElementById('btn_submit_modulo').disabled = true;
+        event.target.value = ''; // Svuotamento preventivo dell'input field
+    }
+});
+```
+
+</details>
+
+***
+
 [↩ Torna alla Home](home)
