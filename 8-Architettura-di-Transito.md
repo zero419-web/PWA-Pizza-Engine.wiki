@@ -298,9 +298,7 @@ async function transCrittaESpedisci(recordId) {
 ---
 
 > [!TIP]
-> 🌌🛡️
->
-> VERIFICA FORENSE DELLO SMART UPLOAD:
+> 🌌🛡️ VERIFICA FORENSE DELLO SMART UPLOAD:
 >
 > 🎚️ Per testare la coda parallela, disconnetti la rete dal pannello Network dei DevTools ("Offline") e compila 5 moduli consecutivi sul frontend. Controlla in Application -> IndexedDB che siano presenti i 5 record marchiati X-PWA-LOCKED-UPLOAD.
 >
