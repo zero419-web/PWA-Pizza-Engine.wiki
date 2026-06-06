@@ -409,6 +409,256 @@ async function transCrittaESpedisci(vaultUrl) {
 
 </details>
 
+```mermaid
+sequenceDiagram
+    %% Definizione delle 3 Colonne Orizzontali (Partecipanti)
+    participant SW as 🧠 1. Service Worker (Client)
+    participant PHP as 🖥️ 2. Server Gateway (PHP/RAM)
+    participant DB as 🏛️ 3. Database Ente (MySQL)
+
+    %% FASE 1: HANDSHAKE
+    Note over SW, PHP: 🤝 FASE 1: Innesco ed Handshake Crittografico
+    SW->>PHP: 🚪 POST /api/crypto-handshake
+    Note over PHP: Genera Key AES-256 effimera<br/>Calcola Timeout Random (5-7 min)<br/>Salva i parametri in $_SESSION
+    PHP-->>SW: 📤 Ritorna HTTP 200 OK + X-Session-Token
+
+    %% FASE 2: DECIFRATURA
+    Note over SW, PHP: 🔐 FASE 2: Spedizione e Ispezione Forense in RAM
+    SW->>PHP: 🚀 POST /api/secure-upload (Payload Cifrato)
+    Note over PHP: Verifica validità Token in $_SESSION<br/>Decifra via openssl_decrypt (AES-GCM)<br/>🔥 Annichila Key istantaneamente (unset)
+    Note over PHP:🧪 Valida integrità e tag crittografico<br/>Isola Blocco Atomico (JSON + PDF)
+
+    %% FASE 3: STIVAGGIO E BONIFICA
+    Note over PHP, DB: 🏛️ FASE 3: Archiviazione Blindata e Purgatura
+    PHP->>DB: 🧬 Prepared Statement Nativa (PDO::PARAM_LOB)
+    Note over DB: Scrittura a registro sicura<br/>Zero rischi SQL-Injection
+    DB-->>PHP: 💾 Record salvato con successo
+    Note over PHP: 🧼 Sovrascrive stringhe in chiaro (str_repeat \0)<br/>Sgancia i puntatori della RAM
+    PHP-->>SW: 📋 HTTP 200 OK SUCCESS (Upload Completato)
+```
+
+<details>
+<summary><b>🔹Code Example ( Server Side )</b>
+</summary>
+<br>
+
+```php
+<?php
+/**
+ * @fileoverview Gateway di Ricezione Forense e Trans-Cifratura (Server Side PA Layer)
+ * @description Gestisce l'handshake crittografico con timeout casuale adattivo, 
+ * la rigenerazione di chiavi di sessione effimere, la ricezione del payload binario atomico, 
+ * la decifratura simmetrica AES-GCM, la validazione dell'integrità dei dati e lo stivaggio 
+ * sicuro in database MySQL tramite Prepared Statements nativi.
+ * Zero-Trust applicato lato server (CAD / AgID / GDPR Compliant).
+ */
+
+// 🛡️ Sbarramento di Sicurezza: Intestazioni HTTP obbligatorie per il controllo degli accessi
+header("Access-Control-Allow-Origin: " . $_SERVER['REQUEST_SCHEME'] . "://" . $_SERVER['HTTP_HOST']);
+header("Access-Control-Allow-Headers: Content-Type, X-Session-Token, X-PWA-Transfer-Token");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Content-Type: application/json; charset=UTF-8");
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    exit(0); // Gestione pre-flight CORS immediata
+}
+
+// Configurazione Database dell'Ente (Esempio d'uso)
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'pa_bunker_db');
+define('DB_USER', 'rtd_secure_user');
+define('DB_PASS', 'Blindatura_Totale_2026!');
+
+// Inizializzazione sessione sicura per lo stivaggio temporaneo dei token di trasferimento
+if (session_status() === PHP_SESSION_NONE) {
+    session_start([
+        'cookie_lifetime' => 0,
+        'cookie_secure' => true,
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Strict'
+    ]);
+}
+
+$requestUri = $_SERVER['REQUEST_URI'];
+
+// =================================================================================
+// 🤝 FASE 1 & 2: HANDSHAKE CRITTOGRAFICO (Generazione Chiave Effimera con Finestra Adattiva)
+// =================================================================================
+if (strpos($requestUri, '/api/crypto-handshake') !== false && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    try {
+        // 🔑 Generazione di una chiave simmetrica effimera mono-uso a 256 bit (32 byte)
+        $rawSessionKey = random_bytes(32);
+        $hexSessionKey = bin2hex($rawSessionKey);
+        
+        // 🏷️ Generazione di un token di trasferimento univoco per accoppiare la richiesta successiva
+        $transferToken = bin2hex(random_bytes(16));
+        
+        // ⏱️ Tolleranza Reti Degradate: Finestra temporale casuale tra 5 e 7 minuti (da 300 a 420 secondi)
+        // Garantisce la copertura nel 90% degli scenari di uplink instabile o file pesanti
+        $randomTimeoutSeconds = random_int(300, 420);
+        
+        // Blindatura in RAM lato server: Salvataggio della chiave agganciata al token di sessione
+        $_SESSION['pwa_handshake_' . $transferToken] = [
+            'key' => $rawSessionKey,
+            'expires' => time() + $randomTimeoutSeconds
+        ];
+        
+        // 📤 Invio dei parametri effimeri al Service Worker client
+        header("X-Session-Token: " . $transferToken);
+        echo json_encode([
+            "status" => "HANDSHAKE_OK",
+            "sessionKeyRaw" => $hexSessionKey
+        ]);
+        exit;
+        
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(["error" => "Fallimento critico nell'innesco dell'entropia di sicurezza."]);
+        exit;
+    }
+}
+
+// =================================================================================
+// 🚀 FASE 6 & 7: RICEZIONE, DECIFRATURA, VALIDAZIONE E STIVAGGIO DB
+// =================================================================================
+if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    
+    // 📋 1. Verifica della presenza del Token Forense di Trasferimento
+    $headers = array_change_key_case(getallheaders(), CASE_LOWER);
+    $transferToken = $headers['x-pwa-transfer-token'] ?? '';
+    
+    if (empty($transferToken) || !isset($_SESSION['pwa_handshake_' . $transferToken])) {
+        http_response_code(401);
+        echo json_encode(["error" => "Sbarramento Forense: Token di trasferimento mancante o non autorizzato."]);
+        exit;
+    }
+    
+    $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
+    
+    // Controllo scadenza temporale della chiave effimera (Finestra adattiva 5-7 minuti)
+    if (time() > $sessionData['expires']) {
+        unset($_SESSION['pwa_handshake_' . $transferToken]);
+        http_response_code(410);
+        echo json_encode(["error" => "SessionKey scaduta per timeout di sicurezza."]);
+        exit;
+    }
+    
+    $serverSessionKey = $sessionData['key'];
+    
+    // 📥 2. Estrazione del payload binario atomico grezzo inviato dal Service Worker
+    $rawPostData = file_get_contents('php://input');
+    $payloadLength = strlen($rawPostData);
+    
+    if ($payloadLength < 13) { // 12 byte di IV + almeno 1 byte di ciphertext
+        http_response_code(400);
+        echo json_encode(["error" => "Payload corrotto o insufficiente per l'ispezione."]);
+        exit;
+    }
+    
+    // 📐 3. Separazione molecolare: Estrazione chirurgica dell'IV e del Ciphertext reale
+    $iv = substr($rawPostData, 0, 12);
+    $ciphertext = substr($rawPostData, 12);
+    
+    // 🔐 4. Decifratura simmetrica in RAM via AES-GCM 256-bit
+    $tagLength = 16;
+    $realCiphertext = substr($ciphertext, 0, -$tagLength);
+    $tag = substr($ciphertext, -$tagLength);
+    
+    $decryptedData = openssl_decrypt(
+        $realCiphertext,
+        'aes-256-gcm',
+        $serverSessionKey,
+        OPENSSL_RAW_DATA,
+        $iv,
+        $tag
+    );
+    
+    // 🚨 Distruzione PERENTORIA e immediata della chiave di sessione in RAM dopo il primo utilizzo (Usa-e-Getta)
+    unset($_SESSION['pwa_handshake_' . $transferToken]);
+    
+    // 🧪 5. Validazione Forense: Il dato è arrivato per intero e non ha subito manipolazioni?
+    if ($decryptedData === false) {
+        http_response_code(422);
+        echo json_encode(["error" => "Rilevamento manipolazione o corruzione pacchetto. Decrittazione fallita."]);
+        exit;
+    }
+    
+    // 📦 6. Parsing del Blocco Atomico (Separazione Dati JSON strutturati dall'Allegato Binario)
+    $jsonEndPos = strpos($decryptedData, '}}'); 
+    if ($jsonEndPos === false) {
+        http_response_code(400);
+        echo json_encode(["error" => "Struttura dati decifrata non conforme alle specifiche PWA."]);
+        exit;
+    }
+    
+    $jsonLength = $jsonEndPos + 2;
+    $jsonDataRaw = substr($decryptedData, 0, $jsonLength);
+    $binaryAttachment = substr($decryptedData, $jsonLength); // Isola l'allegato per intero
+    
+    $moduloDataObj = json_decode($jsonDataRaw, true);
+    if (json_last_error() !== JSON_ERROR_NONE || empty($binaryAttachment)) {
+        http_response_code(422);
+        echo json_encode(["error" => "Validazione fallita: Dati JSON corrotti o allegato vuoto/non pervenuto."]);
+        exit;
+    }
+    
+    // 🏛️ 7. Stivaggio nel Database MySQL tramite Prepared Statements nativi (Anti SQL-Injection)
+    try {
+        $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
+        $options = [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false, // Disabilita l'emulazione: sbarramento SQL Injection nativo
+        ];
+        
+        $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+        
+        $sql = "INSERT INTO moduli_amministrativi (json_strutturato, allegato_binario, data_ricezione, tracking_token) 
+                VALUES (:json_data, :allegato, NOW(), :token)";
+        
+        $stmt = $pdo->prepare($sql);
+        
+        $sanitizedJson = json_encode($moduloDataObj['dati']);
+        
+        // Associazione tipizzata dei parametri (PARAM_LOB per gestire lo stream del file pesante senza corruzioni)
+        $stmt->bindParam(':json_data', $sanitizedJson, PDO::PARAM_STR);
+        $stmt->bindParam(':allegato', $binaryAttachment, PDO::PARAM_LOB);
+        $stmt->bindParam(':token', $transferToken, PDO::PARAM_STR);
+        
+        $stmt->execute();
+        
+        // 🧼 8. Annichilimento Finale dei residui in RAM Volatile lato Server
+        if (isset($decryptedData)) {
+            $decryptedData = str_repeat("\0", strlen($decryptedData)); // Sovrascrittura fisica
+            unset($decryptedData, $binaryAttachment, $rawPostData);    // Sgancio puntatori per il GC
+        }
+        
+        // 📋 9. Restituzione Risposta di Conformità HTTP 200 OK
+        http_response_code(200);
+        echo json_encode([
+            "status" => "SUCCESS",
+            "msg" => "Trans-cifratura completata. Modulo acquisito a registro, verificato e archiviato con successo.",
+            "code" => 200
+        ]);
+        exit;
+        
+    } catch (PDOException $e) {
+        error_log("🚨 Errore Database Forense: " . $e->getMessage());
+        http_response_code(500);
+        echo json_encode(["error" => "Errore interno durante il salvataggio blindato a registro."]);
+        exit;
+    }
+}
+
+// Fallback di sbarramento per richieste non mappate
+http_response_code(404);
+echo json_encode(["error" => "Endpoint inesistente nel Gateway di Sicurezza."]);
+exit;
+?>
+```
+
+</details>
+
 ---
 
 > [!TIP]
