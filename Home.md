@@ -146,3 +146,6 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
 
 👉 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
  - Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
+
+👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust](8-architettura-di-transito)**
+ - Modello documentale e framework di sicurezza per gli Istruttori Informatici della Pubblica Amministrazione.
