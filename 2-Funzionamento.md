@@ -12,19 +12,21 @@
 
 ***
 
-## ⚖️ Analisi Comparativa: Standard Minimi vs. 🪖 Panzer v7.3
+## ⚖️ Analisi Comparativa: 
+- Standard Minimi di Sicurezza
+  - 🏦 PA ( 🥊Vs🥊 ) 🪖 Panzer v7.3
 
 
 ```mermaid
 graph LR
     %% Stili Generali
     classDef default fill:#1a1a1a,stroke:#333,stroke-width:2px,color:#fff;
-    classDef pa fill:#2b1d1d,stroke:#ff5555,stroke-width:2px,color:#ff9999;
-    classDef panzer fill:#1d2b1d,stroke:#55ff55,stroke-width:3px,color:#99ff99;
-    classDef root fill:#2d2d3d,stroke:#8888ff,stroke-width:2px,color:#ccccff;
+    classDef pa fill:#2d2d3d,stroke:#ff5555,stroke-width:2px,color:#ff9999;
+    classDef panzer fill:#2d2d3d,stroke:#8888ff,stroke-width:3px,color:#99ff99;
+    classDef root fill:#2d2d3d,stroke:#55ff55,stroke-width:2px,color:#ccccff;
 
     %% Nodo Radice
-    ROOT[🥊Vs🥊 Confronto Standard di Sicurezza]:::root
+    ROOT[🥊Vs🥊<br>Confronto Standard di Sicurezza]:::root
 
     %% Ramo Standard Minimi PA
     ROOT --> PA[❌ Software PA Standard<br>Livello Commerciale Comune]:::pa
@@ -80,11 +82,11 @@ Il motore adotta un algoritmo dinamico gestito dalla routine `assegnaFlussoPolim
 ```mermaid
 graph TD
     %% Definizione degli stili visivi per massima leggibilità
-    classDef inizio fill:#1f4e79,stroke:#113355,stroke-width:2px,color:#fff;
-    classDef sezione fill:#f5f5f5,stroke:#333,stroke-width:2px,color:#000;
-    classDef successo fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724;
-    classDef recupero fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404;
-    classDef errore fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
+    classDef inizio fill:#1a1a1a,stroke:#113355,stroke-width:2px,color:#fff;
+    classDef sezione fill:#1a1a1a,stroke:#333,stroke-width:2px,color:#fff;
+    classDef successo fill:#1a1a1a,stroke:#28a745,stroke-width:2px,color:#fff;
+    classDef recupero fill:#1a1a1a,stroke:#ffc107,stroke-width:2px,color:#fff;
+    classDef errore fill:#1a1a1a,stroke:#dc3545,stroke-width:2px,color:#fff;
 
     %% FLUSSO DEL CICLO DELLE 5 SEZIONI
     A[📱 L'utente clicca o chiede una pagina] --> B(🚷 Sezione I: Pulizia del Percorso)
@@ -169,9 +171,9 @@ Per impedire attacchi di Cache Poisoning, pagine ingannevoli di captive portal o
 
 ```mermaid
 graph LR
-    classDef gabbia fill:#f5f5f5,stroke:#333,stroke-width:2px;
-    classDef ok fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724;
-    classDef ko fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24;
+    classDef gabbia fill:#1a1a1a,stroke:#333,stroke-width:2px;
+    classDef ok fill:#1a1a1a,stroke:#28a745,stroke-width:2px,color:#fff;
+    classDef ko fill:#1a1a1a,stroke:#dc3545,stroke-width:2px,color:#fff;
 
     A[📥 File Scaricato da Internet] --> B{🔬 Sezione I: Firma Corretta?<br>es. 25504446 per PDF signed}
     class B gabbia;
