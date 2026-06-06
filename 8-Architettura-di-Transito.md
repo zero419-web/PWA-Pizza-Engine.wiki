@@ -31,12 +31,12 @@ graph TD
 
 ***
 
-[!WARNING]
+> [!WARNING]
 > ➡️ Integrità degli Allegati pesanti:
 >
 > Durante il caricamento di file PDF o immagini ad alta risoluzione, il Service Worker alloca i blocchi binari in un ArrayBuffer temporaneo prima della cifratura. Assicurarsi che i moduli del frontend non superino le soglie definite in CONFIG.minSizeMap per evitare il drop forense del pacchetto.
 
-[!CAUTION]
+> [!CAUTION]
 > 🛑 Fuga Dati da Concorrenza (Race Condition):
 >
 > Non omettere mai la chiamata al metodo .fill(0) sul buffer plaintext in RAM prima di inviare la fetch di upload verso il server. Lasciare il payload decifrato esposto nella memoria volatile espone il sistema ad attacchi di scraping a runtime via debugger.
@@ -297,7 +297,7 @@ async function transCrittaESpedisci(recordId) {
 
 ---
 
-[!TIP]
+> [!TIP]
 > 🌌🛡️
 >
 > VERIFICA FORENSE DELLO SMART UPLOAD:
