@@ -1,7 +1,9 @@
 # 🧞 Capitolo 7: Estensione Architetturale Zero-Trust per Moduli Pubblici (Smart Upload)
 
 > [!NOTE]
-> 🌀🧪 **Questo Capitolo: è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
+> 🌀🧪 **Questo Capitolo:**
+>
+>    - **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 
 ---
 
