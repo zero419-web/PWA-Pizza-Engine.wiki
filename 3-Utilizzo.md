@@ -1,30 +1,30 @@
 # 💡 Capitolo 3: Note Finali ed Esempi di Utilizzo:
 
-- La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e riutilizzata dai programmatori della PA per svariati contesti critici sul territorio italiano, soggetti a forte digital divide, barriere architettoniche o mura schermate (Risk Assessment e approccio Zero Trust).
+- La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e **riutilizzata dai programmatori della PA** per svariati contesti critici sul territorio italiano, soggetti a **forte digital divide**, barriere architettoniche o mura schermate (Risk Assessment e approccio 🔐 Zero-Trust).
 
 ***
 
 ### 🏢 Esempio 1: Gestione Logistica e Mense Scolastiche:
 
-- Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti scolastici in un plesso situato in una zona montana isolata o con segnale cellulare instabile e intermittente (fenomeno del *Lie-Fi*).
+- Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti scolastici in un plesso situato in una zona montana isolata o con segnale cellulare instabile e intermittente (fenomeno del *Lie-Fi* 📶🛜).
 
 <details>
 <summary><b>🔹 🪖 Soluzione Panzer v7.3:</b></summary>
 <br>🔹 L'operatore apre la PWA dal tablet d'ordinanza per consultare i moduli o l'interfaccia. La routine di instradamento <code>assegnaFlussoPolimorfo</code> intercetta immediatamente la connettività degradata analizzando i profili hardware di rete.
 <br><br>
-🔹 Anziché attendere il crash della pagina, il Service Worker commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, garantendo l'erogazione immediata dei file dell'interfaccia dalla stiva locale protetta senza rallentamenti o blocchi dello schermo.
+🔹 ⏳❌ Anziché attendere il crash della pagina, il Service Worker commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, garantendo l'erogazione immediata dei file dell'interfaccia dalla stiva locale protetta senza rallentamenti o blocchi dello schermo.
 <br><br>
-🔹 Il modulo <b>SW Radar & Anti-Lie-Fi</b> garantisce che i file core e le strutture dati statiche (es. <code>db.json</code>) siano allineati all'ultima versione disponibile sul server senza saturare la banda.
+🔹 📡📶 Il modulo <b>SW Radar & Anti-Lie-Fi</b> garantisce che i file core e le strutture dati statiche (es. <code>db.json</code>) siano allineati all'ultima versione disponibile sul server senza saturare la banda.
 </details>
 
 > [!NOTE]
-> Nota di Sviluppo per l'Ente:
+> 📝 Nota di Sviluppo per l'Ente:
 > Il framework 🪖 Panzer v7.3
 >   - garantisce l'immunità ai crash del frontend e la disponibilità offline dell'applicazione.
 > 
->   - L'eventuale logica di memorizzazione locale dei dati inseriti dall'utente (es. via IndexedDB applicativo) ...
+>   - 0️⃣1️⃣ L'eventuale logica di memorizzazione locale dei dati inseriti dall'utente (es. via IndexedDB applicativo) ...
 >
->   - **il successivo invio/sincronizzazione dei payload verso le API del server centrale sono demandati alle personalizzazioni del software verticale che l'Ente integrerà sopra l'engine.**
+>   - 📤📦 **il successivo invio/sincronizzazione dei payload verso le API del server centrale sono demandati alle personalizzazioni del software verticale che l'Ente integrerà sopra l'engine.**
 
 ***
 
@@ -41,7 +41,7 @@
 <br><br>
 🔹 🔑 la Master Key (AES-GCM a 256 bit) non è esportabile (<code>extractable: false</code>) e rimane isolata nello stato di runtime; subito dopo l'erogazione, il buffer binario temporaneo in RAM viene azzerato forzatamente tramite il comando <code>Uint8Array.fill(0)</code> 🧹, neutralizzando i rischi di ispezione hardware in caso di smarrimento o furto del dispositivo.
 <br><br>
-🔹 Il file decifrato viene servito al browser iniettando programmaticamente l'header di sicurezza reale <code>X-PWA-Source: Bunker-Decrypted</code>.
+🔹 📂🔓 Il file decifrato viene servito al browser iniettando programmaticamente l'header di sicurezza reale <code>X-PWA-Source: Bunker-Decrypted</code>.
 </details>
 
 ***
