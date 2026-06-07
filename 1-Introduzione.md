@@ -1,11 +1,14 @@
-# 📄 Capitolo 1: Introduzione al Core Panzer v7.3
+# 📄 Capitolo 1: Introduzione al 🪖 Core Panzer v7.3
 
-## 🎯 Obiettivo del Progetto
-La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal (*Lie-Fi*). `PWA-Pizza-Engine` (potenziato dal Core **Panzer v7.3**) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client (edge computing), azzerando il debito tecnologico.
+## 🎯 Obiettivo del Progetto:
+
+- La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal (*Lie-Fi*). `PWA-Pizza-Engine` (potenziato dal Core **Panzer v7.3**) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client (edge computing), azzerando il debito tecnologico.
+
 ***
 
-## 💡 PWA e Service Worker: Spiegati in Parole Semplici
-Per i non addetti ai lavori, per i Responsabili della Transizione Digitale (RTD) o per il personale amministrativo dell'Ente, ecco cosa significano queste tecnologie nella pratica quotidiana dello sportello pubblico:
+## 💡 PWA e Service Worker: Spiegati in Parole Semplici:
+
+-Per i non addetti ai lavori, per i Responsabili della Transizione Digitale (RTD) o per il personale amministrativo dell'Ente, ecco cosa significano queste tecnologie nella pratica quotidiana dello sportello pubblico:
 
 <details>
 <summary><b>🔹 📱💻 Cos'è una PWA (Progressive Web App):</b></summary>
