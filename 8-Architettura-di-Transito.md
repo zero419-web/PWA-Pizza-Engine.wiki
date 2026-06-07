@@ -1116,6 +1116,8 @@ setInterval(aggiornaPannelloNotificheUI, 30000);
 document.addEventListener('DOMContentLoaded', aggiornaPannelloNotificheUI);
 ```
 
+</details>
+
 ***
 
 [↩ Torna alla Home](home)
