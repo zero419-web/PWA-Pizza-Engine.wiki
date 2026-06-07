@@ -178,7 +178,7 @@ function eseguiOverrideCanaliPA() {
  * @param {Object} logPayload - Contenitore strutturato dei metadati dell'evento.
  */
 function spedisciLogCentralePA(logPayload) {
-    const ENDPOINT_TELEMETRIA = "[https://sicurezza.comune.local/api/v1/telemetry](https://sicurezza.comune.local/api/v1/telemetry)";
+    const ENDPOINT_TELEMETRIA = "https://sicurezza.comune.local/api/v1/telemetry";
 
     // Meccanismo di protezione per evitare saturazione di memoria o thread appesi
     const controller = new AbortController();
