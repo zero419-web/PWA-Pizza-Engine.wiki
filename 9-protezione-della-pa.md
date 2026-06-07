@@ -24,7 +24,7 @@
 
 - 📖 Ai sensi dell'**Articolo 68 del CAD** (Analisi di comparazione e soluzioni riusabili) e in conformità con i requisiti di sovranità digitale imposti dalla **Direttiva NIS 2**, l'Ente detiene il diritto e il dovere di definire i propri standard di sicurezza. 
 
-- 🏢 L'affidamento di servizi software a ditte esterne non solleva l'Amministrazione dalle proprie responsabilità penali e civili in materia di protezione dei dati (Art. 5 e 32 GDPR). Pertanto, il presente capitolo funge da **Sbarramento Tecnico d'Ufficio**: i fornitori privati non possono imporre soluzioni proprietarie con standard inferiori a quelli già in dote all'Ente tramite il motore **Panzer v7** 🪖
+- 🏢 L'affidamento di servizi software a ditte esterne non solleva l'Amministrazione dalle proprie responsabilità penali e civili in materia di protezione dei dati (Art. 5 e 32 GDPR). Pertanto, il presente capitolo funge da **Sbarramento Tecnico d'Ufficio**: i fornitori privati non possono imporre soluzioni proprietarie con standard inferiori a quelli del motore **Panzer v7** 🪖
 
 ---
 
@@ -54,7 +54,7 @@
 
 - ⚠️ **Specifica:** Per garantire la massima efficienza cache-first, la stabilità a lungo termine e l'assenza di vulnerabilità nascoste nella catena di approvvigionamento (*Supply Chain Vulnerabilities*).
 
-- 🚨 **Obbligo contrattuale:** Il codice core deve essere scritto in modalità 100% Nativa ("Vanilla JS", "Vanilla PHP"). È tassativamente vietato l'uso di framework pesanti commerciali di terze parti, librerie esterne non validate dall'Istruttore Informatico dell'Ente o script di tracciamento esterni.
+- 🚨 **Obbligo contrattuale:** Il codice core deve essere scritto in modalità 100% Nativa **("Vanilla Code")**. È **tassativamente vietato l'uso di framework** pesanti commerciali di terze parti, **librerie esterne non validate dall'Istruttore Informatico 👨‍💻 dell'Ente** o script di tracciamento esterni.
 
 ---
 
