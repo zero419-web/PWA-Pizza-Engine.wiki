@@ -104,28 +104,113 @@ Ogni onere di validazione forense è a carico dell'aggiudicatario."
 # 🚨🛡️ NOTA DI SICUREZZA: Controllo Centralizzato della Telemetria Forense
 
 > [!WARNING]
-> 📦🚨 PROTOCOLLO DI BLINDATURA PRODUZIONE (OVERRIDE NATIVO).
+> 📦🚨 **PROTOCOLLO DI BLINDATURA IN PRODUZIONE (OVERRIDE NATIVO E CENTRALIZZAZIONE FLUSSI DIAGNOSTICI)**
 > 
-> 🔝 Al fine di garantire la massima conformità al paradigma:   
-> 🔐 **Zero-Trust** e impedire operazioni di **Reverse Engineering** o la fuga di informazioni sensibili tramite la   
-> **📊🛠️ console del browser o log** in ambiente di produzione, il Disciplinare Tecnico prevede la centralizzazione di tutti i 🔀📊 flussi di log (`log`, `info`, `alert`, notifiche di errore) ecc...
+> 🔝 Al fine di garantire la massima conformità ai paradigmi di sicurezza logica 🔐 **Zero-Trust** e impedire operazioni non autorizzate di **Reverse Engineering**, manipolazione dei flussi o la fuga di informazioni sensibili tramite la **📊🛠️ console del browser o registri di log** in ambiente di produzione, il presente Disciplinare Técnico prevede la centralizzazione e la cifratura di tutti i 🔀📊 flussi diagnostici (`log`, `info`, `warn`, `error`).
 > 
-> **Per evitare la manipolazione** manuale del sorgente approvato e mantenere l'integrità assoluta del: **Codice** 🧠, **l'Ente o l'azienda incaricata, di implementare e integrare in fase di deployment**, interruttori di inibizione globale.
-> **Questo consente all'Istruttore Informatico 🧑‍💻 dell'Ente o ai tecnici ispettivi tipo: [ AgID / ACN ]** 🏛️ di eseguire il collaudo visivo completo dei log 📊🛠️ e, successivamente, **applicare il codice per blindare** l'applicazione per l'esercizio pubblico.
-> 
-> **⚙️🧑‍💻 Logica di inibizione (Override di esempio per: js codex):**
->   - di cui il: **⚙️🪖 Core Engine Panzer v7** che e un Service Worker in linguaggio vannila JavaScript (js).
-> Qui sotto e riportato il codice di **inibizione dei log DevTool del Browser:** 📊🛠️
-> ```javascript
-> function disabilitaTelemetria() {
->     console.log = function() {};
->     console.info = function() {};
->     console.warn = function() {};
->
-> // 🚨 A discrezione del Ente omettere questo blocco finale:
->     console.error = function() {};
-> }
-> 
+> **Per evitare la manipolazione** manuale o la ricompilazione del sorgente validato e mantenere l'integrità assoluta del **Codice** 🧠,    
+> **l'Ente o l'azienda affidataria hanno l'obbligo di implementare e integrare, in fase di deployment definitivo**, gli appositi interruttori di inibizione globale dei canali di output.    
+> Tale architettura **consente all'Istruttore Informatico 🧑‍💻 dell'Amministrazione o ai tecnici ispettivi** degli organi preposti: ( 🏛️ **AgID / ACN** ) ecc...  
+> di eseguire il collaudo visivo completo dei log 📊🛠️ in ambiente di staging e, successivamente, **applicare l'override per blindare** l'applicazione per l'esercizio pubblico.
+
+<details>
+<summary><b>⚙️🧑‍💻 Logica di inibizione e trasmissione (es. Override: js codex) del ⚙️🪖 Core Engine Panzer v7 (Service Worker - Vanilla JavaScript):</b></summary>
+<br>
+
+```javascript
+/**
+ * @function eseguiOverrideCanaliPA
+ * @description ⚙️🔨🏛️ Modello di riferimento istituzionale per la disattivazione dei canali 
+ * di output standard sui DevTools del browser e reindirizzamento dei flussi critici.
+ * Assicura che l'applicazione in ambiente di produzione non esponga dati di transito in locale.
+ */
+function eseguiOverrideCanaliPA() {
+    // ⚠️ Inibizione perentoria dei flussi informativi ordinari per prevenire data leakage
+    console.log = function() {};
+    console.info = function() {};
+    
+    // 💾 Preservazione dei metodi nativi per la gestione delle anomalie a livello forense
+    const tracciaWarnNativa = console.warn;
+    const tracciaErrorNativa = console.error;
+
+    /**
+     * @method console.warn
+     * @description Intercettore globale per le anomalie di runtime. Eleva l'avviso 
+     * e lo instrada automaticamente verso il sottosistema di persistenza remota.
+     */
+    console.warn = function(...args) {
+        tracciaWarnNativa.apply(console, ["[⚠️ TELEMETRIA PA - ATTENZIONE]", ...args]);
+        
+        const messaggioWarn = args.join(" ");
+        if (typeof spedisciLogCentralePA === "function") {
+            spedisciLogCentralePA({
+                timestamp: Date.now(),
+                livello: "WARN_SECURITY_INSPECTION",
+                payload: messaggioWarn
+            });
+        }
+    };
+
+    /**
+     * @method console.error
+     * @description Intercettore globale per i crash di sistema e violazioni di integrità.
+     * Forza il log blindato e l'invio immediato a tutela della tracciabilità forense.
+     */
+    console.error = function(...args) {
+        tracciaErrorNativa.apply(console, ["[🚨 TELEMETRIA PA - ERRORE FATALE]", ...args]);
+        
+        const messaggioErrore = args.join(" ");
+        if (typeof spedisciLogCentralePA === "function") {
+            spedisciLogCentralePA({
+                timestamp: Date.now(),
+                livello: "FATAL_SECURITY",
+                payload: messaggioErrore
+            });
+        }
+    };
+}
+
+/**
+ * @function spedisciLogCentralePA
+ * @description 🏛️📊 Infrastruttura di trasmissione asincrona dei dati di audit.
+ * Configurazione di riferimento obbligatoria per l'Ente o l'Appaltatore per garantire 
+ * l'immutabilità dei registri su server di monitoraggio centralizzato.
+ * @param {Object} logPayload - Contenitore strutturato dei metadati dell'evento.
+ */
+function spedisciLogCentralePA(logPayload) {
+    const ENDPOINT_TELEMETRIA = "[https://sicurezza.comune.local/api/v1/telemetry](https://sicurezza.comune.local/api/v1/telemetry)";
+
+    // Meccanismo di protezione per evitare saturazione di memoria o thread appesi
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000); // Tolleranza massima: 3 secondi
+
+    fetch(ENDPOINT_TELEMETRIA, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-PA-Audit-Origin": "Bunker-Engine-Panzer",
+            "X-PA-Security-Token": "SECURE_AUDIT_SIGNATURE_HERE" // Token univoco di validazione del nodo
+        },
+        body: JSON.stringify(logPayload),
+        signal: controller.signal
+    })
+    .then(risposta => {
+        if (!risposta.ok) {
+            tracciaErrorNativa.apply(console, ["[🚨 PA AUDIT] Mancata persistenza sul server centrale. Status:", risposta.status]);
+        }
+    })
+    .catch(errore => {
+        if (errore.name === "AbortError") {
+            // Nota forense: Timeout superato. L'infrastruttura dell'Ente non rispetta le tempistiche di sottomissione log
+        }
+    })
+    .finally(() => {
+        clearTimeout(timeoutId);
+    });
+}
+```
+
+</details>
 
 ---
 
