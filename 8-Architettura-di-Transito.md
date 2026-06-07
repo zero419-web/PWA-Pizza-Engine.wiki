@@ -10,7 +10,7 @@
 ## 🏛️ Nota Forense di Accompagnamento per l'Istruttore Informatico dell'Ente
 
 > [!IMPORTANT]
-> **Linee Guida per il Responsabile della Transizione Digitale (RTD) e l'Istruttore Informatico**
+> 🆘 **Linee Guida per il Responsabile della Transizione Digitale (RTD) e l'Istruttore Informatico**
 > 
 > 📜 In conformità con il quadro normativo nazionale 🇮🇹 ed 🇪🇺 **Europeo** che disciplina la digitalizzazione della **Pubblica Amministrazione** e la tutela dei **dati personali**, l'intero ciclo di vita del dato gestito dal modulo *Smart Upload* di *Panzer v7* è progettato secondo i principi di **Privacy by Design** e **Privacy by Default** (Art. 25 del Regolamento UE 2016/679 - GDPR).
 >
@@ -42,7 +42,7 @@
 
 ***
 
-## 📌 1. Visione d'Insieme del Flusso Operativo (Pipeline Generale)
+## 👀📌 1. Visione d'Insieme del Flusso Operativo (Pipeline Generale)
 
 - Il consolidamento, l'archiviazione e la trasmissione dei moduli amministrativi e dei relativi allegati binari (PDF, Immagini) all'interno del motore *Panzer v7.3* seguono un protocollo asincrono rigoroso. Il sistema garantisce l'assenza totale di segreti o payload in chiaro all'interno dello storage persistente, isolando i dati fino al riscontro positivo del server dell'ente.
 
@@ -74,7 +74,7 @@ graph TD
 > [!WARNING]
 > ➡️ Integrità degli Allegati pesanti:
 >
-> Durante il caricamento di file PDF o immagini ad alta risoluzione, il Service Worker alloca i blocchi binari in un ArrayBuffer temporaneo prima della cifratura. Assicurarsi che i moduli del frontend non superino le soglie definite in CONFIG.minSizeMap per evitare il drop forense del pacchetto.
+> 🔄 Durante il caricamento di file PDF o immagini ad alta risoluzione, il Service Worker alloca i blocchi binari in un ArrayBuffer temporaneo prima della cifratura. Assicurarsi che i moduli del frontend non superino le soglie definite in CONFIG.minSizeMap per evitare il drop forense del pacchetto.
 
 > [!CAUTION]
 > 🛑 Fuga Dati da Concorrenza (Race Condition):
@@ -85,7 +85,7 @@ graph TD
 
 ## 📊 2. Tassonomia dei Log di Spedizione e Sincronizzazione
 
-- Durante le sessioni di ispezione attiva nel pannello di sviluppo (F12), l'operatore tecnico può monitorare le transizioni di stato dello Smart Upload facendo riferimento alla seguente mappatura semantica delle stringhe di log:
+- 🕵️0️⃣1️⃣ Durante le sessioni di ispezione attiva nel pannello di sviluppo (F12), l'operatore tecnico può monitorare le transizioni di stato dello Smart Upload facendo riferimento alla seguente mappatura semantica delle stringhe di log:
 
 <details>
 <summary><b>🔹📄 Log di Spedizione</b></summary>
@@ -142,7 +142,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary><b>🔹Code Example</b>
+<summary><b>🔹Code Example 🔡</b>
 </summary>
 <br>
 
@@ -253,7 +253,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary><b>🔹Code Example</b>
+<summary><b>🔹Code Example 🔡</b>
 </summary>
 <br>
 
@@ -366,7 +366,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary><b>🔹Code Example</b>
+<summary><b>🔹Code Example 🔡</b>
 </summary>
 <br>
 
@@ -499,7 +499,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary><b>🔹Code Example ( Server Side )</b>
+<summary><b>🔹Code Example ( Server Side ) ☁️🔡</b>
 </summary>
 <br>
 
@@ -711,7 +711,7 @@ if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_MET
     }
 }
 
-// Fallback di sbarramento per richieste non mappate
+// ⁉️ Fallback di sbarramento per richieste non mappate
 http_response_code(404);
 echo json_encode(["error" => "Endpoint inesistente nel Gateway di Sicurezza."]);
 exit;
@@ -733,7 +733,7 @@ exit;
 
 ## 🧪 6. Pre-Validazione Allegati via postMessage (Frontend Linkage)
 
-- Al fine di ottimizzare l'esperienza utente e garantire l'integrità dei flussi documentali prima della fase di sottomissione telematica, il motore *Panzer v7* espone un canale di verifica preventiva. Il frontend può delegare il controllo strutturale dei file selezionati (es. conformità dei documenti PDF) al Service Worker sfruttando l'interfaccia nativa `postMessage` e riciclando la funzione del core `isValidBlob`.
+- 🔝 Al fine di ottimizzare l'esperienza utente e garantire l'integrità dei flussi documentali prima della fase di sottomissione telematica, il motore *Panzer v7* espone un canale di verifica preventiva. Il frontend può delegare il controllo strutturale dei file selezionati (es. conformità dei documenti PDF) al Service Worker sfruttando l'interfaccia nativa `postMessage` e riciclando la funzione del core `isValidBlob`.
 
 ```mermaid
 graph LR
@@ -743,7 +743,7 @@ graph LR
 ```
 
 <details>
-<summary><b>🔹Code Example</b>
+<summary><b>🔹Code Example 🔡</b>
 </summary>
 <br>
 
@@ -802,7 +802,7 @@ self.addEventListener('message', (event) => {
 
 </details>
 <details>
-<summary><b>🔹Example Frontend (Script Client UI)</b>
+<summary><b>🔹Example Frontend (Script Client UI) 📊🔡</b>
 </summary>
 <br>
 
@@ -870,7 +870,7 @@ document.getElementById('allegato_modulo').addEventListener('change', async (eve
 
 ## 🏎️ 7. Feedback Visivo Adattivo (Resilient UI Progress)
 
-- Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
+- 🏅 Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
 
 ```mermaid
 graph TD
@@ -878,7 +878,7 @@ graph TD
     B --> C[📊 Aggiornamento Barra UI & Testo Adattivo basato su netProfile.limit]
 ```
 <details>
-<summary><b>🔹Example ( SW Core Layer Extension )</b>
+<summary><b>🔹Example ( SW Core Layer Extension ) ⚙️🦈🔡</b>
 </summary>
 <br>
 
@@ -916,7 +916,7 @@ async function notificaAvanzamentoUI(inviati, totali, limiteConcorrenza) {
 
 </details>
 <details>
-<summary><b>🔹Example UX Frontend ( Script Client )</b>
+<summary><b>🔹Example UX Frontend ( Script Client ) 📊🔡</b>
 </summary>
 <br>
 
@@ -966,7 +966,7 @@ navigator.serviceWorker.addEventListener('message', (event) => {
 
 ## 📊 8. Ispezione Forense della Coda Locale (Bunker Cache Inventory)
 
-- Al fine di garantire la piena trasparenza dell'azione amministrativa e la certezza della trasmissione telematica (Linee Guida AgID), il frontend può richiedere un inventario in tempo reale dei moduli correntemente congelati all'interno dello storage di resilienza offline (`RET_DB` Layer). Il Service Worker esegue una scansione forense delle chiavi di cache senza esporre i dati sensibili, restituendo solo i metadati di tracciamento utili alla UI per popolare un pannello di controllo delle pratiche in coda.
+- 🪟 Al fine di garantire la piena trasparenza dell'azione amministrativa e la certezza della trasmissione telematica (Linee Guida AgID), il frontend può richiedere un inventario in tempo reale dei moduli correntemente congelati all'interno dello storage di resilienza offline (`RET_DB` Layer). Il Service Worker esegue una scansione forense delle chiavi di cache senza esporre i dati sensibili, restituendo solo i metadati di tracciamento utili alla UI per popolare un pannello di controllo delle pratiche in coda.
 
 ```mermaid
 graph TD
@@ -976,7 +976,7 @@ graph TD
 ```
 
 <details>
-<summary><b>🔹Example ( SW Core Layer )</b>
+<summary><b>🔹Example ( SW Core Layer ) ⚙️🦈🔡</b>
 </summary>
 <br>
 
