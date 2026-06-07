@@ -74,3 +74,7 @@ Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti
 
 ---
 [↩ Torna alla Home](home)
+
+👈 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode)](2-funzionamento)**
+
+👉 🏛️ **[Perché la PA deve adottare l'Architettura Panzer v7](4-vantaggi-pa)**
