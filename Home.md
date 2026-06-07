@@ -118,7 +118,7 @@ function blindaTelemetriaPA() {
  */
 function spedisciLogAllEnte(logPayload) {
     // 🌐 Endpoint istituzionale deputato alla raccolta della telemetria di sicurezza
-    const ENDPOINT_TELEMETRIA = "[https://sicurezza.comune.local/api/v1/telemetry](https://sicurezza.comune.local/api/v1/telemetry)";
+    const ENDPOINT_TELEMETRIA = "https://sicurezza.comune.local/api/v1/telemetry";
 
     // ⏱️ Inizializzazione del meccanismo di interruzione per prevenire saturazione di memoria
     const controller = new AbortController();
