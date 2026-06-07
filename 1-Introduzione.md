@@ -47,3 +47,5 @@ Per i non addetti ai lavori, per i Responsabili della Transizione Digitale (RTD)
 
 ---
 [↩ Torna alla Home](home)
+
+👉 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode)](2-funzionamento)**
