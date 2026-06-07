@@ -21,9 +21,9 @@
 graph LR
     %% Stili Generali
     classDef default fill:#1a1a1a,stroke:#333,stroke-width:2px,color:#fff;
-    classDef pa fill:#2d2d3d,stroke:#ff5555,stroke-width:2px,color:#ff9999;
-    classDef panzer fill:#2d2d3d,stroke:#8888ff,stroke-width:3px,color:#99ff99;
-    classDef root fill:#2d2d3d,stroke:#55ff55,stroke-width:2px,color:#ccccff;
+    classDef pa fill:#2d2d3d,stroke:#ff5555,stroke-width:2px,color:#fff;
+    classDef panzer fill:#2d2d3d,stroke:#8888ff,stroke-width:3px,color:#fff;
+    classDef root fill:#2d2d3d,stroke:#0000ff,stroke-width:2px,color:#fff;
 
     %% Nodo Radice
     ROOT[🥊Vs🥊<br>Confronto Standard di Sicurezza]:::root
@@ -32,7 +32,7 @@ graph LR
     ROOT --> PA[❌ Software PA Standard<br>Livello Commerciale Comune]:::pa
     
     PA --> PA_MEM[🧠 Gestione Memoria Volatile]:::pa
-    PA_MEM --> PA_MEM_VULN[🔓 Dati sensibili in chiaro nella RAM<br>Soggetti a Memory Scraping fino al Garbage Collector]:::pa
+    PA_MEM --> PA_MEM_VULN[🔓 <b>Dati sensibili in chiaro</b> nella RAM<br>Soggetti a Memory Scraping fino al Garbage Collector]:::pa
     
     PA --> PA_NET[🌐 Resilienza di Rete]:::pa
     PA_NET --> PA_NET_VULN[🛑 Dipendenza totale da connettività attiva<br>UI bloccata o errore 404 in caso di blackout]:::pa
@@ -47,16 +47,16 @@ graph LR
     ROOT --> PZ[🪖 Motore Panzer v7.3<br>Architettura Zero-Trust Resiliente]:::panzer
     
     PZ --> PZ_MEM[🧠 Gestione Memoria Volatile]:::panzer
-    PZ_MEM --> PZ_MEM_SEC[🔐 Zero-Trust Memory: Sovrascrittura dei buffer<br>con fill 0 e purga atomica ☢️ immediata dei dati]:::panzer
+    PZ_MEM --> PZ_MEM_SEC[🔐 <b>Zero-Trust Memory:</b> Sovrascrittura dei buffer<br>con fill = 0 e purga atomica ☢️ immediata dei dati]:::panzer
     
     PZ --> PZ_NET[🌐 Resilienza di Rete]:::panzer
-    PZ_NET --> PZ_NET_SEC[🛡️ Offline Bunker Mode: Dynamic Adaptive Network Resiliency<br>con UI di fallback native a prova di isolamento]:::panzer
+    PZ_NET --> PZ_NET_SEC[🛡️ <b>Offline Bunker Mode:</b> Dynamic Adaptive Network Resiliency<br>con UI di fallback native a prova di isolamento]:::panzer
     
     PZ --> PZ_INTEG[📦 Integrità Applicativa]:::panzer
-    PZ_INTEG --> PZ_INTEG_SEC[🔍 **Validazione Binaria**: Controllo tramite Magic Numbers<br>per impedire la manipolazione della cache]:::panzer
+    PZ_INTEG --> PZ_INTEG_SEC[🔍 <b>Validazione Binaria</b>: Controllo tramite Magic Numbers<br>per impedire la manipolazione della cache]:::panzer
 
     PZ --> PZ_TELE[📊 Telemetria e Log]:::panzer
-    PZ_TELE --> PZ_TELE_SEC[⚙️ Telemetria Forense]:::panzer
+    PZ_TELE --> PZ_TELE_SEC[⚙️ <b>Telemetria Forense</b>]:::panzer
 ```
 
 ***
@@ -211,10 +211,23 @@ Il sistema opera una separazione netta dello storage logico locale, tracciato ne
 </details>
 
 ```mermaid
-pie title Allocazione Logica dello Storage nel Client
-    "📦🛡️ CONFIG.cacheName (Bunker - Cifrato AES-GCM)" : 55
-    "📦🔓 CONFIG.userCacheName (Magazzino Asset Volatili - TTL 7d)" : 35
-    "🚨 Buffer di Sicurezza (QuotaExceededError Emergency Reserve)" : 10
+%%{init: { 
+  'theme': 'base', 
+  'themeVariables': { 
+    'pie1': '#0066CC', 
+    'pie2': '#768A9E', 
+    'pie3': '#A60000',
+    'pieTitleTextSize': '18px',
+    'pieTitleTextColor': '#FFF',
+    'pieSectionTextColor': '#FFF',
+    'pieLegendTextColor': '#FFF',
+    'pieLegendTextSize': '14px'
+  }
+}}%%
+pie title Allocazione Storage Client ( Quote Indicative )
+    "📦🛡️ CONFIG.cacheName (Bunker Cifrato) ~55%" : 55
+    "📦🔓 CONFIG.userCacheName (Magazzino Volatili) ~35%" : 35
+    "🚨 Buffer di Sicurezza (QuotaExceededError Reserve) ~10%" : 10
 ```
 
 ***
