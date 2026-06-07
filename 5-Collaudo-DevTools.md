@@ -209,4 +209,10 @@ req.onsuccess = function(e) {
 >
 > Se il sistema è a regime, vedrai comparire esclusivamente stringhe con il marcatore 📦🛡️ [Bunker-Decrypted], a testimonianza del fatto che la **PWA** sta girando in **Totale isolamento** dal server e decifrando le risorse al volo via **Web Crypto API.**
 
+***
+
 [↩ Torna alla Home](home)
+
+👈 🏛️ **[Perché la PA deve adottare l'Architettura Panzer v7](4-vantaggi-pa)**
+
+👉 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato e Logiche di Autodifesa](6-paradigma-difensivo)**
