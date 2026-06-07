@@ -870,7 +870,7 @@ document.getElementById('allegato_modulo').addEventListener('change', async (eve
 
 ## 🏎️ 7. Feedback Visivo Adattivo (Resilient UI Progress)
 
-- 🏅 Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
+- 🏅🪟 Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
 
 ```mermaid
 graph TD
@@ -1038,7 +1038,7 @@ self.addEventListener('message', (event) => {
 
 </details>
 <details>
-<summary><b>🔹Example ( Script Client UI )</b>
+<summary><b>🔹Example ( Script Client UI ) 📊🔡</b>
 </summary>
 <br>
 
