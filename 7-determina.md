@@ -79,3 +79,7 @@ IL RESPONSABILE PER LA TRANSIZIONE DIGITALE / IL DIRIGENTE
 ***
 
 [↩ Torna alla Home](home)
+
+👈 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato e Logiche di Autodifesa](6-paradigma-difensivo)**
+
+👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust](8-architettura-di-transito)**
