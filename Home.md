@@ -5,7 +5,8 @@
 
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
-- Benvenuti nella documentazione tecnica ufficiale. Questo **Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei flussi e la continuità in contesti isolati.
+- Benvenuti nella documentazione tecnica ufficiale.   
+Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei 🔀 flussi e la continuità in contesti isolati.
 
 <p align="center">
   <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
@@ -39,21 +40,50 @@
 > [!WARNING]
 > 📦🚨 PROTOCOLLO DI BLINDATURA PRODUZIONE (OVERRIDE NATIVO).
 > 
-> Al fine di garantire la massima conformità al paradigma 🔐 **Zero-Trust** e impedire operazioni di **Reverse Engineering** o la fuga di informazioni sensibili tramite la **console del browser** in ambiente di produzione.
+> Al fine di garantire la massima conformità al paradigma   
+> 🔐 **Zero-Trust** e impedire operazioni di **Reverse Engineering** o la fuga di informazioni sensibili tramite la  📊🛠️ **console del browser** in ambiente di produzione.
 >
-> Che l'Ente in fase di deployment implementi questo interruttore di inibizione globale. Questo consente all'Istruttore Informatico dell'Ente o ai tecnici ispettivi di **AgID / Developers Italia** 🏛️ di eseguire il collaudo visivo completo nei DevTools 🛠️ e, successivamente, applicare il codice per blindare l'applicazione per l'esercizio pubblico.
+> 🏛️ **l'Ente in fase di deployment** implementi questo interruttore di inibizione globale. Questo consente all'Istruttore Informatico 🧑‍💻 dell'Ente o ai tecnici ispettivi di **AgID / Developers Italia / ACN** 🏛️      
+> di eseguire il collaudo visivo completo nei **DevTools** 🛠️ e, successivamente, **applicare il codice per blindare** l'applicazione per l'esercizio pubblico.
 > 
-> **⚙️ Logica di inibizione a carico dell'Ente (Override):**
-> ```javascript
-> function disabilitaTelemetria() {
->     console.log = function() {};
->     console.info = function() {};
->     console.warn = function() {};
+> **⚙️🔨🏛️ Logica di inibizione a carico dell'Ente (Override):**
 >
-> // 🚨 A discrezione del Ente omettere questo blocco finale:
->     console.error = function() {};
-> }
->
+```javascript
+// ⚙️🔨🏛️ Logica di gestione ed elevazione dell'Errore Fatale (Override di Sicurezza)
+function blindaTelemetriaPA() {
+    // Inibizione dei log ordinari per evitare Memory Leak o ispezione dei dati di transito
+    console.log = function() {};
+    console.info = function() {};
+    console.warn = function() {};
+
+    /**
+     * 🚨 PER ERRORI FATALI (Immutabile)
+     * Il console.error NON viene spento, ma blindato per costringere l'Ente 
+     * a tracciare i crash di sicurezza del Vault o fallimenti del Gateway.
+     */
+    const originaleConsoleError = console.error;
+    
+    console.error = function(...args) {
+        // Ripristina momentaneamente il canale nativo per non perdere la traccia forense
+        originaleConsoleError.apply(console, ["[ 🚨 ]", ...args]);
+        
+        // Estrazione della stringa di errore (es... "VAULT_LOCKED_NO_KEY")
+        const messaggioErrore = args.join(" ");
+        
+        // Se l'errore riguarda l'integrità, forza il log all'Ente
+        if (messaggioErrore.includes("VAULT") || messaggioErrore.includes("INTEGRITY")) {
+            // Qui l'Ente DEVE configurare la spedizione immediata al proprio server di monitoraggio
+            if (typeof spedisciLogAllEnte === "function") {
+                spedisciLogAllEnte({
+                    timestamp: Date.now(),
+                    livello: "FATAL_SECURITY",
+                    payload: messaggioErrore
+                });
+            }
+        }
+    };
+}
+```
 
 > [!TIP]
 > ➡️ Benvenuto!
