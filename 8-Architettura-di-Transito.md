@@ -802,15 +802,14 @@ self.addEventListener('fetch', (event) => {
 // });
 ```
 </details>
+<details>
+<summary><b>🔹Code Example UI 📊🔡</b>
+</summary>
+<br>
 
   -  🪟🔡 SCRIPT DI FRONT-END (Contesto della Pagina / Interfaccia Utente)
 
 - Questo codice gestisce l'interfaccia, i pulsanti della PA e la comunicazione sicura con il Service Worker tramite il canale di fetch, rispettando l'isolamento dei contesti.
-
-<details>
-<summary><b>🔹Code Example 🔡</b>
-</summary>
-<br>
 
 ```javascript
 /**
