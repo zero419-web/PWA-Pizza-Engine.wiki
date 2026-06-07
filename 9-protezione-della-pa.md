@@ -89,13 +89,13 @@ sequenceDiagram
 
 ## ⚖️ Clausola d'Onere Giuridico:
 
-- 👨🚚 Il **fornitore esterno** accetta esplicitamente che l'onere della prova contraria ricade interamente sulla ditta stessa. **Qualora 🧑‍💻 l'Istruttore dell'Ente rilevi tramite ispezione dei DevTools (Heap Snapshot o monitoraggio di console) una violazione ⚠️🪱 degli standard militari 🎖️ sopra descritti**, la ditta non potrà addurre come scusa i limiti dei propri **framework** o l'impossibilità tecnica, essendo l'architettura nativa di riferimento dell'Ente (Panzer v7 🪖) la prova matematica che tali standard sono raggiungibili ed efficienti.
+- 👨🚚 Il **fornitore esterno** accetta esplicitamente che l'onere della prova contraria ricade interamente sulla ditta stessa. **Qualora 🧑‍💻 l'Istruttore dell'Ente rilevi tramite ispezione dei DevTools (Heap Snapshot o monitoraggio di console) una violazione ⚠️🪱 degli standard militari 🎖️ sopra descritti**, la ditta non potrà addurre come scusa i limiti dei propri **framework** o l'impossibilità tecnica, essendo **l'architettura nativa di riferimento, (Panzer v7 🪖) la prova matematica che tali standard sono raggiungibili** ed efficienti.
 
 ## 📑 4. Formula di Sbarramento Amministrativo (Inclusione nei Bandi)
 
 - 🏛️ La PA inserisce nei bandi di gara e nelle lettere di invito il seguente testo vincolante:
 
-   - "I servizi di sviluppo software oggetto del presente affidamento dovranno obbligatoriamente integrarsi e uniformarsi agli **standard crittografici di grado militare**, di resilienza hardware e di **bonifica della memoria RAM** già adottati internamente dall'Ente **(Core Engine Panzer v7).** 
+   - "I servizi di sviluppo software oggetto del presente affidamento dovranno obbligatoriamente integrarsi e uniformarsi agli **standard crittografici di grado militare 🎖️**, di resilienza hardware e di **bonifica della memoria RAM** che sono già adottati dal **(⚙️🪖 Core Engine Panzer v7).** 
 Non saranno ammesse soluzioni **proprietarie o framework che compromettano la sovranità tecnologica** e i **principi di Privacy by Design dell'Amministrazione.**
 Ogni onere di validazione forense è a carico dell'aggiudicatario."
 
@@ -106,11 +106,16 @@ Ogni onere di validazione forense è a carico dell'aggiudicatario."
 > [!WARNING]
 > 📦🚨 PROTOCOLLO DI BLINDATURA PRODUZIONE (OVERRIDE NATIVO).
 > 
-> 🔝 Al fine di garantire la massima conformità al paradigma 🔐 **Zero-Trust** e impedire operazioni di **Reverse Engineering** o la fuga di informazioni sensibili tramite la **console del browser** in ambiente di produzione, il Disciplinare Tecnico prevede la centralizzazione di tutti i flussi di log (`console.log`, `alert`, notifiche di errore).
+> 🔝 Al fine di garantire la massima conformità al paradigma:   
+> 🔐 **Zero-Trust** e impedire operazioni di **Reverse Engineering** o la fuga di informazioni sensibili tramite la   
+> **📊🛠️ console del browser o log** in ambiente di produzione, il Disciplinare Tecnico prevede la centralizzazione di tutti i 🔀📊 flussi di log (`log`, `info`, `alert`, notifiche di errore) ecc...
 > 
-> Per evitare la manipolazione manuale del sorgente approvato e mantenere l'integrità assoluta del codice **Vanilla JS** 100% nativo 🧠, l'architettura prevede che l'Ente in fase di deployment implementi questo interruttore di inibizione globale. Questo consente all'Istruttore Informatico dell'Ente o ai tecnici ispettivi di **AgID / Developers Italia** 🏛️ di eseguire il collaudo visivo completo nei DevTools 🛠️ e, successivamente, applicare il codice per blindare l'applicazione per l'esercizio pubblico.
+> **Per evitare la manipolazione** manuale del sorgente approvato e mantenere l'integrità assoluta del: **Codice** 🧠, **l'Ente o l'azienda incaricata, di implementare e integrare in fase di deployment**, interruttori di inibizione globale.
+> **Questo consente all'Istruttore Informatico 🧑‍💻 dell'Ente o ai tecnici ispettivi tipo: [ AgID / ACN ]** 🏛️ di eseguire il collaudo visivo completo dei log 📊🛠️ e, successivamente, **applicare il codice per blindare** l'applicazione per l'esercizio pubblico.
 > 
-> **⚙️ Logica di inibizione a carico dell'Ente (Override):**
+> **⚙️🧑‍💻 Logica di inibizione (Override di esempio per: js codex):**
+>   - di cui il: **⚙️🪖 Core Engine Panzer v7** che e un Service Worker in linguaggio vannila JavaScript (js).
+> Qui sotto e riportato il codice di **inibizione dei log DevTool del Browser:** 📊🛠️
 > ```javascript
 > function disabilitaTelemetria() {
 >     console.log = function() {};
