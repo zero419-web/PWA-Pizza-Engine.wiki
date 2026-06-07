@@ -70,4 +70,10 @@ L'introduzione di questo paradigma risponde direttamente agli obblighi normativi
 
 - 🔓 **Assenza di Vendor Lock-in:** Essendo scritto in puro *Vanilla JavaScript*, questo impianto di sicurezza non dipende da librerie esterne che potrebbero subire attacchi alla Supply Chain ⛓️, garantendo indipendenza tecnologica totale allo Stato 🇮🇹.
 
+***
+
 [↩ Torna alla Home](home)
+
+👈 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)**
+
+👉 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
