@@ -95,3 +95,7 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 ***
 
 [↩ Torna alla Home](home)
+
+👈 💡 **[Capitolo 3:<br>Note Finali ed Esempi di Utilizzo nella PA](3-utilizzo)**
+
+👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)**
