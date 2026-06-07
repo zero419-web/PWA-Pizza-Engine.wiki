@@ -1117,3 +1117,7 @@ document.addEventListener('DOMContentLoaded', aggiornaPannelloNotificheUI);
 ***
 
 [↩ Torna alla Home](home)
+
+👈 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
+
+👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
