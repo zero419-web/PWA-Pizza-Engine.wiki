@@ -309,3 +309,7 @@ graph TD
 ```
 
 [↩ Torna alla Home](home)
+
+👈 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
+
+👉 💡 **[Capitolo 3:<br>Note Finali ed Esempi di Utilizzo nella PA](3-utilizzo)**
