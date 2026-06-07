@@ -46,42 +46,110 @@ Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Fore
 > 🏛️ **l'Ente in fase di deployment** implementi questo interruttore di inibizione globale. Questo consente all'Istruttore Informatico 🧑‍💻 dell'Ente o ai tecnici ispettivi di **AgID / Developers Italia / ACN** 🏛️      
 > di eseguire il collaudo visivo completo nei **DevTools** 🛠️ e, successivamente, **applicare il codice per blindare** l'applicazione per l'esercizio pubblico.
 > 
-> **⚙️🔨🏛️ Logica di inibizione a carico dell'Ente (Override):**
+> **⚙️🔨🏛️ Logica di inibizione a carico dell'Ente...    
+> (OVERRIDE DEI CANALI DI TELEMETRIA E LOGGING FORENSE):**
 >
 ```javascript
-// ⚙️🔨🏛️ Logica di gestione ed elevazione dell'Errore Fatale (Override di Sicurezza)
+/**
+ * @function blindaTelemetriaPA
+ * @description ⚙️🔨🏛️ Inibisce i canali di logging ordinari per prevenire l'esposizione di dati 
+ * sensibili in ambiente di produzione. Forza l'intercettazione e l'elevazione forense 
+ * di anomalie (Warning) ed eccezioni bloccanti (Errori Fatali), garantendo l'immutabilità
+ * dei flussi e l'obbligo di tracciabilità a carico dell'Ente e/o  dell'Appaltatore.
+ */
 function blindaTelemetriaPA() {
-    // Inibizione dei log ordinari per evitare Memory Leak o ispezione dei dati di transito
+    // ⚠️ Inibizione dei canali diagnostici standard per prevenire data leakage in locale
     console.log = function() {};
     console.info = function() {};
-    console.warn = function() {};
+
+    // 💾 Memorizzazione dei descrittori nativi per i canali di severity elevata
+    const originaleConsoleWarn = console.warn;
+    const originaleConsoleError = console.error;
 
     /**
-     * 🚨 PER ERRORI FATALI (Immutabile)
-     * Il console.error NON viene spento, ma blindato per costringere l'Ente 
-     * a tracciare i crash di sicurezza del Vault o fallimenti del Gateway.
+     * @method console.warn
+     * @description ⚠️ Intercettore globale dei messaggi di avviso e anomalie di transito.
+     * Garantisce la massima ispezione preventiva inoltrando la traccia al sistema centralizzato.
      */
-    const originaleConsoleError = console.error;
-    
-    console.error = function(...args) {
-        // Ripristina momentaneamente il canale nativo per non perdere la traccia forense
-        originaleConsoleError.apply(console, ["[ 🚨 ]", ...args]);
+    console.warn = function(...args) {
+        // 🔒 Incapsulamento del log sul canale nativo mediante identificativo rigido
+        originaleConsoleWarn.apply(console, ["[⚠️ WARNING PA ADAPTER]", ...args]);
         
-        // Estrazione della stringa di errore (es... "VAULT_LOCKED_NO_KEY")
-        const messaggioErrore = args.join(" ");
+        const messaggioWarn = args.join(" ");
         
-        // Se l'errore riguarda l'integrità, forza il log all'Ente
-        if (messaggioErrore.includes("VAULT") || messaggioErrore.includes("INTEGRITY")) {
-            // Qui l'Ente DEVE configurare la spedizione immediata al proprio server di monitoraggio
-            if (typeof spedisciLogAllEnte === "function") {
-                spedisciLogAllEnte({
-                    timestamp: Date.now(),
-                    livello: "FATAL_SECURITY",
-                    payload: messaggioErrore
-                });
-            }
+        // 📡 Inoltro condizionale al sottosistema di persistenza remota
+        if (typeof spedisciLogAllEnte === "function") {
+            spedisciLogAllEnte({
+                timestamp: Date.now(),
+                livello: "WARN_SECURITY_INSPECTION",
+                payload: messaggioWarn
+            });
         }
     };
+
+    /**
+     * @method console.error
+     * @description 🚨 Intercettore globale delle eccezioni fatali e delle violazioni di integrità.
+     * Vincola l'amministrazione alla tracciabilità perentoria del crash ai fini della responsabilità oggettiva.
+     */
+    console.error = function(...args) {
+        // 🔒 Incapsulamento dell'errore sul canale nativo per finalità di audit forense
+        originaleConsoleError.apply(console, ["[🚨 CRITICAL PA ADAPTER]", ...args]);
+        
+        const messaggioErrore = args.join(" ");
+        
+        // 📡 Inoltro obbligatorio del payload critico all'endpoint di controllo
+        if (typeof spedisciLogAllEnte === "function") {
+            spedisciLogAllEnte({
+                timestamp: Date.now(),
+                livello: "FATAL_SECURITY",
+                payload: messaggioErrore
+            });
+        }
+    };
+}
+
+/**
+ * @function spedisciLogAllEnte
+ * @description 🏛️📊 Modello architetturale di riferimento per la trasmissione asincrona dei log.
+ * Deve essere implementato dall'Ente o dalla ditta affidataria per garantire la persistenza 
+ * e la non ripudiabilità dei registri di sicurezza su server centralizzato.
+ * @param {Object} logPayload - Oggetto strutturato contenente i metadati dell'evento.
+ */
+function spedisciLogAllEnte(logPayload) {
+    // 🌐 Endpoint istituzionale deputato alla raccolta della telemetria di sicurezza
+    const ENDPOINT_TELEMETRIA = "https://sicurezza.comune.local/api/v1/telemetry";
+
+    // ⏱️ Inizializzazione del meccanismo di interruzione per prevenire saturazione di memoria
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000); // Soglia di tolleranza: 3000ms
+
+    fetch(ENDPOINT_TELEMETRIA, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-PA-Audit-Origin": "Bunker-Engine-Panzer",
+            "X-PA-Security-Token": "SECURE_AUDIT_SIGNATURE_HERE" // Token di autenticazione del nodo applicativo
+        },
+        body: JSON.stringify(logPayload),
+        signal: controller.signal
+    })
+    .then(risposta => {
+        if (!risposta.ok) {
+            // 🚨 Registrazione del fallimento HTTP del server dell'Ente sul canale forense
+            console.error("Mancata persistenza del log sul server centrale. Codice Stato:", risposta.status);
+        }
+    })
+    .catch(errore => {
+        // 🛑 Gestione delle anomalie di rete o del superamento del timeout dell'infrastruttura dell'Ente
+        if (errore.name === "AbortError") {
+            // 🪱 Nota di audit: Timeout rilevato. L'infrastruttura ricevente non ha garantito i tempi di risposta minimi
+        }
+    })
+    .finally(() => {
+        // 🧹 Rilascio delle risorse di temporizzazione temporanee
+        clearTimeout(timeoutId);
+    });
 }
 ```
 
