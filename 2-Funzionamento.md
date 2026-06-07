@@ -308,6 +308,8 @@ graph TD
     style J fill:#70ad47,stroke:#fff,stroke-width:1px,color:#fff
 ```
 
+***
+
 [↩ Torna alla Home](home)
 
 👈 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
