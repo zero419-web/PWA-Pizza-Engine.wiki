@@ -1,12 +1,15 @@
-# 💡 Capitolo 3: Note Finali ed Esempi di Utilizzo
+# 💡 Capitolo 3: Note Finali ed Esempi di Utilizzo:
 
-La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e riutilizzata dai programmatori della PA per svariati contesti critici sul territorio italiano, soggetti a forte digital divide, barriere architettoniche o mura schermate (Risk Assessment e approccio Zero Trust).
+- La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e riutilizzata dai programmatori della PA per svariati contesti critici sul territorio italiano, soggetti a forte digital divide, barriere architettoniche o mura schermate (Risk Assessment e approccio Zero Trust).
+
 ***
-### 🏢 Esempio 1: Gestione Logistica e Mense Scolastiche
-Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti scolastici in un plesso situato in una zona montana isolata o con segnale cellulare instabile e intermittente (fenomeno del *Lie-Fi*).
+
+### 🏢 Esempio 1: Gestione Logistica e Mense Scolastiche:
+
+- Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti scolastici in un plesso situato in una zona montana isolata o con segnale cellulare instabile e intermittente (fenomeno del *Lie-Fi*).
 
 <details>
-<summary><b>🔹 Soluzione Panzer v7.3:</b></summary>
+<summary><b>🔹 🪖 Soluzione Panzer v7.3:</b></summary>
 <br>🔹 L'operatore apre la PWA dal tablet d'ordinanza per consultare i moduli o l'interfaccia. La routine di instradamento <code>assegnaFlussoPolimorfo</code> intercetta immediatamente la connettività degradata analizzando i profili hardware di rete.
 <br><br>
 🔹 Anziché attendere il crash della pagina, il Service Worker commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, garantendo l'erogazione immediata dei file dell'interfaccia dalla stiva locale protetta senza rallentamenti o blocchi dello schermo.
@@ -16,11 +19,12 @@ Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti
 
 > [!NOTE]
 > Nota di Sviluppo per l'Ente:
-> Il framework Panzer v7.3 garantisce l'immunità ai crash del frontend e la disponibilità offline dell'applicazione.
+> Il framework 🪖 Panzer v7.3
+>   - garantisce l'immunità ai crash del frontend e la disponibilità offline dell'applicazione.
 > 
-> L'eventuale logica di memorizzazione locale dei dati inseriti dall'utente (es. via IndexedDB applicativo) ...
+>   - L'eventuale logica di memorizzazione locale dei dati inseriti dall'utente (es. via IndexedDB applicativo) ...
 >
-> **il successivo invio/sincronizzazione dei payload verso le API del server centrale sono demandati alle personalizzazioni del software verticale che l'Ente integrerà sopra l'engine.**
+>   - **il successivo invio/sincronizzazione dei payload verso le API del server centrale sono demandati alle personalizzazioni del software verticale che l'Ente integrerà sopra l'engine.**
 
 ***
 
@@ -29,7 +33,7 @@ Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti
 - Un tecnico dell'Azienda Sanitaria Locale (es. controlli ispettivi ASP) o dell'Ufficio Técnico Comunale deve effettuare un sopralluogo per la sicurezza o l'idoneità strutturale all'interno di un edificio storico con mura spesse, dove i dispositivi mobili perdono totalmente la portante e passano in modalità "Nessun Servizio".
 
 <details>
-<summary><b>🔹 Utilizzo del motore:</b></summary>
+<summary><b>🔹 🪖 Utilizzo del motore:</b></summary>
 <br>
 🔹 Il tecnico apre l'applicazione e visualizza l'intera infrastruttura software in totale assenza di segnale di rete. Il Service Worker garantisce l'erogazione istantanea di tutta l'interfaccia prelevando gli asset core dal contenitore blindato <code>CONFIG.cacheName</code> (<code>📦🛡️ Bunker Core</code>).
 <br><br>
