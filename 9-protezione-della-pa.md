@@ -125,3 +125,5 @@ Ogni onere di validazione forense è a carico dell'aggiudicatario."
 ---
 
 [↩ Torna alla Home](home)
+
+👈 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust](8-architettura-di-transito)**
