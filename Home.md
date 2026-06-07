@@ -50,7 +50,7 @@
 >     console.info = function() {};
 >     console.warn = function() {};
 >
-> 🚨 A discrezione del Ente omettere questo blocco finale:
+> // 🚨 A discrezione del Ente omettere questo blocco finale:
 >     console.error = function() {};
 > }
 >
