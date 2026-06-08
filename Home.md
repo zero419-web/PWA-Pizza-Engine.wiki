@@ -300,6 +300,25 @@ async function svuotaCodaLogDallaCache() {
         originaleConsoleError.apply(console, ["[🚨 PA AUDIT - CACHE ENGINE CRITICAL]", erroreGenerale.message]);
     }
 }
+
+// self.addEventListener('fetch', (event) => { ...
+// 🌐 SEZIONE II: FLUSSO DI INSTRADAMENTO RETE ATTIVA (ONLINE GATEWAY)
+		// const finalStrategy = assegnaFlussoPolimorfo(cached, self.navigator);
+		// const isOnline = await checkRealOnline('fetch');
+		// if (isOnline) {
+			
+			// 🏛️ INNESTO FORMALE DEL CODICE: SVUOTAMENTO CODA LOG IN BACKGROUND
+			// Sfrutta la portante della rete reale confermata da checkRealOnline
+			if (typeof svuotaCodaLogDallaCache === "function") {
+				/**
+				 * @description event.waitUntil estende il ciclo di vita del fetch event,
+				 * consentendo la trasmissione asincrona e la bonifica dei log protetti
+				 * in cache senza causare latenza sul thread di instradamento primario.
+				 */
+				event.waitUntil(svuotaCodaLogDallaCache());
+			}
+
+			// ⚙️ DA QUI IN POI PROSEGUE INALTERATO IL CODICE ORIGINALE...
 ```
 
 </details>
