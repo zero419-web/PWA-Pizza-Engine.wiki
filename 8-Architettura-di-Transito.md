@@ -772,7 +772,7 @@ self.addEventListener('fetch', (event) => {
                 const stringaBinaria = String.fromCharCode(...bufferUint8);
                 const base64Risultato = btoa(stringaBinaria);
 
-                // 🧹 BONIFICA DELLA RAM IMMEDIATA (In piena conformità con il tuo protocollo Anti-Memory Inspection)
+                // 🧹 BONIFICA DELLA RAM IMMEDIATA (Anti-Memory Inspection)
                 bufferUint8.fill(0);
 
                 console.info("📦🔒 GATEWAY PA: Handshake cifrato nel thread isolato.");
