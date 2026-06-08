@@ -89,10 +89,10 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 
 ***
 >[!NOTE]
-> *Nota di Sviluppo per 🏛️ l'Ente:*
+> 🏛️ *Nota di Sviluppo per l'Ente:*  
 > Il **framework 🪖 Panzer v7.3 è un ⚙️ motore infrastrutturale lato client incentrato sull'erogazione resiliente**, sulla sicurezza dei file di sistema e sulla protezione locale della stiva.
 >
-> **🎛️ Le eventuali logiche verticali** di raccolta dati utente, database applicativi transitori e i relativi flussi di **trasmissione/sincronizzazione** dal client verso i database del server **rimangono interamente a carico del software applicativo verticale che l'Ente integrerà e svilupperà sopra l'engine.**
+> **🎛️ Le eventuali logiche verticali** di raccolta dati utente, database applicativi transitori e i relativi flussi di **trasmissione/sincronizzazione** dal client verso i database del server **rimangono interamente a carico del software applicativo verticale che l'Ente 🏛️ Integrerà e Svilupperà sopra l'Engine.**
 
 ***
 
