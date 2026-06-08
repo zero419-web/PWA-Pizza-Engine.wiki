@@ -194,14 +194,17 @@ function spedisciLogCentralePA(logPayload) {
         body: JSON.stringify(logPayload),
         signal: controller.signal
     })
-    .then(risposta => {
+.then(risposta => {
         if (!risposta.ok) {
-            tracciaErrorNativa.apply(console, ["[🚨 PA AUDIT] Mancata persistenza sul server centrale. Status:", risposta.status]);
+            // 🚨 CRITICO: Usa il descrittore ORIGINARIO per evitare il loop ricorsivo se il server è giù
+            originaleConsoleError.apply(console, ["[🚨 PA AUDIT - LOOP BREAK]", "Mancata persistenza del log sul server centrale. Codice Stato:", risposta.status ]);
+            // Qui opzionalmente puoi salvare l'evento fallito dentro IndexedDB per non perderlo
         }
     })
     .catch(errore => {
-        if (errore.name === "AbortError") {
-            // Nota forense: Timeout superato. L'infrastruttura dell'Ente non rispetta le tempistiche di sottomissione log
+        // 🛑 Gestione delle anomalie di rete o del superamento del timeout
+        if (errore.name === "AbortError") {          originaleConsoleWarn.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3000ms)." ]);
+        } else {           originaleConsoleError.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
         }
     })
     .finally(() => {
