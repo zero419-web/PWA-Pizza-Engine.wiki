@@ -4,15 +4,16 @@
 > 📜 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.
 > 
 > 🏛️ **La PA Commissiona e Impone i seguenti Standard di Sicurezza:**
-> Di **Grado elevato** simile allo Standard **Militari** 🪖
+>
+> Di **Grado elevato** simile allo Standard **Militari** 🪖🎖️
 >
 > * 🧼💻 **REQ-01 (Annichilimento RAM):** Bonifica perentoria e immediata della memoria volatile post-transazione per l'azzeramento totale del plaintext.
 >
 > * 🚨🛡️ **REQ-02 (Canarino Crittografico):** Sistemi attivi di monitoraggio anti-tampering sulla Master Key con autodistruzione controllata del buffer.
 >
-> * 📶🌀 **REQ-03 (Resilienza di Rete):** Presa in carico offline d'ufficio e chunking parallelo vincolato deterministicamente alle tolleranze hardware.
+> * 📶🌀 **REQ-03 (Resilienza e Telemetria):** Presa in carico offline d'ufficio, salvataggio sicuro dei log, telemetria asincrona zero-impact e chunking parallelo vincolato deterministicamente alle tolleranze hardware.
 >
-> * 🌳⚙️ **REQ-04 (Sovranità Vanilla):** Sviluppo tassativamente nativo ("Vanilla Code") per l'eliminazione totale di framework di terze parti e lock-in commerciali.
+> * 🌳⚙️ **REQ-04 (Sovranità Vanilla):** Sviluppo tassativamente nativo ("Vanilla Code") per l'eliminazione totale di framework di terze parti, isolamento del monitoraggio e **protezione da Supply Chain Attacks** o **lock-in commerciali.**
 
 ### 🌀📌 Questo Capitolo:
 
@@ -30,7 +31,7 @@
 
 ## 🛠️ 2. Requisiti Tecnici Imperativi d'Appalto (Grado Militare 🎖️)
 
-- 🧑‍💻🧩 Ogni **Software o Modulo** integrativo **sviluppato da terzi per l'Ente** deve soddisfare, a livello di codice sorgente, i seguenti **requisiti minimi di sicurezza forense.** La mancata conformità anche a uno solo di questi punti comporta l'**esclusione automatica dalla procedura di gara** o, se a contratto avviato, la **risoluzione immediata per inadempimento senza indennizzo**.
+- 🧑‍💻🧩 Ogni **Software o Modulo** integrativo **sviluppato da terzi per l'Ente** deve soddisfare, a livello di codice sorgente, i seguenti **requisiti minimi di sicurezza forense e compliance.** La mancata conformità anche a uno solo di questi punti comporta l'**esclusione automatica dalla procedura di gara** o, se a contratto avviato, la **risoluzione immediata per inadempimento senza indennizzo**.
 
 ### 🧼 REQ-01: Annichilimento della Memoria Volatile (Anti-Scraping)
 
@@ -44,17 +45,17 @@
 
 - 🚨 **Obbligo contrattuale:** Se un utente malintenzionato o un software terzo tenta di manipolare le variabili a runtime via debugger o iniezione di codice, il sistema deve intercettare la discrepanza, autodistruggere la RAM volatile e bloccare la trasmissione telematico-forense verso il server per impedire la fuga di dati parziali.
 
-### 📶 REQ-03: Resilienza di Rete e Chunking Deterministico (Anti-Lie-Fi)
+### 📶 REQ-03: Resilienza di Rete, Chunking Deterministico e Autoguarigione della Telemetria (Anti-Lie-Fi & Asynchronous Logging)
 
-- ⚠️ **Specifica:** L'applicativo non deve mai andare in crash, perdere dati o bloccarsi in loop infiniti in condizioni di connettività degradata, instabile o assente.
+- ⚠️ **Specifica:** L'applicativo non deve mai andare in crash, perdere dati o bloccarsi in loop infiniti in condizioni di connettività degradata, instabile o assente. L'attività di tracciamento e l'invio della telemetria non devono mai impattare sulle prestazioni percepite dall'utente o ritardare la risposta visiva (es. flussi UI sincroni o blocchi impropri in `event.respondWith`).
 
-- 🚨 **Obbligo contrattuale:** Il software deve implementare sonde di connettività reale e un sistema di accodamento locale cifrato temporaneo. Lo svuotamento della coda verso il server deve essere spezzato in blocchi (chunking) regolati matematicamente dalle tolleranze fisiche hardware e dal profilo di rete del terminale operatore.
+- 🚨 **Obbligo contrattuale:** Il software deve implementare sonde di connettività reale e un sistema di accodamento locale cifrato temporaneo. Se il server centrale di telemetria è temporaneamente irraggiungibile, il software deve conservare i log in modo sicuro e protetto in un ambiente locale isolato (es. Cache Storage o database locali isolati). Lo svuotamento della coda verso il server deve avvenire in modo totalmente asincrono (senza impatto prestazionale) e spezzato in blocchi (chunking) regolati matematicamente dalle tolleranze fisiche hardware, non appena la funzione di rete rileva un gateway valido.
 
-### 🌳 REQ-04: Sovranità del Codice Nativo (No Framework Lock-in)
+### 🌳 REQ-04: Sovranità del Codice Nativo e Isolamento della Telemetria (No Framework Lock-in & Anti-Supply Chain Attacks)
 
-- ⚠️ **Specifica:** Per garantire la massima efficienza cache-first, la stabilità a lungo termine e l'assenza di vulnerabilità nascoste nella catena di approvvigionamento (*Supply Chain Vulnerabilities*).
+- ⚠️ **Specifica:** Per garantire la massima eficiência cache-first, la stabilità a lungo termine e l'assenza totale di vulnerabilità nascoste nella catena di approvvigionamento (*Supply Chain Vulnerabilities*).
 
-- 🚨 **Obbligo contrattuale:** Il codice core deve essere scritto in modalità 100% Nativa **("Vanilla Code")**. È **tassativamente vietato l'uso di framework** pesanti commerciali di terze parti, **librerie esterne non validate dall'Istruttore Informatico 👨‍💻 dell'Ente** o script di tracciamento esterni.
+- 🚨 **Obbligo contrattuale:** Il codice core e tutte le funzioni di monitoraggio, tracciamento e telemetria devono essere scritti in modalità 100% Nativa **("Vanilla Code" JavaScript nativo)**. È **tassativamente vietato l'uso di framework** pesanti commerciali di terze parti, **librerie esterne non validate dall'Istruttore Informatico 👨‍💻 dell'Ente** o script di tracciamento esterni di terze parti per le funzioni di monitoraggio, al fine di prevenire attacchi alla catena di approvvigionamento (Supply Chain Attacks).
 
 ---
 
@@ -101,20 +102,20 @@ Ogni onere di validazione forense è a carico dell'aggiudicatario."
 
 ---
 
-# 🚨🛡️ NOTA DI SICUREZZA: Controllo Centralizzato della Telemetria Forense
+# 🚨🛡️ NOTA DI SICUREZZA (Capitolo 8): Controllo Centralizzato della Telemetria Forense
 
 > [!WARNING]
 > 📦🚨 **PROTOCOLLO DI BLINDATURA IN PRODUZIONE (OVERRIDE NATIVO E CENTRALIZZAZIONE FLUSSI DIAGNOSTICI)**
 > 
-> 🔝 Al fine di garantire la massima conformità ai paradigmi di sicurezza logica 🔐 **Zero-Trust** e impedire operazioni non autorizzate di **Reverse Engineering**, manipolazione dei flussi o la fuga di informazioni sensibili tramite la **📊🛠️ console del browser o registri di log** in ambiente di produzione, il presente Disciplinare Técnico prevede la centralizzazione e la cifratura di tutti i 🔀📊 flussi diagnostici (`log`, `info`, `warn`, `error`).
+> 🔝 Al fine di garantire la massima conformità ai paradigmi di sicurezza logica 🔐 **Zero-Trust** e impedire operazioni non autorizzate di **Reverse Engineering**, manipolazione dei flussi o la fuga di informazioni sensibili tramite la **📊🛠️ console del browser o registri di log** in ambiente di produzione, il presente Disciplinare Tecnico prevede la centralizzazione e la cifratura di tutti i 🔀📊 flussi diagnostici (`log`, `info`, `warn`, `error`).
 > 
 > **Per evitare la manipolazione** manuale o la ricompilazione del sorgente validato e mantenere l'integrità assoluta del **Codice** 🧠,    
 > **l'Ente o l'azienda affidataria hanno l'obbligo di implementare e integrare, in fase di deployment definitivo**, gli appositi interruttori di inibizione globale dei canali di output.    
-> Tale architettura **consente all'Istruttore Informatico 🧑‍💻 dell'Amministrazione o ai tecnici ispettivi** degli organi preposti: ( 🏛️ **AgID / ACN** ) ecc...  
+> Tale architettura **consente all'Istruttore Informatico 🧑‍💻 dell'Amministrazione o ai tecnici ispettivi** degli organi preposti (🏛️ **AgID / ACN**, ecc...)  
 > di eseguire il collaudo visivo completo dei log 📊🛠️ in ambiente di staging e, successivamente, **applicare l'override per blindare** l'applicazione per l'esercizio pubblico.
 
 <details>
-<summary><b>⚙️🧑‍💻 Logica di inibizione e trasmissione (es. Override: js codex) del ⚙️🪖 Core Engine Panzer v7 (Service Worker - Vanilla JavaScript):</b></summary>
+<summary><b>⚙️🧑‍💻 Logica di inibizione e trasmissione (es. Override: js codex) per Software e Service Worker PA (Vanilla JavaScript):</b></summary>
 <br>
 
 ```javascript
@@ -136,7 +137,7 @@ function eseguiOverrideCanaliPA() {
     /**
      * @method console.warn
      * @description Intercettore globale per le anomalie di runtime. Eleva l'avviso 
-     * e lo instrada automaticamente verso il sottosistema di persistenza remota.
+     * e lo instrada automaticamente verso il sottosistema di persistenza remota o locale.
      */
     console.warn = function(...args) {
         tracciaWarnNativa.apply(console, ["[⚠️ TELEMETRIA PA - ATTENZIONE]", ...args]);
@@ -178,7 +179,7 @@ function eseguiOverrideCanaliPA() {
  * @param {Object} logPayload - Contenitore strutturato dei metadati dell'evento.
  */
 function spedisciLogCentralePA(logPayload) {
-    const ENDPOINT_TELEMETRIA = "https://sicurezza.comune.local/api/v1/telemetry";
+    const ENDPOINT_TELEMETRIA = "[https://sicurezza.comune.local/api/v1/telemetry](https://sicurezza.comune.local/api/v1/telemetry)";
 
     // Meccanismo di protezione per evitare saturazione di memoria o thread appesi
     const controller = new AbortController();
@@ -194,17 +195,22 @@ function spedisciLogCentralePA(logPayload) {
         body: JSON.stringify(logPayload),
         signal: controller.signal
     })
-.then(risposta => {
+    .then(risposta => {
         if (!risposta.ok) {
             // 🚨 CRITICO: Usa il descrittore ORIGINARIO per evitare il loop ricorsivo se il server è giù
-            originaleConsoleError.apply(console, ["[🚨 PA AUDIT - LOOP BREAK]", "Mancata persistenza del log sul server centrale. Codice Stato:", risposta.status ]);
-            // Qui opzionalmente puoi salvare l'evento fallito dentro IndexedDB per non perderlo
+            const tracciaErrorNativa = console.error._originale || console.error;
+            tracciaErrorNativa.apply(console, ["[🚨 PA AUDIT - LOOP BREAK]", "Mancata persistenza del log sul server centrale. Codice Stato:", risposta.status ]);
         }
     })
     .catch(errore => {
+        const tracciaWarnNativa = console.warn._originale || console.warn;
+        const tracciaErrorNativa = console.error._originale || console.error;
+        
         // 🛑 Gestione delle anomalie di rete o del superamento del timeout
-        if (errore.name === "AbortError") {          originaleConsoleWarn.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3000ms)." ]);
-        } else {           originaleConsoleError.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
+        if (errore.name === "AbortError") {          
+            tracciaWarnNativa.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3000ms)." ]);
+        } else {           
+            tracciaErrorNativa.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
         }
     })
     .finally(() => {
@@ -214,6 +220,52 @@ function spedisciLogCentralePA(logPayload) {
 ```
 
 </details>
+
+***
+
+## 🛠️ **LINEE GUIDA PER L'INNESTO DEL PROTOCOLLO NEI COMPONENTI DI RETE (Es. Service Worker)**
+
+- Al fine di **istruire correttamente i programmatori dell'Ente o i fornitori esterni** su come agganciare questa **telemetria in modo non bloccante**, viene riportato di seguito **l'esempio pratico di integrazione** all'interno del ciclo di intercettazione di rete dell'applicazione.
+
+- 🔍 ESEMPIO DI CODICE ANTE-INNESTO (Struttura Standard)
+
+   - Nello sviluppo di applicativi resilienti capaci di operare offline, l'intercettore di rete analizza lo stato della connettività prima di decidere la strategia di instradamento degli asset. La struttura originaria si presenta solitamente così:
+
+```javascript
+// 🌐 SEZIONE: FLUSSO DI INSTRADAMENTO RETE ATTIVA (ONLINE GATEWAY)
+// L'applicativo esegue i controlli di rete e, se online, interroga i server remoti.
+const isOnline = await verificaConnettivitaEffettiva();
+if (isOnline) {
+    // [Logica standard preesistente dell'applicativo per il recupero dei dati da remoto]
+    // ...
+}
+```
+
+- 🪖 B. ESEMPIO DI CODICE POST-INNESTO (Struttura Modificata secondo le Buone Pratiche PA)
+   - Per integrare la telemetria protetta senza alterare le performance e senza bloccare il caricamento utente, la routine di svuotamento dei log accumulati in locale va inserita immediatamente dentro la condizione di rete confermata, delegando l'operazione in background tramite il controllo del thread (event.waitUntil se ci si trova in un contesto di Service Worker):
+
+```javascript
+// 🌐 SEZIONE: FLUSSO DI INSTRADAMENTO RETE ATTIVA (ONLINE GATEWAY)
+// L'applicativo esegue i controlli di rete e, se online, interroga i server remoti.
+const isOnline = await verificaConnettivitaEffettiva();
+if (isOnline) {
+
+    // 🏛️ INNESTO FORMALE COMPLIANT PA: SCARICO ASINCRONO DELLA CODA LOG
+    // Sfrutta la portante della connettività autentica appena verificata per trasmettere i dati all'Ente
+    if (typeof svuotaCodaLogDallaCache === "function") {
+        /**
+         * @description event.waitUntil impedisce lo spegnimento precoce del thread,
+         * delegando la sottomissione seriale dei log protetti all'endpoint dell'Ente
+         * in totale background, senza generare latenze o blocchi sul flusso principale.
+         */
+        event.waitUntil(svuotaCodaLogDallaCache());
+    }
+
+    // ⚙️ DA QUI IN POI IL CODICE ORIGINALE DEL SOFTWARE PROSEGUE INALTERATO
+    // [Gli algoritmi proprietari o preesistenti riprendono la normale esecuzione]
+    // ...
+}
+```
 
 ---
 
