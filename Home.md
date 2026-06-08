@@ -53,34 +53,58 @@ Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Fore
 <br>
 
 ```javascript
+// Logiche per il REGISTRO FORENSE !
+/**
+ * @description 💾 Memorizzazione globale dei descrittori nativi prima di eseguire l'override.
+ * Garantisce che le funzioni di rete e di pulizia possano rompere la ricorsione in ogni momento,
+ * isolando i flussi diagnostici standard dalle sottomissioni remote verso l'Ente.
+ */
+const originaleConsoleWarn = console.warn;
+const originaleConsoleError = console.error;
+
+/**
+ * @fileoverview 📄 REGISTRO DI CONFIGURAZIONE INTERNA E PARAMETRICI DI CONTROLLO
+ * @module PA_Audit_Bunker/Config
+ * @description Definisce i vincoli strutturali, l'endpoint telematico di destinazione,
+ * i tracciati URI fittizi delle risorse in cache ed i profili di tolleranza di rete.
+ * Rispetta i dettami di interoperabilità e resilienza richiesti dai capitolati della PA.
+ */
+const AUDIT_CONFIG = {
+    /** * @description Endpoint istituzionale per il conferimento dei tracciati di auditing. */
+    endpointTelemetria: "https://sicurezza.comune.local/api/v1/telemetry",
+
+    /** * @description Prefisso fittizio normalizzato per il transito e lo stivaggio molecolare dei log. */
+    pathFintoLog: "pa_audit_bunker/log_",
+
+    /** * @description Intestazioni formali per la validazione strict dei payload e dello stato crittografico. */
+    headersFormali: {
+        origin: "Cache-Bunker-Panzer",
+        contentType: "application/json",
+        headerCifrato: "X-PWA-Encrypted",
+        headerData: "X-PWA-Date",
+        headerProvenienza: "X-PA-Audit-Origin"
+    }
+};
+
 /**
  * @function blindaTelemetriaPA
  * @description ⚙️🔨🏛️ Inibisce i canali di logging ordinari per prevenire l'esposizione di dati 
- * sensibili in ambiente di produzione. Forza l'intercettazione e l'elevazione forense 
- * di anomalie (Warning) ed eccezioni bloccanti (Errori Fatali), garantendo l'immutabilità
- * dei flussi e l'obbligo di tracciabilità a carico dell'Ente e dell'Appaltatore.
+ * sensibili in ambiente di produzione (Anti-Data-Leakage). Forza l'intercettazione e l'elevazione
+ * forense delle anomalie verso la cache e l'endpoint di controllo.
  */
 function blindaTelemetriaPA() {
-    // ⚠️ Inibizione dei canali diagnostici standard per prevenire data leakage in locale
+    // ⚠️ Inibizione perentoria dei canali diagnostici standard per prevenire data leakage in locale
     console.log = function() {};
     console.info = function() {};
-
-    // 💾 Memorizzazione dei descrittori nativi per i canali di severity elevata
-    const originaleConsoleWarn = console.warn;
-    const originaleConsoleError = console.error;
 
     /**
      * @method console.warn
      * @description ⚠️ Intercettore globale dei messaggi di avviso e anomalie di transito.
-     * Garantisce la massima ispezione preventiva inoltrando la traccia al sistema centralizzato.
+     * Incapsula la traccia sul canale nativo e devia il payload sul buffer criptato di cache.
      */
     console.warn = function(...args) {
-        // 🔒 Incapsulamento del log sul canale nativo mediante identificativo rigido
         originaleConsoleWarn.apply(console, ["[⚠️ WARNING PA ADAPTER]", ...args]);
-        
         const messaggioWarn = args.join(" ");
-        
-        // 📡 Inoltro condizionale al sottosistema di persistenza remota
         if (typeof spedisciLogAllEnte === "function") {
             spedisciLogAllEnte({
                 timestamp: Date.now(),
@@ -93,15 +117,11 @@ function blindaTelemetriaPA() {
     /**
      * @method console.error
      * @description 🚨 Intercettore globale delle eccezioni fatali e delle violazioni di integrità.
-     * Vincola l'amministrazione alla tracciabilità perentoria del crash ai fini della responsabilità oggettiva.
+     * Vincola l'Ente alla tracciabilità perentoria dei crash ai fini della responsabilità oggettiva.
      */
     console.error = function(...args) {
-        // 🔒 Incapsulamento dell'errore sul canale nativo per finalità di audit forense
         originaleConsoleError.apply(console, ["[🚨 CRITICAL PA ADAPTER]", ...args]);
-        
         const messaggioErrore = args.join(" ");
-        
-        // 📡 Inoltro obbligatorio del payload critico all'endpoint di controllo
         if (typeof spedisciLogAllEnte === "function") {
             spedisciLogAllEnte({
                 timestamp: Date.now(),
@@ -114,48 +134,178 @@ function blindaTelemetriaPA() {
 
 /**
  * @function spedisciLogAllEnte
- * @description 🏛️📊 Modello architetturale di riferimento per la trasmissione asincrona dei log.
- * Deve essere implementato dall'Ente o dalla ditta affidataria per garantire la persistenza 
- * e la non ripudiabilità dei registri di sicurezza su server centralizzato.
+ * @async
+ * @description 🏛️🔐 Riceve la telemetria forense, eleva il metadato e la blinda d'ufficio
+ * all'interno del magazzino cache criptato del Panzer v7.3 prima di ogni transito di rete.
  * @param {Object} logPayload - Oggetto strutturato contenente i metadati dell'evento.
  */
-function spedisciLogAllEnte(logPayload) {
-    // 🌐 Endpoint istituzionale deputato alla raccolta della telemetria di sicurezza
-    const ENDPOINT_TELEMETRIA = "https://sicurezza.comune.local/api/v1/telemetry";
+async function spedisciLogAllEnte(logPayload) {
+    try {
+        // 🔒 Elevazione del livello di sicurezza prima della storicizzazione locale
+        logPayload.livello += "_BUNKER_ARMED";
 
-    // ⏱️ Inizializzazione del meccanismo di interruzione per prevenire saturazione di memoria
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000); // Soglia di tolleranza: 3000ms
+        // 💾 PERSISTENZA BLINDATA IN CACHE D'UFFICIO
+        if (typeof stivaLogInCache === "function") {
+            await stivaLogInCache(logPayload);
+        } else {
+            originaleConsoleError.apply(console, [
+                "[🚨 PA AUDIT - VAULT LOCKOUT]", 
+                "Sottosistema di persistenza volatile in Cache non accessibile!"
+            ]);
+        }
+    } catch (criticalError) {
+        // Blocco di emergenza assoluta: usa il descrittore nativo per rompere categoricamente il loop ricorsivo
+        originaleConsoleError.apply(console, [
+            "[🚨 PA AUDIT - CATASTROPHIC FAILURE]", 
+            "Impossibile blindare la telemetria nel bunker criptato:", criticalError.message
+        ]);
+    }
+}
 
-    fetch(ENDPOINT_TELEMETRIA, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "X-PA-Audit-Origin": "Bunker-Engine-Panzer",
-            "X-PA-Security-Token": "SECURE_AUDIT_SIGNATURE_HERE" // Token di autenticazione del nodo applicativo
-        },
-        body: JSON.stringify(logPayload),
-        signal: controller.signal
-    })
-.then(risposta => {
-        if (!risposta.ok) {
-            // 🚨 CRITICO: Usa il descrittore ORIGINARIO per evitare il loop ricorsivo se il server è giù
-            originaleConsoleError.apply(console, ["[🚨 PA AUDIT - LOOP BREAK]", "Mancata persistenza del log sul server centrale. Codice Stato:", risposta.status ]);
-            // Qui opzionalmente puoi salvare l'evento fallito dentro IndexedDB per non perderlo
+/**
+ * @function stivaLogInCache
+ * @async
+ * @description 🏛️🔐 Salva il log forense cifrato direttamente nella Cache come risorsa volatile.
+ * Inserisce il payload sotto forma di Response binaria cifrata (`encryptBlob`) associata ad un URI fittizio,
+ * garantendo la persistenza isolata ed effettuando la bonifica perentoria della RAM.
+ * @param {Object} logPayload - Dati strutturati di telemetria e audit da blindare in conformità al CAD.
+ */
+async function stivaLogInCache(logPayload) {
+    // 🛡️ VERIFICA STATO DI INTEGRITÀ DEL CAVEAU (RAM ISOLATA)
+    const isVaultReady = await verifyVaultIntegrity();
+    if (!isVaultReady || !encryptionKey) {
+        originaleConsoleError.apply(console, ["[🚨 PA AUDIT - VAULT LOCKED]", "Mancanza chiave master non esportabile in RAM."]);
+        return;
+    }
+
+    try {
+        // ⚓ APERTURA DEL MAGAZZINO CACHE NATIVO DEL 🪖 PANZER v7.3
+        const cache = await caches.open(CONFIG.cacheName);
+        const timestamp = Date.now();
+        
+        // 🔗 GENERAZIONE E NORMALIZZAZIONE STRICT DELL'URI VIRTUALIZZATO
+        const logUri = normalize(`${CONFIG.ROOT}${AUDIT_CONFIG.pathFintoLog}${timestamp}.json`);
+
+        // 🧠 ENCODING DEL PAYLOAD IN STREAM BINARIO PER PREVENIRE TRACCIABILITÀ IN CHIARO IN RAM
+        const stringaLog = JSON.stringify(logPayload);
+        const encoder = new TextEncoder();
+        const bufferGrezzo = encoder.encode(stringaLog);
+        const blobGrezzo = new Blob([bufferGrezzo], { type: AUDIT_CONFIG.headersFormali.contentType });
+
+        // 🔐 CIFRATURA MOLECOLARE AES-GCM 256-BIT (FUNZIONE NATIVA CORE PANZER)
+        const blobCifrato = await encryptBlob(blobGrezzo);
+
+        // 📜 INIEZIONE METADATI E INTESTAZIONI FORMALI DI TRACCIABILITÀ
+        const nuoveHeaders = new Headers();
+        nuoveHeaders.set('Content-Type', AUDIT_CONFIG.headersFormali.contentType);
+        nuoveHeaders.set(AUDIT_CONFIG.headersFormali.headerCifrato, 'true');
+        nuoveHeaders.set(AUDIT_CONFIG.headersFormali.headerData, timestamp.toString());
+
+        const rispostaLog = new Response(blobCifrato, { status: 200, headers: nuoveHeaders });
+
+        // 📥 STIVAGGIO ATOMICO NELLA CACHE COMO RISORSA DI TRANSITO
+        await cache.put(logUri, rispostaLog);
+
+        // 🧹 BONIFICA PERENTORIA DELLA RAM (Anti-Memory Inspection Protection)
+        bufferGrezzo.fill(0);
+
+        // 📡 TELEMETRIA DI RETE ADATTIVA: Innesco automatico immediato dello svuotamento della coda
+        await svuotaCodaLogDallaCache();
+
+    } catch (errore) {
+        originaleConsoleError.apply(console, ["[🚨 PA AUDIT - CACHE STOWAGE FAULT]", errore.message]);
+    }
+}
+
+/**
+ * @function svuotaCodaLogDallaCache
+ * @async
+ * @description 📡🔄 Scansiona le risorse di log salvate nella cache, le decifra a runtime,
+ * le trasmette all'Ente e le ELIMINA dalla cache solo ed esclusivamente se l'invio ha successo.
+ * Sfrutta ESCLUSIVAMENTE la profilazione dinamica interna del Panzer per determinare lo stato online reale.
+ */
+async function svuotaCodaLogDallaCache() {
+    // 📊 PROFILAZIONE FISICA DEL CANALE INTERNO DEL PANZER
+    const profile = getNetworkProfile(self.navigator);
+    
+    // 🚫 CONTROLLO DETERMINISTICO NATIVO: Se il profilo non esiste o coincide con i parametri hardware 
+    // del blocco radio 'Verylow' (ovvero quando il sistema rileva lo stato offline reale), abortisce istantaneamente.
+    if (!profile || profile.limit === CONFIG.networkResilient.profiles['Verylow'].limit) {
+        return;
+    }
+
+    try {
+        // 📥 ACCESSO AL SEGMENTO DI CACHE CERTIFICATO
+        const cache = await caches.open(CONFIG.cacheName);
+        const chiaviInCache = await cache.keys();
+
+        // 🕵️‍♂️ SCANSIONE CICLICA PER L'ISOLAMENTO DEGLI ASSET COMPATIBILI COI LOG TELEMETRICI
+        const logPendenti = chiaviInCache.filter(req => req.url.includes(`/${AUDIT_CONFIG.pathFintoLog}`));
+
+        // 🏁 ZERO LOG CORRISPONDENTI: RILASCIO IMMEDIATO DEL THREAD LOCK
+        if (logPendenti.length === 0) return;
+
+        for (const richiesta of logPendenti) {
+            // 🌐 AGGIORNAMENTO RUNTIME PROFILO: Verifica se la rete è precipitata nel frattempo
+            const controlloProfiloCorrente = getNetworkProfile(self.navigator);
+            if (!controlloProfiloCorrente || controlloProfiloCorrente.limit === CONFIG.networkResilient.profiles['Verylow'].limit) {
+                break;
+            }
+
+            const rispostaCifrata = await cache.match(richiesta);
+            if (!rispostaCifrata) continue;
+
+            // 📦 ESTRAZIONE BLOB CRITTOGRAFATO DALLA RISORSA DI TRANSITO
+            const blobCifrato = await rispostaCifrata.blob();
+            
+            // 🔓 DECIFRATURA:
+            let blobDecifrato = await decryptBlob(blobCifrato);
+            const bufferDecifrato = await blobDecifrato.arrayBuffer();
+            
+            const decoder = new TextEncoder();
+            const stringaLog = new TextDecoder().decode(bufferDecifrato);
+            const oggettoLog = JSON.parse(stringaLog);
+
+            // ✍️ MARCATURA FORENSE: Tracciabilità delle transizioni di stato del pacchetto
+            oggettoLog.livello += "_RETRANSMITTED_FROM_CACHE_RESOURCE";
+
+            // ⏱️ RESILIENZA: Gestione del timeout adattivo ricavato dal profilo reale
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), profile.timeout * 1000);
+
+            try {
+                // 📡 TRASMISSIONE VERSO L'ENDPOINT DELL'ENTE PUBBLICO
+                const rispostaRete = await fetch(AUDIT_CONFIG.endpointTelemetria, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": AUDIT_CONFIG.headersFormali.contentType,
+                        [AUDIT_CONFIG.headersFormali.headerProvenienza]: AUDIT_CONFIG.headersFormali.origin
+                    },
+                    body: JSON.stringify(oggettoLog),
+                    signal: controller.signal
+                });
+
+                // 🔥 CONDIZIONE IMPERATIVA DI BONIFICA DELLE RISORSE LOCALI
+                if (rispostaRete.ok) {
+                    // ELIMINAZIONE DEFINITIVA DALLA CACHE: Avviene SOLO dopo la certezza matematica del 200 OK
+                    await cache.delete(richiesta);
+                }
+            } catch (erroreInvio) {
+                // 🚨 SE CEDE LA RETE DURANTE IL TRANSITO, IL LOG RIMANE SALVO E PROTETTO NELLA RISORSA CACHE
+                originaleConsoleError.apply(console, ["[🚨 PA AUDIT - RETRANSMIT NETWORK INTERRUPTED]", errorelnvio.message]);
+                break; 
+            } finally {
+                // 🧹 DISATTIVAZIONE MONITOR DI TIMEOUT E DISTRUZIONE MEMORIA RESIDUA
+                clearTimeout(timeoutId);
+
+                // 🧯 PULIZIA MOLECOLARE (Previene attacchi di Cold Boot e ispezione dei segmenti di memoria volatili)
+                new Uint8Array(bufferDecifrato).fill(0);
+                blobDecifrato = null;
+            }
         }
-    })
-    .catch(errore => {
-        // 🛑 Gestione delle anomalie di rete o del superamento del timeout
-        if (errore.name === "AbortError") {
-    originaleConsoleWarn.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3s)." ]);
-} else {
-    originaleConsoleError.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
-        }
-    })
-    .finally(() => {
-        // 🧹 Rilascio delle risorse di temporizzazione temporanee
-        clearTimeout(timeoutId);
-    });
+    } catch (erroreGenerale) {
+        originaleConsoleError.apply(console, ["[🚨 PA AUDIT - CACHE ENGINE CRITICAL]", erroreGenerale.message]);
+    }
 }
 ```
 
