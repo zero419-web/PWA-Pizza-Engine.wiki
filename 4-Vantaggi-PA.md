@@ -70,7 +70,7 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 </details>
 
 <details>
-<summary><b>🔹 📊📄 Diagnostica Nativa a Costo Zero (Per l'Istruttore Informatico):</b></summary>
+<summary><b>🔹 📊📄 Diagnostica Nativa a Costo Zero (Per l'Istruttore Informatico 🧑‍💻):</b></summary>
 <br>🔹 📊 La tassonomia rigorosa dei log di console e il monitoraggio dei flussi (<code>📦🛡️</code> per il Bunker Core, <code>📦🔓</code> per il Magazzino Volatile) consentono il debugging e il collaudo dell'infrastruttura di rete interamente tramite i <b>📊🛠️ DevTools nativi del browser</b>, senza richiedere l'acquisto di costose licenze software terze.
 </details>
 
