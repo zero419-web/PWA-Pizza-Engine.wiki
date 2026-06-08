@@ -146,8 +146,10 @@ function spedisciLogAllEnte(logPayload) {
     })
     .catch(errore => {
         // 🛑 Gestione delle anomalie di rete o del superamento del timeout
-        if (errore.name === "AbortError") {          originaleConsoleWarn.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3000ms)." ]);
-        } else {           originaleConsoleError.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
+        if (errore.name === "AbortError") {
+    originaleConsoleWarn.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3s)." ]);
+} else {
+    originaleConsoleError.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
         }
     })
     .finally(() => {
