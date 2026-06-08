@@ -4,8 +4,8 @@
 > 📜 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.
 > 
 > 🏛️ **La PA Commissiona e Impone i seguenti Standard di Sicurezza:**
->
-> Di **Grado elevato** simile allo Standard **Militari** 🪖🎖️
+>     
+>    - Di **Grado elevato** simile allo Standard **Militari** 🪖🎖️
 >
 > * 🧼💻 **REQ-01 (Annichilimento RAM):** Bonifica perentoria e immediata della memoria volatile post-transazione per l'azzeramento totale del plaintext.
 >
