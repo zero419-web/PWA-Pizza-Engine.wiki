@@ -42,7 +42,10 @@ Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Fore
 > 
 > Al fine di garantire la massima conformità ai paradigmi di sicurezza logica 🔐 **Zero-Trust** e impedire operazioni non autorizzate di **Reverse Engineering**, manipolazione dei flussi o la fuga di informazioni sensibili tramite la 📊🛠️ **console del browser** in ambiente di produzione:
 >
-> 🏛️ **L'Ente in fase di deployment definitivo applici perentoriamente questo interruttore di inibizione globale.** Tale architettura consente all'Istruttore Informatico 🧑‍💻 dell'Amministrazione o ai tecnici ispettivi degli organi preposti (**AgID / Developers Italia / ACN**) 🏛️ di eseguire il collaudo visivo e l'audit completo nei **DevTools** 🛠️ e, successivamente, **attivare la blindatura nativa** dell'applicazione per l'esercizio pubblico.
+> 🏛️ **Tale architettura consente  all'Istruttore Informatico 🧑‍💻 dell'Amministrazione o ai tecnici ispettivi** degli organi preposti (**AgID / Developers Italia / ACN**) 🏛️  
+> di eseguire il collaudo visivo e l'audit completo nei **DevTools** 🛠️ e, successivamente, **attivare la blindatura nativa** dell'applicazione per l'esercizio pubblico.
+>
+> **L'Ente in fase di deployment definitivo deve applicare perentoriamente questo interruttore di inibizione globale.** O usare inibitori simili, per la **blindatura di sicurezza.**
 > 
 
 <details>
