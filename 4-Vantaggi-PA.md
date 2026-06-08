@@ -1,20 +1,20 @@
 # 🏛️ Perché la PA deve adottare l'Architettura Panzer v7.3
 
-Per un Ente Pubblico, l'adozione dell'architettura basata sul motore core **Panzer v7.3** (di cui l'applicazione `PWA-Pizza-Engine` costituisce il modulo dimostrativo e di collaudo front-end) non rappresenta una semplice scelta di preferenza tecnologica, ma una decisione strategica in linea con le direttive Nazionali ed Europee in materia di digitalizzazione.
+- Per un **Ente Pubblico**, l'adozione dell'architettura basata sul motore core **Panzer v7.3** 🪖 (di cui l'applicazione 🍕 `PWA-Pizza-Engine` costituisce il modulo dimostrativo e di collaudo front-end) non rappresenta una semplice scelta di preferenza tecnologica, ma una decisione strategica in linea con le direttive Nazionali ed Europee in materia di digitalizzazione.
 
 >[!NOTE]
->Tutto il progetto — incluso il codice del Service Worker `sw.js`, il modulo demo front-end e l'intera documentazione tecnica di questa Wiki — è rilasciato in modalità aperta per garantire il massimo riuso.
+> Tutto il progetto — incluso il codice del Service Worker `sw.js`, il modulo demo front-end e l'intera documentazione tecnica di questa Wiki — è rilasciato in modalità aperta per garantire il massimo riuso.
 
 ***
 ## 1. 🛑 Abbattimento Totale dei Costi di Licenza (No Vendor Lock-in)
 
 <details>
-<summary><b>🔹 Il problema della PA:</b></summary>
+<summary><b>🔹 🏛️ Il problema della PA:</b></summary>
 <br>Spesso i Comuni e gli Enti Locali rimangono ostaggi del "Vendor Lock-in", vincolati a fornitori proprietari che impongono canoni annuali ricorrenti altissimi per applicativi web rigidi e dipendenti dalla connettività del server.
 </details>
 
 <details>
-<summary><b>🔹 La soluzione basata sul Core Panzer v7.3:</b></summary>
+<summary><b>🔹 🪖 La soluzione basata sul Core Panzer v7.3:</b></summary>
 <br>Rilasciato interamente sotto licenza <b>EUPL-1.2</b> (estesa anche ai contenuti di questa Wiki), il codice sorgente promuove la sovranità tecnologica della Pubblica Amministrazione. 
 <br><br>
 🔹 💰 L'Ente non paga alcun canone di licenza d'uso.
