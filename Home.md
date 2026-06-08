@@ -171,13 +171,6 @@ async function spedisciLogAllEnte(logPayload) {
  * @param {Object} logPayload - Dati strutturati di telemetria e audit da blindare in conformità al CAD.
  */
 async function stivaLogInCache(logPayload) {
-    // 🛡️ VERIFICA STATO DI INTEGRITÀ DEL CAVEAU (RAM ISOLATA)
-    const isVaultReady = await verifyVaultIntegrity();
-    if (!isVaultReady || !encryptionKey) {
-        originaleConsoleError.apply(console, ["[🚨 PA AUDIT - VAULT LOCKED]", "Mancanza chiave master non esportabile in RAM."]);
-        return;
-    }
-
     try {
         // ⚓ APERTURA DEL MAGAZZINO CACHE NATIVO DEL 🪖 PANZER v7.3
         const cache = await caches.open(CONFIG.cacheName);
