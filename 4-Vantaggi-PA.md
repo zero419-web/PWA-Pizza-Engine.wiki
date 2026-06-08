@@ -8,7 +8,7 @@
 > ♻️ è tutto rilasciato in modalità aperta per garantire il massimo riuso.
 
 ***
-## 1. 🛑 Abbattimento Totale dei Costi di Licenza (No Vendor Lock-in 🟩)
+## 1. 🛑 Abbattimento Totale dei Costi di Licenza (No Vendor Lock-in 🟢)
 
 <details>
 <summary><b>🔹 🏛️ Il problema della PA:</b></summary>
@@ -38,14 +38,14 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 </details>
 
 <details>
-<summary><b>🔹 🔩 Zero-Framework Dependency (Per l'Istruttore Informatico):</b></summary>
+<summary><b>🔹 🔩 Zero-Framework Dependency (Per l'Istruttore Informatico 🧑‍💻):</b></summary>
 <br>🔹 ⛓️❌ L'assenza di build step complessi (nessun utilizzo di React, Angular, Vue o canali npm di terze parti) elimina alla radice il debito tecnologico e le vulnerabilità della supply chain.
 <br><br>
 🔹 🌐📜 L'utilizzo degli <b>standard W3C</b> stabili garantiscono un ciclo di vita decennale del software, indipendente dalle continue rotture e deprecazioni tipiche dei framework commerciali.
 </details>
 
 <details>
-<summary><b>🔹 🍃 Green IT ed Efficientamento dei Server (Per l'RTD):</b></summary>
+<summary><b>🔹 🍃 Green IT ed Efficientamento dei Server (Per l'RTD 🟢):</b></summary>
 <br>🔹 🎛️ Delegando la logica di controllo, i vincoli della <code>minSizeMap</code> e la stiva di cache direttamente al browser del client (edge computing), <b>si riduce drasticamente il consumo di banda internet e il carico computazionale sui server dell'Ente</b>, ottimizzando le spese di allocazione delle infrastrutture Cloud e riducendo l'impatto energetico complessivo.
 </details>
 
@@ -61,7 +61,7 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 </details>
 
 <details>
-<summary><b>🔹 🛡️💨 Protezione Volatile dei Dati (Anti-Memory Inspection):</b></summary>
+<summary><b>🔹 🛡️💨 Protezione Volatile dei Dati (Anti-Memory Inspection 🕵️):</b></summary>
 <br>🔹 ⚙️🪖 Il motore applica il principio di <i>Accountability</i> e di minimizzazione del rischio previsto dal GDPR.
 <br><br>
 🔹 🔑 La Master Key di cifratura simmetrica AES-GCM a 256 bit è memorizzata in IndexedDB in formato nativo non esportabile 🚫🚚(<code>extractable: false</code>) e isolata nello stato di runtime.
