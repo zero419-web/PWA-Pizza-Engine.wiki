@@ -7,14 +7,14 @@
 
 ---
 
-## 🏛️ Nota Forense di Accompagnamento per l'Istruttore Informatico dell'Ente
+## 🏛️ Nota Forense di Accompagnamento per 👩‍💻 l'Istruttore Informatico dell'Ente
 
 > [!IMPORTANT]
-> 🆘 **Linee Guida per il Responsabile della Transizione Digitale (RTD) e l'Istruttore Informatico**
+> 🆘 **Linee Guida per il Responsabile della Transizione Digitale (RTD) e l'Istruttore Informatico 👩‍💻**
 > 
 > 📜 In conformità con il quadro normativo nazionale 🇮🇹 ed 🇪🇺 **Europeo** che disciplina la digitalizzazione della **Pubblica Amministrazione** e la tutela dei **dati personali**, l'intero ciclo di vita del dato gestito dal modulo *Smart Upload* di *Panzer v7* è progettato secondo i principi di **Privacy by Design** e **Privacy by Default** (Art. 25 del Regolamento UE 2016/679 - GDPR).
 >
-> 🏛️💻👨 **L'Istruttore Informatico** è tenuto a vigilare sull'adozione delle seguenti **buone pratiche** e sul rispetto dei relativi riferimenti di legge:
+> 🏛️👩‍💻 **L'Istruttore Informatico** è tenuto a vigilare sull'adozione delle seguenti **buone pratiche** e sul rispetto dei relativi riferimenti di legge:
 
 #### 1. 🧼 Annichilimento Obbligatorio della RAM e Forensics anti-Memory Inspection
 
@@ -344,7 +344,7 @@ async function performSync(mode) {
 
 ---
 
-## 🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile (Zero-Trust Crypto Loop)
+## 🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile (🔐 Zero-Trust Crypto Loop 🔑🔄)
 
 - **Nessun pacchetto dati lascia l'ambiente isolato della PWA** utilizzando le **chiavi locali persistite**. Il **transito verso l'infrastruttura dell'ente** prevede un **handshake preliminare** e una rotazione crittografica istantanea in memoria volatile, eseguendo la **decrittazione nativa tramite la chiave globale encryptionKey.**
 
@@ -736,13 +736,13 @@ exit;
 </summary>
 <br>
 
-  - 🪖 INTERCETTAZIONE NEL SERVICE WORKER (⚙️ Core Panzer v7.3):
+  - 🪖 INTERCETTAZIONE NEL SERVICE WORKER (⚙️ Core Panzer v7+):
 
   -  **Questo blocco** mostra l'innesto esatto da **inserire all'inizio dell'evento `fetch` nello `sw.js`** ufficiale, subito dopo la dichiarazione della costante `cleanPath`. Sfrutta esattamente lo stesso paradigma di sblocco e controllo asincrono nativo del core.
 
 ```javascript
 /**
- * 🏛️ **INNESTO REALE** NELL'EVENTO 'FETCH' su 🪖 **SW.JS** (Panzer v7.3)
+ * 🏛️ **INNESTO REALE** NELL'EVENTO 'FETCH' su 🪖 **SW.JS** (Panzer v7+)
  * Posizionare il blocco all'inizio dell'evento fetch, subito dopo il calcolo di cleanPath.
  */
 self.addEventListener('fetch', (event) => {
