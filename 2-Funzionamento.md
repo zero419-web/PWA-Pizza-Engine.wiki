@@ -203,27 +203,79 @@ Scudo termico e bilanciamento dei carichi hardware a tutela del thread di rete. 
 Protocollo di azzeramento anti-ispezione della memoria. Per prevenire attacchi di *Memory Inspection* o dump del processo del browser, il ciclo di vita della funzione è blindato da un blocco di chiusura perentorio `finally`. Indipendentemente dall'esito del controllo o da eventuali eccezioni, tutti i buffer allocati in RAM per l'ispezione (`headBuffer`, `tailBuffer`, `fullBuffer`) vengono rasi al suolo e sovrascritti fisicamente tramite l'invocazione nativa del metodo `.fill(0)`.
 </details>
 
-
 ```mermaid
 graph LR
-    classDef gabbia fill:#1a1a1a,stroke:#333,stroke-width:2px;
-    classDef ok fill:#1a1a1a,stroke:#28a745,stroke-width:2px,color:#fff;
-    classDef ko fill:#1a1a1a,stroke:#dc3545,stroke-width:2px,color:#fff;
+    %% Definizione degli Stili
+    classDef startEnd fill:#000000,stroke:#1c7ed6,stroke-width:3px,color:#ffffff,font-weight:bold;
+    classDef process fill:#000000,stroke:#868e96,stroke-width:2px,color:#ffffff;
+    classDef dsc fill:#000000,stroke:#f59f00,stroke-width:2.5px,color:#ffffff,font-weight:bold;
+    classDef active fill:#000000,stroke:#0ca678,stroke-width:3px,color:#ffffff,font-weight:bold;
+    classDef err fill:#000000,stroke:#c92a2a,stroke-width:3px,color:#ffffff,font-weight:bold;
 
-    A[📥 File Scaricato da Internet] --> B{🔬 Sezione I: Firma Corretta?<br>es. 25504446 per PDF signed}
-    class B gabbia;
-    
-    B -- 🚨 No, non corrisponde --> C[❌ File Corrotto / Alterato: RIFIUTATO]
-    class C ko;
-    
-    B -- 🎯 Sì, valida --> D{⚖️ Sezione II: Peso in Byte<br>supera CONFIG.minSizeMap?}
-    class D gabbia;
-    
-    D -- 🚯 No, file vuoto --> E[❌ File Vuoto / Errore: RIFIUTATO]
-    class E ko;
-    
-    D -- 📐 Sì, superato --> F[🧬 DNA Check OK: Ammesso in Cache 🗄️]
-    class F ok;
+    %% COLONNA 1: INIZIO E PRE-PROCESSO
+    subgraph COL_1 [1. INPUT & VALUTAZIONE DIMENSIONE]
+        A([📥 START: isValidBlob]) --> B{Response?}
+        B -- Sì --> C[Estrai Blob / MIME]
+        B -- No --> D[Usa Blob / MIME]
+        C --> E[Calcola minSize]
+        D --> E
+        E --> F{Size < minSize?}
+        F -- Sì --> H[⚠️ Scarta]
+        F -- No --> I[Alloca Buffer RAM]
+    end
+
+    %% COLONNA 2: ANALISI STRUTTURALE (HEADER & FOOTER)
+    subgraph COL_2 [2. ANALISI STRUTTURALE]
+        I --> J{Fase 1: Header?}
+        J -- Sì --> K[Verifica Primi 12B]
+        J -- No --> N[Fase 2: Footer]
+        K --> L{Valid?}
+        L -- No --> M[🚨 Err Testa]
+        L -- Sì --> N
+        N --> O{Fase 2: Footer?}
+        O -- Sì --> P[Verifica Ultimi 128B]
+        O -- No --> S[Fase 3: Corpo]
+        P --> Q{Valid?}
+        Q -- No --> R[🚨 Err Coda]
+        Q -- Sì --> S
+    end
+
+    %% COLONNA 3: CONTROLLO CONTENUTO & SICUREZZA
+    subgraph COL_3 [3. CONTROLLO CORPO & PDF]
+        S --> T{MIME == PDF?}
+        T -- Sì --> U[⏳ waitTillIdle Scudo CPU]
+        T -- No --> Y[Test Integrità]
+        U --> V[TextDecoder PDF]
+        V --> W{Pattern Script?}
+        W -- Sì --> X[🚨 Vettore Rilevato]
+        W -- No --> Y
+        Y --> Z[Slice -5 Check]
+        Z --> AA{Leggibile?}
+        AA -- No --> AB[valid = false]
+        AA -- Sì --> AC[valid = true]
+    end
+
+    %% CONFLUENZA ERRORI ED ESITI VERSO IL FINALLY
+    M  --> AD
+    R  --> AD
+    X  --> AD
+    AB --> AD
+    AC --> AD
+
+    %% COLONNA 4: BONIFICA E USCITA
+    subgraph COL_4 [4. BONIFICA & END]
+        AD[Ispezione Buffer] --> AE{Presenza Dati?}
+        AE -- Sì --> AF[⚡ Uint8Array.fill 0 Bonifica Totale]
+        AE -- No --> AG([📤 END: Result])
+        AF --> AG
+    end
+
+    %% Assegnazione Classi
+    class A,AG startEnd;
+    class C,D,E,I,K,P,V,Z process;
+    class B,F,J,L,O,Q,T,W,AA,AE dsc;
+    class H,M,R,X,AB err;
+    class U,AF,AC active;
 ```
 
 ***
