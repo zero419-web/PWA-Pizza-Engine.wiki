@@ -23,7 +23,7 @@ Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Fore
 >   - Stable:
 >     - **Service Worker:**
 >       - ⚙️ **CORE:**
->          - 🪖 Panzer v7.3
+>          - 🪖 Panzer v7.4
 > - 📄 **Licenza**:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
@@ -341,7 +341,7 @@ async function svuotaCodaLogDallaCache() {
 
 ```mermaid
 timeline
-    title ⚡ Ciclo Operativo di 🍕 PWA-Pizza-Engine (⚙️ Core: 🪖 panzer v7) 📦
+    title ⚡ Ciclo Operativo di 🍕 PWA-Pizza-Engine (⚙️ Core: 🪖 panzer v7+) 📦
     Fase 1 : 🌐 Caricamento della Root : ⚙️ Identificazione di CONFIG.ROOT : 🚷 Intercettazione Proxy Globale
     Fase 2 : 🔄 Attivazione del SW : 🔬 deepVaultValidation : 🛡️ Canary Check (Vettore KANARY) : 🔐 Sblocco Master Key AES-GCM
     Fase 3 : 📱 Navigazione Utente : 🚥 getNetworkProfile (Analisi RTT/Downlink) : 🏎️ Fetch asincrona parallela
@@ -351,7 +351,7 @@ timeline
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
 
-- A partire dalla v7.3, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
+- A partire dalla v7.3 🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
 
 - 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il Bunker Core cifrato.
 
@@ -385,7 +385,7 @@ Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡�
 
 ```mermaid
 mindmap
-  root((⚙️ Core: 🪖 Panzer v7.3))
+  root((⚙️ Core: 🪖 Panzer v7.3+))
     🌐 Scope Globale
       ⚙️ CONFIG.ROOT
       🚷 Intercettazione Proxy
