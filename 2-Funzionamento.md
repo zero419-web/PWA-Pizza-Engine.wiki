@@ -1,6 +1,6 @@
 # ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
 
-- Il funzionamento del Motore 🪖 *Panzer v7.3* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
+- Il funzionamento del Motore 🪖 *Panzer v7.4* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
 
 > [!NOTE]
 > 🔀🎭 Il Regolatore di Flusso Polimorfo si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (**SWR**) in base ai profili hardware.
@@ -14,7 +14,7 @@
 
 ## ⚖️ Analisi Comparativa: 
 - Standard Minimi di Sicurezza
-  - 🏦 PA ( 🥊Vs🥊 ) 🪖 Panzer v7.3
+  - 🏦 PA ( 🥊Vs🥊 ) 🪖 Panzer v7.4
 
 
 ```mermaid
@@ -43,7 +43,7 @@ graph LR
     PA --> PA_TELE[📊 Telemetria e Log]:::pa
     PA_TELE --> PA_TELE_VULN[💬 Log di debug dispersi e attivi in produzione<br>Briciole di pane informative per reverse engineering]:::pa
 
-    %% Ramo Architettura Panzer v7.3
+    %% Ramo Architettura Panzer v7+
     ROOT --> PZ[🪖 Motore Panzer v7.3<br>Architettura Zero-Trust Resiliente]:::panzer
     
     PZ --> PZ_MEM[🧠 Gestione Memoria Volatile]:::panzer
@@ -157,17 +157,52 @@ Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizza
 </details>
 
 ***
-### 🔍 Validazione Strict via SW Forensics (`isValidBlob`)
-Per impedire attacchi di Cache Poisoning, pagine ingannevoli di captive portal o file corrotti di rete, ogni blob subisce una validazione rigorosa (strict) prima dell'ammissione in stiva:
+
+## 🔍 Validazione Strict via SW Forensics (`isValidBlob`)
+Per sventare attacchi di *Cache Poisoning*, iniezioni di vettori malevoli, pagine ingannevoli di *captive portal* o la corruzione dei flussi telematici, ogni risorsa binaria viene intercettata e sottoposta a una validazione sequenziale e rigorosa (Strict DNA Check) su tre livelli indipendenti prima dell'ammissione e della cifratura nella stiva del Bunker:
 
 <details>
-<summary><b>🔹 ⚖️📐 Controllo Dimensionale:</b></summary>
-<br>Verifica della dimensione minima del file iniettando come sbarramento la mappa delle specifiche interne definita in `CONFIG.minSizeMap`.
+<summary><b>🔹 ⚖️📐 Controllo Dimensionale e Tolleranza:</b></summary>
+<br>
+
+Verifica in tempo reale della consistenza del file. Il motore computa la dimensione minima richiesta incrociando i dati nominali del server con i parametri di sbarramento e le soglie di tolleranza dinamica definite nella mappatura macroscopica del `CONFIG.minSizeMap`. Se il payload scende sotto il limite assoluto di sicurezza (`minAbsoluteByte`), l'asset viene rigettato d'ufficio prima di allocare RAM per l'analisi binaria.
 </details>
+
 <details>
-<summary><b>🔹 🧬🎯 Firma Magica (DNA del File):</b></summary>
-<br>Analisi dei primi byte binari (i *Magic Numbers*) per verificare la reale identità e integrità del dato prima di elaborarlo, rifiutando file con estensioni falsificate.
+<summary><b>🔹 🧬 HEAD: Firma Magica di Apertura (Magic Numbers):</b></summary>
+<br>
+
+Ispezione forense del segmento iniziale del file. Tramite l'estrazione dei primi byte binari convertiti in stringa esadecimale, il motore verifica la corrispondenza biometrica del DNA del file interfacciandosi con il dizionario statico `magicNumbers.header`. Questo scomparto blocca istantaneamente i tentativi di *MIME-sniffing* e il camuffamento di codice eseguibile mascherato da risorsa statica o immagine.
 </details>
+
+<details>
+<summary><b>🔹 ⚓ TAIL: Firma Magica di Chiusura (Anti-Append Attacks):</b></summary>
+<br>
+
+Ispezione forense del segmento terminale del file. Il motore esegue un campionamento chirurgico degli ultimi 128 byte (`blob.slice(-128)`) per intercettare attacchi di sovrascrittura o accodamento di payload arbitrari (*Append Attacks*). Nei formati grafici verifica la presenza dei marcatori standard (es. `IEND` per PNG, `EOI` per JPEG), mentre nei documenti digitali analizza la coda per rilevare la firma internazionale `%%EOF`, garantendo piena compatibilità con i PDF firmati digitalmente in formato PAdES e a incremento strutturale.
+</details>
+
+<details>
+<summary><b>🔹 ☣️ CORPO: Analisi Euristica Anti-Script (Specifico PDF):</b></summary>
+<br>
+
+Ispezione euristica profonda eseguita sul corpo dei documenti digitali. Qualora il flusso appartenga alla macro-area dei PDF, l'intero buffer viene mappato dall'API nativa `TextDecoder` e scansionato alla ricerca di vettori di deviazione logica e macro-istruzioni eseguibili pericolose (es. `/JavaScript`, `/JS`, `/Launch`, `/OpenAction`). Se viene individuato anche un singolo pattern non conforme definito nel perimetro della sezione, l'ammissione viene negata d'autorità.
+</details>
+
+<details>
+<summary><b>🔹 ⏳💤 Ottimizzazione Adattiva CPU (Thermal Shield):</b></summary>
+<br>
+
+Scudo termico e bilanciamento dei carichi hardware a tutela del thread di rete. Prima di avviare l'elaborazione pesante dell'analisi euristica del corpo dei PDF, la funzione invoca la routine `waitTillIdle`. Il sistema calcola lo sfasamento reale (*drift*) dell'Event Loop del Service Worker e introduce una micro-pausa dinamica proporzionale allo stress della CPU, garantendo la fluidità assoluta delle richieste di rete concorrenti e la prevenzione del logoramento hardware.
+</details>
+
+<details>
+<summary><b>🔹 🧼 Bonifica Ermetica della Memoria Volatile:</b></summary>
+<br>
+
+Protocollo di azzeramento anti-ispezione della memoria. Per prevenire attacchi di *Memory Inspection* o dump del processo del browser, il ciclo di vita della funzione è blindato da un blocco di chiusura perentorio `finally`. Indipendentemente dall'esito del controllo o da eventuali eccezioni, tutti i buffer allocati in RAM per l'ispezione (`headBuffer`, `tailBuffer`, `fullBuffer`) vengono rasi al suolo e sovrascritti fisicamente tramite l'invocazione nativa del metodo `.fill(0)`.
+</details>
+
 
 ```mermaid
 graph LR
