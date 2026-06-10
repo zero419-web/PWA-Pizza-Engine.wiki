@@ -1,6 +1,6 @@
 # 🔥 Capitolo 4: La Prova del Battesimo di Fuoco (Debug & Log)
 
-Il collaudo e la manutenzione del motore *Panzer v7* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite la console dei moduli di sviluppo del browser (F12 / DevTools) applicando un approccio Zero Trust.
+Il collaudo e la manutenzione del motore *🪖 Panzer v7.4* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite la console dei moduli di sviluppo del browser (F12 / DevTools) applicando un approccio Zero Trust.
 
 > [!WARNING]
 > ➡️ **Falsi Positivi in Debug**:
@@ -20,7 +20,7 @@ Il collaudo e la manutenzione del motore *Panzer v7* all'interno delle infrastru
 <summary><b>🔹📄 Log</b></summary>
 <br>
 
-| Alcuni esempi di Log di Console (SW Panzer v7.3) | Innesco Operativo |
+| Alcuni esempi di Log di Console (SW Panzer v7+) | Innesco Operativo |
 | :--- | :--- |
 | `📦🛡️ SW: Risorsa validata e salvata: ${targetUrl}` | Successo cache. |
 | `💾🛡️ SW: Risorsa estratta dal, ${targetCache}` | Decrittazione in RAM. |
