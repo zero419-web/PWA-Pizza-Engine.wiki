@@ -9,7 +9,7 @@
 - Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti scolastici in un plesso situato in una zona montana isolata o con segnale cellulare instabile e intermittente (fenomeno del *Lie-Fi* 📶🛜).
 
 <details>
-<summary><b>🔹 🪖 Soluzione Panzer v7.3:</b></summary>
+<summary><b>🔹 🪖 Soluzione Panzer v7.4:</b></summary>
 <br>🔹 L'operatore apre la PWA dal tablet d'ordinanza per consultare i moduli o l'interfaccia. La routine di instradamento <code>assegnaFlussoPolimorfo</code> intercetta immediatamente la connettività degradata analizzando i profili hardware di rete.
 <br><br>
 🔹 ⏳❌ Anziché attendere il crash della pagina, il Service Worker commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, garantendo l'erogazione immediata dei file dell'interfaccia dalla stiva locale protetta senza rallentamenti o blocchi dello schermo.
@@ -19,7 +19,7 @@
 
 > [!NOTE]
 > 📝 Nota di Sviluppo per l'Ente:
-> Il framework 🪖 Panzer v7.3
+> Il framework 🪖 Panzer v7.4
 >   - garantisce l'immunità ai crash del frontend e la disponibilità offline dell'applicazione.
 > 
 >   - 0️⃣1️⃣ L'eventuale logica di memorizzazione locale dei dati inseriti dall'utente (es. via IndexedDB applicativo) ...
