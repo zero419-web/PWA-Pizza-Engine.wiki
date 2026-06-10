@@ -1,34 +1,34 @@
 # 🛡️ Capitolo 5: Paradigma Difensivo Avanzato e Logiche di Autodifesa
 
-Nel panorama dello sviluppo web classico orientato alla Pubblica Amministrazione, il client (il browser del cittadino o dell'operatore) viene comunemente considerato un terminale passivo o un ambiente intrinsecamente protetto dalle sandbox native del sistema operativo. **Core Panzer v7 ribalta radicalmente questo assunto.**
+Nel panorama dello sviluppo web classico orientato alla Pubblica Amministrazione, il client (il browser del cittadino o dell'operatore) viene comunemente considerato un terminale passivo o un ambiente intrinsecamente protetto dalle sandbox native del sistema operativo. **Core Panzer v7+ 🪖 ribalta radicalmente questo assunto.**
 
-Il framework adotta una filosofia *Zero Trust* spinta alle estreme conseguenze applicative, presumendo che l'ambiente d'esecuzione locale sia **ostile per definizione**. Il codice client-side è strutturato per resistere a tentativi di reverse engineering, manipolazione dello stato logico in memoria RAM, esfiltrazione dei dati dallo storage o tentativi di deviazione del flusso di esecuzione (hooking).
+Il framework adotta una filosofia 🔐*Zero Trust* spinta alle estreme conseguenze applicative, presumendo che l'ambiente d'esecuzione locale sia **ostile per definizione**. Il codice client-side è strutturato per resistere a tentativi di reverse engineering, manipolazione dello stato logico in memoria RAM, esfiltrazione dei dati dallo storage o tentativi di deviazione del flusso di esecuzione (hooking).
 
 ---
 
 ## 🛠️ 1. Ingegneria Inversa del Rischio: Dal Low-Level al Web Native
 
-- La sicurezza di *Core Panzer v7* non si basa su astrazioni documentali, ma sulla comprensione fisica dei vettori di vulnerabilità 🎯.
+- La sicurezza di *Core Panzer v7+ 🪖* non si basa su astrazioni documentali, ma sulla comprensione fisica dei vettori di vulnerabilità 🎯.
 - I classici paradigmi di compromissione a basso livello vengono intercettati e neutralizzati a runtime tramite istruzioni native in Vanilla JavaScript:
 
 ### 🟥 Vettore: Deviazione del Flusso (Code Injection / EIP Hijacking) 🪝
 
 - Nei sistemi nativi, l'alterazione del puntatore di istruzione consente di saltare i controlli logici.
 
-- Nel contesto PWA, questo si traduce nel tentativo di iniettare script malevoli (XSS avanzati o estensioni malevole del browser) per modificare le funzioni di validazione del client.
+- Nel contesto PWA 📲, questo si traduce nel tentativo di **iniettare script malevoli (XSS avanzati o estensioni malevole del browser)** per modificare le funzioni di validazione del client.
 
-- 🛡️ **Schermatura Panzer v7:** Controllo di integrità atomico guidato dal Service Worker immutabile. Ogni transizione di stato logico dell'applicazione è deterministica e isolata dal contesto globale del window object.
+- 🛡️ **Schermatura Panzer v7+ 🪖:** Controllo di integrità atomico guidato dal Service Worker immutabile. Ogni transizione di stato logico dell'applicazione è deterministica e isolata dal contesto globale del window object.
 
 ### 🟥 Vettore: Esfiltrazione dalla RAM / Storage Carving 🗄️
 - I software che centralizzano le sessioni sul server o salvano dati in chiaro nei cookie o nel LocalStorage espongono l'utente al furto dei token e delle informazioni sensibili residenti fisicamente sul disco.
-- 🛡️ **Schermatura Panzer v7:** Implementazione dell'approccio *Zero-Knowledge*.
-I dati risiedono in locale all'interno di `IndexedDB` ma sono accessibili unicamente previa cifratura simmetrica autenticata **AES-GCM** (256 bit) eseguita tramite `Web Crypto API` nativa. Le chiavi non vengono mai salvate ed esposte in chiaro sul file system.
+- 🛡️ **Schermatura Panzer v7+ 🪖:** Implementazione dell'approccio *Zero-Knowledge*.
+I dati risiedono in locale all'interno di `IndexedDB` ma sono accessibili unicamente previa cifratura simmetrica autenticata 🔑 **AES-GCM** (256 bit) eseguita tramite `Web Crypto API` nativa. Le chiavi non vengono mai salvate ed esposte in chiaro sul file system.
 
 ---
 
 ## 🧪 2. Il Canarino Volatile (Atomic Integrity Control) 🐤
 
-- Per rilevare anomalie strutturali, manipolazioni della RAM o tentativi di manomissione dei dati (*tampering*), il framework introduce una costante logica immutabile in memoria volatile: la **Canary String** 💎. 
+- Per rilevare anomalie strutturali, manipolazioni della **RAM** o tentativi di manomissione dei dati (*tampering*), il framework introduce una costante logica immutabile in memoria volatile: la **Canary String** 💎. 
 
 Ad ogni ciclo critico di input/output o al ripristino della sessione dall'ambiente di boot, il Service Worker esegue un test atomico cripto-funzionale ⚡.
 Qualora si verifichi una discrepanza logica (derivante da manipolazione software o da una corruzione fisica del supporto hardware — *bit rot*), l'applicazione evita di operare in uno stato degradato o indefinito per bloccare qualsiasi fuga informativa (*Information Disclosure*) 🔒.
