@@ -5,8 +5,43 @@
 
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
-- Benvenuti nella documentazione tecnica ufficiale.   
-Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Forensics** alla connettività di rete, garantendo l'isolamento dei 🔀 flussi e la continuità in contesti isolati.
+> [!TIP]
+> ➡️ Benvenuto!
+> - Se riscontri crash...
+>   - pulisci la cache o forza l'aggiornamento del **Service Worker** per riallineare la Stiva alla Versione Corrente...
+
+​📢 Benvenuti nella documentazione tecnica ufficiale:
+  
+- Questo **⚙️ Motore** applica la filosofia,   
+🔐 **Zero-Trust** & 🔬 **SW Forensics** alla connettività di rete, garantendo l'isolamento dei   
+🔀 flussi e la continuità in contesti isolati.
+
+- 🛡️ La Dottrina: 
+L'architettura del motore non considera l'ambiente d'esecuzione del browser (Client-Side) come una sandbox intrinsecamente sicura, ma come un territorio ostile, potenzialmente compromesso o instabile. La continuità operativa e la **protezione del dato sensibile della Pubblica Amministrazione** vengono garantite attraverso la scomposizione geometrica del flusso telematico.
+
+- 🔐 **Filosofia Zero-Trust Radicale (Mai fidarsi, verificare sempre)**
+Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente delle risposte del network o dell'integrità dei database locali.   
+Il 🪖 Panzer v7+ ribalta questo paradigma:
+
+   - 🫙🔑 **Isolamento della Chiave:** La **KEY** crittografica non risiede stabilmente in memoria aperta ed è protetta da un controllo di consistenza asincrono.
+
+   - 🚧⏱️ **Sbarramento - (Anti-Timing Attack):** Il database locale non viene considerato infallibile. Il motore implementa una gara asincrona contro un timeout casuale calcolato sul reale stress della CPU. Questo meccanismo esclude i falsi positivi causati da freeze hardware dell'I/O e intercetta all'istante le **rimozioni dolose dei record** eseguite tramite manipolazione a caldo.
+
+- 🔬 **SW Forensics (Ispezione Binaria Sequenziale)**
+Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare, la validazione forense prima di ricevere il visto di conformità 📄🪪:
+   - 1 (Anti-MIME-Sniffing).
+   - 2 (Anti-Append Attack).
+   - 3 (Analisi Euristica PDF).
+
+- 🫙🔀 Isolamento Compartimentato dei Flussi e Continuità Cautelativa
+Il ciclo di vita degli eventi di fetch è segregato all'interno del Fetch Strict Layer, un'architettura di instradamento a 5 sezioni indipendenti.
+I flussi telematici vengono normalizzati, depurati dai parametri di query ed instradati dinamicamente in base alla telemetria hardware del segnale di rete.
+
+- 🏛️ **Indipendenza e Longevità Istituzionale (CAD & AgID)**
+
+Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di sovranità tecnologica:
+
+- **🟢 Zero Vendor Lock-in:** 100% codice nativo Vanilla JS. L'assenza totale di librerie o framework di terze parti azzera la superficie d'attacco sulla Supply Chain ⛓️, **garantendo conformità assoluta all'Art. 69 del CAD per il riuso software nella PA** e superando i rigidi capitolati di ispezione e censimento su **Developers Italia.**
 
 <p align="center">
   <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
@@ -33,8 +68,10 @@ Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Fore
 > - 🔒 **Security**:
 >   - 🔐 Zero-Trust
 >   - 🔑 AES-GCM 256-bit
->   - 🧹 RAM Isolation
+>   - 🫙 RAM Isolation 🧹
 >   - 🐤 Canary String 💎
+>   - 🔬 SW Forensics 🕵️
+>   - ❌⏱️ Anti-Timing Attack
 >
 
 > [!WARNING]
@@ -322,11 +359,6 @@ async function svuotaCodaLogDallaCache() {
 ```
 
 </details>
-        
-> [!TIP]
-> ➡️ Benvenuto!
-> - Se riscontri crash...
->   - pulisci la cache o forza l'aggiornamento dei Service Worker per riallineare la stiva alla v7.3.
 
 ***
 
@@ -351,9 +383,9 @@ timeline
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
 
-- Dalla v7.3+ del Panzer 🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
+- Dalla v7.3+ del Motore Panzer ⚙️🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
 
-- 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il Bunker Core cifrato.
+- 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il 🛡️⚙️ Bunker Core cifrato.
 
 - 🇪🇺📜 **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software (Art. 69 CAD), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
 
@@ -371,7 +403,13 @@ timeline
 <br>
 🔹 🌐🏎️ Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
 <br><br>
-🔹 🕵️‍♂️🔬 SW Forensics & Validazione Strict: Controllo dimensionale preventivo e analisi binaria dei file (*Magic Numbers*) tramite la routine `isValidBlob` per bloccare sul nascere attacchi di Cache Poisoning o corruzioni da captive portal.
+🔹 🕵️‍♂️🔬 SW Forensics (Ispezione Binaria Sequenziale) Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare tre scomparti stagni di validazione forense prima di ricevere il visto di conformità 📄🪪:
+
+- Fase 1 (HEAD - Anti-MIME-Sniffing): Analisi crittografica dei primi byte dell'asset per l'estrazione e la verifica dei Magic Numbers (firme esadecimali immutabili). Se l'estensione dichiarata non coincide con la struttura binaria reale, il flusso viene troncato.
+
+- Fase 2 (TAIL - Anti-Append Attack): Ispezione dei marcatori strutturali di coda (Footer). Questo livello assicura che il file non sia stato alterato tramite iniezione di codice post-compilazione, garantendo la compatibilità forense con i documenti firmati digitalmente in formato PAdES.
+
+- Fase 3 (BODY - Analisi Euristica PDF): Scansione stringente del flusso binario dei documenti per intercettare, isolare ed eradicare macro-istruzioni e vettori script malevoli (/JS, /JavaScript) prima dell'erogazione nel contesto isolato.
 <br><br>
 🔹 🗄️ Separazione dei Magazzini:
 Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡️ Bunker`) e quella volatile delle risorse utente (`📦🔓 Magazzino`), con routine automatiche di auto-rigenerazione e tabula rasa controllata via `postMessage` in caso di corruzione del Vault.
