@@ -1,6 +1,6 @@
-# 🏛️ Perché la PA deve adottare l'Architettura Panzer v7.4
+# 🏛️ Perché la PA deve adottare l'Architettura Panzer v7.5
 
-- Per un **Ente Pubblico**, l'adozione dell'architettura basata sul motore core **Panzer v7.4** 🪖 (di cui l'applicazione 🍕 `PWA-Pizza-Engine` costituisce il modulo dimostrativo e di collaudo front-end) non rappresenta una semplice scelta di preferenza tecnologica, ma una decisione strategica in linea con le direttive Nazionali ed Europee in materia di digitalizzazione.
+- Per un **Ente Pubblico**, l'adozione dell'architettura basata sul motore core **Panzer v7.5** 🪖 (di cui l'applicazione 🍕 `PWA-Pizza-Engine` costituisce il modulo dimostrativo e di collaudo front-end) non rappresenta una semplice scelta di preferenza tecnologica, ma una decisione strategica in linea con le direttive Nazionali ed Europee in materia di digitalizzazione.
 
 >[!NOTE]
 > **⚙️ Tutto il progetto** — incluso il codice del **Service Worker** `sw.js`, il **⚙️🧩 modulo demo front-end** e l'intera **💼 documentazione tecnica di questa Wiki 📚**.
@@ -16,7 +16,7 @@
 </details>
 
 <details>
-<summary><b>🔹 🪖 La soluzione basata sul Core Panzer v7.4:</b></summary>
+<summary><b>🔹 🪖 La soluzione basata sul Core Panzer v7.5:</b></summary>
 <br>Rilasciato interamente sotto licenza <b>🇪🇺📜 EUPL-1.2</b> (estesa anche ai contenuti di questa Wiki 📚), il codice sorgente promuove la sovranità tecnologica della Pubblica Amministrazione. 
 <br><br>
 🔹 💰 L'Ente non paga alcun canone di licenza d'uso.
@@ -78,7 +78,7 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 
 ## 📊 Tabella Comparativa di Sostenibilità
 
-| 🧠 Funzionalità | 🏛️ Software PA Tradizionale | ​⚙️🪖 Motore PWA Core Panzer v7.4 |
+| 🧠 Funzionalità | 🏛️ Software PA Tradizionale | ​⚙️🪖 Motore PWA Core Panzer v7.5 |
 | :--- | :--- | :--- |
 | **💰 Costo Licenza** | Canone Annuo Ricorrente ❌ | 🟢 Gratis al 100% (Codice e Wiki sotto licenza copyleft **EUPL-1.2**) |
 | **📡 Digital Divide & Rete** | Crash o blocco immediato dell'app / Schermo Bianco ❌ | 🔀🎭 **Erogazione Polimorfa** e Continuità Operativa in *Bunker Mode* 🏰🛡️ |
@@ -90,7 +90,7 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 ***
 >[!NOTE]
 > 🏛️ *Nota di Sviluppo per l'Ente:*  
-> Il **framework 🪖 Panzer v7.4 è un ⚙️ motore infrastrutturale lato client incentrato sull'erogazione resiliente**, sulla sicurezza dei file di sistema e sulla protezione locale della stiva.
+> Il **framework 🪖 Panzer v7.5 è un ⚙️ motore infrastrutturale lato client incentrato sull'erogazione resiliente**, sulla sicurezza dei file di sistema e sulla protezione locale della stiva.
 >
 > **🎛️ Le eventuali logiche verticali** di raccolta dati utente, database applicativi transitori e i relativi flussi di **trasmissione/sincronizzazione** dal client verso i database del server **rimangono interamente a carico del software applicativo verticale che l'Ente 🏛️ Integrerà e Svilupperà sopra l'Engine.**
 
