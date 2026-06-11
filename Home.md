@@ -456,25 +456,42 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
 ***
 
 ## 🪖 Perché "Panzer"? 
-- Architettura 🟣 Purple-Team Driven 🦾
+- E una Architettura con paradigma:
+      - 🟣 **Purple-Team Driven** 🦾
 
-- 🫡 Il nome riflette fedelmente la filosofia ingegneristica del ⚙️ core: 
-**il 🪖 Panzer v7.5** è un motore corazzato progettato per la resilienza applicativa istituzionale, privo di fronzoli o dipendenze esterne (Zero Framework 🚫📦). Opera secondo una rigida dottrina di **🔐 Zero-Trust assoluto** 🛑 all'interno dello **Scope isolato e protetto del Service Worker** ⚙️, assumendo per **principio tattico che l'ambiente runtime del client, il File System locale o la rete siano parzialmente compromessi, ostili o sotto intercettazione 🏴‍☠️.**
+- 🫡 Il nome riflette fedelmente la filosofia ingegneristica del   
+⚙️ core: **🪖 Panzer** la *versione 7.5*         
+è un motore **Corazzato** progettato per la **resilienza applicativa istituzionale**, privo di fronzoli o dipendenze esterne    
+( **Zero-Framework** 🚫📦 ).   
+Opera secondo una rigida dottrina di     
+**🔐 Zero-Trust Assoluto**        
+🛑 all'interno dello **Scope isolato e protetto del Service Worker** ⚙️, assumendo per **Principio Tattico che l'ambiente Runtime del Client, il File System locale o la rete siano parzialmente compromessi, Ostili o sotto Intercettazione.** 🗡️🏴‍☠️
 
-- Ogni singola contromisura è stata concepita e forgiata applicando sbarramenti difensivi reali basati su una dottrina di **🟣 Purple Teaming** 🔀, neutralizzando i vettori d'attacco nemici direttamente sul ferro del codice nativo (Vanilla JS 🍦⚡) attraverso tre pilastri architetturali attivi e pronti al fuoco:
+- Ogni singola contromisura è stata *concepita e forgiata* applicando     
+🚧 **Sbarramenti Difensivi Reali** basati su una dottrina di **🟣 Purple Teaming**,     
+🔀❌ neutralizzando i vettori d'attacco nemici direttamente sul ferro del codice nativo (🍦 Vanilla JS ⚡) attraverso tre pilastri architetturali attivi e pronti al fuoco:
 
-   - **🌡️🛡️ CPU Thermal Shield (Ottimizzatore Adattivo del Respiro):** Monitoraggio a runtime dello stress dell'Event Loop tramite la funzione asincrona `waitTillIdle` ⏳💤. Calcola in millisecondi il micro-drift di esecuzione della CPU 🧠 ed introduce pause adattive regolate da parametri di tolleranza stringenti. Questa barriera previene chirurgicamente attacchi statistici di tipo temporale (*Anti-Timing Attacks* ⏱️❌) e scherma il client da logoramenti hardware, saturazione o blocchi da Denial of Service ☄️ durante le scansioni massive.
+   - **🌡️🛡️ CPU Thermal Shield** *( Ottimizzatore Adattivo del Respiro )*: 
+Monitoraggio a runtime dello stress dell'Event Loop tramite la funzione asincrona `waitTillIdle` ⏳💤. Calcola in millisecondi il micro-drift di esecuzione della CPU 🧠 ed introduce pause adattive regolate da parametri di tolleranza stringenti. Questa barriera previene chirurgicamente attacchi statistici di tipo temporale ( *Anti-Timing Attacks* ⏱️❌ ) e scherma il client da logoramenti hardware, saturazione o blocchi da **Denial of Service** ☄️ durante le scansioni massive.
 
-   - **🔬🕵️ SW Forensics (🧬 DNA Check Sequenziale su 3 Scomparti Stagni):** Analisi chirurgica ed euristica profonda eseguita dalle funzioni di controllo nativo `isValidBlob` 🧪 
-Il flusso telematico viene sezionato e bonificato prima che qualsiasi atto venga lavorato ed archiviato d'ufficio nella PA 🏛️:
-  1. *(TESTA):* Validazione Strict delle firme esadecimali (*Magic Numbers* 🔢) per l'annientamento totale di attacchi di MIME-sniffing.
-  2. *(CODA):* Verifica dei marcatori strutturali di chiusura (*Footer* 👣) per intercettare e bloccare sul nascere payload nascosti tramite attacchi di tipo Append 📑🪝.
-  3. *(BODY - Ispezione Deep):* Scansione ricorsiva sul buffer binario decodificato alla ricerca di stringhe ostili, exploit ed esecuzioni macro (es. `/JavaScript`, `/JS`, `/Launch`, `/OpenAction` nei documenti PDF 📄🚨).
+   - **🔬🕵️ SW Forensics** ( 🧬 *DNA Check Sequenziale su 3 Scomparti Stagni* ):  
+Analisi chirurgica ed euristica profonda eseguita dalle funzioni di controllo nativo `isValidBlob`   
+🧪 Il flusso telematico viene Sezionato ✂️ e bonificato 🧼 prima che qualsiasi Atto venga lavorato ed Archiviato d'ufficio nella PA 🏛️:
 
-   - **,🛡️📦 Bunker Mode, Test del Canarino 🐤 & 🏷️ Tag Isolation:** Blindatura totale della sessione di memoria vigilata dal test ⚛️ atomico a runtime della stringa canarino (`vaultCanaryText` 💎 -> `CONFIG.vaultCanaryText`). Al minimo fallimento strutturale, alterazione dei dati o tentativo di manipolazione (Scenario B 🚨), scatta l'instaurazione immediata del *Bunker Mode* 🕳️ con sbarramento istantaneo dei flussi e totale isolamento applicativo rispetto ai tag di sandbox di Chrome 🫙🔒. La contromisura d'emergenza esegue l'Emergency Wipe 💣 con purga forense del database IndexedDB 🗄️💥 e l'azzeramento fisico sul silicio dei buffer di transito (`headerBuffer`, `tailBuffer`, `fullBuffer`) tramite il metodo nativo `Uint8Array.prototype.fill(0)` 🧼 RAM, eradicando qualsiasi traccia residua volatile da tentativi di ispezione (*Anti-Memory Inspection* 🧠❌).
+  1. *( TESTA ):* Validazione Strict delle firme esadecimali (**Magic Numbers** 🔢) per l'annientamento totale di attacchi di **MIME-sniffing.**
 
-- 🪖 Il Panzer non mitiga il rischio ex-post con 🩹 patch burocratiche: incassa il colpo sulla piastra frontale 🛡️, purga la RAM 🧼 e neutralizza la minaccia direttamente sul client in millisecondi ⚡.
-Un software indurito 🪨 al massimo dal suo stesso creatore secondo la dura legge del codice da trincea ⚔️🛡️.
+  2. *( CODA ):* Verifica dei marcatori strutturali di chiusura (**Footer** 👣) per intercettare e bloccare sul nascere **🚚🥷 Payload Nascosti** tramite attacchi di tipo Append 📑🪝.
+
+  3. *( BODY - Ispezione Deep ):* Scansione ricorsiva sul **🌀 Buffer binario Decodificato** alla ricerca di stringhe ostili, exploit ed esecuzioni macro, nei documenti di tipo ( **PDF** 📄🚨 ).
+
+   - **,🛡️📦 Bunker Mode, Test del Canarino 🐤 & 🏷️ Tag Isolation:** Blindatura totale della sessione di memoria vigilata dal test ⚛️ *Atomico* a runtime della stringa canarino:   
+💎 `CONFIG.vaultCanaryText`.   
+Al minimo fallimento strutturale, alterazione dei dati o tentativo di manipolazione, Scatta lo    
+(Scenario B 🚨): l'instaurazione immediata del *Bunker-Mode* 🕳️ con sbarramento istantaneo dei flussi e totale isolamento applicativo rispetto ai tag di *sandbox di Chrome* 🫙🔒.   
+La contromisura d'emergenza esegue l'Emergency Wipe 💣 con purga forense del database *IndexedDB* 🗄️💥 e l'azzeramento fisico sulla *RAM 🧼* dei **Buffer di Transito 🧹** tramite il metodo nativo `Uint8Array.prototype.fill(0)`,  eradicando qualsiasi traccia residua volatile da tentativi di ispezione ( *Anti-Memory Inspection* 🕵️❌ ).
+
+- 🪖 Il Panzer non mitiga il rischio ex-post con *🩹 patch burocratiche*: incassa il colpo sulla piastra frontale 🛡️, purga la **RAM** e neutralizza la minaccia direttamente sul client in millisecondi ⏱️⚡.
+Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura legge del codice da trincea ⚔️🛡️.
 
 ***
 
