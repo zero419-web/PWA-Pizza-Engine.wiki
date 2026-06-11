@@ -23,7 +23,7 @@ Questo **⚙️ Motore** applica la filosofia 🔐 **Zero-Trust** e di **SW Fore
 >   - Stable:
 >     - **Service Worker:**
 >       - ⚙️ **CORE:**
->          - 🪖 Panzer v7.4
+>          - 🪖 Panzer v7.5
 > - 📄 **Licenza**:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
