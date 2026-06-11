@@ -172,7 +172,7 @@ async function spedisciLogAllEnte(logPayload) {
  */
 async function stivaLogInCache(logPayload) {
     try {
-        // ⚓ APERTURA DEL MAGAZZINO CACHE NATIVO DEL 🪖 PANZER v7.3
+        // ⚓ APERTURA DEL MAGAZZINO CACHE NATIVO DEL 🪖 PANZER v7.3+
         const cache = await caches.open(CONFIG.cacheName);
         const timestamp = Date.now();
         
@@ -351,7 +351,7 @@ timeline
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
 
-- A partire dalla v7.3 🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
+- Dalla v7.3+ del Panzer 🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
 
 - 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il Bunker Core cifrato.
 
