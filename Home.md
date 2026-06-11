@@ -458,7 +458,8 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
 ## 🪖 Perché "Panzer"? 
 - Architettura 🟣 Purple-Team Driven 🦾
 
-- 🫡 Il nome riflette fedelmente la filosofia ingegneristica del ⚙️ core: **🪖 Panzer v7.5** è un motore corazzato progettato per la resilienza applicativa istituzionale, privo di fronzoli o dipendenze esterne (Zero Framework 🚫📦). Opera secondo una rigida dottrina di **🔐 Zero-Trust assoluto** 🛑 all'interno dello **Scope isolato e protetto del Service Worker** ⚙️, assumendo per **principio tattico che l'ambiente runtime del client, il File System locale o la rete siano parzialmente compromessi, ostili o sotto intercettazione 🏴‍☠️.**
+- 🫡 Il nome riflette fedelmente la filosofia ingegneristica del ⚙️ core: 
+**il 🪖 Panzer v7.5** è un motore corazzato progettato per la resilienza applicativa istituzionale, privo di fronzoli o dipendenze esterne (Zero Framework 🚫📦). Opera secondo una rigida dottrina di **🔐 Zero-Trust assoluto** 🛑 all'interno dello **Scope isolato e protetto del Service Worker** ⚙️, assumendo per **principio tattico che l'ambiente runtime del client, il File System locale o la rete siano parzialmente compromessi, ostili o sotto intercettazione 🏴‍☠️.**
 
 - Ogni singola contromisura è stata concepita e forgiata applicando sbarramenti difensivi reali basati su una dottrina di **🟣 Purple Teaming** 🔀, neutralizzando i vettori d'attacco nemici direttamente sul ferro del codice nativo (Vanilla JS 🍦⚡) attraverso tre pilastri architetturali attivi e pronti al fuoco:
 
