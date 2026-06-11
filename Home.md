@@ -1,6 +1,23 @@
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
-- 📢 Benvenuti nella *Documentazione tecnica Ufficiale*:
+## 📢 Benvenuti nella *Documentazione tecnica Ufficiale !*
+### ⚙️ il **CORE** di questa *PWA*   
+Applica la filosofia:        
+🔐 **Zero-Trust** & 🔬 **SW Forensics**    
+alla connettività di rete 📡🌐, garantendo l'isolamento dei   
+🔀 flussi e la continuità in contesti isolati.
+
+<p align="center">
+🍕 PWA Pizza Engine !
+<br>
+  <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
+    📱 Prova la Demo Live
+  </a>
+</p>
+
+> [!IMPORTANT]
+> 🤝 **Contribuire**:
+> - Per bug o migliorie CAD <br> apri una [Issue](https://github.com) o una Pull Request.
 
 > [!NOTE]
 > - Nota Metodologica e Approccio Ingegneristico...
@@ -25,30 +42,26 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 
 ---
 
-![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-Logo-1f4e79)
-<p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
-
----
-
 ## ℹ️ **Introduzione:**<br>⚙️ **CORE: Panzer v7+** 🪖
 
-⚙️ **Questo Motore** applica la filosofia,   
-🔐 **Zero-Trust** & 🔬 **SW Forensics**    
-alla connettività di rete 📡🌐, garantendo l'isolamento dei   
-🔀 flussi e la continuità in contesti isolati.
+![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-Logo_SVG-1f4e79)
+<p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
 
-🛡️ La Dottrina: 
-- ⚙️ L'architettura del motore non considera l'ambiente d'esecuzione del browser (Client-Side) come una sandbox intrinsecamente sicura, ma come un territorio ostile, potenzialmente compromesso o instabile. La continuità operativa e la **protezione del dato sensibile della Pubblica Amministrazione** vengono garantite attraverso la scomposizione geometrica del flusso telematico.
+### 🏆 La Dottrina: 
+- ⚙️ L'architettura del motore non considera l'ambiente d'esecuzione del   
+browser ( *Client-Side* ) come una    
+🫙🪱 **Sandbox** intrinsecamente sicura, ma come un **Territorio ostile** ☠️, *potenzialmente compromesso o instabile.* La continuità operativa e la 🛡️💾 **Protezione del dato sensibile della Pubblica Amministrazione** vengono garantite attraverso la scomposizione geometrica del flusso telematico.
 
 - 🔐 **Filosofia Zero-Trust Radicale (Mai fidarsi, verificare sempre)**
-Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente delle risposte del network o dell'integrità dei database locali.   
-Il 🪖 Panzer v7+ ribalta questo paradigma:
+Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente delle risposte del network o dell'integrità dei database locali.
+   
+### **Il Paradigma di** *Panzer v7+* 🪖 **:**
 
    - 🫙🔑 **Isolamento della Chiave:** La **KEY** crittografica non risiede stabilmente in memoria aperta ed è protetta da un controllo di consistenza asincrono.
 
    - 🚧⏱️ **Sbarramento - (Anti-Timing Attack):** Il database locale non viene considerato infallibile. Il motore implementa una gara asincrona contro un timeout casuale calcolato sul reale stress della CPU. Questo meccanismo esclude i falsi positivi causati da freeze hardware dell'I/O e intercetta all'istante le **rimozioni dolose dei record** eseguite tramite manipolazione a caldo.
 
-- 🔬 **SW Forensics (Ispezione Binaria Sequenziale)**
+- 🔬🕵️ **SW Forensics** ( *Ispezione Binaria Sequenziale* )
 Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare, la validazione forense prima di ricevere il visto di conformità 📄🪪:
    - 1 (Anti-MIME-Sniffing).
    - 2 (Anti-Append Attack).
@@ -63,16 +76,6 @@ I flussi telematici vengono normalizzati, depurati dai parametri di query ed ins
 Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di sovranità tecnologica:
 
 - **🟢 Zero Vendor Lock-in:** 100% codice nativo Vanilla JS. L'assenza totale di librerie o framework di terze parti azzera la superficie d'attacco sulla Supply Chain ⛓️, **garantendo conformità assoluta all'Art. 69 del CAD per il riuso software nella PA** e superando i rigidi capitolati di ispezione e censimento su **Developers Italia.**
-
-<p align="center">
-  <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
-    📱 Prova la Demo Live
-  </a>
-</p>
-
-> [!IMPORTANT]
-> 🤝 **Contribuire**:
-> - Per bug o migliorie CAD <br> apri una [Issue](https://github.com) o una Pull Request.
 
 > [!NOTE]
 > ℹ️ **Stato del Progetto**:
@@ -96,9 +99,11 @@ Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di s
 >
 
 > [!WARNING]
-> 📦🚨 **PROTOCOLLO DI BLINDATURA IN PRODUZIONE (OVERRIDE NATIVO DEGLI INTERCETTORI GLOBALI)**
+> 📦🚨 **PROTOCOLLO DI BLINDATURA IN PRODUZIONE** <br> ( *OVERRIDE NATIVO DEGLI INTERCETTORI GLOBALI* )
 > 
-> Al fine di garantire la massima conformità ai paradigmi di sicurezza logica 🔐 **Zero-Trust** e impedire operazioni non autorizzate di **Reverse Engineering**, manipolazione dei flussi o la fuga di informazioni sensibili tramite la 📊🛠️ **console del browser** in ambiente di produzione:
+> Al fine di garantire la massima conformità ai paradigmi di sicurezza logica    
+> 🔐 **Zero-Trust** e impedire operazioni non autorizzate di **Reverse Engineering**, manipolazione dei flussi o la fuga di informazioni sensibili tramite la        
+> 📊🛠️ **Console del Browser** in ambiente di produzione:
 >
 > 🏛️ **Tale architettura consente  all'Istruttore Informatico 🧑‍💻 dell'Amministrazione o ai tecnici ispettivi** degli organi preposti (**AgID / Developers Italia / ACN**) 🏛️  
 > di eseguire il collaudo visivo e l'audit completo nei **DevTools** 🛠️ e, successivamente, **attivare la blindatura nativa** dell'applicazione per l'esercizio pubblico.
@@ -386,7 +391,7 @@ async function svuotaCodaLogDallaCache() {
 # ⚖️ Licenza della: 📚 Wiki
 
 > [!CAUTION]
-> Il codice sorgente di **PWA Pizza Engine** è rilasciato sotto licenza [**EUPL-1.2**].
+> Il codice sorgente di **PWA Pizza Engine** è rilasciato sotto licenza [ 🇪🇺 **EUPL-1.2** ].
 >
 > 📜 I **testi e i diagrammi contenuti in questa Wiki 📚** sono distribuiti in modalità aperta secondo le **linee guida Nazionali 🇮🇹 per il riuso della Pubblica Amministrazione.**
 
