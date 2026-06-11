@@ -183,14 +183,14 @@ Ispezione forense del segmento terminale del file. Il motore esegue un campionam
 </details>
 
 <details>
-<summary><b>🔹 ☣️ CORPO: Analisi Euristica Anti-Script (Specifico PDF):</b></summary>
+<summary><b>🔹 ☣️ BODY: Analisi Euristica Anti-Script 📜 ( Specifico PDF 📄 ):</b></summary>
 <br>
 
 Ispezione euristica profonda eseguita sul corpo dei documenti digitali. Qualora il flusso appartenga alla macro-area dei PDF, l'intero buffer viene mappato dall'API nativa `TextDecoder` e scansionato alla ricerca di vettori di deviazione logica e macro-istruzioni eseguibili pericolose (es. `/JavaScript`, `/JS`, `/Launch`, `/OpenAction`). Se viene individuato anche un singolo pattern non conforme definito nel perimetro della sezione, l'ammissione viene negata d'autorità.
 </details>
 
 <details>
-<summary><b>🔹 ⏳💤 Ottimizzazione Adattiva CPU (Thermal Shield):</b></summary>
+<summary><b>🔹 ⏳💤 Ottimizzazione Adattiva CPU ( Thermal Shield 🌡️🛡️):</b></summary>
 <br>
 
 Scudo termico e bilanciamento dei carichi hardware a tutela del thread di rete. Prima di avviare l'elaborazione pesante dell'analisi euristica del corpo dei PDF, la funzione invoca la routine `waitTillIdle`. Il sistema calcola lo sfasamento reale (*drift*) dell'Event Loop del Service Worker e introduce una micro-pausa dinamica proporzionale allo stress della CPU, garantendo la fluidità assoluta delle richieste di rete concorrenti e la prevenzione del logoramento hardware.
