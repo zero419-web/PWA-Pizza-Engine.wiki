@@ -1,23 +1,44 @@
-![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-Logo-1f4e79)
-<p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
-
----
-
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
+
+- 📢 Benvenuti nella *Documentazione tecnica Ufficiale*:
+
+> [!NOTE]
+> - Nota Metodologica e Approccio Ingegneristico...
+>
+> 📖 **Nota di conformità e sicurezza:**  
+La presente documentazione utilizza la terminologia standard del paradigma:   
+> - 🟣 **Purple Teaming** e della    
+> - 🛡️ **Defense in Depth**
+>     * ( *sicurezza proattiva e difensiva* ).
+>       
+> L'uso di analogie e metafore:   
+> 🚀🪖 **Balistiche / Militari**    
+> descrive formalmente le contromisure di indurimento applicativo ( **Software Hardening** ) implementate nativamente nel   
+> codice ( 🍦 **Vanilla JS** ) a tutela dell'integrità dei    
+> 💾🏛️ **Dati della Pubblica Amministrazione**, in piena conformità con le linee guida    
+> 📜 **AgID** e il *Codice dell'Amministrazione Digitale.*
 
 > [!TIP]
 > ➡️ Benvenuto!
 > - Se riscontri crash...
 >   - pulisci la cache o forza l'aggiornamento del **Service Worker** per riallineare la Stiva alla Versione Corrente...
 
-​📢 Benvenuti nella documentazione tecnica ufficiale:
-  
-- Questo **⚙️ Motore** applica la filosofia,   
-🔐 **Zero-Trust** & 🔬 **SW Forensics** alla connettività di rete, garantendo l'isolamento dei   
+---
+
+![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-Logo-1f4e79)
+<p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
+
+---
+
+## ℹ️ **Introduzione:**<br>⚙️ **CORE: Panzer v7+** 🪖
+
+⚙️ **Questo Motore** applica la filosofia,   
+🔐 **Zero-Trust** & 🔬 **SW Forensics**    
+alla connettività di rete 📡🌐, garantendo l'isolamento dei   
 🔀 flussi e la continuità in contesti isolati.
 
-- 🛡️ La Dottrina: 
-L'architettura del motore non considera l'ambiente d'esecuzione del browser (Client-Side) come una sandbox intrinsecamente sicura, ma come un territorio ostile, potenzialmente compromesso o instabile. La continuità operativa e la **protezione del dato sensibile della Pubblica Amministrazione** vengono garantite attraverso la scomposizione geometrica del flusso telematico.
+🛡️ La Dottrina: 
+- ⚙️ L'architettura del motore non considera l'ambiente d'esecuzione del browser (Client-Side) come una sandbox intrinsecamente sicura, ma come un territorio ostile, potenzialmente compromesso o instabile. La continuità operativa e la **protezione del dato sensibile della Pubblica Amministrazione** vengono garantite attraverso la scomposizione geometrica del flusso telematico.
 
 - 🔐 **Filosofia Zero-Trust Radicale (Mai fidarsi, verificare sempre)**
 Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente delle risposte del network o dell'integrità dei database locali.   
