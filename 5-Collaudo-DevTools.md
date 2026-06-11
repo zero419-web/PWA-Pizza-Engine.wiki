@@ -1,6 +1,6 @@
 # 🔥 Capitolo 4: La Prova del Battesimo di Fuoco (Debug & Log)
 
-Il collaudo e la manutenzione del motore *🪖 Panzer v7.4* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite la console dei moduli di sviluppo del browser (F12 / DevTools) applicando un approccio Zero Trust.
+Il collaudo e la manutenzione del motore *🪖 Panzer v7.5* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite la console dei moduli di sviluppo del browser (F12 / DevTools) applicando un approccio Zero Trust.
 
 > [!WARNING]
 > ➡️ **Falsi Positivi in Debug**:
@@ -153,17 +153,27 @@ La scrittura dei file pesanti fallisce generando un'eccezione, ma la console mos
 
 <details>
 <summary><b>🔹3. 🗝️ Test di Violazione per Chiave Rimossa</b></summary>
-<br>🔹 Verifica la reazione del sistema se la chiave master 🔑 viene rimossa dal disco.
+<br>🔹 <b>Obiettivo Forense:</b> Verificare la reazione autonoma del <b>Service Worker</b> in caso di <b>🔑❌💾 Rimozione dolosa della chiave master dal disco</b>, escludendo matematicamente i falsi positivi causati da blocchi o rallentamenti hardware dell'I/O (Disk Throttle).
 <br><br>
-🔹 Nei DevTools, vai su <b>Application</b> -> <b>IndexedDB</b> -> `PWA_Vault` -> `keys`.
+🔹 <b>Procedura Operativa di Test:</b>
+<br>1. Nei DevTools di Chrome, navigare nel pannello <b>Application</b> -> <b>IndexedDB</b> -> `PWA_Vault` -> `keys`.
+<br>2. Selezionare il record associato alla riga <code>master_key</code> e premere il tasto <b>Canc</b> sulla tastiera per eliminarlo fisicamente dal database locale.
+<br>3. Spostarsi nel pannello <b>Service Workers</b>, individuare il worker attivo del Panzer e cliccare su <b>Stop</b> per forzare il kill del processo e lo svuotamento totale della RAM volatile.
+<br>4. Ricaricare d'ufficio la pagina premendo il tasto <b>`F5`</b>.
 <br><br>
-🔹 Seleziona il record della riga `master_key` e premi il tasto <b>Canc</b> sulla tastiera per eliminarlo.
+🔹 <b>Risultato Atteso:</b>
+<br>Al boot, la funzione <code>deepVaultValidation()</code> fa scattare immediatamente una <b>gara asincrona ad alta precisione (Promise.race)</b> tra la query al database e la funzione <code>waitTillIdle()</code> dotata di <b>🎲 Jittering (Entropia Casuale tra 250ms e 600ms)</b>.
 <br><br>
-🔹 Spostati su <b>Service Workers</b>, clicca su <b>Stop</b> per scaricare la RAM, e ricarica la pagina con <b>`F5`</b>.
+Il sistema isola lo stato in due scenari hardware mutuamente esclusivi:
 <br><br>
-🔹 <b>Risultato atteso:</b>
-<br>
-Al riavvio, il sistema rileva l'assenza della chiave 🔑(`VAULT_EMPTY_TEMPORARY`), attiva all'istante la purga e pialla completamente il Cache Storage. 🧹
+🧱 <b>SCENARIO A - FALSO POSITIVO (Disco Sotto Stress):</b> Se l'I/O del computer è bloccato, la query rimane appesa. Lo Scudo Termico vince la gara e lancia il timeout. Il Panzer intercetta l'evento ed attiva il <b>Bunker Shield (Blocco 403)</b> per congelare la sessione a scopo cautelativo, <b>MA NON esegue la purga</b>, preservando l'integrità dei dati cifrati dell'utente.
+<br><br>
+💥 <b>SCENARIO B - VERO ATTACCO:</b> Poiché e stato rimosso solo il record a mano, il canale I/O è sano e risponde in una frazione di millisecondo, vincendo la gara contro il timeout. Il Panzer rileva che l'I/O è reattivo (<code>isIOStable = true</code>) ma la chiave è inequivocabilmente <b>ASSENTE 🔑❌</b>.
+<br><br>
+L'anomalia dolosa è confermata al 100%: il modulo devia istantaneamente il flusso ed esegue la <b>💣 Purga Atomica Immediata</b>:
+<br>• Chiama d'urgenza la funzione <code>Destroy_ALL_Caches("VAULT_COMPROMISED")</code> 🧼🧹 piallando l'intero Cache Storage.
+<br>• Esegue il comando <code>indexedDB.deleteDatabase("PWA_Vault")</code> facendo tabula rasa strutturale del database.
+<br>• Stronca la sessione e renderizza a schermo l'errore di violazione telematica (<code>HTTP 403 Forbidden</code>).
 </details>
 
 <details>
