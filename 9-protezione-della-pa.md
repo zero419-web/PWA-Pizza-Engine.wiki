@@ -102,7 +102,7 @@ Ogni onere di validazione forense è a carico dell'aggiudicatario."
 
 ---
 
-# 🚨🛡️ NOTA DI SICUREZZA (Capitolo 8): Controllo Centralizzato della Telemetria Forense
+# 🚨🛡️ NOTA DI SICUREZZA:<br>Controllo Centralizzato della Telemetria Forense
 
 > [!WARNING]
 > 📦🚨 **PROTOCOLLO DI BLINDATURA IN PRODUZIONE (OVERRIDE NATIVO E CENTRALIZZAZIONE FLUSSI DIAGNOSTICI)**
