@@ -391,7 +391,8 @@ async function svuotaCodaLogDallaCache() {
 # ⚖️ Licenza della: 📚 Wiki
 
 > [!CAUTION]
-> Il codice sorgente di **PWA Pizza Engine** è rilasciato sotto licenza [ 🇪🇺 **EUPL-1.2** ].
+> Il codice sorgente di **PWA Pizza Engine** è rilasciato sotto licenza
+> [ 🇪🇺 **EUPL-1.2** ].
 >
 > 📜 I **testi e i diagrammi contenuti in questa Wiki 📚** sono distribuiti in modalità aperta secondo le **linee guida Nazionali 🇮🇹 per il riuso della Pubblica Amministrazione.**
 
