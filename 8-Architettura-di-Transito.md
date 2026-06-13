@@ -679,70 +679,64 @@ if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_MET
 </summary>
 <br>
 
-  - 🪖 INTERCETTAZIONE NEL SERVICE WORKER (⚙️ Core Panzer v7+):
+  - 🪖 INTERCETTAZIONE NEL SERVICE WORKER (<i>⚙️ Core Panzer v7+</i>):
 
-  -  **Questo blocco** mostra l'innesto esatto da **inserire all'inizio dell'evento `fetch` nello `sw.js`** ufficiale, subito dopo la dichiarazione della costante `cleanPath`. Sfrutta esattamente lo stesso paradigma di sblocco e controllo asincrono nativo del core.
+  -  <b>Questo blocco mostra l'innesto esatto da inserire all'inizio dell'evento `fetch` nello `sw.js` ufficiale</b>, subito dopo la dichiarazione della costante `cleanPath`. Sfrutta esattamente lo stesso paradigma di sblocco e controllo asincrono nativo del core.
 
 ```javascript
 /**
- * 🏛️ **INNESTO REALE** NELL'EVENTO 'FETCH' su 🪖 **SW.JS** (Panzer v7+)
+ * 🏛️ INNESTO NELL'EVENTO 'FETCH' su 🪖 v7.6+, file sw.js
  * Posizionare il blocco all'inizio dell'evento fetch, subito dopo il calcolo di cleanPath.
  */
-self.addEventListener('fetch', (event) => {
-    // normalizzatore strict nativo già presente nel file !
-    //.const cleanPath = normalize(event.request.url); 
+if (cleanPath === normalize('/__panzer_bunker_encrypt') && event.request.method === 'POST') {
+    event.respondWith((async () => {
+        let bufferUint8 = null;
+        try {
+            // 🔑 VERIFICA: Esegue il controllo asincrono del Vault 🗄️
+            const isOk = await verifyVaultIntegrity();
+            if (!isOk || !encryptionKey) throw new Error("VAULT_LOCKED_NO_KEY");
 
-    // 🛡️ GATEWAY PA: Intercettazione punto-punto per la cifratura temporanea SPID/CIE
-    if (cleanPath === normalize('/__panzer_bunker_encrypt') && event.request.method === 'POST') {
-        event.respondWith((async () => {
-            try {
-                // 🔑 VERIFICA: Esegue il controllo asincrono del Vault
-                const isOk = await verifyVaultIntegrity();
-                if (!isOk || !encryptionKey) throw new Error("VAULT_LOCKED_NO_KEY");
+            // 📨 Estrazione del payload grezzo
+            const dataGrezza = await event.request.arrayBuffer();
+            const blobGrezzo = new Blob([dataGrezza]);
 
-                // 📨 Estrazione del token di tracciamento grezzo inviato dal Front-End
-                const dataGrezza = await event.request.text();
-                const blobGrezzo = new Blob([dataGrezza], { type: 'text/plain' });
+            console.log("🔐 [GATEWAY PA] Invocazione del cifratore nativo.");
+            
+            // 🪖 Cifratura nel thread isolato
+            const blobCifrato = await encryptBlob(blobGrezzo);
+            
+            // 🔀 Conversione di transito ottimizzata per RAM limitata
+            const arrayBuffer = await blobCifrato.arrayBuffer();
+            bufferUint8 = new Uint8Array(arrayBuffer);
+            
+            // Conversione Base64 sicura
+            const base64Risultato = btoa(new Uint8Array(bufferUint8).reduce((data, byte) => data + String.fromCharCode(byte), ''));
 
-                console.log("🔐 [GATEWAY PA] Invocazione del cifratore nativo");
-                
-                // 🪖 Passaggio diretto nel cifratore reale pre-validato.
-                const blobCifrato = await encryptBlob(blobGrezzo);
-                
-                // 🔀 Conversione di transito in Base64 per la pagina UI del Client
-                const arrayBuffer = await blobCifrato.arrayBuffer();
-                const bufferUint8 = new Uint8Array(arrayBuffer);
-                const stringaBinaria = String.fromCharCode(...bufferUint8);
-                const base64Risultato = btoa(stringaBinaria);
+            console.info("📦🔒 GATEWAY PA: Handshake cifrato e bonificato.");
+            
+            return new Response(base64Risultato, {
+                status: 200,
+                headers: { 
+                    'Content-Type': 'text/plain',
+                    'X-Panzer-Gateway': 'Validated-v7.6'
+                }
+            });
 
-                // 🧹 BONIFICA DELLA RAM IMMEDIATA (Anti-Memory Inspection)
-                bufferUint8.fill(0);
-
-                console.info("📦🔒 GATEWAY PA: Handshake cifrato nel thread isolato.");
-                
-                // Restituzione della risposta pulita alla pagina UI
-                return new Response(base64Risultato, {
-                    status: 200,
-                    headers: { 
-                        'Content-Type': 'text/plain',
-                        'X-Panzer-Gateway': 'Validated-v7.3'
-                    }
-                });
-
-            } catch (err) {
-                console.log("💥🚨 SW: Fallimento critico nel transito cifrato o Vault bloccato:", err.message);
-                return new Response(err.message, { 
-                    status: 403, 
-                    headers: { 'Content-Type': 'text/plain' } 
-                });
-            }
-        })());
-        
-        return; // Interruzione perentoria: impedisce alla richiesta di cadere nelle logiche successive
-    }
+        } catch (err) {
+            console.log("💥🚨 SW: Fallimento critico nel transito cifrato:", err.message);
+            return new Response(err.message, { 
+                status: 403, 
+                headers: { 'Content-Type': 'text/plain' } 
+            });
+        } finally {
+            // 🧼 BONIFICA PERENTORIA RAM
+            if (bufferUint8) bufferUint8.fill(0);
+        }
+    })());
+    return; // Interruzione perentoria
+}
 
     // 🔄 [ Da qui in poi.. evento fetch originale prosegue intatto senza alcuna variazione... ]
-// });
 ```
 </details>
 <details>
@@ -750,17 +744,16 @@ self.addEventListener('fetch', (event) => {
 </summary>
 <br>
 
-  -  🪟🔡 SCRIPT DI FRONT-END (Contesto della Pagina / Interfaccia Utente)
+  -  🪟🔡 SCRIPT DI FRONT-END (<i>Contesto della Pagina / Interfaccia Utente</i>)
 
 - Questo codice gestisce l'interfaccia, i pulsanti della PA e la comunicazione sicura con il Service Worker tramite il canale di fetch, rispettando l'isolamento dei contesti.
 
 ```javascript
 /**
- * 🏛️ GATEWAY PA - SCRIPT DI FRONT-END (UI CONTEXT)
+ * 🏛️ GATEWAY PA - SCRIPT DI FRONT-END ( UI CONTEXT )
  * Gestito e configurato dagli sviluppatori dell'Ente nelle pagine web del client.
  */
 const PanzerAuthUI = {
-    // Endpoint ministeriali configurati dall'Ente utilizzatore
     endpoints: {
         spid: "/auth/spid/init",
         cie: "/auth/cie/init"
@@ -771,41 +764,35 @@ const PanzerAuthUI = {
      */
     avviaFlussoPA: async function(provider) {
         if (!this.endpoints[provider]) {
-            console.error("📊🚨 [UI] Provider non configurato nel perimetro dell'Ente!");
+            console.error("📊🚨 [UI] : Provider non configurato nel perimetro dell'Ente!");
             return;
         }
 
-        // Creazione del token grezzo provvisorio per la telemetria forense locale
         const infoSessioneGrezza = `PANZER_AUTH_${crypto.randomUUID()}_${Date.now()}`;
         
-        console.log("📨 [UI] Invio richiesta di cifratura al Service Worker...");
+        console.log("📨 [UI] : Invio richiesta di cifratura al Service Worker...");
         
         try {
-            // Chiamata all'endpoint fittizio intercettato dal Service Worker
             const response = await fetch('/__panzer_bunker_encrypt', {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain' },
                 body: infoSessioneGrezza
             });
 
-            // Se il Vault è bloccato o fallisce, intercettiamo l'errore del core
             if (!response.ok) {
                 const errorType = await response.text();
                 throw new Error(errorType || "Risposta SW non valida");
             }
             
-            // Ricezione del payload cifrato dal SW in Base64
             const sessioneB64 = await response.text();
-
-            // Memorizzazione temporanea nel sessionStorage del client per il riscontro al rientro
             sessionStorage.setItem("panzer_auth_token_blindato", sessioneB64);
 
-            console.log("📦🔓 [UI] Handshake locale validato dal Bunker. Reindirizzamento al Gateway PA...");
+            console.log("📦🔓 [UI] : Handshake locale validato dal Bunker. Reindirizzamento al Gateway PA...");
             window.location.href = `${this.endpoints[provider]}?sid=${encodeURIComponent(sessioneB64)}`;
 
         } catch (error) {
-            console.error("📊💥 [UI] Fallimento critico nel transito o Vault bloccato:", error.message);
-            alert(`⚠️ Errore di Sicurezza Panzer: Impossibile procedere. Autenticazione interrotta (${error.message}).`);
+            console.error("📊💥 [UI] : Fallimento critico nel transito o Vault bloccato:", error.message);
+            // alert(`⚠️ PWA: Errore di Sicurezza, Impossibile procedere. (${error.message}).`);
         }
     },
 
@@ -813,16 +800,18 @@ const PanzerAuthUI = {
      * Bonifica immediata dei buffer di sessione al rientro dal Gateway della PA
      */
     purgaSessioneRientro: function() {
-        if (sessionStorage.getItem("panzer_auth_token_blindato")) {
+        const token = sessionStorage.getItem("panzer_auth_token_blindato");
+        if (token) {
+            // 🧼 Annichilimento atomico della chiave locale
             sessionStorage.removeItem("panzer_auth_token_blindato");
-            console.log("☢️ [UI] Purga Atomica del sessionStorage eseguita con successo al rientro dal login.");
+            console.log("☢️ [UI] : Purga Atomica del sessionStorage eseguita con successo.");
         }
     }
 };
 
 // --- INIZIALIZZAZIONE AUTOMATICA DEGLI EVENTI UI ---
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Pulizia d'ufficio delle tracce residue non appena la pagina si ricarica dal rientro
+    // 1. Pulizia d'ufficio delle tracce residue...
     PanzerAuthUI.purgaSessioneRientro();
 
     // 2. Aggancio ai pulsanti istituzionali dell'Ente
