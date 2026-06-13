@@ -8,8 +8,8 @@
   <sub><br>Bunker Mode e crittografia AES-GCM del Vault</sub>
 * 💡 **[Capitolo 3: Note Finali](3-utilizzo)**
   <sub><br>Esempi di utilizzo pratico nella PA</sub>
-* 🏛️ **[Perché Panzer v7](4-vantaggi-pa)**
-  <sub><br>Indipendenza ed eliminazione del Vendor Lock-in</sub>
+* 🏛️ **[Perché 🪖 Panzer v7+](4-vantaggi-pa)**
+  <sub><br>Indipendenza ed eliminazione del Vendor Lock-in 🚫🔒</sub>
 * 🔥 **[Capitolo 4: Collaudo](5-collaudo-devtools)**
   <sub><br>Battesimo di Fuoco, Debug e Log</sub>
 * 🛡️ **[Capitolo 5: Paradigma Difensivo](6-paradigma-difensivo)**
@@ -25,4 +25,4 @@
 
 ---
 
-<sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7-a67c52)</sub>
+<sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-a67c52)</sub>
