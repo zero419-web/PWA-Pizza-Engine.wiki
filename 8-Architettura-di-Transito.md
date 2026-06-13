@@ -708,6 +708,12 @@ if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_MET
         http_response_code(500);
         echo json_encode(["error" => "Errore interno durante il salvataggio blindato a registro."]);
         exit;
+    } finally {
+        // Assicura la pulizia anche in caso di crash del DB !
+        if (isset($decryptedData)) {
+            $decryptedData = str_repeat("\0", strlen($decryptedData));
+            unset($decryptedData, $binaryAttachment);
+        }
     }
 }
 
