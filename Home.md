@@ -550,6 +550,8 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust 🔐](8-architettura-di-transito)**
  - 🌀🧪 Concept architetturale e framework di sicurezza per le **Pubbliche Amministrazioni** 🏛️ intenzionate ad adottare il modello.
 
-
 👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
  - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
+
+👉 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
+ - 🌀🧪 Concept: Sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox* 🔝🫙 per la **salvaguardia dell'integrità del framework Panzer v7+ 🪖**
