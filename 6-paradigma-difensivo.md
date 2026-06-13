@@ -1,8 +1,10 @@
 # 🛡️ Capitolo 5: Paradigma Difensivo Avanzato e Logiche di Autodifesa
 
-Nel panorama dello sviluppo web classico orientato alla Pubblica Amministrazione, il client (il browser del cittadino o dell'operatore) viene comunemente considerato un terminale passivo o un ambiente intrinsecamente protetto dalle sandbox native del sistema operativo. **Core Panzer v7+ 🪖 ribalta radicalmente questo assunto.**
+Nel panorama dello sviluppo web classico orientato alla Pubblica Amministrazione, il client (il browser del cittadino o dell'operatore) viene comunemente considerato un terminale passivo o un ambiente intrinsecamente protetto dalle sandbox native del sistema operativo.
+<br>
+**⚙️ Core Panzer v7.6+ 🪖 ribalta radicalmente questo assunto**, introducendo il protocollo **🕳️ "Black-Hole"** di sterilizzazione forense per elevare la difesa 🔐 **Zero-Trust.**
 
-Il framework adotta una filosofia 🔐*Zero Trust* spinta alle estreme conseguenze applicative, presumendo che l'ambiente d'esecuzione locale sia **ostile per definizione**. Il codice client-side è strutturato per resistere a tentativi di reverse engineering, manipolazione dello stato logico in memoria RAM, esfiltrazione dei dati dallo storage o tentativi di deviazione del flusso di esecuzione (hooking).
+Il framework adotta una filosofia 🔐 *Zero Trust* spinta alle estreme conseguenze applicative, presumendo che l'ambiente d'esecuzione locale sia **ostile per definizione**. Il codice client-side è strutturato per resistere a tentativi di reverse engineering, manipolazione dello stato logico in memoria RAM, esfiltrazione dei dati dallo storage o tentativi di deviazione del flusso di esecuzione (hooking 🪝🏴‍☠️).
 
 ---
 
@@ -21,17 +23,18 @@ Il framework adotta una filosofia 🔐*Zero Trust* spinta alle estreme conseguen
 
 ### 🟥 Vettore: Esfiltrazione dalla RAM / Storage Carving 🗄️
 - I software che centralizzano le sessioni sul server o salvano dati in chiaro nei cookie o nel LocalStorage espongono l'utente al furto dei token e delle informazioni sensibili residenti fisicamente sul disco.
-- 🛡️ **Schermatura Panzer v7+ 🪖:** Implementazione dell'approccio *Zero-Knowledge*.
-I dati risiedono in locale all'interno di `IndexedDB` ma sono accessibili unicamente previa cifratura simmetrica autenticata 🔑 **AES-GCM** (256 bit) eseguita tramite `Web Crypto API` nativa. Le chiavi non vengono mai salvate ed esposte in chiaro sul file system.
+- 🛡️ **Schermatura Panzer v7.6+ 🪖:** Implementazione dell'approccio *Zero-Knowledge* potenziato.
+I dati risiedono in locale all'interno di `IndexedDB` cifrati con 🔑 **AES-GCM (256 bit)**. 
+<br><br>
+🧼 Ogni buffer di memoria in transito viene bonificato forzatamente tramite <code>Uint8Array.fill(0)</code> post-elaborazione. In caso di eccezioni, il protocollo <b>🕳️ Black-Hole</b> anonimizza l'errore per impedire che i dettagli tecnici (es. indirizzi di memoria) impedendo di fornire vettori di attacco per l'esfiltrazione.
 
 ---
 
-## 🧪 2. Il Canarino Volatile (Atomic Integrity Control) 🐤
+## 🧪 2. Il Canarino Volatile 🐤 ( *Atomic Integrity Control & 🕳️ Black-Hole - 🪖 v7.6+* )
 
-- Per rilevare anomalie strutturali, manipolazioni della **RAM** o tentativi di manomissione dei dati (*tampering*), il framework introduce una costante logica immutabile in memoria volatile: la **Canary String** 💎. 
+- Per rilevare manipolazioni della **RAM** o tentativi di manomissione, il framework utilizza la **Canary String** 💎. 
 
-Ad ogni ciclo critico di input/output o al ripristino della sessione dall'ambiente di boot, il Service Worker esegue un test atomico cripto-funzionale ⚡.
-Qualora si verifichi una discrepanza logica (derivante da manipolazione software o da una corruzione fisica del supporto hardware — *bit rot*), l'applicazione evita di operare in uno stato degradato o indefinito per bloccare qualsiasi fuga informativa (*Information Disclosure*) 🔒.
+⚡ Ad ogni ciclo, il **Service Worker** esegue un test atomico. Qualora si verifichi una discrepanza (tampering o *bit rot*), anziché esporre dettagli dell'errore (che faciliterebbero il profiling), il sistema invoca il protocollo <b>🕳️ Black-Hole</b>: l'eccezione viene sterilizzata in un oggetto <code>SecurityOrchestrationError</code> privo di metadati sensibili, bloccando immediatamente l'esecuzione prima di ogni possibile *Information Disclosure* 🔒.
 
 ```mermaid
 graph TD
@@ -44,9 +47,11 @@ graph TD
 ```
 ---
 
-## 🚨 3. Protocollo di ZEROIZATION (La Purga Atomica) 🧹
+## 🚨 3. Protocollo di ZEROIZATION 🧹 & Black Hole 🕳️
 
-Al manifestarsi dell'anomalia sul controllo di integrità, scatta istantaneamente il meccanismo di **ZEROIZATION software** 💥, progettato secondo logiche di protezione degli apparati crittografici **Militari.**
+Al manifestarsi di una violazione, scatta la **ZEROIZATION software** 💥. 
+Il motore attiva il "Black-Hole" 🕳️: ogni traccia logica viene sterilizzata, le chiavi in RAM polverizzate e lo stato applicativo riportato in una condizione di sterilità binaria.
+
 
 Il motore interrompe immediatamente i flussi applicativi e avvia tre processi distruttivi paralleli a tutela del dato:
 
@@ -64,7 +69,7 @@ graph TD
 
 L'introduzione di questo paradigma risponde direttamente agli obblighi normativi che i Responsabili della Transizione Digitale (RTD) e i dirigenti della PA devono garantire per legge ⚖️:
 
-- 🇪🇺 **Articolo 32 GDPR (Sicurezza dei Trattamenti):** La purga atomica garantisce la protezione del dato sensibile dei cittadini anche in caso di smarrimento o furto fisico del dispositivo del dipendente comunale. Se il dispositivo viene violato, il dato locale si auto-distrugge 💥.
+- 🇪🇺 **Articolo 32 GDPR:** La purga atomica 💣 combinata con la sterilizzazione forense Black-Hole 🕳️ garantisce che, anche in caso di violazione fisica, il dispositivo non contenga informazioni ricostruibili. Il dato si auto-distrugge 💥, la logica di difesa è resa inintelligibile all'attaccante.
 
 - 🇮🇹 **Direttiva NIS2 e Linee Guida AgID:** Sposta la conformità dalle mere checklist burocratiche alla resilienza matematica 📐. L'Ente non deve più "sperare" che l'infrastruttura sia sicura; l'applicazione si difende da sola in modo autonomo e distribuito sul territorio 🗺️.
 
