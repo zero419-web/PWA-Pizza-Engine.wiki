@@ -529,13 +529,13 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
  - Analisi dei requisiti legali, conformità al CAD (Art. 68/69) e filosofia dello sviluppo Vanilla JS senza framework esterni.
 
-👉 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode)](2-funzionamento)**
+👉 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode 🛡️📦)](2-funzionamento)**
  - Flussi logici di intercettazione, crittografia AES-GCM del Vault e logica dei timeout di rete.
 
 👉 💡 **[Capitolo 3:<br>Note Finali ed Esempi di Utilizzo nella PA](3-utilizzo)**
  - Casi d'uso reali per la digitalizzazione degli Enti Locali e gestione dei servizi offline sul territorio.
 
-👉 🏛️ **[Perché la PA deve adottare l'Architettura Panzer v7](4-vantaggi-pa)**
+👉 🏛️ **[Perché la PA deve adottare l'Architettura 🪖 Panzer v7+](4-vantaggi-pa)**
  - Studio comparativo sul risparmio economico, indipendenza tecnologica (No Vendor Lock-in) e sicurezza dei dati dei cittadini.
 
 👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)**
@@ -547,7 +547,7 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
  - Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
 
-👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust](8-architettura-di-transito)**
+👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust 🔐](8-architettura-di-transito)**
  - Concept architetturale e framework di sicurezza per le **Pubbliche Amministrazioni** intenzionate ad adottare il modello.
 
 
