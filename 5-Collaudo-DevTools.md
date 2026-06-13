@@ -9,7 +9,7 @@ Il collaudo e la manutenzione del motore *🪖 Panzer v7.6+* all'interno delle i
 > ⚠️ **Configurazione**: `getNetworkProfile` richiede monitoraggio RTT. Non disabilitare le API di rete.
 
 > [!CAUTION]
-> 🛑 **Hardening v7.6+ 🪖**: Non alterare le costanti di cifratura *var `encryptionKey` ** o le soglie `minAbsoluteByte` in fase di runtime;
+> 🛑 **NOTA: 🪖 Panzer v7.6+**: Non alterare le costanti di cifratura *var `encryptionKey` ** o le soglie `minAbsoluteByte` in fase di runtime;
 > il protocollo 🕳️ Black-Hole interpretando la manipolazione come tentata iniezione, attiverà automaticamente la Purga Atomica.
 
 ***
