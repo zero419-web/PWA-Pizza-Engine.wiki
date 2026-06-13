@@ -45,7 +45,7 @@
 
 ## 👀📌 1. Visione d'Insieme del Flusso Operativo (Pipeline Generale)
 
-- Il consolidamento, l'archiviazione e la trasmissione dei moduli amministrativi e dei relativi allegati binari (PDF, Immagini) all'interno del motore *Panzer v7.3* seguono un protocollo asincrono rigoroso. Il sistema garantisce l'assenza totale di segreti o payload in chiaro all'interno dello storage persistente, isolando i dati fino al riscontro positivo del server dell'ente.
+- Il consolidamento, l'archiviazione e la trasmissione dei moduli amministrativi e dei relativi allegati binari (PDF, Immagini) all'interno del motore *🪖 Panzer v7.6+* seguono un protocollo asincrono rigoroso. Il sistema garantisce l'assenza totale di segreti o payload in chiaro all'interno dello storage persistente, isolando i dati fino al riscontro positivo del server dell'ente.
 
 ```mermaid
 graph TD
@@ -80,13 +80,13 @@ graph TD
 > [!CAUTION]
 > 🛑 Fuga Dati da Concorrenza (Race Condition):
 >
-> Non omettere mai la chiamata al metodo .fill(0) sul buffer plaintext in RAM prima di inviare la fetch di upload verso il server. Lasciare il payload decifrato esposto nella memoria volatile espone il sistema ad attacchi di scraping a runtime via debugger.
+> Non omettere mai la chiamata al metodo `.fill(0)` sul buffer plaintext in RAM prima di inviare la fetch di upload verso il server. Lasciare il payload decifrato esposto nella memoria volatile espone il sistema ad attacchi di scraping a runtime via debugger.
 
 ***
 
 ## 📊 2. Tassonomia dei Log di Spedizione e Sincronizzazione
 
-- 🕵️0️⃣1️⃣ Durante le sessioni di ispezione attiva nel pannello di sviluppo (F12), l'operatore tecnico può monitorare le transizioni di stato dello Smart Upload facendo riferimento alla seguente mappatura semantica delle stringhe di log:
+- 🕵️0️⃣1️⃣ Durante le sessioni di ispezione attiva nel pannello di sviluppo (F12 - DevTools), l'operatore tecnico può monitorare le transizioni di stato dello Smart Upload facendo riferimento alla seguente mappatura semantica delle stringhe di log:
 
 <details>
 <summary><b>🔹📄 Log di Spedizione</b></summary>
