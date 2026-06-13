@@ -21,7 +21,7 @@
 <sub><br>Concept Architetturale e Framework di Sicurezza per le PA 🏛️</sub>
 
 * 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
-<sub><br>Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.</sub>
+<sub><br>📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.</sub>
 
 ---
 
