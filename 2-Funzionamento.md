@@ -1,9 +1,9 @@
 # ⚙️ Capitolo 2: Architettura e Funzionamento (Sotto il cofano)
 
-- Il funzionamento del Motore 🪖 *Panzer v7.5* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
+- Il funzionamento del Motore 🪖 *Panzer v7.6* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete, sul protocollo di sterilizzazione forense **🕳️ "Black-Hole"** e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
 
 > [!NOTE]
-> 🔀🎭 Il Regolatore di Flusso Polimorfo si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (**SWR**) in base ai profili hardware.
+> 🔀🎭 Il Regolatore di Flusso Polimorfo si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (**SWR**) in base ai *profili hardware*.
 
 > [!WARNING]
 > In caso di fallimento del test crittografico a runtime sul Canary Data (`CONFIG.vaultCanaryText`), il Service Worker attiva la routine distruttiva di Emergency Wipe, cancellando l'intera stiva per prevenire violazioni di tipo Cache Poisoning o corruzioni strutturali.
@@ -14,7 +14,7 @@
 
 ## ⚖️ Analisi Comparativa: 
 - Standard Minimi di Sicurezza
-  - 🏦 PA ( 🥊Vs🥊 ) 🪖 Panzer v7.5
+  - 🏦 PA ( 🥊Vs🥊 ) 🪖 Panzer v7+
 
 
 ```mermaid
@@ -44,19 +44,19 @@ graph LR
     PA_TELE --> PA_TELE_VULN[💬 Log di debug dispersi e attivi in produzione<br>Briciole di pane informative per reverse engineering]:::pa
 
     %% Ramo Architettura Panzer v7+
-    ROOT --> PZ[🪖 Motore Panzer v7+<br>Architettura Zero-Trust Resiliente]:::panzer
+    ROOT --> PZ[🪖 Motore Panzer v7.6<br>Architettura Zero-Trust Resiliente]:::panzer
     
     PZ --> PZ_MEM[🧠 Gestione Memoria Volatile]:::panzer
     PZ_MEM --> PZ_MEM_SEC[🔐 <b>Zero-Trust Memory:</b> Sovrascrittura dei buffer<br>con fill = 0 e purga atomica ☢️ immediata dei dati]:::panzer
     
     PZ --> PZ_NET[🌐 Resilienza di Rete]:::panzer
-    PZ_NET --> PZ_NET_SEC[🛡️ <b>Offline Bunker Mode:</b> Dynamic Adaptive Network Resiliency<br>con UI di fallback native a prova di isolamento]:::panzer
+    PZ_NET --> PZ_NET_SEC[🛡️ <b>Offline Bunker Mode:</b> Dynamic Adaptive Network Resiliency<br>con UI di fallback e protocollo 🕳️ Black Hole]:::panzer
     
     PZ --> PZ_INTEG[📦 Integrità Applicativa]:::panzer
     PZ_INTEG --> PZ_INTEG_SEC[🔍 <b>Validazione Binaria</b>: Controllo tramite Magic Numbers<br>per impedire la manipolazione della cache]:::panzer
 
     PZ --> PZ_TELE[📊 Telemetria e Log]:::panzer
-    PZ_TELE --> PZ_TELE_SEC[⚙️ <b>Telemetria Forense</b>]:::panzer
+    PZ_TELE --> PZ_TELE_SEC[⚙️ <b>Telemetria Forense & Sterilizzazione Log 🕳️🏴‍☠️</b>]:::panzer
 ```
 
 ***
@@ -283,9 +283,12 @@ graph LR
 Il sistema opera una separazione netta dello storage logico locale, tracciato nei log di console con marcatori dedicati e protetto da crittografia hardware-assisted:
 
 > [!IMPORTANT]
-> ➡️ **Sicurezza Volatile in RAM**:
+> ➡️ **Sicurezza Volatile in RAM & Protocollo Black-Hole**:
 >
-> - 🔑 La **Master Key** è un'istanza crittografica non esportabile **(extractable: false)** isolata nello stato di runtime del worker. Subito dopo l'elaborazione dei **Pacchetti Binari** 📦, i buffer temporanei di transito vengono sovrascritti **forzatamente tramite Uint8Array.fill(0)** 🧹 per eliminare ogni residuo crittografico o dato in chiaro dalla **RAM del browser** (Anti-Memory Inspection 🧼❌🕵️).
+> - 🔑 La **Master Key** è un'istanza crittografica non esportabile **(extractable: false)** isolata nello stato di runtime.
+> - 🕳️ **Protocollo Black-Hole ( 🪖  v7.6 ):** Ogni anomalia runtime viene catturata, sterilizzata. Non vengono esposti **stack trace o dettagli tecnici nella console**: ogni evento critico è anonimizzato in un oggetto `SecurityOrchestrationError`.
+> 
+> - 🧼 **Pacchetti Binari** 📦0️⃣1️⃣, i buffer temporanei di transito vengono sovrascritti **forzatamente tramite Uint8Array.fill(0)** 🧹 per eliminare ogni residuo crittografico o dato in chiaro dalla **RAM del browser** (Anti-Memory Inspection 🧼❌🕵️).
 
 <details>
 <summary><b>🔹📦🛡 (Bunker), (mappato in `CONFIG.cacheName`</b></summary>
