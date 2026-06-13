@@ -1,35 +1,34 @@
 # 🏛️🚨 Capitolo 8: Protezione PA
 
->[!NOTE]
+> [!NOTE]
 > 📜 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.
 > 
 > 🏛️ **La PA Commissiona e Impone i seguenti Standard di Sicurezza:**
->     
->    - Di **Grado elevato** simile allo Standard **Militari** 🪖🎖️
+>      
+> - Di **Grado elevato** simile allo Standard **Militari** 🪖🎖️
 >
 > * 🧼💻 **REQ-01 (Annichilimento RAM):** Bonifica perentoria e immediata della memoria volatile post-transazione per l'azzeramento totale del plaintext.
->
-> * 🚨🛡️ **REQ-02 (Canarino Crittografico):** Sistemi attivi di monitoraggio anti-tampering sulla Master Key con autodistruzione controllata del buffer.
->
+> * 🚨🛡️ **REQ-02 (🐤 Canarino Crittografico):** Sistemi attivi di monitoraggio anti-tampering sulla Master Key con autodistruzione controllata del buffer.
 > * 📶🌀 **REQ-03 (Resilienza e Telemetria):** Presa in carico offline d'ufficio, salvataggio sicuro dei log, telemetria asincrona zero-impact e chunking parallelo vincolato deterministicamente alle tolleranze hardware.
->
-> * 🌳⚙️ **REQ-04 (Sovranità Vanilla):** Sviluppo tassativamente nativo ("Vanilla Code") per l'eliminazione totale di framework di terze parti, isolamento del monitoraggio e **protezione da Supply Chain Attacks** o **lock-in commerciali.**
+> * 🌳⚙️ **REQ-04 (Sovranità Vanilla 🍦):** Sviluppo tassativamente nativo ("Vanilla Code") per l'eliminazione totale di framework di terze parti e protezione da Supply Chain Attacks. ⛓️⛓️‍💥
 
 ### 🌀📌 Questo Capitolo:
 
-- Costituisce il Vincolo contrattuale e il capitolato d'oneri imperativo che l'Ente *deve* imporre a qualsiasi **ditta o fornitore esterno software**, sia per l'estensione del presente ecosistema sia per lo sviluppo di qualsiasi applicativo futuro.
+- 🔒🪶📜 Costituisce il Vincolo contrattuale e il capitolato d'oneri imperativo che l'Ente *deve* imporre a qualsiasi **ditta o fornitore esterno software**, sia per l'estensione del presente ecosistema sia per lo sviluppo di qualsiasi applicativo futuro.
+   - Garantendo la sovranità tecnologica ed evitando il *vendor lock-in*.
 
 ---
 
-## 👨‍⚖️📌 1. Ratio Giuridico-Amministrativa del Disciplinare
+## 👨‍⚖️📌 1. Ratio Giuridico-Amministrativa:
 
-- 📖 Ai sensi dell'**Articolo 68 del CAD** (Analisi di comparazione e soluzioni riusabili) e in conformità con i requisiti di sovranità digitale imposti dalla **Direttiva NIS 2**, l'Ente detiene il diritto e il dovere di definire i propri standard di sicurezza. 
+- 📖 Ai sensi dell'**Articolo 68 del CAD** (Analisi di comparazione e soluzioni riusabili) e in conformità con i requisiti di sovranità digitale imposti dalla **Direttiva NIS 2**, l'Ente definisce gli standard di sicurezza.    
 
-- 🏢 L'affidamento di servizi software a ditte esterne non solleva l'Amministrazione dalle proprie responsabilità penali e civili in materia di protezione dei dati (Art. 5 e 32 GDPR). Pertanto, il presente capitolo funge da **Sbarramento Tecnico d'Ufficio**: i fornitori privati non possono imporre soluzioni proprietarie con standard inferiori a quelli del motore **Panzer v7+** 🪖
+- 🏢 **L'affidamento di servizi software a ditte esterne non solleva l'Amministrazione dalle proprie responsabilità penali e civili in materia di protezione dei dati (Art. 5 e 32 GDPR).**     
+Pertanto, il presente capitolo funge da **🚧 Sbarramento Tecnico d'Ufficio 🏛️**: i fornitori privati non possono imporre soluzioni proprietarie con standard inferiori a quelli del motore **Panzer v7+** 🪖
 
 ---
 
-## 🛠️ 2. Requisiti Tecnici Imperativi d'Appalto (Grado Militare 🎖️)
+## 🛠️ 2. Requisiti Tecnici Imperativi (*Grado Militare* 🎖️)
 
 - 🧑‍💻🧩 Ogni **Software o Modulo** integrativo **sviluppato da terzi per l'Ente** deve soddisfare, a livello di codice sorgente, i seguenti **requisiti minimi di sicurezza forense e compliance.** La mancata conformità anche a uno solo di questi punti comporta l'**esclusione automatica dalla procedura di gara** o, se a contratto avviato, la **risoluzione immediata per inadempimento senza indennizzo**.
 
@@ -59,31 +58,26 @@
 
 ---
 
-## 📊 3. Protocollo di Verifica e Inversione dell'Onere della Prova
+## 📊 3. Protocollo di Verifica ( Inversione Onere della Prova )
 
-- 🚚 Al momento della **consegna del software** da parte della **ditta esterna**, 👨‍💻 **l'Istruttore Informatico dell'Ente** procederà al collaudo forense secondo le seguenti modalità:
+- 🚚 Al momento della **consegna del software** da parte della **🏢 ditta esterna**, 👨‍💻 **l'Istruttore Informatico dell'Ente** procederà al collaudo forense secondo le seguenti modalità:
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Ditta as 🏢 Fornitore Privato Esterno
-    participant Ist as 👨‍💻 Istruttore Informatico (Ente)
-    participant Dev as 🧪 DevTools & Forensics Sandbox
-
-    Ditta->>Ist: 📦 Consegna Codice Sorgente e Applicativo
-    Note over Ist, Dev: Avvio Protocollo di Carotaggio RAM (Heap Snapshot)
-    Ist->>Dev: Ispezione Memoria post-transazione modulo
-    alt Rilevato Plaintext o Chiave residua in chiaro nella RAM 🔴
-        Dev-->>Ist: Anomalia Forense Riscontrata
-        Ist->>Ditta: ❌ RESPINTA: Violazione REQ-01 / REQ-02 (Risoluzione Contratto)
-    else RAM completamente bonificata a zeri 🟢
-        Note over Ist, Dev: Stress-Test Network Throttling (Offline/Lie-Fi)
-        Ist->>Dev: Simulazione caduta linea e verifica Canarino
-        alt Il sistema va in crash o perde pacchetti 🔴
-            Dev-->>Ist: Mancata resilienza hardware
-            Ist->>Ditta: ❌ RESPINTA: Violazione REQ-03 (Mancata conformità)
-        else Coda gestita in parallelo controllato e protetta 🟢
-            Ist-->>Ditta: ✔️ COLLAUDO APPROVATO: Consegna conforme agli standard dell'Ente
+    participant Ditta as 🏢 Fornitore
+    participant Ist as 👨‍💻 Istruttore (Ente)
+    participant Dev as 🧪 Sandbox Forense
+    Ditta->>Ist: 📦 Consegna Codice e Applicativo
+    Ist->>Dev: Ispezione Heap Snapshot post-transazione
+    alt Rilevato Plaintext residuo 🔴
+        Ist->>Ditta: ❌ RESPINTA (Violazione REQ-01/02)
+    else RAM bonificata 🟢
+        Ist->>Dev: Stress-Test Network (Offline/Lie-Fi)
+        alt Crash o perdita dati 🔴
+            Ist->>Ditta: ❌ RESPINTA (Violazione REQ-03)
+        else Coda gestita correttamente 🟢
+            Ist-->>Ditta: ✔️ COLLAUDO APPROVATO
         end
     end
 ```
@@ -126,21 +120,22 @@ Ogni onere di validazione forense è a carico dell'aggiudicatario."
  * Assicura che l'applicazione in ambiente di produzione non esponga dati di transito in locale.
  */
 function eseguiOverrideCanaliPA() {
+    // 🛡️ Salvataggio dei puntatori originali per gestione anomalie forensi
+    console.error._orig = console.error;
+    console.warn._orig = console.warn;
+
     // ⚠️ Inibizione perentoria dei flussi informativi ordinari per prevenire data leakage
     console.log = function() {};
     console.info = function() {};
+    console.debug = function() {};
     
-    // 💾 Preservazione dei metodi nativi per la gestione delle anomalie a livello forense
-    const tracciaWarnNativa = console.warn;
-    const tracciaErrorNativa = console.error;
-
     /**
      * @method console.warn
      * @description Intercettore globale per le anomalie di runtime. Eleva l'avviso 
      * e lo instrada automaticamente verso il sottosistema di persistenza remota o locale.
      */
     console.warn = function(...args) {
-        tracciaWarnNativa.apply(console, ["[⚠️ TELEMETRIA PA - ATTENZIONE]", ...args]);
+        console.warn._orig.apply(console, ["[⚠️ TELEMETRIA PA - ATTENZIONE]", ...args]);
         
         const messaggioWarn = args.join(" ");
         if (typeof spedisciLogCentralePA === "function") {
@@ -158,7 +153,7 @@ function eseguiOverrideCanaliPA() {
      * Forza il log blindato e l'invio immediato a tutela della tracciabilità forense.
      */
     console.error = function(...args) {
-        tracciaErrorNativa.apply(console, ["[🚨 TELEMETRIA PA - ERRORE FATALE]", ...args]);
+        console.error._orig.apply(console, ["[🚨 TELEMETRIA PA - ERRORE FATALE]", ...args]);
         
         const messaggioErrore = args.join(" ");
         if (typeof spedisciLogCentralePA === "function") {
@@ -177,45 +172,49 @@ function eseguiOverrideCanaliPA() {
  * Configurazione di riferimento obbligatoria per l'Ente o l'Appaltatore per garantire 
  * l'immutabilità dei registri su server di monitoraggio centralizzato.
  * @param {Object} logPayload - Contenitore strutturato dei metadati dell'evento.
+ * @param {Object} syncAbortController - Integrazione segnali di abort per gestione profili rete degradati e sincronizzazione thread.
  */
-function spedisciLogCentralePA(logPayload) {
-    const ENDPOINT_TELEMETRIA = "[https://sicurezza.comune.local/api/v1/telemetry](https://sicurezza.comune.local/api/v1/telemetry)";
+async function spedisciLogCentralePA(logPayload, syncAbortController = null) {
+    const ENDPOINT_TELEMETRIA = "https://sicurezza.comune.local/api/v1/telemetry";
 
-    // Meccanismo di protezione per evitare saturazione di memoria o thread appesi
+    // 🛡️ ADATTAMENTO DINAMICO: Il timeout segue il profilo di rete rilevato
+    const profile = getNetworkProfile(self.navigator);
+    const dynamicTimeout = (profile.timeout * 1000);
+    
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000); // Tolleranza massima: 3 secondi
+    const timeoutId = setTimeout(() => controller.abort(), dynamicTimeout);
 
-    fetch(ENDPOINT_TELEMETRIA, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "X-PA-Audit-Origin": "Bunker-Engine-Panzer",
-            "X-PA-Security-Token": "SECURE_AUDIT_SIGNATURE_HERE" // Token univoco di validazione del nodo
-        },
-        body: JSON.stringify(logPayload),
-        signal: controller.signal
-    })
-    .then(risposta => {
+    // 🔗 UNIONE SEGNALI: Sincronizzazione con eventuale controller esterno di thread
+    const fetchSignal = syncAbortController 
+        ? AbortSignal.any([syncAbortController.signal, controller.signal])
+        : controller.signal;
+
+    try {
+        const risposta = await fetch(ENDPOINT_TELEMETRIA, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-PA-Audit-Origin": "Bunker-Engine-Panzer",
+                "X-PA-Security-Token": "SECURE_AUDIT_SIGNATURE_HERE"
+            },
+            body: JSON.stringify(logPayload),
+            signal: fetchSignal
+        });
+
         if (!risposta.ok) {
             // 🚨 CRITICO: Usa il descrittore ORIGINARIO per evitare il loop ricorsivo se il server è giù
-            const tracciaErrorNativa = console.error._originale || console.error;
-            tracciaErrorNativa.apply(console, ["[🚨 PA AUDIT - LOOP BREAK]", "Mancata persistenza del log sul server centrale. Codice Stato:", risposta.status ]);
+            console.error._orig.apply(console, ["[🚨 PA AUDIT - LOOP BREAK]", "Mancata persistenza del log sul server centrale. Codice Stato:", risposta.status ]);
         }
-    })
-    .catch(errore => {
-        const tracciaWarnNativa = console.warn._originale || console.warn;
-        const tracciaErrorNativa = console.error._originale || console.error;
-        
-        // 🛑 Gestione delle anomalie di rete o del superamento del timeout
+    } catch (errore) {
+        // 🛑 Gestione delle anomalie di rete o del superamento del timeout ⏱️
         if (errore.name === "AbortError") {          
-            tracciaWarnNativa.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3000ms)." ]);
-        } else {           
-            tracciaErrorNativa.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
+            console.warn._orig.apply(console, ["[⚠️ PA AUDIT - TIMEOUT]", "L'infrastruttura ricevente dell'Ente non ha garantito i tempi di risposta minimi (Timeout 3000ms)." ]);
+        } else {            
+            console.error._orig.apply(console, ["[🚨 PA AUDIT - NETWORK FAILURE]", "Impossibile raggiungere l'endpoint di telemetria:", errore.message ]);
         }
-    })
-    .finally(() => {
+    } finally {
         clearTimeout(timeoutId);
-    });
+    }
 }
 ```
 
@@ -234,7 +233,7 @@ function spedisciLogCentralePA(logPayload) {
 ```javascript
 // 🌐 SEZIONE: FLUSSO DI INSTRADAMENTO RETE ATTIVA (ONLINE GATEWAY)
 // L'applicativo esegue i controlli di rete e, se online, interroga i server remoti.
-const isOnline = await verificaConnettivitaEffettiva();
+const isOnline = await checkRealOnline();
 if (isOnline) {
     // [Logica standard preesistente dell'applicativo per il recupero dei dati da remoto]
     // ...
@@ -247,7 +246,7 @@ if (isOnline) {
 ```javascript
 // 🌐 SEZIONE: FLUSSO DI INSTRADAMENTO RETE ATTIVA (ONLINE GATEWAY)
 // L'applicativo esegue i controlli di rete e, se online, interroga i server remoti.
-const isOnline = await verificaConnettivitaEffettiva();
+const isOnline = await checkRealOnline('fetch');
 if (isOnline) {
 
     // 🏛️ INNESTO FORMALE COMPLIANT PA: SCARICO ASINCRONO DELLA CODA LOG
