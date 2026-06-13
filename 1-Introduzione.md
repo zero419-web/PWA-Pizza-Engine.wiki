@@ -2,7 +2,7 @@
 
 ## 🎯 Obiettivo del Progetto:
 
-- La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal (*Lie-Fi*). `PWA-Pizza-Engine` ( Potenziato dal Core **Panzer v7+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client (edge computing), azzerando il debito tecnologico.
+- La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal (*Lie-Fi*). `PWA-Pizza-Engine` ( Potenziato dal Core **Panzer v7+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client (edge computing), azzerando il debito tecnologico e blindando l'integrità del dato contro ogni profilo di minaccia.
 
 ***
 
@@ -17,7 +17,7 @@
 
 <details>
 <summary><b>🔹 ⚙️🚷 Cos'è il Service Worker (SW) e l'Erogazione Polimorfa:</b></summary>
-<br>È un "operatore invisibile" che lavora in background nel browser del dipendente, agendo come un vero e proprio Proxy di rete isolato. Nella versione <b>Panzer v7.3</b>, questo assistente esegue un'<b>Erogazione Polimorfa</b>: misura istante per istante la qualità hardware della connessione del Comune. Se la rete è ottimale, preleva i dati freschi dal server (Network-First); se rileva un degrado o un blocco della linea, commuta istantaneamente e senza interruzioni sul cassetto blindato locale (Stale-While-Revalidate), garantendo che lo sportello resti attivo e che il cittadino non subisca disservizi.
+<br>È un "operatore invisibile" che lavora in background nel browser del dipendente, agendo come un vero e proprio Proxy di rete isolato. Nella versione <b>🪖 Panzer v7.6</b>, questo assistente esegue un'<b>Erogazione Polimorfa</b> basata su profili hardware: misura istante per istante la qualità della connessione, commuta istantaneamente sul cassetto blindato locale (<b>Stale-While-Revalidate</b>) in caso di degrado e applica il protocollo di sicurezza <b>"🕳️ Black-Hole"</b> per la sterilizzazione forense di ogni eccezione operativa.
 </details>
 
 <details>
@@ -36,6 +36,7 @@
 <details>
 <summary><b>🔹 🛡️🔐 Massimi Standard di Sicurezza dei Dati (CAD):</b></summary>
 <br>In linea con i requisiti del Codice dell'Amministrazione Digitale, Panzer v7.3 implementa la protezione locale tramite algoritmo di cifratura simmetrica <b>🔑 AES-GCM a 256 bit</b>. Le chiavi crittografiche sono isolate nella memoria RAM volatile del browser e i canali operativi sono protetti da un meccanismo di <i>Watchdog Canary</i>. Al termine di ogni elaborazione, i buffer binari vengono bonificati forzatamente (<code>Uint8Array.fill(0)</code>) per azzerare il rischio di ispezione della memoria.
+<b>NOVITÀ 🪖 v7.6:</b> Il sistema adotta il protocollo di sterilizzazione degli errori ( 🕳️ Black-Hole ), che annulla l'esposizione di stack trace, impedendo attacchi di <i>🏴‍☠️ side-channel profiling</i>.
 </details>
 
 <details>
