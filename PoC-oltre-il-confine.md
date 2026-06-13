@@ -157,3 +157,9 @@ Func _Execute_Kill_Sequence($iPID, $sReason)
     EndIf
 EndFunc
 ```
+
+---
+
+[↩ Torna alla Home](home)
+
+👈 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
