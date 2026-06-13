@@ -1,6 +1,8 @@
 # 💡 Capitolo 3: Note Finali ed Esempi di Utilizzo:
 
-- La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e **riutilizzata dai programmatori della PA** per svariati contesti critici sul territorio italiano, soggetti a **forte digital divide**, barriere architettoniche o mura schermate (Risk Assessment e approccio 🔐 Zero-Trust).
+- La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e **riutilizzata dai programmatori della PA** per svariati contesti critici.
+Il Core **🪖 Panzer v7.6** (con protocollo di sterilizzazione forense **"🕳️ Black-Hole"**).
+sul territorio italiano 🇮🇹, soggetti a **forte digital divide**, barriere architettoniche o mura schermate (Risk Assessment e approccio 🔐 Zero-Trust).
 
 ***
 
@@ -9,12 +11,12 @@
 - Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti scolastici in un plesso situato in una zona montana isolata o con segnale cellulare instabile e intermittente (fenomeno del *Lie-Fi* 📶🛜).
 
 <details>
-<summary><b>🔹 🪖 Soluzione Panzer v7+:</b></summary>
-<br>🔹 L'operatore apre la PWA dal tablet d'ordinanza per consultare i moduli o l'interfaccia. La routine di instradamento <code>assegnaFlussoPolimorfo</code> intercetta immediatamente la connettività degradata analizzando i profili hardware di rete.
+<summary><b>🔹 🪖 Soluzione Panzer v7.6:</b></summary>
+<br>🔹 L'operatore apre la PWA dal tablet d'ordinanza. La routine di instradamento <code>assegnaFlussoPolimorfo</code> intercetta la connettività degradata.
 <br><br>
-🔹 ⏳❌ Anziché attendere il crash della pagina, il Service Worker commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, garantendo l'erogazione immediata dei file dell'interfaccia dalla stiva locale protetta senza rallentamenti o blocchi dello schermo.
+🔹 ⏳❌ Il sistema commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, erogando l'interfaccia dalla stiva locale.
 <br><br>
-🔹 📡📶 Il modulo <b>SW Radar & Anti-Lie-Fi</b> garantisce che i file core e le strutture dati statiche (es. <code>db.json</code>) siano allineati all'ultima versione disponibile sul server senza saturare la banda.
+🔹 📡📶 Il modulo <b>SW Radar & Anti-Lie-Fi</b> garantisce l'allineamento dei dati core, mentre il protocollo <b>🕳️ "Black-Hole"</b> assicura che ogni errore di rete venga sterilizzato, senza esporre alcuna informazione tecnica all'esterno o sulla console pubblica.
 </details>
 
 > [!NOTE]
@@ -42,6 +44,10 @@
 🔹 🔑 la Master Key (AES-GCM a 256 bit) non è esportabile (<code>extractable: false</code>) e rimane isolata nello stato di runtime; subito dopo l'erogazione, il buffer binario temporaneo in RAM viene azzerato forzatamente tramite il comando <code>Uint8Array.fill(0)</code> 🧹, neutralizzando i rischi di ispezione hardware in caso di smarrimento o furto del dispositivo.
 <br><br>
 🔹 📂🔓 Il file decifrato viene servito al browser iniettando programmaticamente l'header di sicurezza reale <code>X-PWA-Source: Bunker-Decrypted</code>.
+<br><br>
+🔹 🕳️ In caso di fallimento operativo, il sistema attiva il protocollo <b>"Black-Hole"</b>: le anomalie vengono incapsulate in un oggetto <code>SecurityOrchestrationError</code> Impedendo a chiunque (anche a fronte di un accesso fisico al dispositivo) di ricostruire la logica applicativa tramite analisi dei log.
+<br><br>
+🔹 🧼 Il buffer binario viene infine bonificato forzatamente (<code>Uint8Array.fill(0)</code>).
 </details>
 
 ***
@@ -67,6 +73,12 @@
 <br>🔹 A ogni rilascio o modifica strutturale degli asset, aggiornare rigorosamente la proprietà <code>ver_site</code>.
 <br><br>
 🔹 Il modulo <b>SW Radar</b> intercetta la variazione tramite <b>sonde HEAD</b> leggere e distingue autonomamente se si tratta di una semplice <i>Patch</i> o di un <i>Major Update</i>, innescando in quest'ultimo caso la tabula rasa immediata dei file core obsoleti per prevenire conflitti logici e disallineamenti sui dispositivi dei dipendenti o dei cittadini.
+</details>
+
+<details>
+<summary><b>🔹 🛡️🏴‍☠️ Protocollo 🕳️ Black-Hole:</b></summary>
+<br>
+🔹 Non espone mai stack trace o dettagli di sistema. Ogni blocco <code>catch</code> viene anoniminizato, assicurando che nessun dato diagnostico sensibile possa essere letto dall'esterno.
 </details>
 
 <details>
