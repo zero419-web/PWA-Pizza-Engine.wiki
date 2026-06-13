@@ -665,14 +665,14 @@ if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_MET
 
 ---
 
-## 🏛️🔑 INTEGRAZIONE IDENTITÀ DIGITALE NAZIONALE (SPID / CIE)
+## 🏛️🔑 INTEGRAZIONE IDENTITÀ DIGITALE NAZIONALE ( *SPID / CIE* )
 
 > [!NOTE]
 > 🔑🇮🇹 **ARCHITETTURA DI ORIENTAMENTO PER L'AUTENTICAZIONE**
 > 
->  - Il presente modulo non fa parte del codice sorgente core pre-validato, ma costituisce un **Concept Architetturale di Riferimento**. La responsabilità dell'integrazione finale, del collaudo degli endpoint istituzionali e della conformità ai server di produzione AgID è a totale ed esclusivo carico dell'Ente utilizzatore in fase di deployment.
+>  - 🐦‍🔥 **Concept Architetturale di Riferimento**: La responsabilità dell'integrazione finale, del collaudo degli endpoint istituzionali e della conformità ai server di produzione **AgID** è a totale ed **esclusivo carico dell'Ente utilizzatore in fase di deployment.**
 > 
->  - Al fine di rispettare il paradigma **Zero-Trust** 🔐 e l'architettura **Offline Bunker Mode** 🛡️, si riporta lo schema logico **Vanilla JS** nativo per intercettare e gestire le sessioni in RAM prima del reindirizzamento ai **Gateway di Stato.**
+>  - Al fine di rispettare il paradigma *🔐 *Zero-Trust** e l'architettura 🛡️ **Bunker-Mode** , si riporta lo schema logico 🍦 **Vanilla JS** nativo per intercettare e gestire le sessioni in RAM prima del reindirizzamento ai 🖥️🌐 **Gateway di Stato.**
 
 <details>
 <summary><b>🔹Code Example 🔡</b>
