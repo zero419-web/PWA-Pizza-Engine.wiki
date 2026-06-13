@@ -19,6 +19,7 @@
 #### 1. 🧼 Annichilimento Obbligatorio della RAM e Forensics anti-Memory Inspection
 
 - **🔹 🧹 Buona pratica:** L'uso sistematico del metodo `.fill(0)` sugli ArrayBuffer contenenti il plaintext decifrato è una misura tecnica imperativa. L'Istruttore Informatico deve verificare che nessuna eccezione o crash a runtime lasci residui informativi nella memoria volatile del browser, bloccando preventivamente attacchi di tipo *memory scraping*.
+⚠️ Aggiornamento Tecnico 🪖 v7.6+: L'annichilimento tramite `.fill(0)` deve essere implementato utilizzando un blocco **finally** in ogni funzione asincrona che gestisce payload in chiaro, garantendo che la memoria venga bonificata anche in presenza di eccezioni non gestite nel thread del Service Worker.
 
 - **⚖️ Riferimento di Legge:** **Art. 5, par. 1, lett. f) del GDPR** (Integrità e riservatezza) e l'**Art. 51 del CAD (Codice dell'Amministrazione Digitale - D.Lgs. 82/2005)** riguardante la sicurezza dei dati e dei sistemi delle PA.
 
@@ -62,7 +63,7 @@ graph TD
     
     F --> I[📥 Estrazione in RAM & Decrittazione Master Key]
     I --> J[🔄 Ricrittazione immediata con Server SessionKey]
-    J --> K[🧼 Bonifica Perentoria RAM via .fill 0]
+    J --> K[🧼 Bonifica Perentoria RAM via .fill 0 <br/> & Minimizzazione con Protocollo Black-Hole 🕳️ ]
     K --> L[📤 Spedizione payload al Server HTTP POST]
     L --> M{📋 Validazione Server HTTP 200 OK?}
     M -- Sì --> N[🗑️ Cancellazione Definitiva dal Bunker]
@@ -115,29 +116,20 @@ graph TD
 ```mermaid
 sequenceDiagram
     autonumber
-    %% Definizione delle tre corsie orizzontali
     participant UI as 📱 1. Client / Form Frontend
-    participant SW as 🧠 2. Service Worker (RAM Layer)
+    participant SW as 🧠 2. Service Worker
     participant BC as 🗄️ 3. Bunker Cache Storage
 
-    %% INTERCETTAZIONE E IMPACCHETTAMENTO
-    Note over UI, SW: 📥 Intercettazione della Sottomissione e Creazione Blocco Atomico
     UI->>SW: 🚪 Invia modulo (POST /api/submit-modulo)
-    Note over SW: Estrae FormData (JSON + Allegato)<br/>Impacchetta in un Blob atomico unico<br/>🔐 Cifra il Blob via encryptBlob() con la chiave in RAM
-
-    %% STIVAGGIO SECURE
-    Note over SW, BC: 🏷️ Marcatura Forense d'Ufficio e Isolamento Singolo Modulo
-    SW->>BC: 📥 Salva in Cache (Response con X-PWA-LOCKED-UPLOAD = TRUE)
-    Note over SW: 🧼 Bonifica immediata RAM volatile (finalBlob.fill(0))<br/>Attivazione preventiva del Garbage Collector
-
-    %% CONTROLLO RETE E VERIFICA
-    Note over SW, UI: 📡 Verifica Sonda di Connettività Reale (checkRealOnline)
-    alt Il canale radio è ONLINE 🟢
-        Note over SW: Innesca transCrittaESpedisci(vaultKey)<br/>(Handshake effimero ed invio al server)
-        SW-->>UI: 📋 Ritorna HTTP 200 (Inviato e bonificato d'ufficio)
-    else Il canale radio è OFFLINE / SATURO 🔴
-        Note over SW: Mantiene il pacchetto al sicuro nel Bunker Cache
-        SW-->>UI: ⏳ Ritorna HTTP 202 (Preso in carico dallo Smart Upload)
+    Note over SW: Conversione in Uint8Array<br/>🔐 Cifratura su buffer dedicato
+    SW->>BC: 🏷️ Salva in Cache (Header X-PWA-LOCKED-UPLOAD = TRUE)
+    Note over SW: 🧼🛡️ Annichilimento fisico memoria via .fill(0)
+    
+    alt Canale ONLINE 🟢
+        SW->>SW: Trans-cifratura ed invio istantaneo
+        SW-->>UI: 📋 HTTP 200 (Inviato e bonificato)
+    else Canale OFFLINE 🔴
+        SW-->>UI: ⏳ HTTP 202 (Accodato nel Bunker)
     end
 ```
 
@@ -165,10 +157,13 @@ self.addEventListener('fetch', (event) => {
             // 📦 Riciclo strutturale: Creazione del blocco binario atomico (JSON + File)
             const pacchettoDati = new Blob([JSON.stringify({ dati: moduloDati }), moduloFile], { type: 'application/octet-stream' });
             
+            // 🔄 Conversione in buffer per bonifica fisica
+            const bufferLavoro = new Uint8Array(await pacchettoDati.arrayBuffer());
+            
             // 🔐 Cifratura asincrona volatile riciclando la funzione nativa del core Panzer
-            let finalBlob = pacchettoDati;
+            let finalData = bufferLavoro;
             if (encryptionKey) {
-                finalBlob = await encryptBlob(pacchettoDati);
+                finalData = new Uint8Array(await encryptBlob(new Blob([bufferLavoro])));
             }
 
             // 🏷️ Configurazione degli header di sicurezza e marcatura forense d'ufficio
@@ -181,15 +176,18 @@ self.addEventListener('fetch', (event) => {
             // 🔑 Generazione della chiave di stivaggio univoca temporanea basata su timestamp
             const vaultKey = `${CONFIG.ROOT}api/vault/modulo_${Date.now()}`;
             
-            // 📥 Stivaggio diretto nel Bunker Cache reale del motore Panzer
+            // 📥 Stivaggio diretto nel Bunker Cache del motore Panzer
             const cache = await caches.open(CONFIG.cacheName);
-            await cache.put(vaultKey, new Response(finalBlob, { status: 200, headers: newHeaders }));
+            await cache.put(vaultKey, new Response(finalData, { status: 200, headers: newHeaders }));
             console.info(`📦🛡️ SW: Modulo intercettato, cifrato e stivato nel Bunker Cache: ${vaultKey}`);
 
-            // 🧼 Bonifica immediata del riferimento locale per l'attivazione preventiva del Garbage Collector
-            if (finalBlob instanceof Uint8Array) {
-                finalBlob.fill(0);
-            }
+            /* 🧼🛡️ Bonifica immediata del riferimento locale 
+             * per l'attivazione preventiva del Garbage Collector
+             * Annichilimento fisico della memoria RAM
+            */
+            bufferLavoro.fill(0);
+            if (finalData !== bufferLavoro) finalData.fill(0);
+            console.info(`🧼🛡️ SW: Bonifica RAM eseguita.`);
 
             // 📡 Controllo immediato della connettività reale tramite la sonda nativa PANZER
             const isOnline = await checkRealOnline('fetch');
@@ -234,7 +232,7 @@ sequenceDiagram
     OS->>RET: 🔄 Sveglia il canale tramite Evento 'sync' (RET_DB_UPLOAD)
     Note over RET: 🧪 Sbarramento anti Lie-Fi: checkRealOnline('sync')<br/>Interroga caches.open(CONFIG.cacheName)
     RET->>BC: 🔍 Scansione metadati su tutte le chiavi (cache.keys)
-    BC-->>RET: 📋 Estrazione dei soli moduli con 'X-PWA-LOCKED-UPLOAD' == 'TRUE'
+    BC-->>RET: 📋 Filtro forense: estrazione solo moduli con header 'X-PWA-LOCKED-UPLOAD' == 'TRUE'
 
     %% PROFILAZIONE HARDWARE E CHUNKING
     Note over RET: 📊 Interroga getNetworkProfile() per misurare le tolleranze hardware<br/>🏎️ Estrae il parametro fisico di concorrenza (.limit dell'Ente)
@@ -288,8 +286,8 @@ async function performSync(mode) {
 
     // --- RAMO ESISTENTE: ALLINEAMENTO STRUTTURE DATI IN INGRESSO (RASTRELLAMENTO) ---
     if (mode === 'download') {
-        console.log("🔄 SW: Background Sync avviato per aggiornamento risorse...");
-        // [Rimane immutata la tua logica esistente di ciclo for...in su CONFIG.coreAssets]
+        // console.log("🔄 SW: Background Sync avviato per aggiornamento risorse...");
+        // [ Rimane immutata la logica esistente ]
         return true;
     }
 
@@ -331,7 +329,14 @@ async function performSync(mode) {
                 }
 
                 if (await checkRealOnline('sync')) {
-                    await transCrittaESpedisci(req.url);
+                    // 🚀 Tentativo di trasmissione con trans-cifratura
+                    const esitoInvio = await transCrittaESpedisci(req.url);
+                    
+                    // 🗑️ Cancellazione sicura post-invio confermato
+                    if (esitoInvio) {
+                        await cache.delete(req);
+                        console.info(`🗑️🛡️ RET_DB: Record ${req.url} rimosso dal Bunker dopo conferma server.`);
+                    }
                 }
             }));
         }
@@ -359,7 +364,7 @@ sequenceDiagram
     S-->>SW: 🔑 2. Ritorna X-Session-Token + SessionKey (Effimera)
     B->>SW: 📥 3. Estrazione Record da Cache (Cifrato Master Key)
     Note over SW: 🔄 4. Decrittazione con Master Key [encryptionKey]<br/>& Ricrittazione con SessionKey Server
-    Note over SW: 🧼 5. Bonifica Perentoria RAM (fill(0))
+    Note over SW: 🧼 5. Bonifica Perentoria RAM (fill(0). <br/> & Minimizzazione con Protocollo Black-Hole 🕳️ )
     SW->>S: 🚀 6. Spedizione Trans-Cifrata (POST /api/secure-upload)
     S-->>SW: 📋 7. HTTP 200 OK (Ricevuto e Validato)
     SW->>B: 🗑️ 8. Cancellazione Definitiva Risorsa via cache.delete
@@ -383,6 +388,7 @@ sequenceDiagram
 async function transCrittaESpedisci(vaultUrl) {
     let plainBuffer = null;
     let sessionCipherBuffer = null;
+    let encryptedBytes = null;
     
     try {
         // 🚪 1. Bussa al server: Handshake preliminare con l'infrastruttura della Pubblica Amministrazione
@@ -390,7 +396,7 @@ async function transCrittaESpedisci(vaultUrl) {
         const handshakeRes = await fetch(`${CONFIG.ROOT}api/crypto-handshake`, { method: 'POST' });
         if (!handshakeRes.ok) return false;
         
-        // 🔑 Fatti dare chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
+        // 🔑 Chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
         const { sessionKeyRaw } = await handshakeRes.json();
         const sessionToken = handshakeRes.headers.get('X-Session-Token');
         
@@ -404,7 +410,7 @@ async function transCrittaESpedisci(vaultUrl) {
         if (!cachedResponse) return false;
 
         const cifratoCompletoBuffer = await cachedResponse.arrayBuffer();
-        const encryptedBytes = new Uint8Array(cifratoCompletoBuffer);
+        encryptedBytes = new Uint8Array(cifratoCompletoBuffer);
 
         // 📐 Riciclo estratto IV: Separazione chirurgica dell'IV iniziale (primi 12 byte) e del ciphertext reale
         const ivMaster = encryptedBytes.slice(0, 12);
@@ -429,9 +435,9 @@ async function transCrittaESpedisci(vaultUrl) {
 
         // 🧼 5. Pulisci la RAM!: Annichilimento fisico e perentorio del Plaintext prima della spedizione di rete
         if (plainBuffer) {
-            new Uint8Array(plainBuffer).fill(0); // Sovrascrittura fisica diretta dei byte strutturati
-            plainBuffer = null;                 // Sgancio del puntatore per forzare il Garbage Collector immediato
-            console.log(`🧼🛡️ SW: Annichilimento RAM plaintext eseguito.`);
+            new Uint8Array(plainBuffer).fill(0); 
+            plainBuffer = null;
+            console.log(`🧼🛡️ SW: Annichilimento RAM eseguito.`);
         }
 
         // 📦 Assemblaggio del buffer atomico finale pronto per la trasmissione (IV Sessione + Payload Cifrato)
@@ -460,9 +466,10 @@ async function transCrittaESpedisci(vaultUrl) {
     } catch (err) {
         console.error(`🚨 Errore critico nel ciclo Zero-Trust sulla risorsa ${vaultUrl}: `, err.message);
     } finally {
-        // 🧹 Barriera di pulizia finale contro i crash o le eccezioni impreviste a runtime
+        // 🧹 Annichilimento garantito di ogni buffer temporaneo
         if (plainBuffer) new Uint8Array(plainBuffer).fill(0);
         if (sessionCipherBuffer) sessionCipherBuffer.fill(0);
+        if (encryptedBytes) encryptedBytes.fill(0);
     }
     return false;
 }
@@ -543,35 +550,23 @@ if (session_status() === PHP_SESSION_NONE) {
 $requestUri = $_SERVER['REQUEST_URI'];
 
 // =================================================================================
-// 🤝 FASE 1 & 2: HANDSHAKE CRITTOGRAFICO (Generazione Chiave Effimera con Finestra Adattiva)
+// 🤝 HANDSHAKE CRITTOGRAFICO (Generazione Chiave Effimera con Finestra Adattiva)
 // =================================================================================
 if (strpos($requestUri, '/api/crypto-handshake') !== false && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        // 🔑 Generazione di una chiave simmetrica effimera mono-uso a 256 bit (32 byte)
         $rawSessionKey = random_bytes(32);
         $hexSessionKey = bin2hex($rawSessionKey);
-        
-        // 🏷️ Generazione di un token di trasferimento univoco per accoppiare la richiesta successiva
         $transferToken = bin2hex(random_bytes(16));
-        
-        // ⏱️ Tolleranza Reti Degradate: Finestra temporale casuale tra 5 e 7 minuti (da 300 a 420 secondi)
-        // Garantisce la copertura nel 90% degli scenari di uplink instabile o file pesanti
         $randomTimeoutSeconds = random_int(300, 420);
         
-        // Blindatura in RAM lato server: Salvataggio della chiave agganciata al token di sessione
         $_SESSION['pwa_handshake_' . $transferToken] = [
             'key' => $rawSessionKey,
             'expires' => time() + $randomTimeoutSeconds
         ];
         
-        // 📤 Invio dei parametri effimeri al Service Worker client
         header("X-Session-Token: " . $transferToken);
-        echo json_encode([
-            "status" => "HANDSHAKE_OK",
-            "sessionKeyRaw" => $hexSessionKey
-        ]);
+        echo json_encode(["status" => "HANDSHAKE_OK", "sessionKeyRaw" => $hexSessionKey]);
         exit;
-        
     } catch (Exception $e) {
         http_response_code(500);
         echo json_encode(["error" => "Fallimento critico nell'innesco dell'entropia di sicurezza."]);
@@ -580,147 +575,89 @@ if (strpos($requestUri, '/api/crypto-handshake') !== false && $_SERVER['REQUEST_
 }
 
 // =================================================================================
-// 🚀 FASE 6 & 7: RICEZIONE, DECIFRATURA, VALIDAZIONE E STIVAGGIO DB
+// 🚀 RICEZIONE, DECIFRATURA, VALIDAZIONE E STIVAGGIO DB
 // =================================================================================
 if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_METHOD'] === 'POST') {
     
-    // 📋 1. Verifica della presenza del Token Forense di Trasferimento
-    $headers = array_change_key_case(getallheaders(), CASE_LOWER);
-    $transferToken = $headers['x-pwa-transfer-token'] ?? '';
+    // Inizializzazione variabili per bonifica nel finally
+    $decryptedData = null;
+    $binaryAttachment = null;
     
-    if (empty($transferToken) || !isset($_SESSION['pwa_handshake_' . $transferToken])) {
-        http_response_code(401);
-        echo json_encode(["error" => "Sbarramento Forense: Token di trasferimento mancante o non autorizzato."]);
-        exit;
-    }
-    
-    $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
-    
-    // Controllo scadenza temporale della chiave effimera (Finestra adattiva 5-7 minuti)
-    if (time() > $sessionData['expires']) {
-        unset($_SESSION['pwa_handshake_' . $transferToken]);
-        http_response_code(410);
-        echo json_encode(["error" => "SessionKey scaduta per timeout di sicurezza."]);
-        exit;
-    }
-    
-    $serverSessionKey = $sessionData['key'];
-    
-    // 📥 2. Estrazione del payload binario atomico grezzo inviato dal Service Worker
-    $rawPostData = file_get_contents('php://input');
-    $payloadLength = strlen($rawPostData);
-    
-    if ($payloadLength < 13) { // 12 byte di IV + almeno 1 byte di ciphertext
-        http_response_code(400);
-        echo json_encode(["error" => "Payload corrotto o insufficiente per l'ispezione."]);
-        exit;
-    }
-    
-    // 📐 3. Separazione molecolare: Estrazione chirurgica dell'IV e del Ciphertext reale
-    $iv = substr($rawPostData, 0, 12);
-    $ciphertext = substr($rawPostData, 12);
-    
-    // 🔐 4. Decifratura simmetrica in RAM via AES-GCM 256-bit
-    $tagLength = 16;
-    $realCiphertext = substr($ciphertext, 0, -$tagLength);
-    $tag = substr($ciphertext, -$tagLength);
-    
-    $decryptedData = openssl_decrypt(
-        $realCiphertext,
-        'aes-256-gcm',
-        $serverSessionKey,
-        OPENSSL_RAW_DATA,
-        $iv,
-        $tag
-    );
-    
-    // 🚨 Distruzione PERENTORIA e immediata della chiave di sessione in RAM dopo il primo utilizzo (Usa-e-Getta)
-    unset($_SESSION['pwa_handshake_' . $transferToken]);
-    
-    // 🧪 5. Validazione Forense: Il dato è arrivato per intero e non ha subito manipolazioni?
-    if ($decryptedData === false) {
-        http_response_code(422);
-        echo json_encode(["error" => "Rilevamento manipolazione o corruzione pacchetto. Decrittazione fallita."]);
-        exit;
-    }
-    
-    // 📦 6. Parsing del Blocco Atomico (Separazione Dati JSON strutturati dall'Allegato Binario)
-    $jsonEndPos = strpos($decryptedData, '}}'); 
-    if ($jsonEndPos === false) {
-        http_response_code(400);
-        echo json_encode(["error" => "Struttura dati decifrata non conforme alle specifiche PWA."]);
-        exit;
-    }
-    
-    $jsonLength = $jsonEndPos + 2;
-    $jsonDataRaw = substr($decryptedData, 0, $jsonLength);
-    $binaryAttachment = substr($decryptedData, $jsonLength); // Isola l'allegato per intero
-    
-    $moduloDataObj = json_decode($jsonDataRaw, true);
-    if (json_last_error() !== JSON_ERROR_NONE || empty($binaryAttachment)) {
-        http_response_code(422);
-        echo json_encode(["error" => "Validazione fallita: Dati JSON corrotti o allegato vuoto/non pervenuto."]);
-        exit;
-    }
-    
-    // 🏛️ 7. Stivaggio nel Database MySQL tramite Prepared Statements nativi (Anti SQL-Injection)
     try {
+        $headers = array_change_key_case(getallheaders(), CASE_LOWER);
+        $transferToken = $headers['x-pwa-transfer-token'] ?? '';
+        
+        if (empty($transferToken) || !isset($_SESSION['pwa_handshake_' . $transferToken])) {
+            http_response_code(401);
+            echo json_encode(["error" => "Sbarramento Forense: Token di trasferimento mancante o non autorizzato."]);
+            exit;
+        }
+        
+        $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
+        if (time() > $sessionData['expires']) {
+            unset($_SESSION['pwa_handshake_' . $transferToken]);
+            http_response_code(410);
+            echo json_encode(["error" => "SessionKey scaduta per timeout di sicurezza."]);
+            exit;
+        }
+        
+        $serverSessionKey = $sessionData['key'];
+        $rawPostData = file_get_contents('php://input');
+        
+        if (strlen($rawPostData) < 13) {
+            http_response_code(400);
+            exit;
+        }
+        
+        $iv = substr($rawPostData, 0, 12);
+        $tagLength = 16;
+        $realCiphertext = substr($rawPostData, 12, -$tagLength);
+        $tag = substr($rawPostData, -$tagLength);
+        
+        $decryptedData = openssl_decrypt($realCiphertext, 'aes-256-gcm', $serverSessionKey, OPENSSL_RAW_DATA, $iv, $tag);
+        
+        // Distruzione immediata handshake
+        unset($_SESSION['pwa_handshake_' . $transferToken]);
+        
+        if ($decryptedData === false) {
+            http_response_code(422);
+            exit;
+        }
+        
+        $jsonEndPos = strpos($decryptedData, '}}'); 
+        $jsonDataRaw = substr($decryptedData, 0, $jsonEndPos + 2);
+        $binaryAttachment = substr($decryptedData, $jsonEndPos + 2);
+        
+        $moduloDataObj = json_decode($jsonDataRaw, true);
+        
         $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
-        $options = [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false, // Disabilita l'emulazione: sbarramento SQL Injection nativo
-        ];
+        $pdo = new PDO($dsn, DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
         
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
-        
-        $sql = "INSERT INTO moduli_amministrativi (json_strutturato, allegato_binario, data_ricezione, tracking_token) 
-                VALUES (:json_data, :allegato, NOW(), :token)";
-        
+        $sql = "INSERT INTO moduli_amministrativi (json_strutturato, allegato_binario, data_ricezione, tracking_token) VALUES (:json_data, :allegato, NOW(), :token)";
         $stmt = $pdo->prepare($sql);
         
-        $sanitizedJson = json_encode($moduloDataObj['dati']);
-        
-        // Associazione tipizzata dei parametri (PARAM_LOB per gestire lo stream del file pesante senza corruzioni)
-        $stmt->bindParam(':json_data', $sanitizedJson, PDO::PARAM_STR);
-        $stmt->bindParam(':allegato', $binaryAttachment, PDO::PARAM_LOB);
-        $stmt->bindParam(':token', $transferToken, PDO::PARAM_STR);
-        
+        $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati']), PDO::PARAM_STR);
+        $stmt->bindValue(':allegato', $binaryAttachment, PDO::PARAM_LOB);
+        $stmt->bindValue(':token', $transferToken, PDO::PARAM_STR);
         $stmt->execute();
         
-        // 🧼 8. Annichilimento Finale dei residui in RAM Volatile lato Server
-        if (isset($decryptedData)) {
-            $decryptedData = str_repeat("\0", strlen($decryptedData)); // Sovrascrittura fisica
-            unset($decryptedData, $binaryAttachment, $rawPostData);    // Sgancio puntatori per il GC
-        }
-        
-        // 📋 9. Restituzione Risposta di Conformità HTTP 200 OK
         http_response_code(200);
-        echo json_encode([
-            "status" => "SUCCESS",
-            "msg" => "Trans-cifratura completata. Modulo acquisito a registro, verificato e archiviato con successo.",
-            "code" => 200
-        ]);
-        exit;
+        echo json_encode(["status" => "SUCCESS", "msg" => "Acquisizione completata."]);
         
-    } catch (PDOException $e) {
-        error_log("🚨 Errore Database Forense: " . $e->getMessage());
+    } catch (Exception $e) {
         http_response_code(500);
-        echo json_encode(["error" => "Errore interno durante il salvataggio blindato a registro."]);
-        exit;
+        echo json_encode(["error" => "Errore interno durante il salvataggio blindato."]);
     } finally {
-        // Assicura la pulizia anche in caso di crash del DB !
-        if (isset($decryptedData)) {
+        // 🧼🛡️ Annichilimento perentorio dei buffer RAM
+        if ($decryptedData !== null) {
             $decryptedData = str_repeat("\0", strlen($decryptedData));
-            unset($decryptedData, $binaryAttachment);
         }
+        if ($binaryAttachment !== null) {
+            $binaryAttachment = str_repeat("\0", strlen($binaryAttachment));
+        }
+        unset($decryptedData, $binaryAttachment, $rawPostData);
     }
 }
-
-// ⁉️ Fallback di sbarramento per richieste non mappate
-http_response_code(404);
-echo json_encode(["error" => "Endpoint inesistente nel Gateway di Sicurezza."]);
-exit;
 ?>
 ```
 
