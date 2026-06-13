@@ -1,4 +1,4 @@
-# 🧞 Capitolo 7: Estensione Architetturale Zero-Trust per Moduli Pubblici (Smart Upload)
+# 🧞 Capitolo 7: Estensione Architetturale <br> 🔐 Zero-Trust per Moduli Pubblici 🏛️ ( 💡📤 Smart Upload )
 
 > [!NOTE]
 > 🌀🧪 **Questo Capitolo:**
