@@ -17,8 +17,8 @@
 * 📑 **[Capitolo 6: Determina](7-determina)**
   <sub><br>Modello pronto ed esecutivo per i dirigenti</sub>
 
-* 🧞 **[Capitolo 7: Estensione Zero-Trust](8-architettura-di-transito)**
-<sub><br>Concept Architetturale e Framework di Sicurezza per le PA</sub>
+* 🧞 **[Capitolo 7: Estensione Zero-Trust 🔐](8-architettura-di-transito)**
+<sub><br>Concept Architetturale e Framework di Sicurezza per le PA 🏛️</sub>
 
 * 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
 <sub><br>Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.</sub>
