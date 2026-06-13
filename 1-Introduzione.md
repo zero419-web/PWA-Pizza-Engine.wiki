@@ -53,4 +53,4 @@
 ---
 [↩ Torna alla Home](home)
 
-👉 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode)](2-funzionamento)**
+👉 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode 🛡️📦)](2-funzionamento)**
