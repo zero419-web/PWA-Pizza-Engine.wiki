@@ -349,9 +349,9 @@ async function performSync(mode) {
 
 ---
 
-## 🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile (🔐 Zero-Trust Crypto Loop 🔑🔄)
+## 🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile <br> (🔐 Zero-Trust Crypto Loop 🔑🔄)
 
-- **Nessun pacchetto dati lascia l'ambiente isolato della PWA** utilizzando le **chiavi locali persistite**. Il **transito verso l'infrastruttura dell'ente** prevede un **handshake preliminare** e una rotazione crittografica istantanea in memoria volatile, eseguendo la **decrittazione nativa tramite la chiave globale encryptionKey.**
+- 📦🫙 **Nessun pacchetto dati lascia l'ambiente isolato della PWA** utilizzando le **chiavi locali persistite**. Il **transito verso l'infrastruttura dell'ente** prevede un **handshake preliminare** e una rotazione crittografica istantanea in memoria volatile, eseguendo la **decrittazione nativa tramite la chiave globale 🔑** *encryptionKey.*
 
 ```mermaid
 sequenceDiagram
@@ -396,7 +396,7 @@ async function transCrittaESpedisci(vaultUrl) {
         const handshakeRes = await fetch(`${CONFIG.ROOT}api/crypto-handshake`, { method: 'POST' });
         if (!handshakeRes.ok) return false;
         
-        // 🔑 Chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
+        // 🔑⏱️ Chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
         const { sessionKeyRaw } = await handshakeRes.json();
         const sessionToken = handshakeRes.headers.get('X-Session-Token');
         
@@ -594,6 +594,7 @@ if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_MET
         }
         
         $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
+        // 🔑⏱️ Chiave di sessione TTL: 
         if (time() > $sessionData['expires']) {
             unset($_SESSION['pwa_handshake_' . $transferToken]);
             http_response_code(410);
