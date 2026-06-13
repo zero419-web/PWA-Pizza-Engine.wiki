@@ -1,27 +1,37 @@
 ### 🗂️ Indice Rapido Wiki
 
 * 🏠 **[Home](home)**
-  <sub><br>Pagina principale del Progetto</sub>
+<sub><br>**📑 Pagina principale del Progetto**</sub>
+
 * 📄 **[Capitolo 1: Introduzione](1-introduzione)**
-  <sub><br>Requisiti legali e conformità CAD (Art. 68/69) 📜</sub>
+<sub><br>**👨‍⚖️ Requisiti legali e conformità CAD (Art. 68/69) 📜**</sub>
+
 * ⚙️ **[Capitolo 2: Architettura](2-funzionamento)**
-  <sub><br>🛡️📦 Bunker Mode e crittografia AES-GCM del Vault 🔑🗄️</sub>
+<sub><br>**🛡️📦 Bunker Mode e crittografia AES-GCM del Vault 🔑🗄️**</sub>
+
 * 💡 **[Capitolo 3: Note Finali](3-utilizzo)**
-  <sub><br>Esempi di utilizzo pratico nella PA 🏛️</sub>
+<sub><br>**⚒️ Esempi di utilizzo pratico nella PA 🏛️**</sub>
+
 * 🏛️ **[Perché 🪖 Panzer v7+](4-vantaggi-pa)**
-  <sub><br>Indipendenza ed eliminazione del Vendor Lock-in 🚫🔒</sub>
+<sub><br>**🗽 Indipendenza ed eliminazione del Vendor Lock-in 🚫🔒**</sub>
+
 * 🔥 **[Capitolo 4: Collaudo](5-collaudo-devtools)**
-  <sub><br>Battesimo di Fuoco, Debug e Log 🐞📊</sub>
+<sub><br>**🥁 Battesimo di Fuoco, Debug e Log 🐞📊**</sub>
+
 * 🛡️ **[Capitolo 5: Paradigma Difensivo](6-paradigma-difensivo)**
-  <sub><br>Logiche di 🚫💥 anti-tampering e Zeroization 🧽</sub>
+<sub><br>**Logiche di 🚫💥 anti-tampering e Zeroization 🧽**</sub>
+
 * 📑 **[Capitolo 6: Determina](7-determina)**
-  <sub><br>Modello pronto ed esecutivo per i dirigenti 💼</sub>
+<sub><br>**🖨️ Modello pronto ed esecutivo per i dirigenti 💼**</sub>
 
 * 🧞 **[Capitolo 7: Estensione Zero-Trust 🔐](8-architettura-di-transito)**
-<sub><br>Concept Architetturale e Framework di Sicurezza per le PA 🏛️</sub>
+<sub><br>**🌀🧪 Concept: Architetturale e Framework di Sicurezza per le PA 🏛️**</sub>
 
 * 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
-<sub><br>📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.</sub>
+<sub><br>**📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.**</sub>
+
+* 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
+<sub><br>**🌀🧪 Concept:** di un sistema di difesa attiva per operare in modalità *Out-of-Sandbox* 🔝🫙</sub>
 
 ---
 
