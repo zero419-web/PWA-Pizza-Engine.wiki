@@ -36,6 +36,7 @@
 <details>
 <summary><b>🔹 🛡️🔐 Massimi Standard di Sicurezza dei Dati (CAD):</b></summary>
 <br>In linea con i requisiti del Codice dell'Amministrazione Digitale, Panzer v7.3 implementa la protezione locale tramite algoritmo di cifratura simmetrica <b>🔑 AES-GCM a 256 bit</b>. Le chiavi crittografiche sono isolate nella memoria RAM volatile del browser e i canali operativi sono protetti da un meccanismo di <i>Watchdog Canary</i>. Al termine di ogni elaborazione, i buffer binari vengono bonificati forzatamente (<code>Uint8Array.fill(0)</code>) per azzerare il rischio di ispezione della memoria.
+<br>
 <b>NOVITÀ 🪖 v7.6:</b> Il sistema adotta il protocollo di sterilizzazione degli errori ( 🕳️ Black-Hole ), che annulla l'esposizione di stack trace, impedendo attacchi di <i>🏴‍☠️ side-channel profiling</i>.
 </details>
 
