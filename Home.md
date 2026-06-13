@@ -82,7 +82,7 @@ Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di s
 >   - Stable:
 >     - **Service Worker:**
 >       - ⚙️ **CORE:**
->          - 🪖 Panzer v7.5
+>          - 🪖 Panzer v7.6
 > - 📄 **Licenza**:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
@@ -96,6 +96,7 @@ Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di s
 >   - 🐤 Canary String 💎
 >   - 🔬 SW Forensics 🕵️
 >   - ❌⏱️ Anti-Timing Attack
+>   - 🚫🕳️🏴‍☠️ Anti-Profiling
 >
 
 > [!WARNING]
@@ -411,11 +412,11 @@ timeline
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
 
-- Dalla v7.3+ del Motore Panzer ⚙️🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
+- Dalla v7.3+ del Motore Panzer ⚙️🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal **CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
 
 - 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il 🛡️⚙️ Bunker Core cifrato.
 
-- 🇪🇺📜 **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software (Art. 69 CAD), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
+- 🇪🇺📜 **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software (*Art. 69 CAD*), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
 
 ### ⚙️ I Tre Pilastri Tecnologici
 
@@ -445,7 +446,8 @@ Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡�
 <details>
 <summary><b>🔹Conformità e Riuso Open Source</b></summary>
 <br>
-🔹 🇪🇺📜 Rilascio sotto licenza [EUPL-1.2], che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.<br><br>
+🔹 🇪🇺📜 Rilascio sotto licenza    
+[ EUPL-1.2 ], che garantisce la libera condivisione, la modifica e il riuso del codice da parte di qualsiasi altro Ente o Pubblica Amministrazione, azzerando i costi di licensing e promuovendo la sovranità tecnologica digitale.<br><br>
 🔹 🏷️ Metadati nativi integrati tramite file `publiccode.yml` per l'indicizzazione automatica nei motori di ricerca AgID.
 </details>
 
@@ -488,8 +490,7 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
       - 🟣 **Purple-Team Driven** 🦾
 
 - 🫡 Il nome riflette fedelmente la filosofia ingegneristica del   
-⚙️ core: **🪖 Panzer** la *versione 7.5*         
-è un motore **Corazzato** progettato per la **resilienza applicativa istituzionale**, privo di fronzoli o dipendenze esterne    
+⚙️ core: **🪖 Panzer** la *versione 7.6* è un motore **Corazzato** progettato per la **resilienza applicativa istituzionale**, privo di fronzoli o dipendenze esterne    
 ( **Zero-Framework** 🚫📦 ).   
 Opera secondo una rigida dottrina di     
 **🔐 Zero-Trust Assoluto**        
