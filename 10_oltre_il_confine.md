@@ -33,12 +33,9 @@ DNA_signed 🧬 La firma di validazione a **1024-bit** è il parametro di autent
 #include <Array.au3>
 #include <Constants.au3>
 
-; ==================================================================================================
-; A4 SENTINEL: CRITICAL MISSION - VERSIONE INTEGRALE "MONOLITH" (BUILD 1000+)
+; A4 SENTINEL
 ; @description: Sistema di difesa attivo per protezione perimetrale sandbox Chromium.
-; @version: 1.0.0
-; @status: HARDENED - RESILIENTE
-; ==================================================================================================
+; @version: 1.0.0.0
 
 Global Const $DNA_signed = "8f2d9c4b1e5a7d3f6b8a2c1d9e4f0a7b3c9d8e5f2a1b6c0d7e4f9a2b8c5d1e6f3a0b7c4d2e9f5a8b1c3d6e0f4a9b7c2d5e1f8a6b3c0d9e2f7a4b5c8d1e0f6a3b2c9d7e5f4a1"
 Global Const $TargetProcess = "chrome.exe"
@@ -57,9 +54,7 @@ While 1
     _Stealth_Sleep_Jitter()
 WEnd
 
-; ==================================================================================================
-; IMPLEMENTAZIONE MODULI DI DIFESA
-; ==================================================================================================
+; IMPLEMENTAZIONE MODULI DI DIFESA:
 
 ; @description: Applica restrizioni di accesso alla memoria del processo corrente.
 ; @return: Void
@@ -138,7 +133,7 @@ EndFunc
 ; @return: Void
 Func _Protect_Self_Integrity()
     If Not StringInStr(@ScriptName, "sys_telemetry") Then 
-        ; Logica di ripristino integrità file
+        ; Possibile inserimento, di Logica di ripristino integrità file
     EndIf
 EndFunc
 
