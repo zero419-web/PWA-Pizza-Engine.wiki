@@ -851,50 +851,53 @@ graph LR
 
 ```javascript
 /**
- * @fileoverview Canale di Comunicazione ed Ispezione File su Richiesta
- * @description Intercetta i messaggi standard provenienti dai contesti controllati (Frontend).
- * Se l'azione corrisponde a 'VERIFY_ATTACHMENT', estrae il file binario, invoca la routine
- * nativa di controllo molecolare [isValidBlob] e restituisce un verdetto atomico al client
- * prima che venga tentata qualsiasi operazione di cifratura o instradamento di rete.
+ * @fileoverview Canale di Comunicazione ed Ispezione dei File.
+ * @description Gestisce la pre-validazione forense degli allegati lato client.
+ * Implementa un filtro anti-DoS sulla dimensione e un controllo di integrità
+ * tramite la Funzione nativa `isValidBlob` prima della trans-cifratura.
  */
 self.addEventListener('message', (event) => {
-    // 🛡️ Verifica di sicurezza sull'origine del messaggio per prevenire Cross-Origin Message Attacks
+    // 🛡️ Verifica di sicurezza: Origine del messaggio
     if (!event.origin || !event.origin.includes(self.location.origin)) return;
 
     const { action, payload, trackingId } = event.data;
 
     if (action === 'VERIFY_ATTACHMENT' && payload.file) {
         event.waitUntil((async () => {
-            // Ricezione del canale di risposta dedicato (MessagePort)
             const replyPort = event.ports[0];
             if (!replyPort) return;
 
             try {
-                const targetFile = payload.file; // Oggetto File / Blob inviato dal frontend
+                const targetFile = payload.file;
                 const contentType = targetFile.type || 'application/octet-stream';
                 const expectedSize = targetFile.size;
 
-                console.debug(`🔍 SW Message: Richiesta ispezione DNA per allegato: ${targetFile.name} (${expectedSize} byte)`);
+                // 🛑 Controllo preventivo limite dimensione (es. 50MB)
+                const MAX_ALLOWED_SIZE = 50 * 1024 * 1024;
+                if (expectedSize > MAX_ALLOWED_SIZE) {
+                    throw new Error("DIMENSIONE_FILE_NON_CONSENTITA");
+                }
 
-                // 🧪 Riciclo integrale della funzione nativa del motore per il controllo dei Magic Numbers
-                // Viene generata una Response fittizia per alimentare la firma di isValidBlob
+                console.debug(`🔍 SW Message: Richiesta ispezione DNA per: ${targetFile.name}`);
+
+                // 🔬 Validazione Forense
                 const dummyResponse = new Response(targetFile, { headers: { 'Content-Length': expectedSize.toString() } });
                 const checkResult = await isValidBlob(dummyResponse, contentType, expectedSize, false);
 
-                // 📲 Trasmissione del verdetto forense al frontend
+                // 📲 Trasmissione verdetto
                 replyPort.postMessage({
                     trackingId: trackingId,
                     valid: checkResult.valid,
                     mimeDetected: contentType,
-                    error: checkResult.valid ? null : "Struttura binaria non conforme ai Magic Numbers richiesti (es. PDF corrotto o contraffatto)."
+                    error: checkResult.valid ? null : "Struttura binaria non conforme all'ispezione ( corrotto/contraffatto )."
                 });
 
             } catch (err) {
-                console.error(`🚨 RET_DB: Errore durante l'ispezione preventiva via message:`, err.message);
+                console.error(`🚨 RET_DB: Errore ispezione preventiva:`, err.message);
                 replyPort.postMessage({
                     trackingId: trackingId,
                     valid: false,
-                    error: `Fallimento critico runtime nell'analisi dell'allegato: ${err.message}`
+                    error: `Fallimento critico runtime: ${err.message}`
                 });
             }
         })());
@@ -911,57 +914,71 @@ self.addEventListener('message', (event) => {
 ```javascript
 /**
  * @function inviaFileAVerificaPWA
- * @description Sottopone un file locale all'ispezione molecolare del Service Worker prima del submit del form.
- * Utilizza un canale MessageChannel isolato per ricevere la risposta in modalità asincrona (Promise).
+ * @description Sottopone un file locale all'ispezione forense delegandola al Service Worker prima del submit del form.
+ * Utilizza un canale MessageChannel isolato, con gestione del timeout.
  * @param {File} fileOggetto - L'istanza del file estratta dall'elemento input HTML.
  * @returns {Promise<Object>} Promessa contenente l'esito della validazione strutturale.
  */
 function inviaFileAVerificaPWA(fileOggetto) {
     return new Promise((resolve, reject) => {
         if (!navigator.serviceWorker.controller) {
-            return reject(new Error("Service Worker non attivo o non controllante la pagina corrente."));
+            return reject(new Error("Service Worker non attivo o non controllante."));
         }
 
-        // 🔗 Creazione del canale di comunicazione bi-direzionale temporaneo
         const canale = new MessageChannel();
         const trackingId = `CHECK_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+        
+        // 🛡️⏱️ Timeout di sicurezza per evitare "hanging" della UI
+        const timer = setTimeout(() => {
+            canale.port1.close();
+            reject(new Error("Timeout: Il Bunker non ha risposto all'ispezione."));
+        }, 5000);
 
-        // 📥 Configurazione del ricevitore di risposta sul canale client
         canale.port1.onmessage = (event) => {
             if (event.data.trackingId === trackingId) {
-                // Sgancio dei canali per evitare memory leak nel thread della UI
+                clearTimeout(timer);
                 canale.port1.close();
                 canale.port2.close();
                 resolve(event.data);
             }
         };
 
-        // 📤 Spedizione del pacchetto binario grezzo verso il Service Worker
-        navigator.serviceWorker.controller.postMessage({
-            action: 'VERIFY_ATTACHMENT',
-            payload: { file: fileOggetto },
-            trackingId: trackingId
-        }, [canale.port2]);
+        try {
+            navigator.serviceWorker.controller.postMessage({
+                action: 'VERIFY_ATTACHMENT',
+                payload: { file: fileOggetto },
+                trackingId: trackingId
+            }, [canale.port2]);
+        } catch (e) {
+            clearTimeout(timer);
+            reject(e);
+        }
     });
 }
 
-// 🎛️ Esempio pratico di aggancio all'evento change dell'interfaccia utente
+// 🎛️ Esempio di gestione UI con feedback forense
 document.getElementById('allegato_modulo').addEventListener('change', async (event) => {
     const file = event.target.files[0];
     if (!file) return;
 
     const feedbackStruttura = document.getElementById('feedback_validazione');
-    feedbackStruttura.textContent = "⌛ Analisi molecolare dell'allegato in corso nel Bunker PWA...";
+    const submitBtn = document.getElementById('btn_submit_modulo');
+    
+    feedbackStruttura.textContent = "⌛🔬 Analisi in corso nel Bunker...";
+    submitBtn.disabled = true;
 
-    const esitoForense = await inviaFileAVerificaPWA(file);
+    try {
+        const esitoForense = await inviaFileAVerificaPWA(file);
 
-    if (esitoForense.valid) {
-        feedbackStruttura.innerHTML = `🟢 <b>Struttura Valida:</b> Il file è un vero ${esitoForense.mimeDetected} conforme alle specifiche AgID.`;
-        document.getElementById('btn_submit_modulo').disabled = false;
-    } else {
-        feedbackStruttura.innerHTML = `🔴 <b>Blocco di Sicurezza:</b> ${esitoForense.error}`;
-        document.getElementById('btn_submit_modulo').disabled = true;
-        event.target.value = ''; // Svuotamento preventivo dell'input field
+        if (esitoForense.valid) {
+            feedbackStruttura.innerHTML = `🟢 <b>Struttura Valida:</b> File conforme AgID (${esitoForense.mimeDetected}).`;
+            submitBtn.disabled = false;
+        } else {
+            throw new Error(esitoForense.error);
+        }
+    } catch (error) {
+        feedbackStruttura.innerHTML = `🔴 <b>Blocco di Sicurezza:</b> ${error.message}`;
+        event.target.value = ''; // 🧼 Pulizia input per prevenire invio dati corrotti
     }
 });
 ```
@@ -970,7 +987,7 @@ document.getElementById('allegato_modulo').addEventListener('change', async (eve
 
 ***
 
-## 🏎️ 7. Feedback Visivo Adattivo (Resilient UI Progress)
+## 🏎️ 7. Feedback Visivo Adattivo ( *Resilient UI Progress* )
 
 - 🏅🪟 Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
 
@@ -987,33 +1004,41 @@ graph TD
 ```javascript
 /**
  * @function notificaAvanzamentoUI
- * @description Spedisce un broadcast a tutti i client frontend controllati dal Service Worker
- * per aggiornare lo stato di avanzamento della coda di Smart Upload in tempo reale.
- * @param {number} inviati - Numero di moduli inviati e bonificati con successo.
- * @param {number} totali - Numero totale di moduli rilevati nella coda di stivaggio.
- * @param {number} limiteConcorrenza - Valore fisico di netProfile.limit applicato al blocco.
+ * @description Spedisce un broadcast a tutti i client frontend controllati per 
+ * aggiornare la UI, con validazione stato client.
  */
 async function notificaAvanzamentoUI(inviati, totali, limiteConcorrenza) {
     const allClients = await self.clients.matchAll({ type: 'window' });
-    for (const client of allClients) {
-        client.postMessage({
-            action: 'UPLOAD_PROGRESS',
-            payload: {
-                inviati: inviati,
-                totali: totali,
-                limiteConcorrenza: limiteConcorrenza,
-                percentuale: Math.round((inviati / totali) * 100)
-            }
-        });
-    }
+    
+    // 📢 Broadcast filtrato
+    allClients.forEach(client => {
+        if (client.visibilityState === 'visible') {
+            client.postMessage({
+                action: 'UPLOAD_PROGRESS',
+                payload: {
+                    inviati: inviati,
+                    totali: totali,
+                    limiteConcorrenza: limiteConcorrenza,
+                    percentuale: Math.round((inviati / totali) * 100)
+                }
+            });
+        }
+    });
 }
+}));
 
-// 💡 AGGANCIO CHIRURGICO DENTRO IL LOOP DI performSync('upload'):
-// All'interno del for (let i = 0; i < codaSpedizione.length; i += maxParallelRequests) visto al Punto 4:
-//
-// await Promise.all(chunk.map(async (req) => { ... }));
-// let completati = Math.min(i + maxParallelRequests, codaSpedizione.length);
-// await notificaAvanzamentoUI(completati, codaSpedizione.length, maxParallelRequests);
+/**
+ * 💡 INTEGRAZIONE CHIRURGICA NEL LOOP DI performSync('upload'):
+ * Posizionare dopo il completamento del Promise.all del chunk corrente.
+*/
+
+// ... (dentro il for loop di segmentazione)
+await Promise.all(chunk.map(async (req) => {
+/* ... logica di trasmissione ... 
+
+    let completati = Math.min(i + maxParallelRequests, codaSpedizione.length);
+    await notificaAvanzamentoUI(completati, codaSpedizione.length, maxParallelRequests);
+*/
 ```
 
 </details>
@@ -1024,39 +1049,42 @@ async function notificaAvanzamentoUI(inviati, totali, limiteConcorrenza) {
 
 ```javascript
 /**
- * @fileoverview Ricevitore degli Stati di Avanzamento Telematico
- * @description Ascolta i messaggi di broadcast inviati dal Service Worker durante le routine
- * di svuotamento del Bunker Cache. Aggiorna gli elementi del DOM modificando la barra di progressione
- * e iniettando messaggi testuali tecnici che riflettono il profilo di rete strutturato.
+ * @fileoverview Ricevitore degli Stati di Avanzamento Telematico.
+ * @description Ascolta i messaggi di broadcast dal SW per la telemetria di upload.
+ * Con protezione contro il layout thrashing e pulizia automatica.
  */
 navigator.serviceWorker.addEventListener('message', (event) => {
     const { action, payload } = event.data;
 
     if (action === 'UPLOAD_PROGRESS') {
-        const barraProgressione = document.getElementById('pwa_upload_bar');
-        const testoStato = document.getElementById('pwa_upload_status');
+        const barra = document.getElementById('pwa_upload_bar');
+        const testo = document.getElementById('pwa_upload_status');
         
-        if (!barraProgressione || !testoStato) return;
+        if (!barra || !testo) return;
 
-        // 📈 Aggiornamento immediato degli attributi grafici della barra HTML5
-        barraProgressione.value = payload.percentuale;
-        
-        // 📊 Generazione del feedback semantico basato sulla concorrenza reale dei canali
-        let etichettaRete = "Ottimale";
-        if (payload.limiteConcorrenza <= 4) etichettaRete = "Degradata / Instabile";
-        if (payload.limiteConcorrenza === 1) etichettaRete = "Critica (Modalità Canale Singolo)";
+        // 📈 Aggiornamento atomico (requestAnimationFrame per performance ottimale)
+        window.requestAnimationFrame(() => {
+            barra.value = payload.percentuale;
+            
+            // 📊 Feedback:
+            let etichetta = "Ottimale";
+            if (payload.limiteConcorrenza <= 4) etichetta = "Degradata";
+            if (payload.limiteConcorrenza === 1) etichetta = "Critica (Canale Singolo)";
 
-        testoStato.innerHTML = `
-            <span>🚀 <b>Stato Invio Moduli:</b> ${payload.inviati} di ${payload.totali} completati (${payload.percentuale}%).</span><br>
-            <span>📡 <b>Profilo di Rete Rilevato:</b> ${etichettaRete} (Allocazione: ${payload.limiteConcorrenza} slot paralleli).</span>
-        `;
+            testo.innerHTML = `
+                <span>🚀 <b>Upload in corso:</b> ${payload.inviati}/${payload.totali} (${payload.percentuale}%)</span><br>
+                <span>📡 <b>Connessione:</b> ${etichetta} (${payload.limiteConcorrenza} canali paralleli)</span>
+            `;
+        });
 
-        // 🗑️ Pulizia visiva automatica a sblocco completato
-        if (payload.inviati === payload.totali) {
+        // 🗑️ Bonifica visiva post-invio
+        if (payload.inviati >= payload.totali) {
             setTimeout(() => {
-                testoStato.innerHTML = "🟢 <b>Sincronizzazione completata:</b> Tutti i moduli sono stati depositati e trans-cifrati nei server dell'Ente.";
-                barraProgressione.value = 100;
-            }, 1500);
+                testo.innerHTML = "🟢 <b>Sync completata:</b> Dati acquisiti e bonificati dal Bunker.";
+                barra.value = 100;
+                // Eventuale rimozione dalla vista della barra dopo 5 secondi
+                setTimeout(() => barra.classList.add('hidden'), 5000);
+            }, 1000);
         }
     }
 });
@@ -1084,13 +1112,11 @@ graph TD
 
 ```javascript
 /**
- * @fileoverview Scanner di Inventario per il Bunker Cache Locale
- * @description Intercetta la richiesta del frontend, esegue il parsing delle chiavi 
- * memorizzate nella cache dei moduli e ne estrae unicamente i metadati di tracking 
- * (ID pratica, Timestamp e Tipo Modulo) azzerando i rischi di data leakage sul canale.
+ * @fileoverview Scanner di Inventario per la Cache del Bunker
+ * @description Intercetta la richiesta del frontend, esegue il parsing sicuro delle chiavi
+ * ed estrae metadati di tracking senza accedere al contenuto cifrato (data leakage protection).
  */
 self.addEventListener('message', (event) => {
-    // 🛡️ Verifica di sicurezza sull'origine del messaggio per prevenire Cross-Origin Message Attacks
     if (!event.origin || !event.origin.includes(self.location.origin)) return;
 
     const { action, trackingId } = event.data;
@@ -1101,23 +1127,24 @@ self.addEventListener('message', (event) => {
             if (!replyPort) return;
 
             try {
-                // 🔍 Accesso diretto al magazzino di memorizzazione temporanea offline
-                const cacheStorage = await caches.open('PWA_OFFLINE_MODULES_V1');
+                // 📊📦 Accesso al magazzino configurato via CONFIG
+                const cacheStorage = await caches.open(CONFIG.cacheName);
                 const richiesteInCoda = await cacheStorage.keys();
                 
-                // 🧼 Mappatura dei metadati estraendoli dalle URL strutturate delle richieste
+                // 🗺️🏷️ Mappatura metadati con sanitizzazione URL
                 const inventarioMetadati = richiesteInCoda.map(request => {
-                    const urlObj = new URL(request.url);
-                    return {
-                        idPratica: urlObj.searchParams.get('idPratica') || 'N/D',
-                        tipoModulo: urlObj.searchParams.get('tipoModulo') || 'Generico',
-                        timestampStivaggio: urlObj.searchParams.get('ts') || Date.now()
-                    };
+                    try {
+                        const urlObj = new URL(request.url);
+                        return {
+                            idPratica: urlObj.searchParams.get('idPratica') || 'N/D',
+                            tipoModulo: urlObj.searchParams.get('tipoModulo') || 'Generico',
+                            timestampStivaggio: urlObj.searchParams.get('ts') || Date.now()
+                        };
+                    } catch (e) {
+                        return { idPratica: 'ERR_URL', tipoModulo: 'Unknown', timestampStivaggio: Date.now() };
+                    }
                 });
 
-                console.debug(`📊 SW Inventory: Rilevati ${inventarioMetadati.length} elementi protetti in coda.`);
-
-                // 📲 Spedizione dell'inventario al frontend tramite il canale dedicato
                 replyPort.postMessage({
                     trackingId: trackingId,
                     success: true,
@@ -1126,12 +1153,8 @@ self.addEventListener('message', (event) => {
                 });
 
             } catch (err) {
-                console.error(`🚨 RET_DB: Fallimento durante la generazione dell'inventario:`, err.message);
-                replyPort.postMessage({
-                    trackingId: trackingId,
-                    success: false,
-                    error: `Impossibile scansionare il Bunker Cache: ${err.message}`
-                });
+                console.error(`🚨 RET_DB, Inventory Failure:`, err.message);
+                replyPort.postMessage({ trackingId, success: false, error: err.message });
             }
         })());
     }
@@ -1150,18 +1173,23 @@ self.addEventListener('message', (event) => {
  * @description Interroga asincronamente il Service Worker per ottenere la lista
  * delle istanze amministrative congelate sul dispositivo in attesa di uplink.
  * @returns {Promise<Object>} Elenco strutturato dei metadati dei moduli offline.
- */
+*/
 function ottieniInventarioBunker() {
     return new Promise((resolve, reject) => {
-        if (!navigator.serviceWorker.controller) {
-            return reject(new Error("Service Worker non attivo."));
-        }
+        if (!navigator.serviceWorker.controller) return reject(new Error("SW non attivo."));
 
         const canale = new MessageChannel();
         const trackingId = `INV_${Date.now()}`;
+        
+        // Timeout di sicurezza per isolare i blocchi del thread SW
+        const timer = setTimeout(() => {
+            canale.port1.close();
+            reject(new Error("Timeout: Inventory service non risponde."));
+        }, 3000);
 
         canale.port1.onmessage = (event) => {
             if (event.data.trackingId === trackingId) {
+                clearTimeout(timer);
                 canale.port1.close();
                 canale.port2.close();
                 resolve(event.data);
@@ -1178,43 +1206,44 @@ function ottieniInventarioBunker() {
 /**
  * @function aggiornaPannelloNotificheUI
  * @description Esegue la scansione e inietta nel DOM gli indicatori visivi di presenza file in coda.
+ * Implementa il controllo della coda con gestione leggera sulla UI.
  */
 async function aggiornaPannelloNotificheUI() {
-    const badgeCoda = document.getElementById('bunker_badge_counter');
-    const listaPratiche = document.getElementById('bunker_items_list');
+    const badge = document.getElementById('bunker_badge_counter');
+    const lista = document.getElementById('bunker_items_list');
     
-    if (!badgeCoda) return;
+    if (!badge) return;
 
     try {
         const inventario = await ottieniInventarioBunker();
 
         if (inventario.success && inventario.count > 0) {
-            // ⚠️ Presenza di dati offline: attivazione indicatori visivi di allerta resiliente
-            badgeCoda.textContent = inventario.count;
-            badgeCoda.style.display = 'inline-block';
-            badgeCoda.className = 'badge-warning-active';
+            badge.textContent = inventario.count;
+            badge.style.display = 'inline-block';
+            badge.className = 'badge-warning-active';
 
-            if (listaPratiche) {
-                listaPratiche.innerHTML = inventario.items.map(item => `
+            if (lista) {
+                lista.innerHTML = inventario.items.map(item => `
                     <li class="bunker-item-row">
                         📦 <b>${item.tipoModulo}</b> - ID: <code>${item.idPratica}</code> 
-                        <br><small>🕒 Congelato il: ${new Date(parseInt(item.timestampStivaggio)).toLocaleTimeString()}</small>
+                        <br><small>🕒 Congelato alle: ${new Date(parseInt(item.timestampStivaggio)).toLocaleTimeString()}</small>
                     </li>
                 `).join('');
             }
         } else {
-            // 🟢 Coda vuota: tutto sincronizzato nei server centrali dell'Ente
-            badgeCoda.style.display = 'none';
-            if (listaPratiche) listaPratiche.innerHTML = '<li>🟢 Nessuna pratica pendente nel dispositivo locale.</li>';
+            badge.style.display = 'none';
+            if (lista) lista.innerHTML = '<li>🟢 Bunker vuoto: sistema sincronizzato.</li>';
         }
     } catch (error) {
-        console.warn("⚠️ Impossibile aggiornare l'inventario UI di rete:", error.message);
+        console.warn("⚠️ [UI-Audit]\n Errore di sincronizzazione inventario:", error.message);
     }
 }
 
-// ⏱️ Polling di controllo periodico locale ogni 30 secondi per mantenere la UI sincronizzata
-setInterval(aggiornaPannelloNotificheUI, 30000);
-// 🚀 Esecuzione immediata al caricamento della pagina del portale della PA
+// ⏱️ Polling, Esecuzione smart (evita refresh aggressivi su browser in background)
+setInterval(() => {
+    if (document.visibilityState === 'visible') aggiornaPannelloNotificheUI();
+}, 30000);
+
 document.addEventListener('DOMContentLoaded', aggiornaPannelloNotificheUI);
 ```
 
