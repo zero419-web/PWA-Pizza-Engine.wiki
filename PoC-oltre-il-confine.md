@@ -6,8 +6,8 @@
 ##  📖 Il presente documento definisce la procedura tecnica per l'implementazione    
 dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox 🔝🫙* per la salvaguardia dell'integrità del framework **Panzer v7.6+ 🪖**. Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **sandbox browser limitata**, estendendo la sua resilienza oltre i confini del processo di navigazione.
 
-## 🕵️🪱 **Analisi della Minaccia e Difesa, 
-La sandbox del browser** è un perimetro di difesa statico che isola l'esecuzione, ma lascia il processo esposto a tecniche di *Memory Hooking 📦🪝* e *Dumping 🔻📦*. L'**A4 Sentinel 🚀☢️** agisce come sentinella esterna non rilevabile, **Operando in ambiente Kernel/User-mode ⚛️** non convenzionale. Lo scopo è prevenire l'hooking della memoria attraverso una risposta cinetica automatizzata.
+## 🕵️🪱 **Analisi della Minaccia e Difesa:** 
+**La sandbox del browser 🫙** è un perimetro di difesa statico che isola l'esecuzione, ma lascia il processo esposto a tecniche di *Memory Hooking 📦🪝* e *Dumping 🔻📦*. L'**A4 Sentinel 🚀☢️** agisce come sentinella esterna non rilevabile, **Operando in ambiente Kernel/User-mode ⚛️** non convenzionale. Lo scopo è prevenire l'hooking della memoria attraverso una risposta cinetica automatizzata.
 
 ## Procedure di Deployment e Compilazione 🏗️
 
@@ -26,7 +26,7 @@ La sandbox del browser** è un perimetro di difesa statico che isola l'esecuzion
 **⚙️🪖 CORE: Panzer v7.6+** e il  
 🐺 Watchdog **A4 Sentinel 🚀☢️**.
 
-### Example AU3 ( *AutoIt3 file script* )
+### 🐾 Example AU3 ( *AutoIt3 file script* )
 ```autoit
 #NoTrayIcon
 #include <Memory.au3>
@@ -36,11 +36,14 @@ La sandbox del browser** è un perimetro di difesa statico che isola l'esecuzion
 
 ; 🛡️🚀☢️ A4 SENTINEL - v2.0.0.0
 ; @description: Modulo di protezione perimetrale Zero-Trust per sandbox Chromium.
-; @log: Logiche di: Anti-Debug, Anti-Injection, Sanitizzazione, Kill Cinetico,
+; @log: Logiche di: Anti-Debug, Anti-Injection, Sanitizzazione, Kill Cinetico
 ; Filtri MEM_PRIVATE, Jittering dinamico e Direct Syscalls.
 
 ; --- COSTANTI DI INTEGRITÀ ---
 ; Sequenza fissa di byte (1024-bit) speculare alla firma inserita nel software target: Panzer v7+ 🪖
+;
+; Es. (sw.js) : const Panzer_DNA = [ $DNA_signed ]
+
 Global Const $DNA_signed = "8f2d9c4b1e5a7d3f6b8a2c1d9e4f0a7b3c9d8e5f2a1b6c0d7e4f9a2b8c5d1e6f3a0b7c4d2e9f5a8b1c3d6e0f4a9b7c2d5e1f8a6b3c0d9e2f7a4b5c8d1e0f6a3b2c9d7e5f4a1"
 
 ; Ecosistema di browser target (Ecosistema Chromium) 🧪🌐
