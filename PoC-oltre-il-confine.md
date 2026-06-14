@@ -22,7 +22,7 @@ dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare
 
 ## ⚙️🔠 Specifica Tecnica<br>DNA_signed 🧬 : 
 
-- La firma di validazione a **1024-bit** è il parametro di autenticazione univoco tra il        
+- La firma di validazione a 🔑 **1024-bit** è il parametro di autenticazione univoco tra il        
 **⚙️🪖 CORE: Panzer v7.6+** e il  
 🐺 Watchdog **A4 Sentinel 🚀☢️**.
 
