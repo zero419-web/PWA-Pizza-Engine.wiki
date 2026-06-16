@@ -247,3 +247,5 @@ EndFunc
 [↩ Torna alla Home](home)
 
 👈 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
+
+👉 🏛️🔮 **[PA Futuro Digitale](PA-Futuro-Digitale)**
