@@ -54,6 +54,8 @@ Il codice è pubblico. La strada è tracciata.
 
 ---
 
-[↩ Torna alla Home](home)
+[↩ Torna alla Home](home) 🏠
 
-👈 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
+👈 🚀☢️ **[Capitolo 9:<br>La Difesa Oltre il Confine 🛰️](PoC-oltre-il-confine)**
+ - 🌀🧪 Concept: Sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox* 🔝🫙 per la **salvaguardia dell'integrità del framework:**   
+**Panzer v7+ 🪖**
