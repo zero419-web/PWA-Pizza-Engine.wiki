@@ -51,3 +51,9 @@ L'**Iper Cloud PA** dimostra che attraverso la logica pura, il minimalismo radic
 Il codice è pubblico. La strada è tracciata.
 
 *Sorgente, telemetria forense e specifiche tecniche disponibili nella radice del repository.*
+
+---
+
+[↩ Torna alla Home](home)
+
+👈 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
