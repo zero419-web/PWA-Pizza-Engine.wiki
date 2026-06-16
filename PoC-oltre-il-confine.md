@@ -35,23 +35,53 @@ Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere
 **⚙️🪖 CORE: Panzer v7.6+** e il  
 🐺 Watchdog **A4 Sentinel 🚀☢️**.
 
-### 🐾 Example AU3 ( *AutoIt3 file script* )
+> [!CAUTION]
+> **CLASSIFICAZIONE: DUAL-USE SOFTWARE / HIGH-RISK BEHAVIORAL PATTERN**
+>
+> 🛠️ SPECIFICHE OPERATIVE:
+>
+> Questo script è stato ingegnerizzato esclusivamente per scopi di **Difesa Asimmetrica Civile** e protezione dell'integrità runtime per il nucleo del applicativo PWA ( 🍕 *Pizza Engine* ),    
+> Il **⚙️🪖 CORE: Panzer v7.6+**    
+> Opera secondo le seguenti specifiche tecniche:
+> - ⚔️🔄🛡️ **Behavioral Pattern (Dual-Use):**    
+> Lo script effettua chiamate cicliche per l'ispezione della tabella dei processi di sistema e implementa routine di sbarramento (*Process Termination*). Questa tecnica è classificata come **Dual-Use**: legittima se usata come modulo **❌🔍 Anti-Tamper/DLP** proprietario per impedire il dump della RAM 📤, intrusiva se valutata fuori dal contesto simbiotico del *Panzer v7+* 🪖
+>
+> - ❌🕵️ ⏳ **Anti-Debugging & Jittering:**     
+> Implementa controlli stocastici runtime per rilevare l'aggancio di debugger abusivi 🔍🪝 (es. *Cheat Engine, OllyDbg, x64dbg* ) o **strumenti di ispezione forense non autorizzati** sui processi associati al browser.
+>
+> - 💥🧽 **Kinetic Mitigation / Zeroization:**    
+> Al rilevamento di una deviazione Geometrica 📐 della Memoria o di una firma alterata ( `$DNA_signed` ) ❌🔏, lo script agisce come **✂️ Vettore cinetico forzando la chiusura immediata dell'istanza e l'azzeramento dei puntatori in RAM 🧹**, prevenendo attacchi di tipo *Race Condition* o *Memory Dumping*.
+>
+
+<details>
+<summary><b>🔹📜 Example AU3 ( <i>AutoIt3 file script</i> )</b>
+</summary>
+<br>
+
 ```autoit
+#cs
+    PROJECT: 🛡️🚀☢️ A4 Sentinel ( Sub-system for ⚙️🪖 Core Panzer v7+ )
+    LANGUAGE: AutoIt v3+ (.au3)
+    CATEGORY: ⚔️🛡️ Offensive Defensive Security / Anti-Tampering Engine
+#ce
+
 #NoTrayIcon
 #include <Memory.au3>
 #include <WinAPI.au3>
 #include <Array.au3>
 #include <Constants.au3>
 
-; 🛡️🚀☢️ A4 SENTINEL - v2.0.0.0
-; @description: Modulo di protezione perimetrale Zero-Trust per sandbox Chromium.
-; @log: Logiche di: Anti-Debug, Anti-Injection, Sanitizzazione, Kill Cinetico
-; Filtri MEM_PRIVATE, Jittering dinamico e Direct Syscalls.
+#cs
+ 🛡️🚀☢️ A4 SENTINEL - v2.0.0.0
+ @description: Modulo di protezione perimetrale Zero-Trust per sandbox Chromium.
+ @log: Anti-Debug, Anti-Injection, Sanitizzazione, Kill Cinetico
+ - Filtri: MEM_PRIVATE, Jittering dinamico e Direct Syscalls.
 
-; --- COSTANTI DI INTEGRITÀ ---
-; Sequenza fissa di byte (1024-bit) speculare alla firma inserita nel software target: Panzer v7+ 🪖
-;
-; Es. (sw.js) : const Panzer_DNA = [ $DNA_signed ]
+ --- COSTANTI DI INTEGRITÀ ---
+ Sequenza fissa di byte ( 1024-bit 🔑 ) speculare alla firma inserita nel software target: Panzer v7+ 🪖
+
+ Es. ( 📜 sw.js ) : const Panzer_DNA = [ $DNA_signed ]
+#ce
 
 Global Const $DNA_signed = "8f2d9c4b1e5a7d3f6b8a2c1d9e4f0a7b3c9d8e5f2a1b6c0d7e4f9a2b8c5d1e6f3a0b7c4d2e9f5a8b1c3d6e0f4a9b7c2d5e1f8a6b3c0d9e2f7a4b5c8d1e0f6a3b2c9d7e5f4a1"
 
@@ -209,6 +239,8 @@ Func _Stealth_Sleep_Jitter()
     Sleep(Random(3000, 9000, 1))
 EndFunc
 ```
+
+</details>
 
 ---
 
