@@ -89,7 +89,7 @@ sul territorio italiano 🇮🇹, soggetti a **forte digital divide**, barriere 
 </details>
 
 ---
-[↩ Torna alla Home](home)
+[↩ Torna alla Home](home) 🏠
 
 👈 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento<br>( *Bunker Mode* 🛡️📦) ](2-funzionamento)**
  - 🔀🎛️ Flussi logici di intercettazione, crittografia AES-GCM del Vault e logica dei timeout di rete.
