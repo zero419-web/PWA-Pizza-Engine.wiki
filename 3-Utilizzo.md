@@ -1,7 +1,7 @@
 # 💡 Capitolo 3: Note Finali ed Esempi di Utilizzo:
 
 - La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e **riutilizzata dai programmatori della PA** per svariati contesti critici.
-Il Core **🪖 Panzer v7.6** (con protocollo di sterilizzazione forense **"🕳️ Black-Hole"**).
+Il Core **🪖 Panzer v7+** (con protocollo di sterilizzazione forense **"🕳️ Black-Hole"**).
 sul territorio italiano 🇮🇹, soggetti a **forte digital divide**, barriere architettoniche o mura schermate (Risk Assessment e approccio 🔐 Zero-Trust).
 
 ***
@@ -11,7 +11,7 @@ sul territorio italiano 🇮🇹, soggetti a **forte digital divide**, barriere 
 - Un Comune deve distribuire l'interfaccia di raccolta e consultazione per i pasti scolastici in un plesso situato in una zona montana isolata o con segnale cellulare instabile e intermittente (fenomeno del *Lie-Fi* 📶🛜).
 
 <details>
-<summary><b>🔹 🪖 Soluzione Panzer v7.6:</b></summary>
+<summary><b>🔹 🪖 Soluzione Panzer v7+:</b></summary>
 <br>🔹 L'operatore apre la PWA dal tablet d'ordinanza. La routine di instradamento <code>assegnaFlussoPolimorfo</code> intercetta la connettività degradata.
 <br><br>
 🔹 ⏳❌ Il sistema commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, erogando l'interfaccia dalla stiva locale.
@@ -65,7 +65,7 @@ sul territorio italiano 🇮🇹, soggetti a **forte digital divide**, barriere 
 
 <details>
 <summary><b>🔹 SW Forensics e Integrità della Stiva:</b></summary>
-<br>🔹 Configurare in modo stringente il dizionario delle tolleranze in <code>CONFIG.minSizeMap</code> inserendo i pesi atomici minimi (es. 100b per file di codice, 10b per strutture JSON) e associare i controlli dei <i>Magic Numbers</i> (firme esadecimali reali come <code>25504446</code> per i PDF, <code>52494646</code> per le immagini WebP). Questo sbarra l'ingresso ad attacchi di Cache Poisoning o payload vuoti generati da captive portal commerciali.
+<br>🔹 Configurare in modo stringente il dizionario delle tolleranze in <code>CONFIG.minSizeMap</code> inserendo i pesi atomici minimi (es. 100b per file di codice, 10b per strutture JSON) e associare i controlli dei <i>Magic Numbers</i> ( #️⃣ firme esadecimali reali come <code>25504446</code> per i PDF, <code>52494646</code> per le immagini WebP ). Questo sbarra l'ingresso ad attacchi di Cache Poisoning o payload vuoti generati da captive portal commerciali.
 </details>
 
 <details>
@@ -91,6 +91,8 @@ sul territorio italiano 🇮🇹, soggetti a **forte digital divide**, barriere 
 ---
 [↩ Torna alla Home](home)
 
-👈 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode)](2-funzionamento)**
+👈 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento<br>( *Bunker Mode* 🛡️📦) ](2-funzionamento)**
+ - 🔀🎛️ Flussi logici di intercettazione, crittografia AES-GCM del Vault e logica dei timeout di rete.
 
-👉 🏛️ **[Perché la PA deve adottare l'Architettura Panzer v7](4-vantaggi-pa)**
+👉 🏛️ **[Perché la PA deve adottare<br>l'Architettura 🪖 Panzer v7+](4-vantaggi-pa)**
+ - 🍃 Studio comparativo sul risparmio economico, indipendenza tecnologica (No Vendor Lock-in 🚫🔒) e sicurezza dei dati dei cittadini.
