@@ -5,7 +5,7 @@
 
 L'attuale modello di **transizione digitale della Pubblica Amministrazione** si trova davanti a un bivio strutturale. La progressiva ed esclusiva centralizzazione dei servizi in ambienti **Cloud standard** ( *"As a Service"* ) sta introducendo un paradosso tecnologico: la totale dipendenza dell'operatività periferica dello Stato dalla stabilità della rete e dall'infrastruttura centrale, con un conseguente ed esponenziale aumento del debito tecnologico e del *🛑 Vendor Lock-in*.
 
-Il framework **⚙️🪖 Core Panzer v7.6** nasce come **Proof of Concept** ( *PoC* ) per dimostrare l'esistenza di una terza via ingegneristica: l'**Iper Cloud PA**.
+Il framework **⚙️🪖 Core Panzer v7+** nasce come **Proof of Concept** ( *PoC* ) per dimostrare l'esistenza di una terza via ingegneristica: l'**Iper Cloud PA**.
 
 ---
 
