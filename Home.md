@@ -529,7 +529,7 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
  - 👨‍⚖️📜 Analisi dei requisiti legali, conformità al CAD (Art. 68/69) e filosofia dello sviluppo 🍦 Vanilla JS senza framework esterni.
 
-👉 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento (Bunker Mode 🛡️📦)](2-funzionamento)**
+👉 ⚙️ **[Capitolo 2:<br>Architettura e Funzionamento<br>( *Bunker Mode* 🛡️📦) ](2-funzionamento)**
  - 🔀🎛️ Flussi logici di intercettazione, crittografia AES-GCM del Vault e logica dei timeout di rete.
 
 👉 💡 **[Capitolo 3:<br>Note Finali ed Esempi di Utilizzo nella PA](3-utilizzo)**
@@ -538,10 +538,10 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 🏛️ **[Perché la PA deve adottare l'Architettura 🪖 Panzer v7+](4-vantaggi-pa)**
  - 🍃 Studio comparativo sul risparmio economico, indipendenza tecnologica (No Vendor Lock-in 🚫🔒) e sicurezza dei dati dei cittadini.
 
-👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)**
+👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco<br>( *Debug & Log* 🐞📊 )](5-collaudo-devtools)**
  - Telemetria di console, log (`📦🛡️`, `📦🔓`, ... ) e diagrammi di sequenza per la gestione delle emergenze. 📊🚨
 
-👉 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato e Logiche di Autodifesa](6-paradigma-difensivo)**
+👉 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato<br>e Logiche di Autodifesa](6-paradigma-difensivo)**
  - Ingegneria inversa del rischio applicata al web. Analisi dei vettori d'attacco client-side, mitigazione del tampering e protocolli di 🧽 Zeroization (Purga Atomica 💣💥).
 
 👉 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
@@ -553,8 +553,9 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
  - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
 
-👉 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
- - 🌀🧪 Concept: Sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox* 🔝🫙 per la **salvaguardia dell'integrità del framework Panzer v7+ 🪖**
+👉 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine 🛰️](PoC-oltre-il-confine)**
+ - 🌀🧪 Concept: Sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox* 🔝🫙 per la **salvaguardia dell'integrità del framework:**   
+**Panzer v7+ 🪖**
 
 👉 🏛️🔮 **[PA Futuro Digitale](PA-Futuro-Digitale)**
- - 🌐🚀 Concept: Manifesto tecnologico e linee guida d'architettura per l'**Iper Cloud PA 🌩️**, progettato per la sovranità, l'efficienza ITC e la resilienza asimmetrica dello Stato 🇮🇹🛡️
+ - 🌐🚀 Concept: Manifesto tecnologico e linee guida d'architettura per l'**Iper Cloud PA 🌩️**, progettato per la sovranità, l'efficienza **🍃 ITC** e la resilienza dello Stato. 🛡️🇮🇹
