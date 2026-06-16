@@ -247,5 +247,7 @@ EndFunc
 [↩ Torna alla Home](home)
 
 👈 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
+ - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
 
 👉 🏛️🔮 **[PA Futuro Digitale](PA-Futuro-Digitale)**
+ - 🌐🚀 Concept: Manifesto tecnologico e linee guida d'architettura per l'**Iper Cloud PA 🌩️**, progettato per la sovranità, l'efficienza **🍃 ITC** e la resilienza dello Stato. 🛡️🇮🇹
