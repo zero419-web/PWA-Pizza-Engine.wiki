@@ -1,5 +1,13 @@
 # 🛡️🚀☢️ Capitolo 9: La Difesa Oltre il Confine <br> (🫙🌐🪝🎯 Sandbox Browser Hook Target)
 
+> [!NOTE]
+> 🌀🧪 **Questo Capitolo:**
+>
+>    - **è un Concept Architetturale di Sicurezza 🔐** ( *PoC* ).
+> per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **🫙 Sandbox Browser...**
+
+---
+
 - **Livello di Classificazione:**     
 🚀 MISSION CRITICAL ☢️
 
