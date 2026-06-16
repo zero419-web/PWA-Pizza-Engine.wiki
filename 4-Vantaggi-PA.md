@@ -98,8 +98,10 @@ Questo approccio adempie nativamente agli obblighi di <b>valutazione comparativa
 
 ***
 
-[↩ Torna alla Home](home)
+[↩ Torna alla Home](home) 🏠
 
 👈 💡 **[Capitolo 3:<br>Note Finali ed Esempi di Utilizzo nella PA](3-utilizzo)**
+ - 🏛️📵 Casi d'uso reali per la digitalizzazione degli Enti Locali e gestione dei servizi offline sul territorio.
 
-👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco (Debug & Log)](5-collaudo-devtools)**
+👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco<br>( *Debug & Log* 🐞📊 )](5-collaudo-devtools)**
+ - Telemetria di console, log (`📦🛡️`, `📦🔓`, ... ) e diagrammi di sequenza per la gestione delle emergenze. 📊🚨
