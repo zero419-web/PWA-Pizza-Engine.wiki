@@ -33,6 +33,9 @@
 * 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
 <sub><br>**🌀🧪 Concept:** di un sistema di difesa attiva per operare in modalità *Out-of-Sandbox* 🔝🫙</sub>
 
+* 🏛️🔮 **[PA Futuro Digitale](PA-Futuro-Digitale)**
+<sub><br>**🌐🚀 Concept:** Manifesto tecnologico e linee guida d'architettura per l'**Iper Cloud PA 🌩️**</sub>
+
 ---
 
 <sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-a67c52)</sub>
