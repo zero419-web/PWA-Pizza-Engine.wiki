@@ -244,7 +244,7 @@ EndFunc
 
 ---
 
-[↩ Torna alla Home](home)
+[↩ Torna alla Home](home) 🏠
 
 👈 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
  - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
