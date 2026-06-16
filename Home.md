@@ -555,3 +555,6 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 
 👉 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
  - 🌀🧪 Concept: Sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox* 🔝🫙 per la **salvaguardia dell'integrità del framework Panzer v7+ 🪖**
+
+👉 🏛️🔮 **[PA Futuro Digitale](PA-Futuro-Digitale)**
+ - 🌐🚀 Concept: Manifesto tecnologico e linee guida d'architettura per l'**Iper Cloud PA 🌩️**, progettato per la sovranità, l'efficienza ITC e la resilienza asimmetrica dello Stato 🇮🇹🛡️
