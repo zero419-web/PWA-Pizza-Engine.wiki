@@ -21,7 +21,7 @@ Il collaudo e la manutenzione del motore *🪖 Panzer v7.6+* all'interno delle i
 <summary><b>🔹📄 Log</b></summary>
 <br>
 
-| Alcuni esempi di Log di Console (SW Panzer v7+) | Innesco Operativo |
+| Alcuni esempi di Log di Console ( SW Panzer v7+ 🪖) | ▶️ Innesco Operativo |
 | :--- | :--- |
 | `📦🛡️ SW: Risorsa validata e salvata: ${targetUrl}` | Successo cache. |
 | `💾🛡️ SW: Risorsa estratta dal, ${targetCache}` | Decrittazione in RAM. |
@@ -220,8 +220,10 @@ req.onsuccess = function(e) {
 
 ***
 
-[↩ Torna alla Home](home)
+[↩ Torna alla Home](home) 🏠
 
-👈 🏛️ **[Perché la PA deve adottare l'Architettura Panzer v7](4-vantaggi-pa)**
+👈 🏛️ **[Perché la PA deve adottare<br>l'Architettura 🪖 Panzer v7+](4-vantaggi-pa)**
+ - 🍃 Studio comparativo sul risparmio economico, indipendenza tecnologica (No Vendor Lock-in 🚫🔒) e sicurezza dei dati dei cittadini.
 
-👉 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato e Logiche di Autodifesa](6-paradigma-difensivo)**
+👉 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato<br>e Logiche di Autodifesa](6-paradigma-difensivo)**
+ - Ingegneria inversa del rischio applicata al web. Analisi dei vettori d'attacco client-side, mitigazione del tampering e protocolli di 🧽 Zeroization (Purga Atomica 💣💥).
