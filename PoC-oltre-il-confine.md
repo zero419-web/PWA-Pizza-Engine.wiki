@@ -4,7 +4,8 @@
 🚀 MISSION CRITICAL ☢️
 
 ##  📖 Il presente documento definisce la procedura tecnica per l'implementazione    
-dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox 🔝🫙* per la salvaguardia dell'integrità del framework **Panzer v7.6+ 🪖**. Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **sandbox browser limitata**, estendendo la sua resilienza oltre i confini del processo di navigazione.
+dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox 🔝🫙* per la salvaguardia dell'integrità del     framework **Panzer v7.6+ 🪖**.     
+Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **sandbox browser limitata**, estendendo la sua resilienza oltre i confini del processo di navigazione.
 
 ## 🕵️🪱 **Analisi della Minaccia e Difesa:** 
 **La sandbox del browser 🫙** è un perimetro di difesa statico che isola l'esecuzione, ma lascia il processo esposto a tecniche di *Memory Hooking 📦🪝* e *Dumping 🔻📦*. L'**A4 Sentinel 🚀☢️** agisce come sentinella esterna non rilevabile, **Operando in ambiente Kernel/User-mode ⚛️** non convenzionale. Lo scopo è prevenire l'hooking della memoria attraverso una risposta cinetica automatizzata.
