@@ -535,7 +535,7 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 💡 **[Capitolo 3:<br>Note Finali ed Esempi di Utilizzo nella PA](3-utilizzo)**
  - 🏛️📵 Casi d'uso reali per la digitalizzazione degli Enti Locali e gestione dei servizi offline sul territorio.
 
-👉 🏛️ **[Perché la PA deve adottare l'Architettura 🪖 Panzer v7+](4-vantaggi-pa)**
+👉 🏛️ **[Perché la PA deve adottare<br>l'Architettura 🪖 Panzer v7+](4-vantaggi-pa)**
  - 🍃 Studio comparativo sul risparmio economico, indipendenza tecnologica (No Vendor Lock-in 🚫🔒) e sicurezza dei dati dei cittadini.
 
 👉 🔥 **[Capitolo 4:<br>La Prova del Battesimo di Fuoco<br>( *Debug & Log* 🐞📊 )](5-collaudo-devtools)**
@@ -553,7 +553,7 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
  - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
 
-👉 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine 🛰️](PoC-oltre-il-confine)**
+👉 🚀☢️ **[Capitolo 9:<br>La Difesa Oltre il Confine 🛰️](PoC-oltre-il-confine)**
  - 🌀🧪 Concept: Sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox* 🔝🫙 per la **salvaguardia dell'integrità del framework:**   
 **Panzer v7+ 🪖**
 
