@@ -1252,7 +1252,7 @@ document.addEventListener('DOMContentLoaded', aggiornaPannelloNotificheUI);
 
 ***
 
-[↩ Torna alla Home](home)
+[↩ Torna alla Home](home) 🏠
 
 👈 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
  - 🏛️💼 Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
