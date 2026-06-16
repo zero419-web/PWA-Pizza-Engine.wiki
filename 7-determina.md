@@ -1,8 +1,9 @@
-# 📑 Capitolo 6: Determina di Adozione Immediata (Pronta da Stampare 🖨️)
+# 📑 Capitolo 6: <br> Determina di Adozione Immediata <br> ( *Pronta da Stampare* 🖨️ )
 
-Questa pagina nasce per azzerare la burocrazia ed eliminare l'ultimo scoglio che separa **l'Ente Pubblico** dall'adozione dell'architettura **🪖 Panzer v7+**. 
+Questa pagina nasce per azzerare la burocrazia ed eliminare l'ultimo scoglio che separa **l'Ente Pubblico** dall'adozione dell'architettura     
+**🪖 Panzer v7+**. 
 
-Spesso l'Istruttore Informatico e il Responsabile per la Transizione Digitale (RTD) sono sovraccarichi di lavoro ordinario e non hanno il tempo materiale per redigere la complessa documentazione amministrativa. Fornendo un atto pronto da copiare, incollare e firmare, permettiamo all'ente di adottare l'applicativo a **costo zero** e in **piena conformità di legge** in meno di cinque minuti.
+Spesso l'Istruttore Informatico e il Responsabile per la Transizione Digitale ( **RTD** ) sono sovraccarichi di lavoro ordinario e non hanno il tempo materiale per redigere la complessa documentazione amministrativa. Fornendo un atto pronto da copiare, incollare e firmare, permettiamo all'ente di adottare l'applicativo a **costo zero** e in **piena conformità di legge** in meno di cinque minuti.
 
 ***
 
@@ -78,8 +79,10 @@ IL RESPONSABILE PER LA TRANSIZIONE DIGITALE / IL DIRIGENTE
 
 ***
 
-[↩ Torna alla Home](home)
+[↩ Torna alla Home](home) 🏠
 
-👈 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato e Logiche di Autodifesa](6-paradigma-difensivo)**
+👈 🛡️ **[Capitolo 5:<br>Paradigma Difensivo Avanzato<br>e Logiche di Autodifesa](6-paradigma-difensivo)**
+ - Ingegneria inversa del rischio applicata al web. Analisi dei vettori d'attacco client-side, mitigazione del tampering e protocolli di 🧽 Zeroization (Purga Atomica 💣💥).
 
-👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust](8-architettura-di-transito)**
+👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust 🔐](8-architettura-di-transito)**
+ - 🌀🧪 Concept architetturale e framework di sicurezza per le **Pubbliche Amministrazioni** 🏛️ intenzionate ad adottare il modello.
