@@ -10,7 +10,7 @@
 ## 🏛️ Nota Forense di Accompagnamento per 👩‍💻 l'Istruttore Informatico dell'Ente
 
 > [!IMPORTANT]
-> 🆘 **Linee Guida per il Responsabile della Transizione Digitale (RTD) e l'Istruttore Informatico 👩‍💻**
+> 🆘 **Linee Guida per il Responsabile della Transizione Digitale ( *RTD* ) e l'Istruttore Informatico 👩‍💻**
 > 
 > 📜 In conformità con il quadro normativo nazionale 🇮🇹 ed 🇪🇺 **Europeo** che disciplina la digitalizzazione della **Pubblica Amministrazione** e la tutela dei **dati personali**, l'intero ciclo di vita del dato gestito dal modulo *Smart Upload* di *🪖 Panzer v7+* è progettato secondo i principi di **Privacy by Design** e **Privacy by Default** (Art. 25 del Regolamento UE 2016/679 - GDPR).
 >
@@ -1255,5 +1255,7 @@ document.addEventListener('DOMContentLoaded', aggiornaPannelloNotificheUI);
 [↩ Torna alla Home](home)
 
 👈 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
+ - 🏛️💼 Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
 
 👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
+ - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
