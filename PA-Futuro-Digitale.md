@@ -39,7 +39,7 @@ I dati vengono protetti nel perimetro del client e sincronizzati in modo asincro
 
 ---
 
-## 📜🇮🇹 Allineamento Normativo e Autonomia Statale:
+# 📜🇮🇹 Allineamento Normativo e Autonomia Statale:
 
 - L'**Iper Cloud PA 🌩️** risponde ai requisiti più stringenti della **legislazione italiana ed europea 🇪🇺** in materia di digitalizzazione:
 
@@ -49,17 +49,17 @@ I dati vengono protetti nel perimetro del client e sincronizzati in modo asincro
 
 ---
 
-## 🏛️➡️🔮 Conclusione: Verso una Direzione Futuristica:
+# 🏛️➡️🔮 Conclusione: Verso una Direzione Futuristica:
 
 - 📅 Nel 2026, la vera **Sicurezza Nazionale si misura dalla sovranità del codice sorgente. 🇮🇹📝**  
 Comprare suite proprietarie e accettare passivamente l'appesantimento delle infrastrutture non è innovazione, è burocrazia tecnologica.
 
-- L'**Iper Cloud PA 🌩️** dimostra che attraverso la logica pura, il minimalismo radicale del software e il rispetto delle linee guida europee     
-( 🇪🇺 **EUPL 1.2 / OSOR** ) è possibile costruire una **Macchina Pubblica inattaccabile, leggera, economica e sovrana.**
+- L'**Iper Cloud PA 🌩️** dimostra che attraverso la logica pura, il minimalismo radicale del software e il rispetto delle linee guida Europee ( 🇪🇺 **EUPL 1.2 / OSOR** )   
+è possibile costruire una **Macchina Pubblica inattaccabile, leggera, economica e sovrana.**
 
-📜 Il codice è pubblico. La strada è tracciata.
+### 📜 Il codice è pubblico <br> La strada è tracciata.
 
-ℹ️ *Sorgente, telemetria forense e specifiche tecniche disponibili nella radice del repository.*
+- ℹ️ *Sorgente, telemetria forense e specifiche tecniche disponibili nella radice del repository.*
 
 ---
 
