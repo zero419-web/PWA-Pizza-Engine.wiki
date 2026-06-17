@@ -22,7 +22,7 @@
 - ⛽ I servizi **SaaS** tradizionali collassano in condizioni di connettività degradata ( *Lie-Fi* 📵 ) o di indisponibilità del server centrale. 
 
 * 👁️‍🗨️🔮 **La Visione:** Attraverso moduli **Service Worker avanzati**, l'applicazione centralizzata acquisisce la capacità di eseguire uno sgancio cinetico immediato dalla rete. **L'operatore della PA continua a lavorare in locale, in totale isolamento.**  
-I dati vengono protetti nel perimetro del client e sincronizzati in modo asincrono solo al ripristino dei canali stabili. **Il server cessa di essere un Single Point of Failure.**
+I dati vengono protetti nel perimetro del client e sincronizzati in modo asincrono solo al ripristino dei canali stabili. **Il server cessa di essere un Single Point of Failure. 💥**
 
 ### 🛡️🧽 Sicurezza Concentrica Orizzontale <br> ( *Zero-Memory-Footprint* ):
 
