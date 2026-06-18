@@ -24,8 +24,8 @@ alla connettività di rete 📡🌐, garantendo l'isolamento dei
 >
 > 📖 **Nota di conformità e sicurezza:**  
 La presente documentazione utilizza la terminologia standard del paradigma:   
-> - 🟣 **Purple Teaming** e della    
-> - 🛡️ **Defense in Depth**
+> - 🟣 **Purple Teaming** e della       
+>   🛡️ **Defense in Depth**
 >     * ( *sicurezza proattiva e difensiva* ).
 >       
 > L'uso di analogie e metafore:   
