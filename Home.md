@@ -218,10 +218,10 @@ async function spedisciLogAllEnte(logPayload) {
             ]);
         }
     } catch (criticalError) {
-        // Blocco di emergenza assoluta: usa il descrittore nativo per rompere categoricamente il loop ricorsivo
+        // Blocco di emergenza assoluta: usa il descrittore nativo sterilizzato per il protocollo Black-Hole
         originaleConsoleError.apply(console, [
             "[🚨 PA AUDIT - CATASTROPHIC FAILURE]", 
-            "Impossibile blindare la telemetria nel bunker criptato:", criticalError.message
+            "Impossibile blindare la telemetria nel bunker criptato: ERR_SECURITY_ORCHESTRATION_DATA_MUTED"
         ]);
     }
 }
@@ -269,8 +269,11 @@ async function stivaLogInCache(logPayload) {
         // 📡 TELEMETRIA DI RETE ADATTIVA: Innesco automatico immediato dello svuotamento della coda
         await svuotaCodaLogDallaCache();
 
-    } catch (errore) {
-        originaleConsoleError.apply(console, ["[🚨 PA AUDIT - CACHE STOWAGE FAULT]", errore.message]);
+        } catch (errore) {
+        originaleConsoleError.apply(console, [
+            "[🚨 PA AUDIT - CACHE STOWAGE FAULT]", 
+            "ERR_CACHE_STOWAGE_DENIED"
+        ]);
     }
 }
 
@@ -361,8 +364,12 @@ async function svuotaCodaLogDallaCache() {
             }
         }
     } catch (erroreGenerale) {
-        originaleConsoleError.apply(console, ["[🚨 PA AUDIT - CACHE ENGINE CRITICAL]", erroreGenerale.message]);
+        originaleConsoleError.apply(console, [
+            "[🚨 PA AUDIT - CACHE ENGINE CRITICAL]", 
+            "ERR_CACHE_ENGINE_FAULT"
+        ]);
     }
+
 }
 
 // self.addEventListener('fetch', (event) => { ...
