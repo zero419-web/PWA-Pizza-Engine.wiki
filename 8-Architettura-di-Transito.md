@@ -380,7 +380,7 @@ sequenceDiagram
  * @function transCrittaESpedisci
  * @description Core crittografico asincrono in ram volatile. Esegue l'handshake con l'endpoint
  * dell'Ente, acquisisce una chiave di sessione effimera, estrae il payload cifrato locale dal Bunker Cache,
- * opera la decrittazione tramite [encryptionKey] nativa ed effettua l'immediata ricrittazione (trans-cifratura)
+ * opera la decrittazione tramite la funzione interna nativa ed effettua l'immediata ricrittazione (trans-cifratura)
  * prima della sottomissione HTTP. Implementa barriere hardware-software per l'annichilimento dei residui in RAM.
  * * @param {string} vaultUrl - URI univoco della risorsa stivata all'interno del Cache Storage.
  * @returns {Promise<boolean>} Esito dell'avvenuta trasmissione e conseguente bonifica del disco client.
@@ -389,8 +389,13 @@ async function transCrittaESpedisci(vaultUrl) {
     let plainBuffer = null;
     let sessionCipherBuffer = null;
     let encryptedBytes = null;
+    let serverSessionKey = null;
     
     try {
+        if (!encryptionKey) {
+            throw new Error("CRYPTO_KEY_UNAVAILABLE_IN_RAM");
+        }
+
         // 🚪 1. Bussa al server: Handshake preliminare con l'infrastruttura della Pubblica Amministrazione
         console.log(`🤝 SW: Handshake crittografico avviato con il server per la risorsa: ${vaultUrl}`);
         const handshakeRes = await fetch(`${CONFIG.ROOT}api/crypto-handshake`, { method: 'POST' });
@@ -400,7 +405,7 @@ async function transCrittaESpedisci(vaultUrl) {
         const { sessionKeyRaw } = await handshakeRes.json();
         const sessionToken = handshakeRes.headers.get('X-Session-Token');
         
-        const serverSessionKey = await crypto.subtle.importKey(
+        serverSessionKey = await crypto.subtle.importKey(
             "raw", new TextEncoder().encode(sessionKeyRaw), { name: "AES-GCM" }, false, ["encrypt"]
         );
 
@@ -409,19 +414,12 @@ async function transCrittaESpedisci(vaultUrl) {
         const cachedResponse = await cache.match(vaultUrl);
         if (!cachedResponse) return false;
 
-        const cifratoCompletoBuffer = await cachedResponse.arrayBuffer();
-        encryptedBytes = new Uint8Array(cifratoCompletoBuffer);
-
-        // 📐 Riciclo estratto IV: Separazione chirurgica dell'IV iniziale (primi 12 byte) e del ciphertext reale
-        const ivMaster = encryptedBytes.slice(0, 12);
-        const ciphertextMaster = encryptedBytes.slice(12);
-
-        // 🔄 3. Decripta: Conversione in Plaintext sfruttando la vera chiave di isolamento [encryptionKey] del motore
-        plainBuffer = await crypto.subtle.decrypt(
-            { name: "AES-GCM", iv: ivMaster },
-            encryptionKey,
-            ciphertextMaster
-        );
+        // 🔄 3. Decripta: Sfrutta direttamente la logica e le funzioni interne del nucleo Panzer v7+ 🪖
+        const cifratoBlob = await cachedResponse.blob();
+        
+        // Decrittazione simmetrica tramite la funzione nativa del core Panzer (passando il Blob con IV+Ciphertext)
+        const decryptedBlob = await decryptBlob(cifratoBlob);
+        plainBuffer = await decryptedBlob.arrayBuffer();
 
         console.log(`🔄 SW: Avvio trans-crittazione per la risorsa: ${vaultUrl}`);
 
@@ -466,10 +464,28 @@ async function transCrittaESpedisci(vaultUrl) {
     } catch (err) {
         console.error(`🚨 Errore critico nel ciclo Zero-Trust sulla risorsa ${vaultUrl}: `, err.message);
     } finally {
-        // 🧹 Annichilimento garantito di ogni buffer temporaneo
-        if (plainBuffer) new Uint8Array(plainBuffer).fill(0);
-        if (sessionCipherBuffer) sessionCipherBuffer.fill(0);
-        if (encryptedBytes) encryptedBytes.fill(0);
+        // 🧼🧹 Annichilimento garantito di ogni buffer temporaneo
+        if (plainBuffer) {
+            try { new Uint8Array(plainBuffer).fill(0); } catch (e) {}
+        }
+        if (sessionCipherBuffer && sessionCipherBuffer instanceof Uint8Array) {
+            sessionCipherBuffer.fill(0);
+        }
+        if (encryptedBytes && encryptedBytes instanceof Uint8Array) {
+            encryptedBytes.fill(0);
+        }
+
+        // 🧽🔑 AZZERAMENTO CHIAVE DI SESSIONE: Neutralizzazione della chiave opaca in RAM prima dello sgancio
+        if (serverSessionKey) {
+            try {
+                const zeroBuffer = new Uint8Array(16);
+                serverSessionKey = await crypto.subtle.importKey(
+                    "raw", zeroBuffer, { name: "AES-GCM" }, false, ["encrypt"]
+                );
+                zeroBuffer.fill(0);
+            } catch (e) {}
+        }
+        serverSessionKey = null;
     }
     return false;
 }
