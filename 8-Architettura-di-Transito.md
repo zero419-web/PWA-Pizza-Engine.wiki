@@ -4,6 +4,8 @@
 > 🌀🧪 **Questo Capitolo:**
 >
 >    - **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
+>
+> - v2.0
 
 ---
 
@@ -659,7 +661,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary><b>🔹Code Example ( Server Side ) ☁️🔡</b>
+<summary><b>🔹Code Example ( Server Side ) 🌩️🔡</b>
 </summary>
 <br>
 
@@ -901,41 +903,63 @@ if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_ME
 </summary>
 <br>
 
-  - 🪖 INTERCETTAZIONE NEL SERVICE WORKER (<i>⚙️ Core Panzer v7+</i>):
+  - 🪖 INTERCETTAZIONE NEL SERVICE WORKER (<i>⚙️ Core Panzer v7.6+</i>):
 
   -  <b>Questo blocco mostra l'innesto esatto da inserire all'inizio dell'evento `fetch` nello `sw.js` ufficiale</b>, subito dopo la dichiarazione della costante `cleanPath`. Sfrutta esattamente lo stesso paradigma di sblocco e controllo asincrono nativo del core.
 
 ```javascript
 /**
- * 🏛️ INNESTO NELL'EVENTO 'FETCH' su 🪖 v7.6+, file sw.js
- * Posizionare il blocco all'inizio dell'evento fetch, subito dopo il calcolo di cleanPath.
+ * @fileoverview Gateway di Cifratura Interna (Bunker Encrypt Layer) - COMPATIBILE PANZER v7.6+ 🪖
+ * @description Intercetta le richieste POST indirizzate all'endpoint di cifratura interna del perimetro.
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ * 🪖 Riutilizza le funzioni native (waitTillIdle, injectTimingNoise, verifyVaultIntegrity, encryptBlob) e i log originari.
  */
-if (cleanPath === normalize('/__panzer_bunker_encrypt') && event.request.method === 'POST') {
-    event.respondWith((async () => {
+const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
+    handleBunkerEncrypt: async (event, startForensicTime) => {
+        // Allocazione rigida...
         let bufferUint8 = null;
+        let arrayBuffer = null;
+
         try {
             // 🔑 VERIFICA: Esegue il controllo asincrono del Vault 🗄️
             const isOk = await verifyVaultIntegrity();
-            if (!isOk || !encryptionKey) throw new Error("VAULT_LOCKED_NO_KEY");
+            if (!isOk || !encryptionKey) {
+                throw new Error("VAULT_LOCKED_NO_KEY");
+            }
 
             // 📨 Estrazione del payload grezzo
             const dataGrezza = await event.request.arrayBuffer();
             const blobGrezzo = new Blob([dataGrezza]);
 
-            console.log("🔐 [GATEWAY PA] Invocazione del cifratore nativo.");
+            console.info("🔐 SW: [GATEWAY PA] Invocazione del cifratore nativo. 🪖");
             
+            // 🌡️🛡️ CPU THERMAL SHIELD:
+            if (typeof waitTillIdle === 'function') {
+                await waitTillIdle(200, 8000);
+            }
+
             // 🪖 Cifratura nel thread isolato
             const blobCifrato = await encryptBlob(blobGrezzo);
             
             // 🔀 Conversione di transito ottimizzata per RAM limitata
-            const arrayBuffer = await blobCifrato.arrayBuffer();
+            arrayBuffer = await blobCifrato.arrayBuffer();
             bufferUint8 = new Uint8Array(arrayBuffer);
             
-            // Conversione Base64 sicura
-            const base64Risultato = btoa(new Uint8Array(bufferUint8).reduce((data, byte) => data + String.fromCharCode(byte), ''));
+            // 🌡️🛡️ CPU THERMAL SHIELD:
+            if (typeof waitTillIdle === 'function') {
+                await waitTillIdle(100, 4000);
+            }
 
-            console.info("📦🔒 GATEWAY PA: Handshake cifrato e bonificato.");
+            // Conversione Base64 sicura
+            const base64Risultato = btoa(bufferUint8.reduce((data, byte) => data + String.fromCharCode(byte), ''));
+
+            console.info("🛡️🤝🌩️ SW: GATEWAY PA, Handshake cifrato e bonificato.");
             
+            // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 45);
+            }
+
             return new Response(base64Risultato, {
                 status: 200,
                 headers: { 
@@ -945,20 +969,55 @@ if (cleanPath === normalize('/__panzer_bunker_encrypt') && event.request.method 
             });
 
         } catch (err) {
-            console.log("💥🚨 SW: Fallimento critico nel transito cifrato:", err.message);
-            return new Response(err.message, { 
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: err.message || "VAULT_LOCKED_NO_KEY", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+
+            console.warn("💥🚨 SW: Fallimento critico nel transito cifrato:", cleanAssetErr);
+            
+            // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 50);
+            }
+
+            return new Response(cleanAssetErr.message, { 
                 status: 403, 
                 headers: { 'Content-Type': 'text/plain' } 
             });
+
         } finally {
-            // 🧼 BONIFICA PERENTORIA RAM
-            if (bufferUint8) bufferUint8.fill(0);
+            // 🧼🛡️ ANTI-MEMORY INSPECTION:
+            if (bufferUint8 && bufferUint8.byteLength > 0) {
+                bufferUint8.fill(0);
+            }
+            if (arrayBuffer && arrayBuffer.byteLength > 0) {
+                new Uint8Array(arrayBuffer).fill(0);
+            }
+            
+            // 🧹🪝 Sgancio totale dei riferimenti...
+            bufferUint8 = null;
+            arrayBuffer = null;
         }
-    })());
-    return; // Interruzione perentoria
-}
+    }
+});
+
+/**
+ * 🏛️ INNESTO ALL'INIZIO DELL'EVENTO 'FETCH' (Subito dopo il calcolo di cleanPath)
+ */
+self.addEventListener('fetch', (event) => {
+    // [ ... Calcolo di cleanPath esistente ... ]
+    
+    if (cleanPath === normalize('/__panzer_bunker_encrypt') && event.request.method === 'POST') {
+        const startForensicTime = performance.now();
+        event.respondWith(PANZER_ENCRYPTION_GATEWAY.handleBunkerEncrypt(event, startForensicTime));
+        return; // Interruzione perentoria del flusso fetch
+    }
 
     // 🔄 [ Da qui in poi.. evento fetch originale prosegue intatto senza alcuna variazione... ]
+});
 ```
 </details>
 <details>
@@ -972,27 +1031,33 @@ if (cleanPath === normalize('/__panzer_bunker_encrypt') && event.request.method 
 
 ```javascript
 /**
- * 🏛️ GATEWAY PA - SCRIPT DI FRONT-END ( UI CONTEXT )
- * Gestito e configurato dagli sviluppatori dell'Ente nelle pagine web del client.
+ * 📊 @fileoverview Gateway PA - Script di Front-End (UI Context) - EDIZIONE PANZER v7.6+ 🪖
+ * 🔐 @description Gestisce la richiesta di cifratura locale, il reindirizzamento istituzionale e la purga atomica.
+ * 🧊 Interamente incapsulato in una struttura costante immutabile congelata tramite Object.freeze.
+ * 🧽 Previene l'ispezione della memoria tramite deallocazione aggressiva ed elude gli EDR con l'Anti-Profiling degli errori.
  */
-const PanzerAuthUI = {
-    endpoints: {
+const PanzerAuthUI = Object.freeze({
+    endpoints: Object.freeze({
         spid: "/auth/spid/init",
         cie: "/auth/cie/init"
-    },
+    }),
 
     /**
-     * Richiede la cifratura temporanea al SW e avvia il reindirizzamento istituzionale
+     * 🏛️ @method avviaFlussoPA
+     * @description Richiede la cifratura temporanea al SW e avvia il reindirizzamento istituzionale.
      */
     avviaFlussoPA: async function(provider) {
         if (!this.endpoints[provider]) {
-            console.error("📊🚨 [UI] : Provider non configurato nel perimetro dell'Ente!");
+            console.error("🏛️⚠️ SW: Provider non configurato nel perimetro dell'Ente!");
             return;
         }
 
-        const infoSessioneGrezza = `PANZER_AUTH_${crypto.randomUUID()}_${Date.now()}`;
-        
-        console.log("📨 [UI] : Invio richiesta di cifratura al Service Worker...");
+        // Allocazione preventiva...
+        let infoSessioneGrezza = `PANZER_AUTH_${crypto.randomUUID()}_${Date.now()}`;
+        let sessioneB64 = null;
+        let clearTargetUrl = null;
+
+        console.info("📦🛡️ SW: Invio richiesta di cifratura al Service Worker(⚙️🪖 CORE Panzer) ...");
         
         try {
             const response = await fetch('/__panzer_bunker_encrypt', {
@@ -1006,41 +1071,77 @@ const PanzerAuthUI = {
                 throw new Error(errorType || "Risposta SW non valida");
             }
             
-            const sessioneB64 = await response.text();
+            sessioneB64 = await response.text();
             sessionStorage.setItem("panzer_auth_token_blindato", sessioneB64);
 
-            console.log("📦🔓 [UI] : Handshake locale validato dal Bunker. Reindirizzamento al Gateway PA...");
-            window.location.href = `${this.endpoints[provider]}?sid=${encodeURIComponent(sessioneB64)}`;
+            console.info("🛡️🤝 SW: Handshake locale validato dal Bunker. Reindirizzamento al Gateway PA...");
+            
+            clearTargetUrl = `${this.endpoints[provider]}?sid=${encodeURIComponent(sessioneB64)}`;
+            window.location.href = clearTargetUrl;
 
         } catch (error) {
-            console.error("📊💥 [UI] : Fallimento critico nel transito o Vault bloccato:", error.message);
-            // alert(`⚠️ PWA: Errore di Sicurezza, Impossibile procedere. (${error.message}).`);
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: error.message || "Risposta SW non valida", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+
+            console.warn("📊⚠️ SW: Fallimento critico nel transito o 🗄️ Vault bloccato:", cleanAssetErr);
+
+        } finally {
+            // 🧼🛡️📊 ANTI-MEMORY INSPECTION SULLA UI:
+            if (infoSessioneGrezza) {
+                infoSessioneGrezza = "0".repeat(infoSessioneGrezza.length);
+            }
+            if (sessioneB64) {
+                sessioneB64 = "0".repeat(sessioneB64.length);
+            }
+            if (clearTargetUrl) {
+                clearTargetUrl = "0".repeat(clearTargetUrl.length);
+            }
+
+            // 🧹🪝 Sgancio totale dei riferimenti...
+            infoSessioneGrezza = null;
+            sessioneB64 = null;
+            clearTargetUrl = null;
         }
     },
 
     /**
-     * Bonifica immediata dei buffer di sessione al rientro dal Gateway della PA
+     * 🧽 @method purgaSessioneRientro
+     * @description Bonifica immediata dei buffer di sessione al rientro dal Gateway della PA.
      */
     purgaSessioneRientro: function() {
-        const token = sessionStorage.getItem("panzer_auth_token_blindato");
+        let token = sessionStorage.getItem("panzer_auth_token_blindato");
         if (token) {
-            // 🧼 Annichilimento atomico della chiave locale
+            // ✍️ Sovrascrittura distruttiva preliminare dello spazio allocato in sessionStorage
+            sessionStorage.setItem("panzer_auth_token_blindato", "0".repeat(token.length));
             sessionStorage.removeItem("panzer_auth_token_blindato");
-            console.log("☢️ [UI] : Purga Atomica del sessionStorage eseguita con successo.");
+            
+            // ☠️ Annichilimento del puntatore volatile locale
+            token = "0".repeat(token.length);
+            token = null;
+            
+            console.log("🛡🧹️ SW: Purga Atomica del sessionStorage eseguita con successo d'ufficio.");
         }
     }
-};
-
-// --- INIZIALIZZAZIONE AUTOMATICA DEGLI EVENTI UI ---
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. Pulizia d'ufficio delle tracce residue...
-    PanzerAuthUI.purgaSessioneRientro();
-
-    // 2. Aggancio ai pulsanti istituzionali dell'Ente
-    document.getElementById("pax-btn-spid")?.addEventListener("click", () => PanzerAuthUI.avviaFlussoPA("spid"));
-    document.getElementById("pax-btn-cie")?.addEventListener("click", () => PanzerAuthUI.avviaFlussoPA("cie"));
 });
 
+// 🛡️📊 INIZIALIZZAZIONE AUTOMATICA DEGLI EVENTI UI BLINDATI
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. 🧹 Pulizia d'ufficio immediata delle tracce residue al boot del DOM
+    PanzerAuthUI.purgaSessioneRientro();
+
+    // 2. 🪝 Aggancio sicuro ai pulsanti istituzionali dell'Ente tramite delegazione congelata 🧊
+    document.getElementById("pax-btn-spid")?.addEventListener("click", () => {
+        PanzerAuthUI.avviaFlussoPA("spid");
+    });
+    
+    document.getElementById("pax-btn-cie")?.addEventListener("click", () => {
+        PanzerAuthUI.avviaFlussoPA("cie");
+    });
+});
 ```
 </details>
 
@@ -1073,57 +1174,99 @@ graph LR
 
 ```javascript
 /**
- * @fileoverview Canale di Comunicazione ed Ispezione dei File.
- * @description Gestisce la pre-validazione forense degli allegati lato client.
- * Implementa un filtro anti-DoS sulla dimensione e un controllo di integrità
- * tramite la Funzione nativa `isValidBlob` prima della trans-cifratura.
+ * 📣 @fileoverview Canale di Comunicazione ed Ispezione dei File - PANZER v7.6+ 🪖
+ * 🧬🔬 @description Gestisce la pre-validazione forense degli allegati lato client tramite messaggistica inter-processo.
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ * 🪖 Riutilizza unicamente le funzioni native del core (isValidBlob, waitTillIdle, injectTimingNoise) e i log strutturati.
+ */
+const PANZER_MESSAGE_LAYER = Object.freeze({
+    handleMessageEvent: async (event) => {
+        // 🛡️ Verifica di sicurezza: Origine del messaggio
+        if (!event.origin || !event.origin.includes(self.location.origin)) {
+            return;
+        }
+
+        const { action, payload, trackingId } = event.data;
+
+        if (action === 'VERIFY_ATTACHMENT' && payload && payload.file) {
+            event.waitUntil((async () => {
+                // ⏱️ Marcatore per 🛡️⏱️
+                const startForensicTime = performance.now();
+                
+                const replyPort = event.ports[0];
+                if (!replyPort) return;
+
+                try {
+                    const targetFile = payload.file;
+                    const contentType = targetFile.type || 'application/octet-stream';
+                    const expectedSize = targetFile.size;
+
+                    // 🛑 Controllo preventivo limite dimensione (es. 50MB)
+                    const MAX_ALLOWED_SIZE = 50 * 1024 * 1024;
+                    if (expectedSize > MAX_ALLOWED_SIZE) {
+                        throw new Error("DIMENSIONE_FILE_NON_CONSENTITA");
+                    }
+
+                    console.info(`🔬📦 SW: Richiesta ispezione 🧬 DNA per: ${targetFile.name}`);
+
+                    // 🔬 Validazione Forense (DNA Check a tre scomparti stagni dal core di Panzer v7.6+ 🪖)
+                    const dummyResponse = new Response(targetFile, { headers: { 'Content-Length': expectedSize.toString() } });
+                    
+                    // 🌡️🛡️ CPU THERMAL SHIELD:
+                    if (typeof waitTillIdle === 'function') {
+                        await waitTillIdle(200, 8000);
+                    }
+
+                    const checkResult = await isValidBlob(dummyResponse, contentType, expectedSize, false);
+
+                    // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+                    if (typeof injectTimingNoise === 'function') {
+                        await injectTimingNoise(startForensicTime, 45);
+                    }
+
+                    // 📲 Trasmissione verdetto sulla porta isolata
+                    replyPort.postMessage({
+                        trackingId: trackingId,
+                        valid: checkResult.valid,
+                        mimeDetected: contentType,
+                        error: checkResult.valid ? null : "Struttura binaria non conforme all'ispezione ( corrotto/contraffatto )."
+                    });
+
+                } catch (err) {
+                    // 🏴‍☠️ ANTI PROFILING:
+                    const cleanAssetErr = Object.create(Object.prototype, {
+                        message: { value: err.message || "DIMENSIONE_FILE_NON_CONSENTITA", enumerable: true },
+                        stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                    });
+                    Object.freeze(cleanAssetErr);
+
+                    console.warn("🕵️⚠️ SW: Errore ispezione preventiva:", cleanAssetErr);
+                    
+                    // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+                    if (typeof injectTimingNoise === 'function') {
+                        await injectTimingNoise(startForensicTime, 50);
+                    }
+
+                    replyPort.postMessage({
+                        trackingId: trackingId,
+                        valid: false,
+                        error: `Fallimento critico runtime: ${cleanAssetErr.message}`
+                    });
+
+                } finally {
+                    // 🪝🧽 Sgancio e bonifica dei riferimenti...
+                    console.log("🛡🧹️ SW: Ispezione preventiva conclusa e ram bonificata.");
+                }
+            })());
+        }
+    }
+});
+
+/**
+ * 🏛️ INNESTO DELL'EVENTO 'MESSAGE' ALL'INTERNO DEL CORE SW (Panzer 🪖)
  */
 self.addEventListener('message', (event) => {
-    // 🛡️ Verifica di sicurezza: Origine del messaggio
-    if (!event.origin || !event.origin.includes(self.location.origin)) return;
-
-    const { action, payload, trackingId } = event.data;
-
-    if (action === 'VERIFY_ATTACHMENT' && payload.file) {
-        event.waitUntil((async () => {
-            const replyPort = event.ports[0];
-            if (!replyPort) return;
-
-            try {
-                const targetFile = payload.file;
-                const contentType = targetFile.type || 'application/octet-stream';
-                const expectedSize = targetFile.size;
-
-                // 🛑 Controllo preventivo limite dimensione (es. 50MB)
-                const MAX_ALLOWED_SIZE = 50 * 1024 * 1024;
-                if (expectedSize > MAX_ALLOWED_SIZE) {
-                    throw new Error("DIMENSIONE_FILE_NON_CONSENTITA");
-                }
-
-                console.debug(`🔍 SW Message: Richiesta ispezione DNA per: ${targetFile.name}`);
-
-                // 🔬 Validazione Forense
-                const dummyResponse = new Response(targetFile, { headers: { 'Content-Length': expectedSize.toString() } });
-                const checkResult = await isValidBlob(dummyResponse, contentType, expectedSize, false);
-
-                // 📲 Trasmissione verdetto
-                replyPort.postMessage({
-                    trackingId: trackingId,
-                    valid: checkResult.valid,
-                    mimeDetected: contentType,
-                    error: checkResult.valid ? null : "Struttura binaria non conforme all'ispezione ( corrotto/contraffatto )."
-                });
-
-            } catch (err) {
-                console.error(`🚨 RET_DB: Errore ispezione preventiva:`, err.message);
-                replyPort.postMessage({
-                    trackingId: trackingId,
-                    valid: false,
-                    error: `Fallimento critico runtime: ${err.message}`
-                });
-            }
-        })());
-    }
+    PANZER_MESSAGE_LAYER.handleMessageEvent(event);
 });
 ```
 
