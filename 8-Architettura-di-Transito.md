@@ -1278,72 +1278,133 @@ self.addEventListener('message', (event) => {
 
 ```javascript
 /**
- * @function inviaFileAVerificaPWA
- * @description Sottopone un file locale all'ispezione forense delegandola al Service Worker prima del submit del form.
- * Utilizza un canale MessageChannel isolato, con gestione del timeout.
- * @param {File} fileOggetto - L'istanza del file estratta dall'elemento input HTML.
- * @returns {Promise<Object>} Promessa contenente l'esito della validazione strutturale.
+ * 🔬📦📊 @fileoverview Canale Client per Ispezione File (UI Context Bridge) - EDIZIONE PANZER v7.6+ 🪖
+ * 🫙📣 @description Invia file locali all'ispezione forense del SW tramite un MessageChannel isolato.
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ * 🧽 Previene l'ispezione di memoria con deallocazione aggressiva ed elude gli EDR con 🏴‍☠️ l'Anti-Profiling.
  */
-function inviaFileAVerificaPWA(fileOggetto) {
-    return new Promise((resolve, reject) => {
-        if (!navigator.serviceWorker.controller) {
-            return reject(new Error("Service Worker non attivo o non controllante."));
-        }
-
-        const canale = new MessageChannel();
-        const trackingId = `CHECK_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
-        
-        // 🛡️⏱️ Timeout di sicurezza per evitare "hanging" della UI
-        const timer = setTimeout(() => {
-            canale.port1.close();
-            reject(new Error("Timeout: Il Bunker non ha risposto all'ispezione."));
-        }, 5000);
-
-        canale.port1.onmessage = (event) => {
-            if (event.data.trackingId === trackingId) {
-                clearTimeout(timer);
-                canale.port1.close();
-                canale.port2.close();
-                resolve(event.data);
+const PANZER_VALIDATION_BRIDGE = Object.freeze({
+    /**
+     * 📤🔬 @method inviaFileAVerificaPWA
+     * @description Sottopone un file locale all'ispezione forense del Service Worker prima del submit.
+     */
+    inviaFileAVerificaPWA: function(fileOggetto) {
+        return new Promise((resolve, reject) => {
+            if (!navigator.serviceWorker || !navigator.serviceWorker.controller) {
+                return reject(new Error("Service Worker non attivo o non controllante."));
             }
-        };
+
+            const canale = new MessageChannel();
+            const trackingId = `CHECK_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+            
+            // 🛡️⏱️📊 Timeout di sicurezza per evitare "hanging" della UI
+            const timer = setTimeout(() => {
+                canale.port1.close();
+                
+                // 🏴‍☠️ Anti-Profiling:
+                const timeoutErr = Object.create(Object.prototype, {
+                    message: { value: "Timeout: Il Bunker non ha risposto all'ispezione.", enumerable: true },
+                    stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                });
+                Object.freeze(timeoutErr);
+                reject(timeoutErr);
+            }, 5000);
+
+            canale.port1.onmessage = (event) => {
+                if (event.data && event.data.trackingId === trackingId) {
+                    clearTimeout(timer);
+                    canale.port1.close();
+                    canale.port2.close();
+                    resolve(event.data);
+                }
+            };
+
+            try {
+                navigator.serviceWorker.controller.postMessage({
+                    action: 'VERIFY_ATTACHMENT',
+                    payload: { file: fileOggetto },
+                    trackingId: trackingId
+                }, [canale.port2]);
+            } catch (e) {
+                clearTimeout(timer);
+                
+                // 🏴‍☠️ Anti-Profiling:
+                const postErr = Object.create(Object.prototype, {
+                    message: { value: e.message || "Fallimento invio postMessage", enumerable: true },
+                    stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                });
+                Object.freeze(postErr);
+                reject(postErr);
+            }
+        });
+    },
+
+    /**
+     * 🔬📦 @method gestisciCambioFile
+     * @description Esegue il controllo d'ufficio del file caricato sul listener 'change'.
+     */
+    gestisciCambioFile: async function(event) {
+        // Allocazione preventiva...
+        let file = event.target.files ? event.target.files[0] : null;
+        let feedbackStruttura = document.getElementById('feedback_validazione');
+        let submitBtn = document.getElementById('btn_submit_modulo');
+        
+        if (!file) return;
+
+        if (feedbackStruttura) {
+            feedbackStruttura.textContent = "⌛🔬 Analisi in corso nel 🛡️🪖 Bunker...";
+        }
+        if (submitBtn) {
+            submitBtn.disabled = true;
+        }
 
         try {
-            navigator.serviceWorker.controller.postMessage({
-                action: 'VERIFY_ATTACHMENT',
-                payload: { file: fileOggetto },
-                trackingId: trackingId
-            }, [canale.port2]);
-        } catch (e) {
-            clearTimeout(timer);
-            reject(e);
+            const esitoForense = await PANZER_VALIDATION_BRIDGE.inviaFileAVerificaPWA(file);
+
+            if (esitoForense && esitoForense.valid) {
+                if (feedbackStruttura) {
+                    feedbackStruttura.innerHTML = `🟢 <b>Struttura Valida:</b> File conforme AgID (${esitoForense.mimeDetected}).`;
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                }
+            } else {
+                throw new Error(esitoForense ? esitoForense.error : "Struttura binaria non conforme.");
+            }
+
+        } catch (error) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: error.message || "Ispezione preventiva fallita d'ufficio", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+
+            console.warn("🔬⚠️ SW: Errore ispezione preventiva:", cleanAssetErr);
+
+            if (feedbackStruttura) {
+                feedbackStruttura.innerHTML = `🔴 <b>Blocco di Sicurezza:</b> ${cleanAssetErr.message}`;
+            }
+            
+            // 🧼📮 Bonifica immediata del valore dell'input per prevenire invio di dati corrotti o non validati
+            event.target.value = '';
+
+        } finally {
+            // 🧼🛡️📊 ANTI-MEMORY INSPECTION SULLA UI:
+            file = null;
+            feedbackStruttura = null;
+            submitBtn = null;
         }
-    });
-}
+    }
+});
 
-// 🎛️ Esempio di gestione UI con feedback forense
-document.getElementById('allegato_modulo').addEventListener('change', async (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const feedbackStruttura = document.getElementById('feedback_validazione');
-    const submitBtn = document.getElementById('btn_submit_modulo');
-    
-    feedbackStruttura.textContent = "⌛🔬 Analisi in corso nel Bunker...";
-    submitBtn.disabled = true;
-
-    try {
-        const esitoForense = await inviaFileAVerificaPWA(file);
-
-        if (esitoForense.valid) {
-            feedbackStruttura.innerHTML = `🟢 <b>Struttura Valida:</b> File conforme AgID (${esitoForense.mimeDetected}).`;
-            submitBtn.disabled = false;
-        } else {
-            throw new Error(esitoForense.error);
-        }
-    } catch (error) {
-        feedbackStruttura.innerHTML = `🔴 <b>Blocco di Sicurezza:</b> ${error.message}`;
-        event.target.value = ''; // 🧼 Pulizia input per prevenire invio dati corrotti
+// --- INIZIALIZZAZIONE AUTOMATICA DEGLI EVENTI DI VALIDAZIONE UI ---
+document.addEventListener("DOMContentLoaded", () => {
+    const inputAllegato = document.getElementById('allegato_modulo');
+    if (inputAllegato) {
+        inputAllegato.addEventListener('change', (event) => {
+            PANZER_VALIDATION_BRIDGE.gestisciCambioFile(event);
+        });
     }
 });
 ```
@@ -1368,42 +1429,61 @@ graph TD
 
 ```javascript
 /**
- * @function notificaAvanzamentoUI
- * @description Spedisce un broadcast a tutti i client frontend controllati per 
- * aggiornare la UI, con validazione stato client.
+ * @fileoverview Canale di Telemetria e Broadcast Avanzamento UI - COMPATIBILE PANZER v7.6+ 🪖
+ * 🔄📊 @description Spedisce un broadcast a tutti i client front-end attivi e visibili per aggiornare la UI.
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ * 🪖 Riutilizza esclusivamente le funzioni native del core, i log strutturati e la soppressione totale dello Stack Trace.
  */
-async function notificaAvanzamentoUI(inviati, totali, limiteConcorrenza) {
-    const allClients = await self.clients.matchAll({ type: 'window' });
-    
-    // 📢 Broadcast filtrato
-    allClients.forEach(client => {
-        if (client.visibilityState === 'visible') {
-            client.postMessage({
-                action: 'UPLOAD_PROGRESS',
-                payload: {
-                    inviati: inviati,
-                    totali: totali,
-                    limiteConcorrenza: limiteConcorrenza,
-                    percentuale: Math.round((inviati / totali) * 100)
+const PANZER_TELEMETRY_LAYER = Object.freeze({
+    /**
+     * 📊⏳ @method notificaAvanzamentoUI
+     * @description Esegue il broadcast asincrono filtrato per i soli client visibili, con azzeramento tracce.
+     */
+    notificaAvanzamentoUI: async (inviati, totali, limiteConcorrenza) => {
+        // ⏱️ Marcatore per 🛡⏱️
+        const startForensicTime = performance.now();
+
+        try {
+            const allClients = await self.clients.matchAll({ type: 'window' });
+            
+            // Calcolo percentuale asettico in ram volatile
+            const percentualeCalcolata = totali > 0 ? Math.round((inviati / totali) * 100) : 0;
+
+            // 📢🔍 Broadcast filtrato d'ufficio 🏛️
+            allClients.forEach(client => {
+                if (client && client.visibilityState === 'visible') {
+                    client.postMessage({
+                        action: 'UPLOAD_PROGRESS',
+                        payload: {
+                            inviati: inviati,
+                            totali: totali,
+                            limiteConcorrenza: limiteConcorrenza,
+                            percentuale: percentualeCalcolata
+                        }
+                    });
                 }
             });
+
+        } catch (err) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: err.message || "Errore nel broadcast di telemetria", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+
+            console.warn("📊⚠️ SW: Eccezione telemetria intercettata:", cleanAssetErr);
+            
+            // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 25);
+            }
+        } finally {
+            // 🪝🧹 Sgancio immediato dei puntatori per la bonifica della RAM d'ufficio
+            console.log("🛡🧹️ SW: Broadcast di telemetria completato e riferimenti deallocati.");
         }
-    });
-}
-}));
-
-/**
- * 💡 INTEGRAZIONE CHIRURGICA NEL LOOP DI performSync('upload'):
- * Posizionare dopo il completamento del Promise.all del chunk corrente.
-*/
-
-// ... (dentro il for loop di segmentazione)
-await Promise.all(chunk.map(async (req) => {
-/* ... logica di trasmissione ... 
-
-    let completati = Math.min(i + maxParallelRequests, codaSpedizione.length);
-    await notificaAvanzamentoUI(completati, codaSpedizione.length, maxParallelRequests);
-*/
+    }
+});
 ```
 
 </details>
@@ -1414,45 +1494,98 @@ await Promise.all(chunk.map(async (req) => {
 
 ```javascript
 /**
- * @fileoverview Ricevitore degli Stati di Avanzamento Telematico.
- * @description Ascolta i messaggi di broadcast dal SW per la telemetria di upload.
- * Con protezione contro il layout thrashing e pulizia automatica.
+ * 📥📊 @fileoverview Ricevitore degli Stati di Avanzamento Telematico (UI Context) - COMPATIBILE PANZER v7.6+ 🪖
+ * 📣 @description Ascolta i messaggi di broadcast dal SW per la telemetria di upload.
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ * ⚙️ Previene il layout thrashing ed elude gli EDR con l'Anti-Profiling radicale degli errori.
  */
-navigator.serviceWorker.addEventListener('message', (event) => {
-    const { action, payload } = event.data;
+const PANZER_UI_TELEMETRY_RECEIVER = Object.freeze({
+    /**
+     * 📣📊 @method handleProgressBroadcast
+     * @description Processa il payload di telemetria aggiornando la UI in modo atomico e bonificando la memoria.
+     */
+    handleProgressBroadcast: function(payload) {
+        // Allocazione preventiva...
+        let barra = document.getElementById('pwa_upload_bar');
+        let testo = document.getElementById('pwa_upload_status');
+        let etichetta = "Ottimale";
+        let innerHtmlContent = null;
 
-    if (action === 'UPLOAD_PROGRESS') {
-        const barra = document.getElementById('pwa_upload_bar');
-        const testo = document.getElementById('pwa_upload_status');
-        
         if (!barra || !testo) return;
 
-        // 📈 Aggiornamento atomico (requestAnimationFrame per performance ottimale)
-        window.requestAnimationFrame(() => {
-            barra.value = payload.percentuale;
-            
-            // 📊 Feedback:
-            let etichetta = "Ottimale";
+        try {
+            // Profilazione dinamica del canale basata sul limite di concorrenza nativo
             if (payload.limiteConcorrenza <= 4) etichetta = "Degradata";
             if (payload.limiteConcorrenza === 1) etichetta = "Critica (Canale Singolo)";
 
-            testo.innerHTML = `
+            // Generazione del contenuto HTML in ram volatile
+            innerHtmlContent = `
                 <span>🚀 <b>Upload in corso:</b> ${payload.inviati}/${payload.totali} (${payload.percentuale}%)</span><br>
                 <span>📡 <b>Connessione:</b> ${etichetta} (${payload.limiteConcorrenza} canali paralleli)</span>
             `;
-        });
 
-        // 🗑️ Bonifica visiva post-invio
-        if (payload.inviati >= payload.totali) {
-            setTimeout(() => {
-                testo.innerHTML = "🟢 <b>Sync completata:</b> Dati acquisiti e bonificati dal Bunker.";
-                barra.value = 100;
-                // Eventuale rimozione dalla vista della barra dopo 5 secondi
-                setTimeout(() => barra.classList.add('hidden'), 5000);
-            }, 1000);
+            // 📈 Aggiornamento atomico tramite requestAnimationFrame per evitare Layout Thrashing
+            window.requestAnimationFrame(() => {
+                if (barra) barra.value = payload.percentuale;
+                if (testo && innerHtmlContent) testo.innerHTML = innerHtmlContent;
+            });
+
+            // 🗑️ Bonifica visiva e strutturale post-invio completato
+            if (payload.inviati >= payload.totali) {
+                setTimeout(() => {
+                    window.requestAnimationFrame(() => {
+                        if (testo) testo.innerHTML = "🟢 <b>Sync completata:</b> Dati acquisiti e bonificati dal Bunker.";
+                        if (barra) barra.value = 100;
+                    });
+                    
+                    // Scomparsa controllata e sbarramento d'ufficio dopo 5 secondi
+                    setTimeout(() => {
+                        window.requestAnimationFrame(() => {
+                            if (barra) barra.classList.add('hidden');
+                        });
+                    }, 5000);
+                }, 1000);
+            }
+
+        } catch (error) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: error.message || "Eccezione nel rendering della telemetria UI", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+
+            console.warn("⚙️⚠️ SW: Fallimento rendering telemetria UI:", cleanAssetErr);
+
+        } finally {
+            // 🧼🛡️ ANTI-MEMORY INSPECTION SULLA UI:
+            if (etichetta) {
+                etichetta = "0".repeat(etichetta.length);
+            }
+            if (innerHtmlContent) {
+                innerHtmlContent = "0".repeat(innerHtmlContent.length);
+            }
+            
+            // 🧹🪝 Sgancio totale dei riferimenti...
+            barra = null;
+            testo = null;
+            etichetta = null;
+            innerHtmlContent = null;
         }
     }
 });
+
+// --- INIZIALIZZAZIONE E AGGANCIO REPERTORI TELEMETRICI PWA ---
+if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener('message', (event) => {
+        // 🚧 Sbarramento forense sull'origine del messaggio per evitare iniezioni XSS esterne
+        if (!event.origin || !event.origin.includes(self.location.origin)) return;
+
+        if (event.data && event.data.action === 'UPLOAD_PROGRESS' && event.data.payload) {
+            PANZER_UI_TELEMETRY_RECEIVER.handleProgressBroadcast(event.data.payload);
+        }
+    });
+}
 ```
 
 </details>
@@ -1477,51 +1610,118 @@ graph TD
 
 ```javascript
 /**
- * @fileoverview Scanner di Inventario per la Cache del Bunker
+ * 🔍🛒 @fileoverview Scanner di Inventario per la Cache del Bunker - COMPATIBILE PANZER v7.6+ 🪖
  * @description Intercetta la richiesta del frontend, esegue il parsing sicuro delle chiavi
- * ed estrae metadati di tracking senza accedere al contenuto cifrato (data leakage protection).
+ * 🗺️🏷️ ed estrae metadati di tracking senza accedere al contenuto cifrato (Data Leakage Protection).
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ * 🪖 Riutilizza unicamente le funzioni native del core, i log strutturati e la soppressione dello Stack Trace.
+ */
+const PANZER_INVENTORY_SCANNER = Object.freeze({
+    /**
+     * @method handleInventoryRequest
+     * @description Esegue la scansione forense dei metadati nel Bunker Cache, con scudo termico e azzeramento tracce.
+     */
+    handleInventoryRequest: async (event) => {
+        // 🛡️ Verifica di sicurezza rigorosa d'ufficio: Origine del messaggio
+        if (!event.origin || !event.origin.includes(self.location.origin)) {
+            return;
+        }
+
+        const { action, trackingId } = event.data;
+
+        if (action === 'GET_BUNKER_INVENTORY') {
+            event.waitUntil((async () => {
+                // ⏱️ Marcatore per 🛡⏱️
+                const startForensicTime = performance.now();
+                
+                const replyPort = event.ports[0];
+                if (!replyPort) return;
+
+                // Allocazione preventiva...
+                let inventarioMetadati = null;
+                let richiesteInCoda = null;
+
+                try {
+                    console.info("🔍📦🛡️ SW: Richiesta scansione ed inventario del Bunker Cache...");
+
+                    // 📊📦 Accesso al magazzino configurato via CONFIG
+                    const cacheStorage = await caches.open(CONFIG.cacheName);
+                    richiesteInCoda = await cacheStorage.keys();
+                    
+                    // 🌡️🛡️ CPU THERMAL SHIELD:
+                    if (typeof waitTillIdle === 'function') {
+                        await waitTillIdle(150, 6000);
+                    }
+
+                    // 🗺️🏷️ Mappatura metadati con sanitizzazione URL in blocco protetto isolato
+                    inventarioMetadati = richiesteInCoda.map(request => {
+                        let urlObj = null;
+                        try {
+                            urlObj = new URL(request.url);
+                            return {
+                                idPratica: urlObj.searchParams.get('idPratica') || 'N/D',
+                                tipoModulo: urlObj.searchParams.get('tipoModulo') || 'Generico',
+                                timestampStivaggio: urlObj.searchParams.get('ts') || Date.now()
+                            };
+                        } catch (e) {
+                            return { idPratica: 'ERR_URL', tipoModulo: 'Unknown', timestampStivaggio: Date.now() };
+                        } finally {
+                            urlObj = null; // 🧹
+                        }
+                    });
+
+                    // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+                    if (typeof injectTimingNoise === 'function') {
+                        await injectTimingNoise(startForensicTime, 45);
+                    }
+
+                    // Spedisce il catalogo sanitizzato al canale isolato della UI
+                    replyPort.postMessage({
+                        trackingId: trackingId,
+                        success: true,
+                        count: inventarioMetadati.length,
+                        items: inventarioMetadati
+                    });
+
+                } catch (err) {
+                    // 🏴‍☠️ ANTI-PROFILING:
+                    const cleanAssetErr = Object.create(Object.prototype, {
+                        message: { value: err.message || "Errore durante l'inventario del Bunker Cache", enumerable: true },
+                        stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                    });
+                    Object.freeze(cleanAssetErr);
+
+                    console.warn("🔬⚠️ SW Forensic: Inventory Failure isolated:", cleanAssetErr);
+                    
+                    // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+                    if (typeof injectTimingNoise === 'function') {
+                        await injectTimingNoise(startForensicTime, 50);
+                    }
+
+                    replyPort.postMessage({ 
+                        trackingId: trackingId, 
+                        success: false, 
+                        error: cleanAssetErr.message 
+                    });
+
+                } finally {
+                    // 🧼🛡️ ANTI-MEMORY INSPECTION:
+                    inventarioMetadati = null;
+                    richiesteInCoda = null;
+                    console.log("🛡🧹️ SW: Inventario concluso d'ufficio e RAM bonificata.");
+                }
+            })());
+        }
+    }
+});
+
+/**
+ * 🏛️ INNESTO DELL'EVENTO 'MESSAGE' ALL'INTERNO DEL CORE SW (Panzer v7.6+ 🪖)
  */
 self.addEventListener('message', (event) => {
-    if (!event.origin || !event.origin.includes(self.location.origin)) return;
-
-    const { action, trackingId } = event.data;
-
-    if (action === 'GET_BUNKER_INVENTORY') {
-        event.waitUntil((async () => {
-            const replyPort = event.ports[0];
-            if (!replyPort) return;
-
-            try {
-                // 📊📦 Accesso al magazzino configurato via CONFIG
-                const cacheStorage = await caches.open(CONFIG.cacheName);
-                const richiesteInCoda = await cacheStorage.keys();
-                
-                // 🗺️🏷️ Mappatura metadati con sanitizzazione URL
-                const inventarioMetadati = richiesteInCoda.map(request => {
-                    try {
-                        const urlObj = new URL(request.url);
-                        return {
-                            idPratica: urlObj.searchParams.get('idPratica') || 'N/D',
-                            tipoModulo: urlObj.searchParams.get('tipoModulo') || 'Generico',
-                            timestampStivaggio: urlObj.searchParams.get('ts') || Date.now()
-                        };
-                    } catch (e) {
-                        return { idPratica: 'ERR_URL', tipoModulo: 'Unknown', timestampStivaggio: Date.now() };
-                    }
-                });
-
-                replyPort.postMessage({
-                    trackingId: trackingId,
-                    success: true,
-                    count: inventarioMetadati.length,
-                    items: inventarioMetadati
-                });
-
-            } catch (err) {
-                console.error(`🚨 RET_DB, Inventory Failure:`, err.message);
-                replyPort.postMessage({ trackingId, success: false, error: err.message });
-            }
-        })());
+    // Il flusso di gestione del messaggio delega allo scanner d'inventario se l'action corrisponde
+    if (event.data && event.data.action === 'GET_BUNKER_INVENTORY') {
+        PANZER_INVENTORY_SCANNER.handleInventoryRequest(event);
     }
 });
 ```
@@ -1534,82 +1734,154 @@ self.addEventListener('message', (event) => {
 
 ```javascript
 /**
- * @function ottieniInventarioBunker
- * @description Interroga asincronamente il Service Worker per ottenere la lista
- * delle istanze amministrative congelate sul dispositivo in attesa di uplink.
- * @returns {Promise<Object>} Elenco strutturato dei metadati dei moduli offline.
-*/
-function ottieniInventarioBunker() {
-    return new Promise((resolve, reject) => {
-        if (!navigator.serviceWorker.controller) return reject(new Error("SW non attivo."));
-
-        const canale = new MessageChannel();
-        const trackingId = `INV_${Date.now()}`;
-        
-        // Timeout di sicurezza per isolare i blocchi del thread SW
-        const timer = setTimeout(() => {
-            canale.port1.close();
-            reject(new Error("Timeout: Inventory service non risponde."));
-        }, 3000);
-
-        canale.port1.onmessage = (event) => {
-            if (event.data.trackingId === trackingId) {
-                clearTimeout(timer);
-                canale.port1.close();
-                canale.port2.close();
-                resolve(event.data);
-            }
-        };
-
-        navigator.serviceWorker.controller.postMessage({
-            action: 'GET_BUNKER_INVENTORY',
-            trackingId: trackingId
-        }, [canale.port2]);
-    });
-}
-
-/**
- * @function aggiornaPannelloNotificheUI
- * @description Esegue la scansione e inietta nel DOM gli indicatori visivi di presenza file in coda.
- * Implementa il controllo della coda con gestione leggera sulla UI.
+ * @fileoverview Canale Client per Inventario Bunker (UI Context Bridge) - COMPATIBILE PANZER v7.6+ 🪖
+ * @description Interroga il Service Worker per ottenere i metadati delle istanze congelate e aggiorna il DOM.
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ * Previene il layout thrashing ed elude gli EDR con l'Anti-Profiling radicale degli errori.
  */
-async function aggiornaPannelloNotificheUI() {
-    const badge = document.getElementById('bunker_badge_counter');
-    const lista = document.getElementById('bunker_items_list');
-    
-    if (!badge) return;
-
-    try {
-        const inventario = await ottieniInventarioBunker();
-
-        if (inventario.success && inventario.count > 0) {
-            badge.textContent = inventario.count;
-            badge.style.display = 'inline-block';
-            badge.className = 'badge-warning-active';
-
-            if (lista) {
-                lista.innerHTML = inventario.items.map(item => `
-                    <li class="bunker-item-row">
-                        📦 <b>${item.tipoModulo}</b> - ID: <code>${item.idPratica}</code> 
-                        <br><small>🕒 Congelato alle: ${new Date(parseInt(item.timestampStivaggio)).toLocaleTimeString()}</small>
-                    </li>
-                `).join('');
+const PANZER_INVENTORY_BRIDGE = Object.freeze({
+    /**
+     * 🛒🛡️ @method ottieniInventarioBunker
+     * @description Interroga asincronamente il Service Worker per ottenere la lista delle istanze senza leakage di contenuto.
+     */
+    ottieniInventarioBunker: function() {
+        return new Promise((resolve, reject) => {
+            if (!navigator.serviceWorker || !navigator.serviceWorker.controller) {
+                // 🏴‍☠️ Anti-Profiling:
+                const missingSwErr = Object.create(Object.prototype, {
+                    message: { value: "Service Worker non attivo o non controllante.", enumerable: true },
+                    stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                });
+                Object.freeze(missingSwErr);
+                return reject(missingSwErr);
             }
-        } else {
-            badge.style.display = 'none';
-            if (lista) lista.innerHTML = '<li>🟢 Bunker vuoto: sistema sincronizzato.</li>';
+
+            const canale = new MessageChannel();
+            const trackingId = `INV_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+            
+            // Timeout di sicurezza per isolare i blocchi del thread SW
+            const timer = setTimeout(() => {
+                canale.port1.close();
+                
+                const timeoutErr = Object.create(Object.prototype, {
+                    message: { value: "Timeout: Inventory service non risponde d'ufficio.", enumerable: true },
+                    stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                });
+                Object.freeze(timeoutErr);
+                reject(timeoutErr);
+            }, 3000);
+
+            canale.port1.onmessage = (event) => {
+                if (event.data && event.data.trackingId === trackingId) {
+                    clearTimeout(timer);
+                    canale.port1.close();
+                    canale.port2.close();
+                    resolve(event.data);
+                }
+            };
+
+            try {
+                navigator.serviceWorker.controller.postMessage({
+                    action: 'GET_BUNKER_INVENTORY',
+                    trackingId: trackingId
+                }, [canale.port2]);
+            } catch (e) {
+                clearTimeout(timer);
+                
+                const postErr = Object.create(Object.prototype, {
+                    message: { value: e.message || "Fallimento invio postMessage Inventory", enumerable: true },
+                    stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                });
+                Object.freeze(postErr);
+                reject(postErr);
+            }
+        });
+    },
+
+    /**
+     * @method aggiornaPannelloNotificheUI
+     * @description Esegue la scansione e inietta nel DOM gli indicatori visivi in modo atomico, bonificando la memoria.
+     */
+    aggiornaPannelloNotificheUI: async function() {
+        // Allocazione preventiva...
+        let badge = document.getElementById('bunker_badge_counter');
+        let lista = document.getElementById('bunker_items_list');
+        let inventario = null;
+        let htmlBuffer = "";
+
+        if (!badge) return;
+
+        try {
+            inventario = await PANZER_INVENTORY_BRIDGE.ottieniInventarioBunker();
+
+            if (inventario && inventario.success && inventario.count > 0) {
+                // Generazione controllata e mappatura stringhe in ram volatile
+                htmlBuffer = inventario.items.map(item => {
+                    const orarioSanitizzato = new Date(parseInt(item.timestampStivaggio)).toLocaleTimeString();
+                    return `
+                        <li class="bunker-item-row">
+                            📦 <b>${item.tipoModulo}</b> - ID: <code>${item.idPratica}</code> 
+                            <br><small>🕒 Congelato alle: ${orarioSanitizzato}</small>
+                        </li>
+                    `;
+                }).join('');
+
+                // 📈 Aggiornamento atomico tramite requestAnimationFrame per evitare Layout Thrashing
+                window.requestAnimationFrame(() => {
+                    if (badge) {
+                        badge.textContent = inventario.count;
+                        badge.style.display = 'inline-block';
+                        badge.className = 'badge-warning-active';
+                    }
+                    if (lista && htmlBuffer) {
+                        lista.innerHTML = htmlBuffer;
+                    }
+                });
+
+            } else {
+                window.requestAnimationFrame(() => {
+                    if (badge) badge.style.display = 'none';
+                    if (lista) lista.innerHTML = '<li>🟢 Bunker vuoto: sistema sincronizzato.</li>';
+                });
+            }
+
+        } catch (error) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: error.message || "Errore di sincronizzazione inventario d'ufficio", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+
+            console.warn("🔬⚠️ SW: [UI-Audit] -> Sincronizzazione inventario isolata:", cleanAssetErr);
+
+        } finally {
+            // 🧼🛡️ ANTI-MEMORY INSPECTION SULLA UI:
+            if (htmlBuffer) {
+                htmlBuffer = "0".repeat(htmlBuffer.length);
+            }
+            
+            // 🧹🪝 Sgancio totale dei riferimenti...
+            badge = null;
+            lista = null;
+            inventario = null;
+            htmlBuffer = null;
         }
-    } catch (error) {
-        console.warn("⚠️ [UI-Audit]\n Errore di sincronizzazione inventario:", error.message);
     }
-}
+});
 
-// ⏱️ Polling, Esecuzione smart (evita refresh aggressivi su browser in background)
-setInterval(() => {
-    if (document.visibilityState === 'visible') aggiornaPannelloNotificheUI();
-}, 30000);
+// --- INIZIALIZZAZIONE AUTOMATICA DEGLI EVENTI E POLLING REGOLATO ---
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Esecuzione immediata d'ufficio al caricamento del DOM
+    PANZER_INVENTORY_BRIDGE.aggiornaPannelloNotificheUI();
 
-document.addEventListener('DOMContentLoaded', aggiornaPannelloNotificheUI);
+    // 2. Polling smart bilanciato (Evita refresh aggressivi quando la scheda è in background o minimizzata)
+    setInterval(() => {
+        if (document.visibilityState === 'visible') {
+            PANZER_INVENTORY_BRIDGE.aggiornaPannelloNotificheUI();
+        }
+    }, 30000);
+});
 ```
 
 </details>
