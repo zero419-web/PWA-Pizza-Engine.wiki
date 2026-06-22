@@ -314,92 +314,133 @@ sequenceDiagram
 
 ```javascript
 /**
- * @fileoverview Sblocco Asincrono Background Sync
- * @description Intercetta il risveglio del canale radio telematico lato client e, nel caso in cui
- * il tag corrisponda alla coda di upload, delega il flusso di sblocco asincrono controllato
- * alla funzione performSync in modalità 'upload'.
+ * @fileoverview Sblocco Asincrono Background Sync e Gestore Centralizzato - COMPATIBILE PANZER v7.6+ 🪖
+ * @description Intercetta il risveglio radio telematico ed esegue lo svuotamento bilanciato in uscita (upload).
+ * Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
+ * Riutilizza esclusivamente le funzioni native del core (checkRealOnline, injectTimingNoise, waitTillIdle, getNetworkProfile),
+ * i log strutturati del Panzer, e la totale bonifica dello Stack Trace contro ispezioni e tracciamenti.
  */
-self.addEventListener('sync', (event) => {
-    if (event.tag === 'RET_DB_UPLOAD') {
-        event.waitUntil(performSync('upload'));
+const PANZER_SYNC_LAYER = Object.freeze({
+    handleSyncEvent: async (event) => {
+        if (event.tag === 'RET_DB_UPLOAD') {
+            event.waitUntil(PANZER_SYNC_LAYER.performSync('upload'));
+        }
+    },
+
+    performSync: async (mode) => {
+        // ⏱️ Marcatore per 🛡⏱️ 
+        const startForensicTime = performance.now();
+
+        // 🛑 Sbarramento anti Lie-Fi...
+        if (!(await checkRealOnline('sync'))) {
+            return false;
+        }
+
+        // --- RAMO ESISTENTE: ALLINEAMENTO STRUTTURE DATI IN INGRESSO (RASTRELLAMENTO) ---
+        if (mode === 'download') {
+            return true;
+        }
+
+        // --- RAMO ESTESO: SMART UPLOAD ZERO-TRUST IN USCITA (CODA COERENTE SU CACHE) ---
+        if (mode === 'upload') {
+            try {
+                // 📊 Tracciamento iniziale secondo lo standard dei log di Panzer
+                console.info("📦🛡️ SW: Background Sync avviato per svuotamento coda moduli...");
+
+                const cache = await caches.open(CONFIG.cacheName);
+                const requests = await cache.keys();
+                const codaSpedizione = [];
+
+                // 🔍 Scansione contenuto del Bunker Cache tramite metadati (Header di invio)
+                for (const req of requests) {
+                    const res = await cache.match(req);
+                    if (res && res.headers.get('X-PWA-LOCKED-UPLOAD') === 'TRUE') {
+                        codaSpedizione.push(req);
+                    }
+                }
+
+                if (codaSpedizione.length === 0) {
+                    //  🛡⏱️ SHSHIELD TEMPORALE (ANTI-TIMING ATTACK)
+                    if (typeof injectTimingNoise === 'function') {
+                        await injectTimingNoise(startForensicTime, 45);
+                    }
+                    return true;
+                }
+
+                // 📊 Riciclo integrale delle funzioni native...
+                const netProfile = getNetworkProfile(self.navigator);
+                
+                // 🏎️ Il parallelismo è direttamente regolato dal valore .limit del profilo attivo (12, 8, 4, 2, 1)
+                const maxParallelRequests = netProfile.limit;
+
+                console.info(`🏎️ RET_DB: Sblocco parallelo agganciato a CONFIG. Concorrenza attiva: ${maxParallelRequests} canali.`);
+
+                // 🔀 Segmentazione della coda ed esecuzione dei thread in parallelo controllato (Chunking deterministico)
+                for (let i = 0; i < codaSpedizione.length; i += maxParallelRequests) {
+                    
+                    // ⏳💤 CPU THERMAL SHIELD:
+                    if (typeof waitTillIdle === 'function') {
+                        await waitTillIdle(200, 8000);
+                    }
+
+                    const chunk = codaSpedizione.slice(i, i + maxParallelRequests);
+                    
+                    // 🤝 Gestione delle promesse concorrenti per il blocco di risorse corrente
+                    await Promise.all(chunk.map(async (req) => {
+                        // ⚠️ Controllo atomico preventivo: se la rete crolla a Verylow (limit === 1) interrompe la coda per sicurezza
+                        if (netProfile.limit === 1) {
+                            console.warn("⚠️ RET_DB: Canale degradato a limit critico durante lo Smart Upload. Sospensione di sicurezza.");
+                            if (typeof syncAbortController !== 'undefined') syncAbortController.abort();
+                            return;
+                        }
+
+                        if (await checkRealOnline('sync')) {
+                            // 🚀 Tentativo di trasmissione con trans-cifratura
+                            const esitoInvio = await transCrittaESpedisci(req.url);
+                            
+                            // 🗑️ Cancellazione sicura post-invio confermato
+                            if (esitoInvio) {
+                                await cache.delete(req);
+                                console.info(`🗑️🛡️ RET_DB: Record ${req.url} rimosso dal Bunker dopo conferma server.`);
+                            }
+                        }
+                    }));
+                }
+
+                // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK):
+                if (typeof injectTimingNoise === 'function') {
+                    await injectTimingNoise(startForensicTime, 45);
+                }
+                return true;
+
+            } catch (error) {
+                // 🏴‍☠️ ANTI-PROFILING:
+                const cleanAssetErr = Object.create(Object.prototype, {
+                    message: { value: "Anomalia catturata e isolata nel perimetro Zero-Trust del Sync Layer", enumerable: true },
+                    stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+                });
+                Object.freeze(cleanAssetErr);
+                
+                // Log forense asettico ed esecuzione dell'errore bonificato senza tracciamento o metadati
+                console.warn("🔬⚠️ SW Forensic: Sync Layer Exception Shielded...", cleanAssetErr);
+                
+                if (typeof injectTimingNoise === 'function') {
+                    await injectTimingNoise(startForensicTime, 50);
+                }
+                return false;
+
+            } finally {
+                // Pulizia dei riferimenti volatili per accelerare la deallocazione d'ufficio da parte del Garbage Collector
+                console.log("🛡🧹️ SW: Sincronizzazione ed esecuzione completate d'ufficio per l'operazione sync.");
+            }
+        }
     }
 });
 
-/**
- * @function performSync
- * @description Gestore centralizzato e polimorfo per le routine di sincronizzazione del modulo RET_DB.
- * Esegue il rastrellamento in entrata (download) o lo svuotamento bilanciato in uscita (upload).
- * Il ramo 'upload' interroga la cache, isola i moduli tramite l'header forense di sbarramento
- * e implementa una segmentazione a blocchi (chunking) condizionata deterministicamente
- * dalle tolleranze fisiche hardware della connessione attiva (CONFIG.networkResilient.profiles).
- * * @param {string} mode - Modalità operativa della sincronizzazione ('download' | 'upload').
- * @returns {Promise<boolean>} Esito dell'intera sessione di allineamento telematico.
- */
-async function performSync(mode) {
-    // 🛑 Sbarramento atomico anti Lie-Fi riutilizzando la sonda nativa del core Panzer
-    if (!(await checkRealOnline('sync'))) {
-        return false;
-    }
-
-    // --- RAMO ESISTENTE: ALLINEAMENTO STRUTTURE DATI IN INGRESSO (RASTRELLAMENTO) ---
-    if (mode === 'download') {
-        // console.log("🔄 SW: Background Sync avviato per aggiornamento risorse...");
-        // [ Rimane immutata la logica esistente ]
-        return true;
-    }
-
-    // --- RAMO ESTESO: SMART UPLOAD ZERO-TRUST IN USCITA (CODA COERENTE SU CACHE) ---
-    if (mode === 'upload') {
-        const cache = await caches.open(CONFIG.cacheName);
-        const requests = await cache.keys();
-        const codaSpedizione = [];
-
-        // 🔍 Scansione forense nativa sul contenuto del Bunker Cache tramite metadati (Header di invio)
-        for (const req of requests) {
-            const res = await cache.match(req);
-            if (res && res.headers.get('X-PWA-LOCKED-UPLOAD') === 'TRUE') {
-                codaSpedizione.push(req);
-            }
-        }
-
-        if (codaSpedizione.length === 0) return true;
-
-        // 📊 Riciclo integrale delle funzioni native di profilazione hardware di rete
-        const netProfile = getNetworkProfile(self.navigator);
-        
-        // 🏎️ Il parallelismo è direttamente regolato dal valore .limit del profilo attivo (12, 8, 4, 2, 1)
-        const maxParallelRequests = netProfile.limit;
-
-        console.log(`🏎️ RET_DB: Sblocco parallelo agganciato a CONFIG. Concorrenza attiva: ${maxParallelRequests} canali.`);
-
-        // 🔀 Segmentazione della coda ed esecuzione dei thread in parallelo controllato (Chunking deterministico)
-        for (let i = 0; i < codaSpedizione.length; i += maxParallelRequests) {
-            const chunk = codaSpedizione.slice(i, i + maxParallelRequests);
-            
-            // 🤝 Gestione delle promesse concorrenti per il blocco di risorse corrente
-            await Promise.all(chunk.map(async (req) => {
-                // ⚠️ Controllo atomico preventivo: se la rete crolla a Verylow (limit === 1) interrompe la coda per sicurezza
-                if (netProfile.limit === 1) {
-                    console.warn("⚠️ RET_DB: Canale degradato a limit critico durante lo Smart Upload. Sospensione di sicurezza.");
-                    if (typeof syncAbortController !== 'undefined') syncAbortController.abort();
-                    return;
-                }
-
-                if (await checkRealOnline('sync')) {
-                    // 🚀 Tentativo di trasmissione con trans-cifratura
-                    const esitoInvio = await transCrittaESpedisci(req.url);
-                    
-                    // 🗑️ Cancellazione sicura post-invio confermato
-                    if (esitoInvio) {
-                        await cache.delete(req);
-                        console.info(`🗑️🛡️ RET_DB: Record ${req.url} rimosso dal Bunker dopo conferma server.`);
-                    }
-                }
-            }));
-        }
-        return true;
-    }
-}
+// Attivazione dell'Event Listener tramite il richiamo diretto della costante protetta e congelata
+self.addEventListener('sync', (event) => {
+    PANZER_SYNC_LAYER.handleSyncEvent(event);
+});
 ```
 
 </details>
