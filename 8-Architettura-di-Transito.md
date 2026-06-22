@@ -140,16 +140,24 @@ sequenceDiagram
 
 ```javascript
 /**
- * @fileoverview Intercettazione Forense e Messa in Sicurezza (Fetch Layer)
+ * @fileoverview Intercettazione Forense e Messa in Sicurezza (Fetch Layer) - SPECIFICA PANZER v7.6+ 🪖
  * @description Intercetta le richieste di tipo POST indirizzate alla sottomissione dei moduli.
- * Il blocco opera l'impacchettamento del modulo e degli allegati in un Blob atomico,
- * ne esegue la cifratura con la chiave simmetrica non esportabile [encryptionKey] isolata in RAM
- * e persiste il payload cifrato all'interno del Cache Storage con marcatura forense esplicita.
- * Garantisce la continuità operativa in condizioni di disconnessione totale o parziale (CAD / AgID).
+ * Incapsulato in costante immutabile congelata a runtime tramite Object.freeze
  */
-self.addEventListener('fetch', (event) => {
-    if (event.request.method === 'POST' && event.request.url.includes('/api/submit-modulo')) {
-        event.respondWith((async () => {
+const PANZER_FETCH_LAYER = Object.freeze({
+    handleModuloSubmission: async (event) => {
+        // ⏱️ Marcatore per... (CPU Thermal Shield)
+        const startForensicTime = performance.now();
+
+        // Allocazione rigida...
+        let bufferLavoro = null;
+        let finalData = null;
+        let vaultKey = null;
+
+        try {
+            // 📊 Tracciamento iniziale...
+            console.info(`📦🛡️ SW: Intercettazione forense modulo -> ${event.request.url}`);
+
             const formData = await event.request.formData();
             const moduloFile = formData.get('allegato'); 
             const moduloDati = formData.get('json_data');
@@ -157,12 +165,17 @@ self.addEventListener('fetch', (event) => {
             // 📦 Riciclo strutturale: Creazione del blocco binario atomico (JSON + File)
             const pacchettoDati = new Blob([JSON.stringify({ dati: moduloDati }), moduloFile], { type: 'application/octet-stream' });
             
-            // 🔄 Conversione in buffer per bonifica fisica
-            const bufferLavoro = new Uint8Array(await pacchettoDati.arrayBuffer());
+            // ⏳💤 CPU THERMAL SHIELD:
+            if (typeof waitTillIdle === 'function') {
+                await waitTillIdle(200, 8000);
+            }
+
+            // 🔄 Conversione in buffer per manipolazione fisica e bonifica
+            bufferLavoro = new Uint8Array(await pacchettoDati.arrayBuffer());
             
-            // 🔐 Cifratura asincrona volatile riciclando la funzione nativa del core Panzer
-            let finalData = bufferLavoro;
-            if (encryptionKey) {
+            // 🔐 Cifratura asincrona.
+            finalData = bufferLavoro;
+            if (typeof encryptionKey !== 'undefined' && encryptionKey) {
                 finalData = new Uint8Array(await encryptBlob(new Blob([bufferLavoro])));
             }
 
@@ -170,31 +183,30 @@ self.addEventListener('fetch', (event) => {
             const newHeaders = new Headers();
             newHeaders.set('Content-Type', 'application/octet-stream');
             newHeaders.set('X-PWA-Date', Date.now().toString());
-            newHeaders.set('X-PWA-Encrypted', 'true');
-            newHeaders.set('X-PWA-LOCKED-UPLOAD', 'TRUE'); // Marcatura di sbarramento forense
+            newHeaders.set('X-PWA-Encrypted', (typeof encryptionKey !== 'undefined' && encryptionKey) ? 'true' : 'false');
+            newHeaders.set('X-PWA-LOCKED-UPLOAD', 'TRUE'); // Sbarramento rigido per lo Smart Sync
 
-            // 🔑 Generazione della chiave di stivaggio univoca temporanea basata su timestamp
-            const vaultKey = `${CONFIG.ROOT}api/vault/modulo_${Date.now()}`;
+            // 🔑 Chiave di stivaggio basata sul percorso strutturale CONFIG.ROOT
+            vaultKey = `${CONFIG.ROOT}api/vault/modulo_${Date.now()}`;
             
-            // 📥 Stivaggio diretto nel Bunker Cache del motore Panzer
+            // 📥 Stivaggio diretto nel Bunker...
             const cache = await caches.open(CONFIG.cacheName);
             await cache.put(vaultKey, new Response(finalData, { status: 200, headers: newHeaders }));
-            console.info(`📦🛡️ SW: Modulo intercettato, cifrato e stivato nel Bunker Cache: ${vaultKey}`);
+            console.info(`📦🛡️ SW: Risorsa validata e salvata nel Vault: ${vaultKey}`);
 
-            /* 🧼🛡️ Bonifica immediata del riferimento locale 
-             * per l'attivazione preventiva del Garbage Collector
-             * Annichilimento fisico della memoria RAM
-            */
-            bufferLavoro.fill(0);
-            if (finalData !== bufferLavoro) finalData.fill(0);
-            console.info(`🧼🛡️ SW: Bonifica RAM eseguita.`);
-
-            // 📡 Controllo immediato della connettività reale tramite la sonda nativa PANZER
+            // 📡 Controllo connettività reale tramite la sonda nativa...
             const isOnline = await checkRealOnline('fetch');
             if (isOnline) {
-                // 🚀 Tenta l'invio istantaneo attivando la trans-cifratura per la singola risorsa intercettata
+                // 🚀 Invio immediato attivando la trans-cifratura
                 const spedito = await transCrittaESpedisci(vaultKey);
                 if (spedito) {
+                    console.info(`📦🛡️ SW: Modulo trasmesso con successo all'endpoint remoto`);
+                    
+                    // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+                    if (typeof injectTimingNoise === 'function') {
+                        await injectTimingNoise(startForensicTime, 45);
+                    }
+
                     return new Response(JSON.stringify({ status: "SUCCESS", msg: "Modulo inviato e bonificato d'ufficio." }), {
                         status: 200,
                         headers: { 'Content-Type': 'application/json' }
@@ -202,12 +214,57 @@ self.addEventListener('fetch', (event) => {
                 }
             }
 
-            // 🔴 Stato offline o canale bloccato: la risorsa rimane al sicuro nella cache, la gestione passa al Sync di RET_DB
+            // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK):
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 45);
+            }
+
+            console.info(`🌐❌ SW: Offline o canale saturo. Preso in carico dallo Smart Upload. 📤`);
             return new Response(JSON.stringify({ status: "OFFLINE_QUEUED", msg: "Canale saturo o offline. Preso in carico dallo Smart Upload." }), {
                 status: 202,
                 headers: { 'Content-Type': 'application/json' }
             });
-        })());
+
+        } catch (error) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: "Anomalia catturata e isolata nel perimetro Zero-Trust", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+            
+            // Log forense asettico.
+            console.warn("⚠️ SW: Fetch Layer Exception...", cleanAssetErr);
+            
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 50);
+            }
+
+            return new Response(JSON.stringify({ status: "EXCEPTION_ISOLATED", msg: cleanAssetErr.message }), {
+                status: 500,
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+        } finally {
+            // 🧼🛡️ ANTI-MEMORY INSPECTION:
+            if (bufferLavoro && bufferLavoro.byteLength > 0) {
+                new Uint8Array(bufferLavoro.buffer).fill(0);
+            }
+            if (finalData && finalData.byteLength > 0 && finalData !== bufferLavoro) {
+                new Uint8Array(finalData.buffer).fill(0);
+            }
+            
+            bufferLavoro = null;
+            finalData = null;
+            console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per l'operazione fetch.`);
+        }
+    }
+});
+
+// Attivazione dell'Event Listener tramite l'esecuzione della costante protetta e congelata
+self.addEventListener('fetch', (event) => {
+    if (event.request.method === 'POST' && event.request.url.includes('/api/submit-modulo')) {
+        event.respondWith(PANZER_FETCH_LAYER.handleModuloSubmission(event));
     }
 });
 ```
