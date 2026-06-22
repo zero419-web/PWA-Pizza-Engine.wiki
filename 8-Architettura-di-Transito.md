@@ -94,18 +94,18 @@ graph TD
 <summary><b>🔹📄 Log di Spedizione</b></summary>
 <br>
 
-| Esempi di Log di Console (SW - RET_DB) | Innesco Operativo |
+| Esempi di Log di Console (SW - PANZER v7.6+ 🪖) | Innesco Operativo / Perimetro Zero-Trust 🔐 |
 | :--- | :--- |
-| `📥🛡️ RET_DB: Modulo intercettato e sigillato nel Bunker.` | POST intercettato e cifrato con Master Key. |
-| `🤝 SW: Handshake crittografico avviato con il server...` | Richiesta della chiave di sessione temporanea. |
-| `🔑 SW: SessionKey ricevuta con successo dall'Ente.` | Chiave di rete importata in RAM volatile. |
-| `🔄 SW: Avvio trans-crittazione per il record: ${recordId}` | Decrittazione Master -> Ricrittazione SessionKey. |
-| `🧼🛡️ SW: Annichilimento RAM plaintext eseguito.` | Esecuzione del .fill(0) anti Memory Inspection. |
-| `🚀 RET_DB: Spedizione telematica in corso...` | Fetch POST del payload trans-cifrato verso l'ente. |
-| `🗑️🛡️ RET_DB: Record ${recordId} bonificato e rimosso definitivamente.` | HTTP 200 OK ricevuto, record eliminato da disco. |
-| `⏳ RET_DB: Rete assente. Record accodato nella stiva d'attesa.` | Fallback offline, gestione delegata al Sync. |
-| `🏎️ RET_DB: Rilevato profilo BroadBand. Parallelismo impostato a: ${max}` | Smart Upload: Calcolo delle code basato su telemetria. |
-| `🚨 RET_DB: Errore critico nel ciclo Zero-Trust sul record: ${id}` | Fallimento di decrittazione/ricrittazione in RAM. |
+| `📦🛡️ SW: Modulo intercettato e sigillato nel Bunker.` | Intercettazione forense nell'evento `fetch`, cifratura nativa e stivaggio nel Cache Storage. |
+| `🛡️🤝 SW: Handshake crittografico avviato con il server per la risorsa: ${vaultUrl}` | Richiesta asincrona dei parametri effimeri per l'importazione volatile AES-GCM lato gateway. |
+| `📦🛡️ SW: Avvio trans-crittazione per la risorsa: ${vaultUrl}` | Ciclo atomico volatile: decrittazione interna core -> ricrittazione con chiave di sessione dell'Ente. |
+| `🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per plainBuffer.` | Direttiva Anti-Memory Inspection: sovrascrittura fisica distruttiva tramite `.fill(0)` nella clausola `finally`. |
+| `🚀 RET_DB: Spedizione telematica in corso...` | Trasmissione del payload binario trans-cifrato (IV + Ciphertext + Tag) protetto dal CPU Thermal Shield. |
+| `🗑️🛡️ RET_DB: Risorsa ${vaultUrl} bonificata e rimossa dal Bunker Cache.` | HTTP 200 OK dal gateway PA, purga definitiva della persistenza locale e tracciamento del token. |
+| `⏳💤 RET_DB: Profilo hardware rilevato [${profile}]. Concorrenza calibrata a: ${limit} canali.` | Smart Sync Layer: campionamento RTT della connessione e parallelismo dinamico adattivo basato su telemetria. |
+| `⚠️ RET_DB: Canale degradato a limit critico durante lo Smart Upload. Sospensione di sicurezza.` | Interruzione atomica immediata della coda tramite `AbortController` per prevenire il fallimento del trasporto. |
+| `🔬⚠️ SW Forensic: Crypto Transfer Exception...` | Attivazione del Method Anti-Profiling: annichilimento dello Stack Trace (`stack: undefined`) |
+| `🛡🧹️ SW: Purga Atomica del sessionStorage eseguita con successo d'ufficio.` | Azzeramento distruttiva e deallocazione dei token e degli URL di transito in chiaro dal contesto UI. |
 
 </details>
 
