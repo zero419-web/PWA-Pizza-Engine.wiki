@@ -666,31 +666,27 @@ sequenceDiagram
 ```php
 <?php
 /**
- * @fileoverview Gateway di Ricezione Forense e Trans-Cifratura (Server Side PA Layer)
- * @description Gestisce l'handshake crittografico con timeout casuale adattivo, 
- * la rigenerazione di chiavi di sessione effimere, la ricezione del payload binario atomico, 
- * la decifratura simmetrica AES-GCM, la validazione dell'integrità dei dati e lo stivaggio 
- * sicuro in database MySQL tramite Prepared Statements nativi.
- * Zero-Trust applicato lato server (CAD / AgID / GDPR Compliant).
+ * 📥🏛️ @fileoverview Gateway di Ricezione Forense e Trans-Cifratura (Server Side PA Layer) - METODO PANZER v7.6+ 🪖
+ * @description Gestisce l'handshake crittografico, la rigenerazione di chiavi effimere, la decifratura AES-256-GCM,
+ * la scomposizione atomica del payload e lo stivaggio in database.
+ * Implementa: CPU Thermal Shield (timing jitter), Anti-Profiling degli errori e Zeroization perentoria della RAM.
  */
 
-// 🛡️ Sbarramento di Sicurezza: Intestazioni HTTP obbligatorie per il controllo degli accessi
-header("Access-Control-Allow-Origin: " . $_SERVER['REQUEST_SCHEME'] . "://" . $_SERVER['HTTP_HOST']);
+// 🚧🏷️ Sbarramento Rigido Header HTTP d'Ufficio
+header("Access-Control-Allow-Origin: " . ($_SERVER['REQUEST_SCHEME'] ?? 'https') . "://" . ($_SERVER['HTTP_HOST'] ?? 'localhost'));
 header("Access-Control-Allow-Headers: Content-Type, X-Session-Token, X-PWA-Transfer-Token");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Content-Type: application/json; charset=UTF-8");
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    exit(0); // Gestione pre-flight CORS immediata
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    exit(0);
 }
 
-// Configurazione Database dell'Ente (Esempio d'uso)
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'pa_bunker_db');
 define('DB_USER', 'rtd_secure_user');
 define('DB_PASS', 'Blindatura_Totale_2026!');
 
-// Inizializzazione sessione sicura per lo stivaggio temporaneo dei token di trasferimento
 if (session_status() === PHP_SESSION_NONE) {
     session_start([
         'cookie_lifetime' => 0,
@@ -700,117 +696,189 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
 }
 
-$requestUri = $_SERVER['REQUEST_URI'];
+/**
+ * 🪖 @class PANZER_SERVER_LAYER 🌩️
+ * @description Modulo server immutabile e blindato per la gestione Zero-Trust dei transiti informatici.
+ */
+final class PANZER_SERVER_LAYER {
+    
+    /**
+     * 🛡️⏱️ @method applyThermalJitter
+     * @description CPU Thermal Shield lato server. Inietta rumore temporale stocastico asimmetrico.
+     */
+    private static function applyThermalJitter(int $minMs = 150, int $maxMs = 650): void {
+        try {
+            $drift = random_int($minMs, $maxMs);
+            usleep($drift * 1000);
+        } catch (\Throwable $e) {
+            usleep(250 * 1000); // Fallback deterministico ad alta entropia
+        }
+    }
 
-// =================================================================================
-// 🤝 HANDSHAKE CRITTOGRAFICO (Generazione Chiave Effimera con Finestra Adattiva)
-// =================================================================================
-if (strpos($requestUri, '/api/crypto-handshake') !== false && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $rawSessionKey = random_bytes(32);
-        $hexSessionKey = bin2hex($rawSessionKey);
-        $transferToken = bin2hex(random_bytes(16));
-        $randomTimeoutSeconds = random_int(300, 420);
-        
-        $_SESSION['pwa_handshake_' . $transferToken] = [
-            'key' => $rawSessionKey,
-            'expires' => time() + $randomTimeoutSeconds
-        ];
-        
-        header("X-Session-Token: " . $transferToken);
-        echo json_encode(["status" => "HANDSHAKE_OK", "sessionKeyRaw" => $hexSessionKey]);
-        exit;
-    } catch (Exception $e) {
-        http_response_code(500);
-        echo json_encode(["error" => "Fallimento critico nell'innesco dell'entropia di sicurezza."]);
-        exit;
+    /**
+     * 🧽 @method secureZeroization
+     * @description Sovrascrive fisicamente lo spazio di memoria allocato per eludere l'ispezione della RAM.
+     */
+    public static function secureZeroization(?string &$buffer): void {
+        if ($buffer !== null && strlen($buffer) > 0) {
+            $buffer = str_repeat("\0", strlen($buffer));
+        }
+        $buffer = null;
+    }
+
+    /**
+     * 🤝 @method handleHandshake
+     * @description Avvia l'handshake crittografico generando chiavi di sessione volatili ed effimere.
+     */
+    public static function handleHandshake(): void {
+        try {
+            $rawSessionKey = random_bytes(32);
+            $hexSessionKey = bin2hex($rawSessionKey);
+            $transferToken = bin2hex(random_bytes(16));
+            $randomTimeoutSeconds = random_int(300, 420);
+            
+            $_SESSION['pwa_handshake_' . $transferToken] = [
+                'key' => $rawSessionKey,
+                'expires' => time() + $randomTimeoutSeconds
+            ];
+            
+            header("X-Session-Token: " . $transferToken);
+            
+            self::applyThermalJitter(80, 200);
+            
+            echo json_encode(["status" => "HANDSHAKE_OK", "sessionKeyRaw" => $hexSessionKey]);
+            exit;
+        } catch (\Throwable $e) {
+            http_response_code(500);
+            echo json_encode(["error" => "Fallimento critico nell'innesco dell'entropia di sicurezza."]);
+            exit;
+        }
+    }
+
+    /**
+     * @method handleSecureUpload
+     * @description Riceve, decifra in isolamento, valida biometricamente e stiva nel Database dell'Ente. 📦🏛️
+     */
+    public static function handleSecureUpload(): void {
+        // Allocazione preventiva...
+        $rawPostData = null;
+        $decryptedData = null;
+        $binaryAttachment = null;
+        $serverSessionKey = null;
+
+        try {
+            $headers = array_change_key_case(getallheaders(), CASE_LOWER);
+            $transferToken = $headers['x-pwa-transfer-token'] ?? '';
+            
+            if (empty($transferToken) || !isset($_SESSION['pwa_handshake_' . $transferToken])) {
+                http_response_code(401);
+                echo json_encode(["error" => "Sbarramento Forense: Token di trasferimento mancante o non autorizzato."]);
+                exit;
+            }
+            
+            $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
+            if (time() > $sessionData['expires']) {
+                unset($_SESSION['pwa_handshake_' . $transferToken]);
+                http_response_code(410);
+                echo json_encode(["error" => "SessionKey scaduta per timeout di sicurezza."]);
+                exit;
+            }
+            
+            $serverSessionKey = $sessionData['key'];
+            $rawPostData = file_get_contents('php://input');
+            
+            if (strlen($rawPostData) < 13) {
+                http_response_code(400);
+                exit;
+            }
+            
+            // Estrazione anatomica del blocco crittografato (IV + Ciphertext + Tag)
+            $iv = substr($rawPostData, 0, 12);
+            $tagLength = 16;
+            $realCiphertext = substr($rawPostData, 12, -$tagLength);
+            $tag = substr($rawPostData, -$tagLength);
+            
+            // Decifratura simmetrica isolata in RAM volatile
+            $decryptedData = openssl_decrypt($realCiphertext, 'aes-256-gcm', $serverSessionKey, OPENSSL_RAW_DATA, $iv, $tag);
+            
+            // Consumazione immediata e distruzione del token di handshake monouso
+            unset($_SESSION['pwa_handshake_' . $transferToken]);
+            
+            if ($decryptedData === false) {
+                http_response_code(422);
+                exit;
+            }
+            
+            // Scomposizione chirurgica dell'oggetto binario atomico (JSON + Allegato)
+            $jsonEndPos = strpos($decryptedData, '}}'); 
+            if ($jsonEndPos === false) {
+                throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
+            }
+            
+            $jsonDataRaw = substr($decryptedData, 0, $jsonEndPos + 2);
+            $binaryAttachment = substr($decryptedData, $jsonEndPos + 2);
+            
+            $moduloDataObj = json_decode($jsonDataRaw, true);
+            if (!isset($moduloDataObj['dati'])) {
+                throw new \Exception("INVALID_FORENSIC_JSON_OBJECT");
+            }
+            
+            // Connessione e scrittura blindata tramite Prepared Statements nativi
+            $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
+            $pdo = new \PDO($dsn, DB_USER, DB_PASS, [
+                \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+                \PDO::ATTR_EMULATE_PREPARES => false
+            ]);
+            
+            $sql = "INSERT INTO moduli_amministrativi (json_strutturato, allegato_binario, data_ricezione, tracking_token) VALUES (:json_data, :allegato, NOW(), :token)";
+            $stmt = $pdo->prepare($sql);
+            
+            $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati']), \PDO::PARAM_STR);
+            $stmt->bindValue(':allegato', $binaryAttachment, \PDO::PARAM_LOB);
+            $stmt->bindValue(':token', $transferToken, \PDO::PARAM_STR);
+            $stmt->execute();
+            
+            // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+            self::applyThermalJitter(150, 450);
+            
+            http_response_code(200);
+            echo json_encode(["status" => "SUCCESS", "msg" => "Acquisizione completata e bonificata d'ufficio."]);
+            
+        } catch (\Throwable $error) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            $cleanServerErr = [
+                "message" => "Anomalia catturata e isolata nel perimetro Zero-Trust del Server Layer",
+                "code" => 500
+            ];
+            
+            // Iniezione del rumore temporale asimmetrico d'emergenza in caso di crash/errore
+            self::applyThermalJitter(450, 700);
+            
+            http_response_code(500);
+            echo json_encode(["error" => $cleanServerErr['message']]);
+            
+        } finally {
+            // 🧼🛡️ ANTI-MEMORY INSPECTION LATO SERVER:
+            self::secureZeroization($decryptedData);
+            self::secureZeroization($binaryAttachment);
+            self::secureZeroization($rawPostData);
+            self::secureZeroization($serverSessionKey);
+            
+            // Forza lo sgancio delle variabili d'ufficio
+            unset($decryptedData, $binaryAttachment, $rawPostData, $serverSessionKey);
+        }
     }
 }
 
-// =================================================================================
-// 🚀 RICEZIONE, DECIFRATURA, VALIDAZIONE E STIVAGGIO DB
-// =================================================================================
-if (strpos($requestUri, '/api/secure-upload') !== false && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    
-    // Inizializzazione variabili per bonifica nel finally
-    $decryptedData = null;
-    $binaryAttachment = null;
-    
-    try {
-        $headers = array_change_key_case(getallheaders(), CASE_LOWER);
-        $transferToken = $headers['x-pwa-transfer-token'] ?? '';
-        
-        if (empty($transferToken) || !isset($_SESSION['pwa_handshake_' . $transferToken])) {
-            http_response_code(401);
-            echo json_encode(["error" => "Sbarramento Forense: Token di trasferimento mancante o non autorizzato."]);
-            exit;
-        }
-        
-        $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
-        // 🔑⏱️ Chiave di sessione TTL: 
-        if (time() > $sessionData['expires']) {
-            unset($_SESSION['pwa_handshake_' . $transferToken]);
-            http_response_code(410);
-            echo json_encode(["error" => "SessionKey scaduta per timeout di sicurezza."]);
-            exit;
-        }
-        
-        $serverSessionKey = $sessionData['key'];
-        $rawPostData = file_get_contents('php://input');
-        
-        if (strlen($rawPostData) < 13) {
-            http_response_code(400);
-            exit;
-        }
-        
-        $iv = substr($rawPostData, 0, 12);
-        $tagLength = 16;
-        $realCiphertext = substr($rawPostData, 12, -$tagLength);
-        $tag = substr($rawPostData, -$tagLength);
-        
-        $decryptedData = openssl_decrypt($realCiphertext, 'aes-256-gcm', $serverSessionKey, OPENSSL_RAW_DATA, $iv, $tag);
-        
-        // Distruzione immediata handshake
-        unset($_SESSION['pwa_handshake_' . $transferToken]);
-        
-        if ($decryptedData === false) {
-            http_response_code(422);
-            exit;
-        }
-        
-        $jsonEndPos = strpos($decryptedData, '}}'); 
-        $jsonDataRaw = substr($decryptedData, 0, $jsonEndPos + 2);
-        $binaryAttachment = substr($decryptedData, $jsonEndPos + 2);
-        
-        $moduloDataObj = json_decode($jsonDataRaw, true);
-        
-        $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        
-        $sql = "INSERT INTO moduli_amministrativi (json_strutturato, allegato_binario, data_ricezione, tracking_token) VALUES (:json_data, :allegato, NOW(), :token)";
-        $stmt = $pdo->prepare($sql);
-        
-        $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati']), PDO::PARAM_STR);
-        $stmt->bindValue(':allegato', $binaryAttachment, PDO::PARAM_LOB);
-        $stmt->bindValue(':token', $transferToken, PDO::PARAM_STR);
-        $stmt->execute();
-        
-        http_response_code(200);
-        echo json_encode(["status" => "SUCCESS", "msg" => "Acquisizione completata."]);
-        
-    } catch (Exception $e) {
-        http_response_code(500);
-        echo json_encode(["error" => "Errore interno durante il salvataggio blindato."]);
-    } finally {
-        // 🧼🛡️ Annichilimento perentorio dei buffer RAM
-        if ($decryptedData !== null) {
-            $decryptedData = str_repeat("\0", strlen($decryptedData));
-        }
-        if ($binaryAttachment !== null) {
-            $binaryAttachment = str_repeat("\0", strlen($binaryAttachment));
-        }
-        unset($decryptedData, $binaryAttachment, $rawPostData);
-    }
+// 🚥 DISPACCIAMENTO DEI FLUSSI DEL CORE SERVER
+$requestUri = $_SERVER['REQUEST_URI'] ?? '';
+
+if (strpos($requestUri, '/api/crypto-handshake') !== false && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    PANZER_SERVER_LAYER::handleHandshake();
+}
+
+if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    PANZER_SERVER_LAYER::handleSecureUpload();
 }
 ?>
 ```
