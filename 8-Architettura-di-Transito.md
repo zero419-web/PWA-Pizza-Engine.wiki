@@ -143,7 +143,7 @@ sequenceDiagram
     %% Fase 3: Ciclo Atomico di Trans-Cifratura e Spedizione (Smart Upload Layer)
     Note over SW: ⏳💤 Smart Sync: Analisi RTT & Calcolo Canali
     
-    rect rgb(240, 248, 255)
+    rect rgb(25, 25, 25)
         Note over SW, SRV: Perimetro Atomico: PANZER_CRYPTO_TRANSFER
         SW->>SRV: 🤝 Handshake preliminare (POST /api/crypto-handshake)
         SRV-->>SW: 🔑 Parametri Effimeri (sessionKeyRaw + X-Session-Token)
@@ -689,7 +689,7 @@ sequenceDiagram
     participant DB as 🗄️ Database dell'Ente (MySQL)
 
     %% FASE 1: HANDSHAKE CRITTOGRAFICO EFFIMERO
-    rect rgb(245, 245, 245)
+    rect rgb(24, 24, 24)
         Note over SW, PHP: 🤝 FASE 1: Handshake Crittografico Volatile
         SW->>PHP: POST /api/crypto-handshake
         Note over PHP: Genera chiave effimera (32 byte) e Transfer Token<br/>Stivaggio in $_SESSION con TTL random (300-420s)
@@ -698,7 +698,7 @@ sequenceDiagram
     end
 
     %% FASE 2: RICEZIONE, ISOLAMENTO E DECIFRATURA ZERO-TRUST
-    rect rgb(240, 248, 255)
+    rect rgb(24, 24, 24)
         Note over SW, PHP: 🔐 FASE 2: Ricezione Forense e Decifratura Simmetrica in RAM
         SW->>PHP: POST /api/secure-upload [Header: X-PWA-Transfer-Token]
         Note over PHP: Verifica sbarramento forense token e TTL in $_SESSION
@@ -708,7 +708,7 @@ sequenceDiagram
     end
 
     %% FASE 3: STIVAGGIO BLINDATO, COMPLIANCE AGID E ZEROIZATION
-    rect rgb(240, 255, 240)
+    rect rgb(24, 24, 24)
         Note over PHP, DB: 🏛️ FASE 3: Scrittura Blindata ed Elusione Memory Inspection
         PHP->>DB: Prepared Statement Nativa (Emulate Prepares = FALSE)
         Note over DB: Query parametrizzata atomica:<br/>json_strutturato (PARAM_STR) + allegato_binario (PARAM_LOB)
@@ -1225,8 +1225,8 @@ document.addEventListener("DOMContentLoaded", () => {
 ```mermaid
 graph LR
     %% Stile dei nodi
-    classDef UI fill:#fff5f5,stroke:#ff9999,stroke-width:2px;
-    classDef SW fill:#f0f8ff,stroke:#99ccff,stroke-width:2px;
+    classDef UI fill:#1a1a1a,stroke:#ffb300,stroke-width:2.5px,color:#ffffff;
+    classDef SW fill:#ffffff,stroke:#1a1a1a,stroke-width:2.5px,color:#000000;
     
     A[🏛️ UI Context: Input allegato_modulo] -->|Listener change| B(⚡ PANZER_VALIDATION_BRIDGE)
     B -->|1. Alloca MessageChannel & trackingId| C[📱 Canale Isolato port1 / port2]
@@ -1506,8 +1506,8 @@ document.addEventListener("DOMContentLoaded", () => {
 ```mermaid
 graph TD
     %% Stile dei nodi
-    classDef SW fill:#f0f8ff,stroke:#99ccff,stroke-width:2px;
-    classDef UI fill:#fff5f5,stroke:#ff9999,stroke-width:2px;
+    classDef UI fill:#1a1a1a,stroke:#ffb300,stroke-width:2.5px,color:#ffffff;
+    classDef SW fill:#ffffff,stroke:#1a1a1a,stroke-width:2.5px,color:#000000;
 
     A[⚙️ Loop performSync nel modulo RET_DB] -->|1. Completamento Promise.all del chunk| B(⚡ PANZER_TELEMETRY_LAYER)
     
@@ -1709,15 +1709,15 @@ if (navigator.serviceWorker) {
 
 ```mermaid
 graph TD
-    %% Stile dei nodi
-    classDef UI fill:#fff5f5,stroke:#ff9999,stroke-width:2px;
-    classDef SW fill:#f0f8ff,stroke:#99ccff,stroke-width:2px;
+    %% Definizione degli Stili ad Altissimo Contrasto (Testo/Sfondo)
+    classDef UI fill:#1a1a1a,stroke:#ffb300,stroke-width:2.5px,color:#ffffff;
+    classDef SW fill:#ffffff,stroke:#1a1a1a,stroke-width:2.5px,color:#000000;
 
     A[🏛️ UI Context: Boot del DOM o Polling Smart ogni 30s] --> B(⚡ PANZER_INVENTORY_BRIDGE)
     B -->|1. Alloca MessageChannel isolato & trackingId| C[📱 Canale Isolato: port1 / port2]
     
     C -->|2. postMessage: GET_BUNKER_INVENTORY| D[🧠 PANZER_INVENTORY_SCANNER]
-    B -->| 🚧⏱️ Sbarramento Temporale| E{Timeout 3000ms?}
+    B -->|🚧⏱️ Sbarramento Temporale| E{Timeout 3000ms?}
     
     E -- 💥 Scaduto --> F[🔬⚠️ SW Forensic: Rigetto ed Anti-Profiling]
     
@@ -1725,7 +1725,9 @@ graph TD
     G -->|4. cache.keys| H[🔍 Estrazione esclusive Chiavi di Richiesta]
     
     H -->|5. waitTillIdle 🌡️🛡️ CPU Thermal Shield| I[🧪 Mappatura Metadati ed Isolamento Zero-Trust]
-    Note over I: Data Leakage Protection:<br/>Parsing esclusivo degli URL (idPratica, tipoModulo, ts)<br/>Nessun accesso al payload cifrato!
+    
+    %% Conversione della Nota in un nodo conforme per evitare l'eccezione di parsing
+    I --- NOTA_I[🔒 Data Leakage Protection:<br/>Parsing esclusivo degli URL idPratica, tipoModulo, ts<br/>Nessun accesso al payload cifrato!]
     
     I -->|6. injectTimingNoise 🛡️⏱️ Anti-Timing| J[📲 Risposta su port1 di Callback]
     
@@ -1738,9 +1740,9 @@ graph TD
     M --> N
     F --> N
 
-    %% Assegnazione delle classi
+    %% Assegnazione delle classi standardizzate
     class A,B,C,E,F,K,L,M,N UI;
-    class D,G,H,I,J SW;
+    class D,G,H,I,J,NOTA_I SW;
 ```
 
 <details>
