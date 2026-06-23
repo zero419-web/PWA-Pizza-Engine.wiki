@@ -51,25 +51,30 @@
 
 ```mermaid
 graph TD
-    A[📝 Front-End: Invio Modulo + Allegati] --> B[🧠 SW: Intercettazione Fetch]
-    B --> C[🔐 Cifratura Master Key + Header X-PWA-LOCKED-UPLOAD]
-    C --> D[(📦🛡️ Stivaggio di Sicurezza in Bunker RET_DB)]
+    A[🏛️ UI Context: Pre-validazione File via Validation Bridge] -->|MessageChannel Isolato| B[🔬🛡️ SW: Ispezione DNA su 3 Scomparti Stagni]
+    B -->|Struttura Valida| C[📝 UI Context: Richiesta Cifratura Interna /__panzer_bunker_encrypt]
+    C -->|POST Payload Grezzo| D[📦🛡️ SW: Cifratura Nativa e Stivaggio preventivo nel Bunker Cache]
     
-    D --> E{📡 Verifica Rete Reale}
+    D --> E{📡 SW Sync Layer: Verifica Rete Reale}
     
-    E -- 🟢 ONLINE --> F[🤝 Handshake: Richiesta Server SessionKey]
-    E -- 🔴 OFFLINE --> G[⏳ Coda RET_DB: Attivazione Smart Upload]
+    E -- 🔴 OFFLINE --> F[⏳💤 Smart Upload Loop: Campionamento RTT e Calcolo Concorrenza]
+    E -- 🟢 ONLINE --> G[🤝 Handshake Crittografico: POST /api/crypto-handshake]
     
-    G -->|🔄 Rete Ripristinata: Analisi Profilo Connessione| H[🚀 Esecuzione Invii Paralleli Bilanciati]
-    H --> F
+    F -->|🔄 Rete Ripristinata o Idonea| G
     
-    F --> I[📥 Estrazione in RAM & Decrittazione Master Key]
-    I --> J[🔄 Ricrittazione immediata con Server SessionKey]
-    J --> K[🧼 Bonifica Perentoria RAM via .fill 0 <br/> & Minimizzazione con Protocollo Black-Hole 🕳️ ]
-    K --> L[📤 Spedizione payload al Server HTTP POST]
-    L --> M{📋 Validazione Server HTTP 200 OK?}
-    M -- Sì --> N[🗑️ Cancellazione Definitiva dal Bunker]
-    M -- No --> G
+    G -->|Estrazione parametri effimeri ed Importazione AES-GCM| H[⚡ PANZER_CRYPTO_TRANSFER: Upper Scope Allocation]
+    H -->|🌡️🛡️ CPU Thermal Shield| I[📥 Estrazione dal Bunker Cache & Decrittazione Interna]
+    I -->|Trans-Cifratura Volatile| J[🔐 Ricrittazione immediata con Server SessionKey]
+    J -->|🛡️🧹 Zeroization| K[🧼 Bonifica Perentoria RAM via .fill 0 su tutti i Buffer]
+    K -->|🌡️🛡️ CPU Thermal Shield| L[🚀 RET_DB: Spedizione Telematica POST /api/secure-upload]
+    
+    L --> M{📋 Gateway Server PA: HTTP 200 OK?}
+    
+    M -- Sì --> N[🗑️🛡️ RET_DB: Risorsa Bonificata e Rimossa dal Bunker Cache]
+    N --> O[🛡️🧹 UI Context: Purga Atomica del sessionStorage e Telemetria Progress]
+    
+    M -- No / Eccezione --> P[🔬⚠️ SW Forensic: Attivazione Exception & Timing Noise]
+    P -->| 🏴‍☠️ Anti-Profiling: Stack Trace Annichilito| F
 ```
 
 ***
