@@ -123,21 +123,45 @@ graph TD
 ```mermaid
 sequenceDiagram
     autonumber
-    participant UI as 📱 1. Client / Form Frontend
-    participant SW as 🧠 2. Service Worker
-    participant BC as 🗄️ 3. Bunker Cache Storage
+    participant UI as 📱 UI Context (Client)
+    participant SW as 🧠 Service Worker (Core)
+    participant BC as 🗄️ Bunker Cache Storage
+    participant SRV as 🏛️ Server Layer (Gateway PA)
 
-    UI->>SW: 🚪 Invia modulo (POST /api/submit-modulo)
-    Note over SW: Conversione in Uint8Array<br/>🔐 Cifratura su buffer dedicato
-    SW->>BC: 🏷️ Salva in Cache (Header X-PWA-LOCKED-UPLOAD = TRUE)
-    Note over SW: 🧼🛡️ Annichilimento fisico memoria via .fill(0)
+    %% Fase 1: Validazione Preventiva degli Allegati
+    UI->>SW: 🔬 Invio Allegato via Validation Bridge (MessageChannel)
+    Note over SW: 🌡️🛡️ CPU Thermal Shield<br/>Euristica DNA: isValidBlob()
+    SW-->>UI: 🟢 Esito Struttura Conforme (Mime/Size Validated)
+
+    %% Fase 2: Cifratura Interna e Stivaggio Preventivo
+    UI->>SW: 📝 POST Payload Grezzo a /__panzer_bunker_encrypt
+    Note over SW: Cifratura Nativa nel Thread Isolato
+    SW->>BC: 🏷️ Stivaggio del record cifrato nel Bunker Cache
+    Note over SW: 🛡️🧹 Zeroization RAM via .fill(0)
+    SW-->>UI: 📋 Risposta 200 OK (Handshake locale validato)
+
+    %% Fase 3: Ciclo Atomico di Trans-Cifratura e Spedizione (Smart Upload Layer)
+    Note over SW: ⏳💤 Smart Sync: Analisi RTT & Calcolo Canali
     
-    alt Canale ONLINE 🟢
-        SW->>SW: Trans-cifratura ed invio istantaneo
-        SW-->>UI: 📋 HTTP 200 (Inviato e bonificato)
-    else Canale OFFLINE 🔴
-        SW-->>UI: ⏳ HTTP 202 (Accodato nel Bunker)
+    rect rgb(240, 248, 255)
+        Note over SW, SRV: Perimetro Atomico: PANZER_CRYPTO_TRANSFER
+        SW->>SRV: 🤝 Handshake preliminare (POST /api/crypto-handshake)
+        SRV-->>SW: 🔑 Parametri Effimeri (sessionKeyRaw + X-Session-Token)
+        
+        SW->>BC: 📥 Estrazione della risposta stivata localmente
+        BC-->>SW: Payload Cifrato (Master Key)
+        Note over SW: Decrittazione Interna Core -> Ricrittazione con Server SessionKey
+        Note over SW: 🛡️🧹 Zeroization RAM immediata del plainBuffer
+        
+        SW->>SRV: 🚀 Invio Payload Trans-Cifrato (POST /api/secure-upload)
+        Note over SRV: Decifratura AES-256-GCM + Scudo Termico<br/>Stivaggio in DB via Prepared Statement
+        SRV-->>SW: 🟢 HTTP 200 SUCCESS (Acquisizione completata)
     end
+
+    %% Fase 4: Purga e Telemetria Finale
+    SW->>BC: 🗑️🛡️ Rimozione definitiva della risorsa bonificata
+    SW-->>UI: 📢 Broadcast UPLOAD_PROGRESS (100% Completato)
+    Note over UI: 🛡️🧹 Purga atomica del sessionStorage
 ```
 
 <details>
@@ -287,31 +311,38 @@ self.addEventListener('fetch', (event) => {
 ```mermaid
 sequenceDiagram
     autonumber
-    %% Definizione delle tre corsie orizzontali
-    participant OS as 📡 1. Canale Radio (Event Sync)
-    participant RET as ⚙️ 2. Modulo RET_DB (Service Worker)
+    participant OS as 📡 1. Sincronizzazione OS (Sync Event)
+    participant RET as ⚙️ 2. PANZER_SYNC_LAYER (Service Worker)
     participant BC as 🗄️ 3. Bunker Cache Storage
+    participant TM as 📢 4. PANZER_TELEMETRY_LAYER (Broadcast)
 
     %% RISVEGLIO E SCANSIONE FORENSE
-    OS->>RET: 🔄 Sveglia il canale tramite Evento 'sync' (RET_DB_UPLOAD)
-    Note over RET: 🧪 Sbarramento anti Lie-Fi: checkRealOnline('sync')<br/>Interroga caches.open(CONFIG.cacheName)
-    RET->>BC: 🔍 Scansione metadati su tutte le chiavi (cache.keys)
-    BC-->>RET: 📋 Filtro forense: estrazione solo moduli con header 'X-PWA-LOCKED-UPLOAD' == 'TRUE'
+    OS->>RET: 🔄 Sveglia il canale tramite Evento 'sync'
+    Note over RET: 🧪 Sbarramento anti Lie-Fi: checkRealOnline('sync')<br/>Apertura perimetro: caches.open(CONFIG.cacheName)
+    RET->>BC: 🔍 Scansione ed estrazione chiavi locali (cache.keys)
+    BC-->>RET: 📋 Parsing e sanitizzazione URL (idPratica, tipoModulo, ts)
 
     %% PROFILAZIONE HARDWARE E CHUNKING
-    Note over RET: 📊 Interroga getNetworkProfile() per misurare le tolleranze hardware<br/>🏎️ Estrae il parametro fisico di concorrenza (.limit dell'Ente)
+    Note over RET: 📊 Interroga getNetworkProfile() per misurare le tolleranze hardware<br/>⏳💤 Calcolo deterministico della concorrenza (.limit della connessione)
+    Note over RET, BC: 🔀 Segmentazione chirurgica della Coda (Chunking adattivo)
     
     %% CICLO DI SPEDIZIONE PARALLELO CONTROLLATO
-    Note over RET, BC: 🔀 Segmentazione della Coda (Chunking deterministico)
-    loop Per ogni blocco di richieste fino alla concorrenza massima (maxParallelRequests)
+    loop Per ogni lotto di richieste (fino a maxParallelRequests)
+        Note over RET: 🌡️🛡️ CPU Thermal Shield: waitTillIdle() prima del chunk
+        
         alt Profilo di Rete Critico 🔴 (netProfile.limit == 1)
-            Note over RET: ⚠️ Canale saturo/degradato: Sospensione di sicurezza<br/>Attiva syncAbortController.abort()
+            Note over RET: ⚠️ Canale degradato in corso d'opera: Sospensione di sicurezza<br/>Innesco immediato: syncAbortController.abort()
         else Profilo di Rete Idoneo 🟢 (netProfile.limit > 1)
-            Note over RET: Esegue Promise.all(chunk.map) per invii paralleli<br/>Innesca transCrittaESpedisci(req.url) per ogni modulo
-            RET->>BC: 🗑️ Distruzione fisica della risorsa locale (cache.delete) dopo OK del server
+            Note over RET: Esecuzione concorrente: Promise.all(chunk.map)
+            Note over RET: Delega ciclo atomico a PANZER_CRYPTO_TRANSFER<br/>(Handshake /api/crypto-handshake + Invio /api/secure-upload)
+            RET->>BC: 🗑️🛡️ Rimozione della risorsa confermata dal server (cache.delete)
+            
+            %% INNESTO CHIRURGICO DI TELEMETRIA
+            RET->>TM: 🏛️ Calcolo avanzamento e notifica asincrona (notificaAvanzamentoUI)
+            TM-->>RET: 📢 Broadcast UPLOAD_PROGRESS inviato ai client visibili
         end
     end
-    Note over RET, OS: 📋 Allineamento telematico completato con successo
+    Note over RET, OS: 📋 Allineamento telematico completato e RAM bonificata d'ufficio
 ```
 
 <details>
@@ -461,18 +492,31 @@ self.addEventListener('sync', (event) => {
 ```mermaid
 sequenceDiagram
     autonumber
-    participant B as 📦🛡️ Bunker Cache (Disco)
-    participant SW as 🧠 Service Worker (RAM)
-    participant S as 🖥️ Server Remoto (PA)
+    participant B as 🗄️ Bunker Cache Storage
+    participant SW as 🧠 PANZER_CRYPTO_TRANSFER (RAM)
+    participant S as 🏛️ Server Layer (Gateway PA)
 
-    SW->>S: 🚪 1. Bussa-Server (POST /api/crypto-handshake)
-    S-->>SW: 🔑 2. Ritorna X-Session-Token + SessionKey (Effimera)
-    B->>SW: 📥 3. Estrazione Record da Cache (Cifrato Master Key)
-    Note over SW: 🔄 4. Decrittazione con Master Key [encryptionKey]<br/>& Ricrittazione con SessionKey Server
-    Note over SW: 🧼 5. Bonifica Perentoria RAM (fill(0). <br/> & Minimizzazione con Protocollo Black-Hole 🕳️ )
-    SW->>S: 🚀 6. Spedizione Trans-Cifrata (POST /api/secure-upload)
-    S-->>SW: 📋 7. HTTP 200 OK (Ricevuto e Validato)
-    SW->>B: 🗑️ 8. Cancellazione Definitiva Risorsa via cache.delete
+    Note over SW: ⚡ Upper Scope Allocation: Pre-allocazione variabili di bonifica
+    
+    SW->>S: 🤝 Handshake preliminare (POST /api/crypto-handshake)
+    Note over S: Generazione parametri effimeri (TTL 300-420s)
+    S-->>SW: 🔑 Parametri Effimeri (sessionKeyRaw + X-Session-Token)
+    
+    SW->>B: 📥 Estrazione della risposta stivata localmente (cache.match)
+    B-->>SW: Payload Cifrato (Master Key)
+    
+    Note over SW: 🌡️🛡️ CPU Thermal Shield: waitTillIdle() prima di decifrare
+    Note over SW: Decrittazione Interna Core -> Ricrittazione con Server SessionKey
+    Note over SW: Consumazione immediata e distruzione del token di handshake
+    
+    SW->>S: 🚀 Spedizione del payload trans-cifrato (POST /api/secure-upload)
+    Note over S: Decifratura AES-256-GCM + Prepared Statements SQL
+    S-->>SW: 🟢 HTTP 200 SUCCESS (Acquisizione completata)
+    
+    SW->>B: 🗑️🛡️ Rimozione definitiva della risorsa confermata (cache.delete)
+    
+    Note over SW:🛡️⏱️ CPU Thermal Shield: injectTimingNoise() basato sull'esito
+    Note over SW: 🛡️🧹 Zeroization: .fill(0) su tutti i buffer nel blocco 'finally'
 ```
 
 <details>
@@ -639,30 +683,43 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
 ```mermaid
 sequenceDiagram
-    %% Definizione delle 3 Colonne Orizzontali (Partecipanti)
-    participant SW as 🧠 1. Service Worker (Client)
-    participant PHP as 🖥️ 2. Server Gateway (PHP/RAM)
-    participant DB as 🏛️ 3. Database Ente (MySQL)
+    autonumber
+    participant SW as 🧠 PANZER_CRYPTO_TRANSFER (Client)
+    participant PHP as 🏛️ PANZER_SERVER_LAYER (PHP final Class)
+    participant DB as 🗄️ Database dell'Ente (MySQL)
 
-    %% FASE 1: HANDSHAKE
-    Note over SW, PHP: 🤝 FASE 1: Innesco ed Handshake Crittografico
-    SW->>PHP: 🚪 POST /api/crypto-handshake
-    Note over PHP: Genera Key AES-256 effimera<br/>Calcola Timeout Random (5-7 min)<br/>Salva i parametri in $_SESSION
-    PHP-->>SW: 📤 Ritorna HTTP 200 OK + X-Session-Token
+    %% FASE 1: HANDSHAKE CRITTOGRAFICO EFFIMERO
+    rect rgb(245, 245, 245)
+        Note over SW, PHP: 🤝 FASE 1: Handshake Crittografico Volatile
+        SW->>PHP: POST /api/crypto-handshake
+        Note over PHP: Genera chiave effimera (32 byte) e Transfer Token<br/>Stivaggio in $_SESSION con TTL random (300-420s)
+        Note over PHP: 🛡️⏱️ CPU Thermal Shield: applyThermalJitter(80, 200)
+        PHP-->>SW: Ritorna X-Session-Token (Header) + sessionKeyRaw (JSON)
+    end
 
-    %% FASE 2: DECIFRATURA
-    Note over SW, PHP: 🔐 FASE 2: Spedizione e Ispezione Forense in RAM
-    SW->>PHP: 🚀 POST /api/secure-upload (Payload Cifrato)
-    Note over PHP: Verifica validità Token in $_SESSION<br/>Decifra via openssl_decrypt (AES-GCM)<br/>🔥 Annichila Key istantaneamente (unset)
-    Note over PHP:🧪 Valida integrità e tag crittografico<br/>Isola Blocco Atomico (JSON + PDF)
+    %% FASE 2: RICEZIONE, ISOLAMENTO E DECIFRATURA ZERO-TRUST
+    rect rgb(240, 248, 255)
+        Note over SW, PHP: 🔐 FASE 2: Ricezione Forense e Decifratura Simmetrica in RAM
+        SW->>PHP: POST /api/secure-upload [Header: X-PWA-Transfer-Token]
+        Note over PHP: Verifica sbarramento forense token e TTL in $_SESSION
+        Note over PHP: Estrazione anatomica blocco (IV + Ciphertext + Tag)<br/>Decifratura isolata via openssl_decrypt (aes-256-gcm)
+        Note over PHP: 🚨 Consumazione immediata e distruzione del token in $_SESSION
+        Note over PHP: Scomposizione chirurgica dell'oggetto binario atomico (JSON + Allegato)
+    end
 
-    %% FASE 3: STIVAGGIO E BONIFICA
-    Note over PHP, DB: 🏛️ FASE 3: Archiviazione Blindata e Purgatura
-    PHP->>DB: 🧬 Prepared Statement Nativa (PDO::PARAM_LOB)
-    Note over DB: Scrittura a registro sicura<br/>Zero rischi SQL-Injection
-    DB-->>PHP: 💾 Record salvato con successo
-    Note over PHP: 🧼 Sovrascrive stringhe in chiaro (str_repeat \0)<br/>Sgancia i puntatori della RAM
-    PHP-->>SW: 📋 HTTP 200 OK SUCCESS (Upload Completato)
+    %% FASE 3: STIVAGGIO BLINDATO, COMPLIANCE AGID E ZEROIZATION
+    rect rgb(240, 255, 240)
+        Note over PHP, DB: 🏛️ FASE 3: Scrittura Blindata ed Elusione Memory Inspection
+        PHP->>DB: Prepared Statement Nativa (Emulate Prepares = FALSE)
+        Note over DB: Query parametrizzata atomica:<br/>json_strutturato (PARAM_STR) + allegato_binario (PARAM_LOB)
+        DB-->>PHP: Conferma di avvenuta scrittura a registro
+        
+        Note over PHP: 🛡️⏱️ CPU Thermal Shield: applyThermalJitter(150, 450)
+        PHP-->>SW: Ritorna HTTP 200 SUCCESS (Acquisizione completata)
+        
+        Note over PHP: 🛡️🧹 Anti-Memory Inspection:<br/>secureZeroization() via str_repeat("\0") su tutti i buffer dell'Upper Scope
+        Note over PHP: 🧹🪝 Sgancio totale dei puntatori prima del Garbage Collector
+    end
 ```
 
 <details>
@@ -1163,13 +1220,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ## 🧪 6. Pre-Validazione Allegati via postMessage (Frontend Linkage)
 
-- 🔝 Al fine di ottimizzare l'esperienza utente e garantire l'integrità dei flussi documentali prima della fase di sottomissione telematica, il motore *Panzer v7* espone un canale di verifica preventiva. Il frontend può delegare il controllo strutturale dei file selezionati (es. conformità dei documenti PDF) al Service Worker sfruttando l'interfaccia nativa `postMessage` e riciclando la funzione del core `isValidBlob`.
+- 🔝 Al fine di ottimizzare l'esperienza utente e garantire l'integrità dei flussi documentali prima della fase di sottomissione telematica, il motore *Panzer v7+ 🪖* espone un canale di verifica preventiva. Il frontend può delegare il controllo strutturale dei file selezionati (es. conformità dei documenti PDF) al Service Worker sfruttando l'interfaccia nativa `postMessage` e riciclando la funzione del core `isValidBlob`.
 
 ```mermaid
 graph LR
-    A[📄 Frontend: input type=file] -->|💬 postMessage: FILE_CHECK| B[🧠 Service Worker: Event Message]
-    B -->|🔍 Riciclo Funzione| C[🧪 isValidBlob: DNA Magic Numbers]
-    C -->|📲 Risposta Canale Bi-direzionale| A
+    %% Stile dei nodi
+    classDef UI fill:#fff5f5,stroke:#ff9999,stroke-width:2px;
+    classDef SW fill:#f0f8ff,stroke:#99ccff,stroke-width:2px;
+    
+    A[🏛️ UI Context: Input allegato_modulo] -->|Listener change| B(⚡ PANZER_VALIDATION_BRIDGE)
+    B -->|1. Alloca MessageChannel & trackingId| C[📱 Canale Isolato port1 / port2]
+    
+    C -->|2. postMessage: VERIFY_ATTACHMENT| D[🧠 PANZER_MESSAGE_LAYER]
+    B -->| 🚧⏱️ Sbarramento di Sicurezza| E{Timeout 5000ms?}
+    
+    E -- 💥 Scaduto --> F[🔬⚠️ SW Forensic: Rigetto ed Anti-Profiling]
+    
+    D -->|3. waitTillIdle 🌡️🛡️ CPU Thermal Shield| G[🔬 SW Core: isValidBlob DNA Check]
+    G -->|4. Analisi Euristica e Magic Numbers| H[📲 Risposta su port1 di Callback]
+    
+    H --> I{📋 Esito Valid?}
+    
+    I -- 🟢 Sì --> J[📈 requestAnimationFrame: Iniezione HTML Conforme AgID & Abilita Submit]
+    I -- 🔴 No --> K[🔬⚠️ Anti-Profiling: Annichilimento Stack Trace & Pulizia Input Field]
+    
+    J --> L[🛡️🧹 Anti-Memory Ispection: Zeroization dei Buffer e dei Puntatori RAM]
+    K --> L
+    F --> L
+
+    %% Assegnazione delle classi per impatto visivo
+    class A,B,C,E,F,I,j,K,L UI;
+    class D,G,H SW;
 ```
 
 <details>
@@ -1424,8 +1505,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ```mermaid
 graph TD
-    A[🧠 SW: performSync esegue chunk di invio] -->|💬 postMessage: UPLOAD_PROGRESS| B[📄 Frontend: Ricezione stato avanzamento]
-    B --> C[📊 Aggiornamento Barra UI & Testo Adattivo basato su netProfile.limit]
+    %% Stile dei nodi
+    classDef SW fill:#f0f8ff,stroke:#99ccff,stroke-width:2px;
+    classDef UI fill:#fff5f5,stroke:#ff9999,stroke-width:2px;
+
+    A[⚙️ Loop performSync nel modulo RET_DB] -->|1. Completamento Promise.all del chunk| B(⚡ PANZER_TELEMETRY_LAYER)
+    
+    B -->|2. waitTillIdle CPU Thermal Shield| C[🔍 self.clients.matchAll: Tipo Window]
+    C -->|3. Filtro Forense: Solo Client in visibilityState == visible| D[📢 client.postMessage: UPLOAD_PROGRESS]
+    
+    D --> E{ 🚧 Sbarramento UI: self.location.origin Validato?}
+    
+    E -- 🔴 No / Iniezione XSS --> F[💥 Abort e Ignora il Messaggio]
+    E -- 🟢 Sì --> G(⚡ PANZER_UI_TELEMETRY_RECEIVER)
+    
+    G -->|4. Profilazione Dinamica del Canale| H[📊 Calcolo Eliche: Ottimale / Degradata / Critica]
+    
+    H -->|5. Scongiura Layout Thrashing| I[📈 window.requestAnimationFrame]
+    I -->|6. Aggiornamento Atomico| J[📱 Modifica barra.value & testo.innerHTML]
+    
+    J -->|7. Verifica Completamento: inviati >= totali| K{Sync Conclusa?}
+    K -- Sì --> L[⏳ Scomparsa programmata ed occultamento classe hidden dopo 5s]
+    K -- No --> M[🛡️🧹 Anti-Memory Ispection: Zeroization stringhe ed annichilimento riferimenti DOM]
+    L --> M
+
+    %% Assegnazione delle classi
+    class A,B,C,D SW;
+    class E,F,G,H,I,J,K,L,M UI;
 ```
 <details>
 <summary><b>🔹Example ( SW Core Layer Extension ) ⚙️🦈🔡</b>
@@ -1603,9 +1709,38 @@ if (navigator.serviceWorker) {
 
 ```mermaid
 graph TD
-    A[📄 Frontend: Richiesta Stato Coda] -->|💬 postMessage: GET_BUNKER_INVENTORY| B[🧠 SW: Scansione chiavi caches.keys]
-    B -->|🔍 Isolamento record| C[🧼 Estrazione ID Forensi e Timestamp]
-    C -->|📲 Invio Array Metadati| A
+    %% Stile dei nodi
+    classDef UI fill:#fff5f5,stroke:#ff9999,stroke-width:2px;
+    classDef SW fill:#f0f8ff,stroke:#99ccff,stroke-width:2px;
+
+    A[🏛️ UI Context: Boot del DOM o Polling Smart ogni 30s] --> B(⚡ PANZER_INVENTORY_BRIDGE)
+    B -->|1. Alloca MessageChannel isolato & trackingId| C[📱 Canale Isolato: port1 / port2]
+    
+    C -->|2. postMessage: GET_BUNKER_INVENTORY| D[🧠 PANZER_INVENTORY_SCANNER]
+    B -->| 🚧⏱️ Sbarramento Temporale| E{Timeout 3000ms?}
+    
+    E -- 💥 Scaduto --> F[🔬⚠️ SW Forensic: Rigetto ed Anti-Profiling]
+    
+    D -->|3. self.location.origin Validato| G[📊 caches.open: Accesso a CONFIG.cacheName]
+    G -->|4. cache.keys| H[🔍 Estrazione esclusive Chiavi di Richiesta]
+    
+    H -->|5. waitTillIdle 🌡️🛡️ CPU Thermal Shield| I[🧪 Mappatura Metadati ed Isolamento Zero-Trust]
+    Note over I: Data Leakage Protection:<br/>Parsing esclusivo degli URL (idPratica, tipoModulo, ts)<br/>Nessun accesso al payload cifrato!
+    
+    I -->|6. injectTimingNoise 🛡️⏱️ Anti-Timing| J[📲 Risposta su port1 di Callback]
+    
+    J --> K{📋 Esito success?}
+    
+    K -- 🟢 Sì --> L[📈 window.requestAnimationFrame: Generazione riga HTML ed iniezione in lista]
+    K -- 🔴 No --> M[🔬⚠️ Anti-Profiling: Annichilimento Stack Trace dello Scanner]
+    
+    L --> N[🛡️🧹 Anti-Memory Ispection: Zeroization dei Buffer HTML e dei riferimenti DOM]
+    M --> N
+    F --> N
+
+    %% Assegnazione delle classi
+    class A,B,C,E,F,K,L,M,N UI;
+    class D,G,H,I,J SW;
 ```
 
 <details>
