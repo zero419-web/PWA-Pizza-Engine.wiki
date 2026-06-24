@@ -8,8 +8,11 @@
 > - Di **Grado elevato** simile allo Standard **Militari** 🪖🎖️
 >
 > * 🧼💻 **REQ-01 (Annichilimento RAM):** Bonifica perentoria e immediata della memoria volatile post-transazione per l'azzeramento totale del plaintext.
+>
 > * 🚨🛡️ **REQ-02 (🐤 Canarino Crittografico):** Sistemi attivi di monitoraggio anti-tampering sulla Master Key con autodistruzione controllata del buffer.
+>
 > * 📶🌀 **REQ-03 (Resilienza e Telemetria):** Presa in carico offline d'ufficio, salvataggio sicuro dei log, telemetria asincrona zero-impact e chunking parallelo vincolato deterministicamente alle tolleranze hardware.
+>
 > * 🌳⚙️ **REQ-04 (Sovranità Vanilla 🍦):** Sviluppo tassativamente nativo ("Vanilla Code") per l'eliminazione totale di framework di terze parti e protezione da Supply Chain Attacks. ⛓️⛓️‍💥
 
 ### 🌀📌 Questo Capitolo:
