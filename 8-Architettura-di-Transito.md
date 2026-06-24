@@ -2156,47 +2156,59 @@ document.addEventListener("submit", (event) => {
 
 // 🪝 INESTO NELL'EVENTO FETCH DEL CORE PANZER ⚙️🪖:
 self.addEventListener('fetch', (event) => {
-    // 🚧 Isolamento delle richieste GET per documenti HTML applicando l'adattabilità massima
     if (event.request.method === 'GET' && !event.request.url.includes('favicon.ico')) {
         const url = new URL(event.request.url);
         
-        // 🔍 Verifica se la risorsa appartiene al dominio di origine per evitare cross-origin iniezioni
         if (url.origin === self.location.origin) {
             event.respondWith((async () => {
                 try {
-                    // Preleva la risposta originale (sfruttando le stive cache o la rete nativa del Panzer ⚙️🪖)
                     const networkResponse = await fetch(event.request);
                     const contentType = networkResponse.headers.get('Content-Type') || '';
 
-                    // 🚧 Sbarramento selettivo: Iniettiamo solo se si tratta effettivamente di un documento HTML
                     if (contentType.includes('text/html')) {
                         let htmlTesto = await networkResponse.text();
                         
-                        // 🪝 Strategia di iniezione a tolleranza d'errore (Fault-Tolerant Injection Pattern)
+                        // 🔐 1. GENERAZIONE NONCE CRITTOGRAFICO RUNTIME (Sgravo Totale dei Sistemi PA 🏛️🌩️)
+                        const arrayBinario = new Uint8Array(16);
+                        self.crypto.getRandomValues(arrayBinario);
+                        const tokenNonce = btoa(String.fromCharCode(...arrayBinario)).replace(/=/g, "");
+
+                        // 💉 2. INIEZIONE AD ADATTABILITÀ MASSIMA VINCOLATA AL NONCE
+                        const scriptTag = `<script nonce="${tokenNonce}">${CODICE_SHIELD_FRONTEND}</script>`;
                         if (htmlTesto.includes('</body>')) {
-                            htmlTesto = htmlTesto.replace('</body>', `<script>${CODICE_SHIELD_FRONTEND}</script></body>`);
+                            htmlTesto = htmlTesto.replace('</body>', `${scriptTag}</body>`);
                         } else if (htmlTesto.includes('</html>')) {
-                            htmlTesto = htmlTesto.replace('</html>', `<script>${CODICE_SHIELD_FRONTEND}</script></html>`);
+                            htmlTesto = htmlTesto.replace('</html>', `${scriptTag}</html>`);
                         } else {
-                            // 🪝🏷️ Se la pagina è malformata o priva di tag di chiusura, appendiamo lo shield in coda
-                            htmlTesto = htmlTesto + `<script>${CODICE_SHIELD_FRONTEND}</script>`;
+                            htmlTesto = htmlTesto + scriptTag;
                         }
 
-                        // 🌀 Rigenerazione della risposta mantenendo intatti gli header originali del server
+                        // 🛡️🔩 3. MUTAZIONE DELLE REGOLE CSP IN TRANSITO LATO CLIENT
+                        const nuoviHeaders = new Headers(networkResponse.headers);
+                        if (nuoviHeaders.has('Content-Security-Policy')) {
+                            let csp = nuoviHeaders.get('Content-Security-Policy');
+                            // 🪝 Innesta l'autorizzazione per il nonce generato senza abilitare 'unsafe-inline'
+                            csp = csp.replace("script-src", `script-src 'nonce-${tokenNonce}'`);
+                            nuoviHeaders.set('Content-Security-Policy', csp);
+                        } else {
+                            // Se il server legacy era sprovvisto di CSP, ne creiamo una rigida di protezione.
+                            nuoviHeaders.set('Content-Security-Policy', `default-src 'self'; script-src 'self' 'nonce-${tokenNonce}'; object-src 'none';`);
+                        }
+
+                        // 📦 4. RIGENERAZIONE DELLA RISPOSTA CON COMPLIANCE AUTOMATICA
                         return new Response(htmlTesto, {
                             status: networkResponse.status,
                             statusText: networkResponse.statusText,
-                            headers: networkResponse.headers
+                            headers: nuoviHeaders
                         });
                     }
 
                     return networkResponse;
                 } catch (error) {
-                    // Fallback asettico in caso di anomalia nel parsing del testo
                     return fetch(event.request);
                 }
             })());
-            return; // Interrompe il matching per questa richiesta lasciando fluire l'architettura
+            return;
         }
     }
 
@@ -2205,6 +2217,30 @@ self.addEventListener('fetch', (event) => {
 ```
 
 </details>
+
+> [!WARNING]
+> ⚠️ **RETE E SICUREZZA: MANIPOLAZIONE DI CORS E INTESTAZIONI IN TRANSITO**
+> 
+> 💉 L'adozione dell'Iniettore Universale non si limita alla modifica del payload HTML, ma interviene direttamente sulla **pipeline delle risposte HTTP**. Questo introduce un impatto diretto sui meccanismi di sicurezza nativi del browser:
+> 
+> 1). **Sanificazione delle Intestazioni CORS (Cross-Origin Resource Sharing):** Poiché il Service Worker agisce come proxy, se le risorse legacy richiamano endpoint configurati con policy CORS rigide o restrittive, la mutazione della risposta potrebbe far scattare blocchi di sicurezza nel browser.
+> 👩‍💻 L'Istruttore Informatico deve accertarsi che il perimetro operi in regime di *Same-Origin*.
+>
+> 2). **Riscrittura Forzata della CSP (Content-Security-Policy):** Il codice intercetta l'header CSP originale emesso dal server della PA 🌩️🏛️ e ne sostituisce chirurgicamente le direttive `script-src` per iniettare il *Nonce* monouso crittografico ad alta entropia. Se il server legacy non emette alcuna CSP, il Service Worker ne genera d'ufficio una rigida (`default-src 'self'`).
+
+> [!TIP]
+> 🚀 **VANTAGGI STRATEGICI (Sgravo Tecnologico dell'Ente 🏛️)**
+> 
+> - 🍃 **Zero Server-Overhead:** Nessun intervento sistemistico, di patching o di ricompilazione sui server fisici ereditati (Apache, Nginx, IIS, ecc.). I tecnici della PA non devono riconfigurare i file di sistema.
+> - ⚖️ **Adeguamento Normativo Istantaneo:** Permette a software obsoleti o non più supportati da fornitori esterni di diventare immediatamente conformi alle direttive **AgID** e all'**Art. 32 del GDPR** (sicurezza del trattamento via annichilimento della RAM 🧽).
+> - 🏥 **Prevenzione XSS Dinamica:** L'uso del sistema a *Nonce* dinamico impedisce che l'abilitazione dello scudo diventi un vettore di vulnerabilità. Il browser eseguirà solo e soltanto il codice firmato a runtime dal Service Worker.
+
+> [!NOTE]
+> 📉 **LIMITI INTRINSECI E SVANTAGGI ARCHITETTURALI**
+> 
+> - 🪝 **Dipendenza dal Tracciato URL:** La cattura dell'evento sul front-end si affida alla corrispondenza del target (`event.target.action.includes('/api/submit-modulo')`). Se i programmatori dell'applicativo legacy modificano la rotta di sottomissione senza aggiornare i parametri del Panzer, la protezione fallisce silenziosamente (*Silent Bypass*).
+>
+> - ❌📲 **Vulnerabilità alla Disattivazione delle PWA:** Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del browser o se vengono installate estensioni di terze parti aggressive che bloccano i Worker in background, l'intero ecoscheletro di purga viene saltato.
 
 ***
 
