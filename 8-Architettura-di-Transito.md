@@ -2035,21 +2035,22 @@ document.addEventListener('DOMContentLoaded', () => {
 💉 **Iniettore Forense ad Adattabilità Massima e Protocollo di Zeroization per Sistemi Legacy:**
 
 - 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser.    
-**Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**, agendo dinamicamente sul flusso dei dati in transito per neutralizzare i vettori di attacco legati alla persistenza dei dati sensibili nella RAM del client.
+**Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**,    
+🔀 agendo dinamicamente sul flusso dei dati in transito per **neutralizzare i vettori di attacco legati alla persistenza dei dati sensibili** nella RAM del client.
 
 > [!IMPORTANT]
-> 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA**
+> 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA !**
 > 
-> Per consentire il corretto funzionamento dell'iniettore e dello scudo di zeroization, è **condizione tassativa ed imperativa** che all'interno del presente **Capitolo 7** siano già stati implementati e attivi i seguenti moduli e macro-concept architetturali:
+> ▶️💉 Per consentire il corretto funzionamento dell'iniettore e dello scudo di zeroization 🧽, è **condizione tassativa ed imperativa** che all'interno del presente **`🧞 Capitolo 7`** siano già stati implementati e attivi i **seguenti moduli e macro-concept architetturali:**
 > 
-> 1). **Capitolo 7 👉 📥 3. Intercettazione Forense e Messa in Sicurezza (Fetch Layer):**
+> 1). **`📥 3. Intercettazione Forense e Messa in Sicurezza (Fetch Layer)`:**
 > Fornisce l'infrastruttura di memorizzazione transitoria isolata locale. Poiché lo scudo distrugge i dati sul front-end dopo soli 5ms, il Service Worker deve disporre di questa stiva sicura per accatastare immediatamente il blocco binario atomico estratto.
 >
-> 2). **Capitolo 7 👉 🔄 4. Motore Smart Upload Parallelo e Profilato (RET_DB Layer):**
+> 2). **`🔄 4. Motore Smart Upload Parallelo e Profilato (RET_DB Layer)`:**
 > Presiede al recupero, al campionamento RTT e al rinvio automatico a tolleranza d'errore dei payload stivati. Impedisce la perdita del documento nel momento in cui lo scudo azzera il modulo HTML in presenza di micro-interruzioni di rete.
 >
-> 3). **Capitolo 7 👉 🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
-(🔐 Zero-Trust Crypto Loop 🔑🔄):**
+> 3). **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
+(🔐 Zero-Trust Crypto Loop 🔑🔄)`:**
 > Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
 
 ```mermaid
@@ -2059,8 +2060,8 @@ flowchart TD
     classDef feContext fill:#111827,stroke:#10b981,stroke-width:2px,color:#fff;
     classDef decision fill:#374151,stroke:#f59e0b,stroke-width:2px,color:#fff;
 
-    %% --- SUBGRAPH 1: SERVICE WORKER KERNEL ---
-    subgraph SW [KERNEL SERVICE WORKER: Intercettazione e Iniezione]
+    %% --- SUBGRAPH 1: SW CORE ---
+    subgraph SW [⚙️🪖 CORE SERVICE WORKER: Intercettazione e Iniezione]
         A[🌐 Richiesta GET HTML] --> B{🔬 Verificare Mime-Type\ne Same-Origin?}
         class B decision;
         
@@ -2079,10 +2080,10 @@ flowchart TD
     class SW swContext;
 
     %% --- TRANSIZIONE DI CONSEGNA ---
-    I -->|Consegna al Browser| J[🖥️ Rendering Pagina con PANZER_FRONTEND_SHIELD]
+    I -->|Consegna al Browser| J[🛡️🖥️ Rendering Pagina con PANZER_FRONTEND_SHIELD]
 
     %% --- SUBGRAPH 2: MAIN THREAD FRONT-END ---
-    subgraph FE [MAIN THREAD FRONT-END: Ciclo di Vita del Form]
+    subgraph FE [🏁 MAIN THREAD FRONT-END: Ciclo di Vita del Form]
         J --> K[🖲️ Submit del Form Legacy]
         
         K --> L{🔍 L'action contiene\n/api/submit-modulo?}
