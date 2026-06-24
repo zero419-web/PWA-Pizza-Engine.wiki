@@ -2,9 +2,9 @@
 
 ## 🎯 Obiettivo del Progetto:
 
-- ⚙️🌐 La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal (*Lie-Fi*). 
+- ⚙️🌐 La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal ( 🤥 *Lie-Fi* ). 
 
-- 🍕 `PWA-Pizza-Engine` ( Potenziato dal Core **Panzer v7+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client (edge computing), azzerando il debito tecnologico e blindando l'integrità del dato contro ogni profilo di minaccia.
+- 🍕 `PWA-Pizza-Engine` ( Potenziato dal Core **Panzer v7+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai 💥**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client ( *edge computing* ), azzerando il debito tecnologico e blindando l'integrità del dato contro ogni profilo di minaccia.
 
 ***
 
