@@ -2103,7 +2103,7 @@ flowchart TD
     class FE feContext;
 ```
 
-- ⚙️💉 Di seguito viene riportata la **specifica tecnica dell'iniettore universale basata sul controllo dinamico del `Content-Type` e sul pattern di iniezione** a tolleranza d'errore (*Fault-Tolerant Injection*):
+- ⚙️💉 Di seguito viene riportata la **specifica tecnica dell'iniettore universale basata sul controllo dinamico del `Content-Type` e sul pattern di iniezione** a tolleranza d'errore ( *Fault-Tolerant Injection* 🪝):
 
 <details>
 <summary><b>🔹Code Example ⚙️🪖</b>
@@ -2219,28 +2219,36 @@ self.addEventListener('fetch', (event) => {
 </details>
 
 > [!WARNING]
-> ⚠️ **RETE E SICUREZZA: MANIPOLAZIONE DI CORS E INTESTAZIONI IN TRANSITO**
+> 📡⚠️ **RETE E SICUREZZA:    MANIPOLAZIONE DI CORS E INTESTAZIONI IN TRANSITO**
 > 
-> 💉 L'adozione dell'Iniettore Universale non si limita alla modifica del payload HTML, ma interviene direttamente sulla **pipeline delle risposte HTTP**. Questo introduce un impatto diretto sui meccanismi di sicurezza nativi del browser:
+> - 💉 L'adozione dell'Iniettore Universale non si limita alla modifica del **payload HTML**, ma interviene direttamente sulla **pipeline delle risposte HTTP**. Questo introduce un impatto diretto sui meccanismi di sicurezza nativi del browser 🌐 :
 > 
-> 1). **Sanificazione delle Intestazioni CORS (Cross-Origin Resource Sharing):** Poiché il Service Worker agisce come proxy, se le risorse legacy richiamano endpoint configurati con policy CORS rigide o restrittive, la mutazione della risposta potrebbe far scattare blocchi di sicurezza nel browser.
-> 👩‍💻 L'Istruttore Informatico deve accertarsi che il perimetro operi in regime di *Same-Origin*.
+> - 🧼🤝 **Sanificazione delle Intestazioni CORS (** *Cross-Origin Resource Sharing* **):**   
+Poiché il Service Worker agisce come proxy, se le risorse legacy richiamano endpoint configurati con policy CORS rigide o restrittive, la mutazione della risposta potrebbe far scattare blocchi di sicurezza nel browser.
+> 👩‍💻 **L'Istruttore Informatico** deve accertarsi che il perimetro operi in regime di *Same-Origin*.
 >
-> 2). **Riscrittura Forzata della CSP (Content-Security-Policy):** Il codice intercetta l'header CSP originale emesso dal server della PA 🌩️🏛️ e ne sostituisce chirurgicamente le direttive `script-src` per iniettare il *Nonce* monouso crittografico ad alta entropia. Se il server legacy non emette alcuna CSP, il Service Worker ne genera d'ufficio una rigida (`default-src 'self'`).
+> - ✍️🛃 **Riscrittura Forzata della CSP (** *Content-Security-Policy* **):**    
+Il codice intercetta l'header CSP originale emesso dal server della PA 🌩️🏛️ e ne sostituisce chirurgicamente le direttive `script-src` per iniettare il *Nonce* monouso crittografico ad alta entropia. Se il server legacy non emette alcuna CSP, il Service Worker ne genera d'ufficio una rigida (`default-src 'self'`).
 
 > [!TIP]
 > 🚀 **VANTAGGI STRATEGICI (Sgravo Tecnologico dell'Ente 🏛️)**
 > 
-> - 🍃 **Zero Server-Overhead:** Nessun intervento sistemistico, di patching o di ricompilazione sui server fisici ereditati (Apache, Nginx, IIS, ecc.). I tecnici della PA non devono riconfigurare i file di sistema.
-> - ⚖️ **Adeguamento Normativo Istantaneo:** Permette a software obsoleti o non più supportati da fornitori esterni di diventare immediatamente conformi alle direttive **AgID** e all'**Art. 32 del GDPR** (sicurezza del trattamento via annichilimento della RAM 🧽).
-> - 🏥 **Prevenzione XSS Dinamica:** L'uso del sistema a *Nonce* dinamico impedisce che l'abilitazione dello scudo diventi un vettore di vulnerabilità. Il browser eseguirà solo e soltanto il codice firmato a runtime dal Service Worker.
+> - 🍃 **Zero Server-Overhead:**    Nessun intervento sistemistico, di patching o di ricompilazione sui server fisici ereditati (Apache, Nginx, IIS, ecc.). I tecnici della PA non devono riconfigurare i file di sistema.
+>
+> - ⚖️ **Adeguamento Normativo Istantaneo:**    
+Permette a software obsoleti o non più supportati da fornitori esterni di diventare immediatamente conformi alle direttive **AgID** e all'**Art. 32 del GDPR** (sicurezza del trattamento via annichilimento della RAM 🧽).
+>
+> - 🏥 **Prevenzione XSS Dinamica:**
+> L'uso del sistema a *Nonce* dinamico impedisce che l'abilitazione dello scudo diventi un vettore di vulnerabilità. Il browser eseguirà solo e soltanto il codice firmato a runtime dal Service Worker.
 
 > [!NOTE]
 > 📉 **LIMITI INTRINSECI E SVANTAGGI ARCHITETTURALI**
 > 
-> - 🪝 **Dipendenza dal Tracciato URL:** La cattura dell'evento sul front-end si affida alla corrispondenza del target (`event.target.action.includes('/api/submit-modulo')`). Se i programmatori dell'applicativo legacy modificano la rotta di sottomissione senza aggiornare i parametri del Panzer, la protezione fallisce silenziosamente (*Silent Bypass*).
+> - 🪝 **Dipendenza dal Tracciato URL:**   
+> La cattura dell'evento sul front-end si affida alla corrispondenza del target (`event.target.action.includes('/api/submit-modulo')`). Se i programmatori dell'applicativo legacy modificano la rotta di sottomissione senza aggiornare i parametri del Panzer, la protezione fallisce silenziosamente (*Silent Bypass*).
 >
-> - ❌📲 **Vulnerabilità alla Disattivazione delle PWA:** Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del browser o se vengono installate estensioni di terze parti aggressive che bloccano i Worker in background, l'intero ecoscheletro di purga viene saltato.
+> - ❌📲 **Vulnerabilità alla Disattivazione delle PWA:**   
+Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del browser o se vengono installate estensioni di terze parti aggressive che bloccano i Worker in background, l'intero ecoscheletro di purga viene saltato.
 
 ***
 
