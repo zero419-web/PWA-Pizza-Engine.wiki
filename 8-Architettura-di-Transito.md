@@ -5,7 +5,7 @@
 >
 >    - **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
-> - Last Revision: v2.1
+> - Last Revision: v3.0
 
 ---
 
@@ -2030,20 +2030,92 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ***
 
-## 🛡️🏚️ 9. Blindatura Legacy PA !
+## 🛡️🏚️ 9. Blindatura Legacy 🏛️ PA:
 
-- 📤
+💉 **Iniettore Forense ad Adattabilità Massima e Protocollo di Zeroization per Sistemi Legacy:**
 
+- 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser.    
+**Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**, agendo dinamicamente sul flusso dei dati in transito per neutralizzare i vettori di attacco legati alla persistenza dei dati sensibili nella RAM del client.
+
+> [!IMPORTANT]
+> 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA**
+> 
+> Per consentire il corretto funzionamento dell'iniettore e dello scudo di zeroization, è **condizione tassativa ed imperativa** che all'interno del presente **Capitolo 7** siano già stati implementati e attivi i seguenti moduli e macro-concept architetturali:
+> 
+> 1). **Capitolo 7 👉 📥 3. Intercettazione Forense e Messa in Sicurezza (Fetch Layer):**
+> Fornisce l'infrastruttura di memorizzazione transitoria isolata locale. Poiché lo scudo distrugge i dati sul front-end dopo soli 5ms, il Service Worker deve disporre di questa stiva sicura per accatastare immediatamente il blocco binario atomico estratto.
+>
+> 2). **Capitolo 7 👉 🔄 4. Motore Smart Upload Parallelo e Profilato (RET_DB Layer):**
+> Presiede al recupero, al campionamento RTT e al rinvio automatico a tolleranza d'errore dei payload stivati. Impedisce la perdita del documento nel momento in cui lo scudo azzera il modulo HTML in presenza di micro-interruzioni di rete.
+>
+> 3). **Capitolo 7 👉 🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
+(🔐 Zero-Trust Crypto Loop 🔑🔄):**
+> Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
 
 ```mermaid
+flowchart TD
+    %% --- CONFIGURAZIONE STILI E CLASSI ---
+    classDef swContext fill:#1e1e2f,stroke:#3b82f6,stroke-width:2px,color:#fff;
+    classDef feContext fill:#111827,stroke:#10b981,stroke-width:2px,color:#fff;
+    classDef decision fill:#374151,stroke:#f59e0b,stroke-width:2px,color:#fff;
+
+    %% --- SUBGRAPH 1: SERVICE WORKER KERNEL ---
+    subgraph SW [KERNEL SERVICE WORKER: Intercettazione e Iniezione]
+        A[🌐 Richiesta GET HTML] --> B{🔬 Verificare Mime-Type\ne Same-Origin?}
+        class B decision;
+        
+        B -- NO --> C[🛰️ Pass-Through Standard]
+        B -- SÌ --> D[📥 Estrazione Stream Testo]
+        
+        D --> E{🔍 Analisi Tag di Chiusura}
+        class E decision;
+        
+        E -- 1. Trovato /body --> F[🪓 Iniezione prima di /body]
+        E -- 2. Trovato /html --> G[🪓 Iniezione prima di /html]
+        E -- 3. Non Trovato --> H[🪓 Append forzato in coda]
+        
+        F & G & H --> I[📦 Rigenerazione Response con Headers invariati]
+    end
+    class SW swContext;
+
+    %% --- TRANSIZIONE DI CONSEGNA ---
+    I -->|Consegna al Browser| J[🖥️ Rendering Pagina con PANZER_FRONTEND_SHIELD]
+
+    %% --- SUBGRAPH 2: MAIN THREAD FRONT-END ---
+    subgraph FE [MAIN THREAD FRONT-END: Ciclo di Vita del Form]
+        J --> K[🖲️ Submit del Form Legacy]
+        
+        K --> L{🔍 L'action contiene\n/api/submit-modulo?}
+        class L decision;
+        
+        L -- NO --> M[Inoltro senza Presidio]
+        
+        L -- SÌ --> N[⏳ Latenza Forense: setTimeout 5ms]
+        N -->|Permette al SW di catturare i FormData| O[🧼 Esecuzione: bonificaContestoVolatile]
+        
+        O --> P[🌀 Generazione Uint8Array basato su len stringhe]
+        P --> Q[🧹 Sovrascrittura fisica memoria via .fill 0]
+        Q --> R[✍️ input.value = '']
+        R --> S[🗑️ formElement.reset Meccanico]
+        S --> T[🧽 Sgancio totale puntatori al Garbage Collector]
+    end
+    class FE feContext;
 ```
 
+- ⚙️💉 Di seguito viene riportata la **specifica tecnica dell'iniettore universale basata sul controllo dinamico del `Content-Type` e sul pattern di iniezione** a tolleranza d'errore (*Fault-Tolerant Injection*):
+
 <details>
-<summary><b>🔹Code Example UI (Front-end) 📊🔡🪝🏚️</b>
+<summary><b>🔹Code Example ⚙️🪖</b>
 </summary>
 <br>
 
 ```javascript
+/**
+ * 🪓 @fileoverview Iniettore Forense ad Adattabilità Massima - SPECIFICA PANZER v7.6+ 🪖
+ * 🪝🌐🛡️ @description Intercetta qualsiasi flusso HTML in transito e inietta a runtime lo shield
+ * 🧽 per la bonifica della RAM del front-end, garantendo impatto zero sui sorgenti fisici.
+ */
+const CODICE_SHIELD_FRONTEND = `
 /**
  * 🛡️🧱 @fileoverview Esoscheletro Perimetrale Front-End - COMPATIBILE CORE PANZER v7.6+ ⚙️🪖
  * 🪝⌨️🧽 @description Intercetta passivamente il submit dei form legacy per eseguire 
@@ -2051,52 +2123,84 @@ document.addEventListener('DOMContentLoaded', () => {
  * 🧊 Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
  */
 const PANZER_FRONTEND_SHIELD = Object.freeze({
-    
     bonificaContestoVolatile: function(formElement) {
-        // ⏱️ Marcatore temporale:
         const startForensicTime = performance.now();
-
-        // 🪝⌨️🧽 1. Cattura e azzeramento di tutti i campi input testuali e sensibili
         const elementiInput = formElement.querySelectorAll('input[type="text"], input[type="password"], input[type="search"], textarea');
-        
         elementiInput.forEach(input => {
             if (input.value) {
-                // 🌀 Creiamo un buffer volatile partendo dalla lunghezza della stringa per sovrascrittura bit-a-bit
                 const len = input.value.length;
                 let dummyBuffer = new Uint8Array(len);
-                dummyBuffer.fill(0); // 🧼 zeroization
-                
-                // ✍️ Sovrascrittura forzata del valore nel DOM prima del reset del puntatore
+                dummyBuffer.fill(0);
                 input.value = ""; 
-                
-                // 🧹 Pulizia del buffer di lavoro
                 dummyBuffer.fill(0);
                 dummyBuffer = null;
             }
         });
-
-        // 🧼 2. Reset nativo del form per svuotare lo stato degli elementi di selezione/file
         formElement.reset();
-
-        // 🗑️ 3. Forzatura dello sgancio dei riferimenti per l'Event Loop e il Garbage Collector
-        console.info("🧽 [ SW 🪖 ]: Campi DOM azzerati e RAM bonificata.");
+        console.info("🧽 [ SW 🪖 ]: Campi DOM azzerati e RAM bonificata dal perimetro iniettato.");
     }
 });
 
-
-//------------------------------------
-// 🪝🏚️ INNESTO OPERATIVO PASSIVO SUI FORM DELLA PAGINA LEGACY:
 document.addEventListener("submit", (event) => {
-    // 🚧 Verifica se il form punta all'endpoint di sottomissione moduli protetto dal SW
-    if (event.target && event.target.action.includes('/api/submit-modulo')) {
-        
-        // Sfruttiamo un micro-task (setTimeout a 5ms) per permettere al browser di prelevare i dati 
-        // ed inoltrarli all'evento fetch del SW, per poi polverizzare tutto un istante dopo.
+    // 👉 Intercetta qualsiasi form che punta all'endpoint sensibile dei moduli:
+    if (event.target && event.target.action && event.target.action.includes('/api/submit-modulo')) {
         setTimeout(() => {
             PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(event.target);
         }, 5);
     }
-}, true); // Usa (true) per anticipare altre manipolazioni script !
+}, true);
+`;
+
+// ⚙️🪝 Aggancio al evento Fetch esistente nel SW ⚙️🪖
+
+// 🪝 INESTO NELL'EVENTO FETCH DEL CORE PANZER ⚙️🪖:
+self.addEventListener('fetch', (event) => {
+    // 🚧 Isolamento delle richieste GET per documenti HTML applicando l'adattabilità massima
+    if (event.request.method === 'GET' && !event.request.url.includes('favicon.ico')) {
+        const url = new URL(event.request.url);
+        
+        // 🔍 Verifica se la risorsa appartiene al dominio di origine per evitare cross-origin iniezioni
+        if (url.origin === self.location.origin) {
+            event.respondWith((async () => {
+                try {
+                    // Preleva la risposta originale (sfruttando le stive cache o la rete nativa del Panzer ⚙️🪖)
+                    const networkResponse = await fetch(event.request);
+                    const contentType = networkResponse.headers.get('Content-Type') || '';
+
+                    // 🚧 Sbarramento selettivo: Iniettiamo solo se si tratta effettivamente di un documento HTML
+                    if (contentType.includes('text/html')) {
+                        let htmlTesto = await networkResponse.text();
+                        
+                        // 🪝 Strategia di iniezione a tolleranza d'errore (Fault-Tolerant Injection Pattern)
+                        if (htmlTesto.includes('</body>')) {
+                            htmlTesto = htmlTesto.replace('</body>', `<script>${CODICE_SHIELD_FRONTEND}</script></body>`);
+                        } else if (htmlTesto.includes('</html>')) {
+                            htmlTesto = htmlTesto.replace('</html>', `<script>${CODICE_SHIELD_FRONTEND}</script></html>`);
+                        } else {
+                            // 🪝🏷️ Se la pagina è malformata o priva di tag di chiusura, appendiamo lo shield in coda
+                            htmlTesto = htmlTesto + `<script>${CODICE_SHIELD_FRONTEND}</script>`;
+                        }
+
+                        // 🌀 Rigenerazione della risposta mantenendo intatti gli header originali del server
+                        return new Response(htmlTesto, {
+                            status: networkResponse.status,
+                            statusText: networkResponse.statusText,
+                            headers: networkResponse.headers
+                        });
+                    }
+
+                    return networkResponse;
+                } catch (error) {
+                    // Fallback asettico in caso di anomalia nel parsing del testo
+                    return fetch(event.request);
+                }
+            })());
+            return; // Interrompe il matching per questa richiesta lasciando fluire l'architettura
+        }
+    }
+
+    // 🔄 [ Da qui in poi.. evento fetch originale prosegue intatto senza alcuna variazione.
+// });
 ```
 
 </details>
