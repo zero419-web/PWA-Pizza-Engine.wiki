@@ -2055,7 +2055,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ```mermaid
 flowchart TD
-    %% --- CONFIGURAZIONE STILI E CLASSI ---
+    %% --- CONFIG STILI E CLASSI ---
     classDef swContext fill:#1e1e2f,stroke:#3b82f6,stroke-width:2px,color:#fff;
     classDef feContext fill:#111827,stroke:#10b981,stroke-width:2px,color:#fff;
     classDef decision fill:#374151,stroke:#f59e0b,stroke-width:2px,color:#fff;
@@ -2071,16 +2071,16 @@ flowchart TD
         D --> E{🔍 Analisi Tag di Chiusura}
         class E decision;
         
-        E -- 1. Trovato /body --> F[🪓 Iniezione prima di /body]
-        E -- 2. Trovato /html --> G[🪓 Iniezione prima di /html]
-        E -- 3. Non Trovato --> H[🪓 Append forzato in coda]
+        E -- 1. Trovato /body --> F[💉 Iniezione prima di /body]
+        E -- 2. Trovato /html --> G[💉 Iniezione prima di /html]
+        E -- 3. Non Trovato --> H[💉 Append forzato in coda]
         
-        F & G & H --> I[📦 Rigenerazione Response con Headers invariati]
+        F & G & H --> I[🔄🏷️ Rigenerazione Response con Headers invariati]
     end
     class SW swContext;
 
     %% --- TRANSIZIONE DI CONSEGNA ---
-    I -->|Consegna al Browser| J[🛡️🖥️ Rendering Pagina con PANZER_FRONTEND_SHIELD]
+    I -->|Consegna al Browser| J[🛡️🖥️ Rendering Pagina con PANZER_FRONTEND_SHIELD 🛡️📊]
 
     %% --- SUBGRAPH 2: MAIN THREAD FRONT-END ---
     subgraph FE [🏁 MAIN THREAD FRONT-END: Ciclo di Vita del Form]
@@ -2089,16 +2089,16 @@ flowchart TD
         K --> L{🔍 L'action contiene\n/api/submit-modulo?}
         class L decision;
         
-        L -- NO --> M[Inoltro senza Presidio]
+        L -- NO --> M[Inoltro senza Presidio ❌🛡️]
         
         L -- SÌ --> N[⏳ Latenza Forense: setTimeout 5ms]
         N -->|Permette al SW di catturare i FormData| O[🧼 Esecuzione: bonificaContestoVolatile]
         
         O --> P[🌀 Generazione Uint8Array basato su len stringhe]
         P --> Q[🧹 Sovrascrittura fisica memoria via .fill 0]
-        Q --> R[✍️ input.value = '']
+        Q --> R[✍️ input.value = null 🕳️]
         R --> S[🗑️ formElement.reset Meccanico]
-        S --> T[🧽 Sgancio totale puntatori al Garbage Collector]
+        S --> T[🧽🪝 Sgancio totale puntatori al Garbage Collector]
     end
     class FE feContext;
 ```
@@ -2112,7 +2112,7 @@ flowchart TD
 
 ```javascript
 /**
- * 🪓 @fileoverview Iniettore Forense ad Adattabilità Massima - SPECIFICA PANZER v7.6+ 🪖
+ * 💉 @fileoverview Iniettore Forense ad Adattabilità Massima - SPECIFICA PANZER v7.6+ 🪖
  * 🪝🌐🛡️ @description Intercetta qualsiasi flusso HTML in transito e inietta a runtime lo shield
  * 🧽 per la bonifica della RAM del front-end, garantendo impatto zero sui sorgenti fisici.
  */
