@@ -3,10 +3,10 @@
 - Il funzionamento del Motore <br>🪖 *Panzer v7+* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete, sul protocollo di sterilizzazione forense **🕳️ "Black-Hole"** e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
 
 > [!NOTE]
-> 🔀🎭 Il Regolatore di Flusso Polimorfo si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (**SWR**) in base ai *profili hardware*.
+> 🔀🎭 Il **Regolatore di Flusso Polimorfo** si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (**SWR**) in base ai *profili hardware*.
 
 > [!WARNING]
-> In caso di fallimento del test crittografico a runtime sul Canary Data (`CONFIG.vaultCanaryText`), il Service Worker attiva la routine distruttiva di Emergency Wipe, cancellando l'intera stiva per prevenire violazioni di tipo Cache Poisoning o corruzioni strutturali.
+> 🚨 In caso di fallimento del test crittografico a runtime sul Canary Data (`CONFIG.vaultCanaryText`), il Service Worker attiva la routine distruttiva di Emergency Wipe, cancellando l'intera stiva per prevenire violazioni di tipo Cache Poisoning o corruzioni strutturali.
 >
 > ⚠️ **Configurazione**: L'algoritmo esegue campionamenti RTT e downlink tramite `navigator.connection`. Non disabilitare le API di telemetria di rete.
 
@@ -61,8 +61,10 @@ graph LR
 
 ***
 
-### ⚡ Strategia di Fetch: Regolatore di Flusso Polimorfo a 5 Sezioni
-Il motore adotta un algoritmo dinamico gestito dalla routine `assegnaFlussoPolimorfo` per scongiurare il blocco dell'interfaccia in caso di connettività degradata (fenomeno della "Lie-Fi"), orchestrato dai parametri di `CONFIG.networkResilient.profiles` e strutturato in **5 Sezioni operative distinte**:
+### ⚡ Strategia di Fetch: Regolatore di Flusso Polimorfo a 5 Sezioni:
+
+- ⚙️ Il motore adotta un algoritmo dinamico gestito dalla routine   
+🔀🎭 `assegnaFlussoPolimorfo` per scongiurare il blocco dell'interfaccia in caso di connettività degradata ( *fenomeno della "Lie-Fi"* ), orchestrato dai parametri di `CONFIG.networkResilient.profiles` e strutturato in **5 Sezioni operative distinte**:
 
 <details>
 <summary><b>🔹 🚥🌐 Profilazione Hardware della Rete (`assegnaFlussoPolimorfo`):</b></summary>
@@ -142,8 +144,9 @@ graph TD
 ```
 
 ***
-### 🔄 Ciclo di Sincronizzazione Intelligente (`sync`)
-Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizzazione esegue una bonifica e un allineamento predittivo degli asset tramite logiche combinate:
+### 🔄 Ciclo di Sincronizzazione Intelligente (`sync`):
+
+- 📣 Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizzazione esegue una bonifica e un allineamento predittivo degli asset tramite logiche combinate:
 
 <details>
 <summary><b>🔹🚦 Controllo dei Vincoli del Profilo:</b></summary>
@@ -158,8 +161,9 @@ Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizza
 
 ***
 
-## 🔍 Validazione Strict via SW Forensics (`isValidBlob`)
-Per sventare attacchi di *Cache Poisoning*, iniezioni di vettori malevoli, pagine ingannevoli di *captive portal* o la corruzione dei flussi telematici, ogni risorsa binaria viene intercettata e sottoposta a una validazione sequenziale e rigorosa (Strict DNA Check) su tre livelli indipendenti prima dell'ammissione e della cifratura nella stiva del Bunker:
+## 🔍 Validazione Strict via SW Forensics (`isValidBlob`):
+
+- ⚔️ Per sventare attacchi di *🍄 Cache Poisoning*, iniezioni di vettori malevoli, pagine ingannevoli di *captive portal* o la corruzione dei flussi telematici, ogni risorsa binaria viene intercettata e sottoposta a una validazione sequenziale e rigorosa ( *Strict DNA Check* 🧬 ) su 3️⃣ livelli indipendenti prima dell'ammissione e della cifratura nella stiva del Bunker:
 
 <details>
 <summary><b>🔹 ⚖️📐 Controllo Dimensionale e Tolleranza:</b></summary>
@@ -279,14 +283,15 @@ graph LR
 ```
 
 ***
-### 📦 Gestione dei Magazzini e della Memoria (Crittografia AES-GCM)
-Il sistema opera una separazione netta dello storage logico locale, tracciato nei log di console con marcatori dedicati e protetto da crittografia hardware-assisted:
+### 📦 Gestione dei Magazzini e della Memoria (Crittografia AES-GCM):
+
+- ⚙️ Il sistema opera una separazione netta dello storage logico locale, tracciato nei log di console con marcatori dedicati e protetto da crittografia hardware-assisted:
 
 > [!IMPORTANT]
-> ➡️ **Sicurezza Volatile in RAM & Protocollo Black-Hole**:
+> ➡️ **Sicurezza Volatile in RAM & Protocollo Black-Hole 🕳️**:
 >
 > - 🔑 La **Master Key** è un'istanza crittografica non esportabile **(extractable: false)** isolata nello stato di runtime.
-> - 🕳️ **Protocollo Black-Hole ( 🪖  v7.6 ):** Ogni anomalia runtime viene catturata, sterilizzata. Non vengono esposti **stack trace o dettagli tecnici nella console**: ogni evento critico è anonimizzato in un oggetto `SecurityOrchestrationError`.
+> - 🕳️ **Protocollo Black-Hole ( 🪖  v7.6+ ):** Ogni anomalia runtime viene catturata, sterilizzata. Non vengono esposti **stack trace o dettagli tecnici nella console**: ogni evento critico è anonimizzato in un oggetto `SecurityOrchestrationError`.
 > 
 > - 🧼 **Pacchetti Binari** 📦0️⃣1️⃣, i buffer temporanei di transito vengono sovrascritti **forzatamente tramite Uint8Array.fill(0)** 🧹 per eliminare ogni residuo crittografico o dato in chiaro dalla **RAM del browser** (Anti-Memory Inspection 🧼❌🕵️).
 
