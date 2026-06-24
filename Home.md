@@ -28,17 +28,17 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 >   🛡️ **Defense in Depth**
 >     * ( *sicurezza proattiva e difensiva* ).
 >       
-> L'uso di analogie e metafore:   
-> 🚀🪖 **Balistiche / Militari**    
-> descrive formalmente le contromisure di indurimento applicativo ( **Software Hardening** ) implementate nativamente nel   
+> 📣 L'uso di analogie e metafore:   
+> - 🚀🪖 **Balistiche / Militari**    
+> descrive formalmente le contromisure di indurimento applicativo ( **Software Hardening** 🪨 ) implementate nativamente nel   
 > codice ( 🍦 **Vanilla JS** ) a tutela dell'integrità dei    
 > 💾🏛️ **Dati della Pubblica Amministrazione**, in piena conformità con le linee guida    
 > 📜 **AgID** e il *Codice dell'Amministrazione Digitale.*
 
 > [!TIP]
 > ➡️ Benvenuto!
-> - Se riscontri crash...
->   - pulisci la cache o forza l'aggiornamento del **Service Worker** per riallineare la Stiva alla Versione Corrente...
+> - 💥 Se riscontri crash...
+>   - 🧹🔄 pulisci la cache o forza l'aggiornamento del **Service Worker** per riallineare la Stiva 🏬 alla Versione Corrente...
 
 ---
 
@@ -57,21 +57,25 @@ Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente del
    
 ### **Il Paradigma di** *Panzer v7+* 🪖 **:**
 
-   - 🫙🔑 **Isolamento della Chiave:** La **KEY** crittografica non risiede stabilmente in memoria aperta ed è protetta da un controllo di consistenza asincrono.
+   - 🫙🔑 **Isolamento della Chiave:**
+      - La 🔑💨 **KEY** crittografica non risiede stabilmente in memoria aperta ed è protetta da un controllo di consistenza asincrono.
 
-   - 🚧⏱️ **Sbarramento - (Anti-Timing Attack):** Il database locale non viene considerato infallibile. Il motore implementa una gara asincrona contro un timeout casuale calcolato sul reale stress della CPU. Questo meccanismo esclude i falsi positivi causati da freeze hardware dell'I/O e intercetta all'istante le **rimozioni dolose dei record** eseguite tramite manipolazione a caldo.
+   - 🚧⏱️ **Sbarramento - (Anti-Timing Attack):** 
+      - 💾 Il database locale non viene considerato infallibile.     
+⚙️ Il motore implementa una 🏁 gara asincrona contro un ⏱️ timeout casuale **calcolato sul reale stress della CPU.**  
+Questo meccanismo esclude i falsi positivi causati da freeze hardware dell'I/O e intercetta all'istante le **rimozioni dolose dei record** eseguite tramite manipolazione a caldo.
 
-- 🔬🕵️ **SW Forensics** ( *Ispezione Binaria Sequenziale* )
-Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare, la validazione forense prima di ricevere il visto di conformità 📄🪪:
-   - 1 (Anti-MIME-Sniffing).
-   - 2 (Anti-Append Attack).
-   - 3 (Analisi Euristica PDF).
+- 🔬🕵️ **SW Forensics** ( *Ispezione Binaria Sequenziale* ):
+   - 📦🚀 Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare, la validazione forense prima di ricevere il visto di conformità 📄🪪:
+   - 1 ( 🚫🔖👃 *Anti-MIME-Sniffing* ).
+   - 2 ( 🚫🪝⚔️ *Anti-Append Attack* ).
+   - 3 ( 🕵️⚙️📄 *Analisi Euristica PDF* ).
 
 - 🫙🔀 Isolamento Compartimentato dei Flussi e Continuità Cautelativa
 Il ciclo di vita degli eventi di fetch è segregato all'interno del Fetch Strict Layer, un'architettura di instradamento a 5 sezioni indipendenti.
-I flussi telematici vengono normalizzati, depurati dai parametri di query ed instradati dinamicamente in base alla telemetria hardware del segnale di rete.
+   - 🔀🌐 I flussi telematici vengono normalizzati, depurati dai parametri di query ed instradati dinamicamente in base alla telemetria hardware del segnale di rete.
 
-- 🏛️ **Indipendenza e Longevità Istituzionale (CAD & AgID)**
+- 🇮🇹🏛️ **Indipendenza e Longevità Istituzionale (CAD & AgID).**
 
 Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di sovranità tecnologica:
 
@@ -399,11 +403,11 @@ async function svuotaCodaLogDallaCache() {
 # ⚖️ Licenza della: 📚 Wiki
 
 > [!CAUTION]
-> Il codice sorgente di **PWA Pizza Engine** è rilasciato sotto licenza:
+> ⚙️📜 Il codice sorgente di 🍕 **PWA Pizza Engine** è rilasciato sotto licenza:
 >
-> [ 🇪🇺 **EUPL-1.2** ]
+> [ 🇪🇺 **EUPL-1.2** ](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
-> 📜 I **testi e i diagrammi contenuti in questa Wiki 📚** sono distribuiti in modalità aperta secondo le **linee guida Nazionali 🇮🇹 per il riuso della Pubblica Amministrazione.**
+> 📜 I **testi e i diagrammi contenuti in questa Wiki 📚** sono distribuiti in modalità aperta secondo le **linee guida Nazionali 🇮🇹 per il riuso della Pubblica Amministrazione. 🏛️**
 
 ***
 
@@ -419,13 +423,13 @@ timeline
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
 
-- Dalla v7.3+ del Motore Panzer ⚙️🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal **CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
+- **Dalla v7.3+ del Motore Panzer ⚙️🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal **CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
 
 - 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il 🛡️⚙️ Bunker Core cifrato.
 
-- 🇪🇺📜 **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software (*Art. 69 CAD*), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
+- 🇪🇺📜 **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software ( *Art. 69 CAD* ), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
 
-### ⚙️ I Tre Pilastri Tecnologici
+### ⚙️🏗️ I Tre Pilastri Tecnologici
 
 <details>
 <summary><b>🔹📱💻 Progressive Web App (PWA) Nativa</b></summary>
@@ -441,11 +445,11 @@ timeline
 <br><br>
 🔹 🕵️‍♂️🔬 SW Forensics (Ispezione Binaria Sequenziale) Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare tre scomparti stagni di validazione forense prima di ricevere il visto di conformità 📄🪪:
 
-- Fase 1 (HEAD - Anti-MIME-Sniffing): Analisi crittografica dei primi byte dell'asset per l'estrazione e la verifica dei Magic Numbers (firme esadecimali immutabili). Se l'estensione dichiarata non coincide con la struttura binaria reale, il flusso viene troncato.
+- Fase 1 ( HEAD - Anti-MIME-Sniffing ): Analisi crittografica dei primi byte dell'asset per l'estrazione e la verifica dei Magic Numbers (firme esadecimali immutabili). Se l'estensione dichiarata non coincide con la struttura binaria reale, il flusso viene troncato.
 
-- Fase 2 (TAIL - Anti-Append Attack): Ispezione dei marcatori strutturali di coda (Footer). Questo livello assicura che il file non sia stato alterato tramite iniezione di codice post-compilazione, garantendo la compatibilità forense con i documenti firmati digitalmente in formato PAdES.
+- Fase 2 ( TAIL - Anti-Append Attack ): Ispezione dei marcatori strutturali di coda (Footer). Questo livello assicura che il file non sia stato alterato tramite iniezione di codice post-compilazione, garantendo la compatibilità forense con i documenti firmati digitalmente in formato PAdES.
 
-- Fase 3 (BODY - Analisi Euristica PDF): Scansione stringente del flusso binario dei documenti per intercettare, isolare ed eradicare macro-istruzioni e vettori script malevoli (/JS, /JavaScript) prima dell'erogazione nel contesto isolato.
+- Fase 3 ( BODY - Analisi Euristica PDF ): Scansione stringente del flusso binario dei documenti per intercettare, isolare ed eradicare macro-istruzioni e vettori script malevoli (/JS, /JavaScript) prima dell'erogazione nel contesto isolato.
 <br><br>
 🔹 🗄️ Separazione dei Magazzini:
 Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡️ Bunker`) e quella volatile delle risorse utente (`📦🔓 Magazzino`), con routine automatiche di auto-rigenerazione e tabula rasa controllata via `postMessage` in caso di corruzione del Vault.
@@ -484,11 +488,11 @@ mindmap
 
 ### 📊 Stato del Progetto e Inserimento a Catalogo
 
-Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati pubblicamente:
+🕵️🗂️ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati pubblicamente:
 
-- 🔀 **Repository Sorgente:** Ospitato su GitHub con pipeline pronte per il deployment.
+- 🔀 **Repository Sorgente:** Ospitato su `GitHub` con pipeline pronte per il deployment.
 
-- 📣 **Canale di Validazione:** Tracciato tramite la [Issue ufficiale di inserimento nel catalogo di Developers Italia.](https://github.com/italia/developers.italia.it/issues/1678)
+- 📣 **Canale di Validazione:** Tracciato tramite la [ `Issue ufficiale di inserimento nel catalogo di Developers Italia.` ](https://github.com/italia/developers.italia.it/issues/1678)
 
 ***
 
@@ -497,7 +501,7 @@ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati 
       - 🟣 **Purple-Team Driven** 🦾
 
 - 🫡 Il nome riflette fedelmente la filosofia ingegneristica del   
-⚙️ core: **🪖 Panzer** la *versione 7.6* è un motore **Corazzato** progettato per la **resilienza applicativa istituzionale**, privo di fronzoli o dipendenze esterne    
+⚙️ core: **🪖 Panzer** la *versione 7.6+* è un motore **🛡️ Corazzato** progettato per la **Resilienza applicativa istituzionale**, privo di fronzoli o dipendenze esterne    
 ( **Zero-Framework** 🚫📦 ).   
 Opera secondo una rigida dottrina di     
 **🔐 Zero-Trust Assoluto**        
