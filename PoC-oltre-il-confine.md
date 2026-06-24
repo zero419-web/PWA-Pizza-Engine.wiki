@@ -11,12 +11,17 @@
 - **Livello di Classificazione:**     
 🚀 MISSION CRITICAL ☢️
 
-##  📖 Il presente documento definisce la procedura tecnica per l'implementazione    
-dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox 🔝🫙* per la salvaguardia dell'integrità del     framework **Panzer v7.6+ 🪖**.     
-Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **sandbox browser limitata**, estendendo la sua resilienza oltre i confini del processo di navigazione.
+##  📖 Il presente documento definisce la procedura tecnica per l'implementazione:
 
-## 🕵️🪱 **Analisi della Minaccia e Difesa:** 
-**La sandbox del browser 🫙** è un perimetro di difesa statico che isola l'esecuzione, ma lascia il processo esposto a tecniche di *Memory Hooking 📦🪝* e *Dumping 🔻📦*. L'**A4 Sentinel 🚀☢️** agisce come sentinella esterna non rilevabile, **Operando in ambiente Kernel/User-mode ⚛️** non convenzionale. Lo scopo è prevenire l'hooking della memoria attraverso una risposta cinetica automatizzata.
+- dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox 🔝🫙* per la salvaguardia dell'integrità del     framework **Panzer v7.6+ 🪖**.
+     
+- Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **sandbox browser limitata**, estendendo la sua resilienza oltre i confini del processo di navigazione.
+
+## 🕵️🪱 **Analisi della Minaccia e Difesa:**
+
+- **La sandbox del browser 🫙** è un perimetro di difesa statico che isola l'esecuzione, ma lascia il processo esposto a tecniche di *Memory Hooking 📦🪝* e *Dumping 🔻📦*.
+
+- L'**A4 Sentinel 🚀☢️** agisce come sentinella esterna non rilevabile, **Operando in ambiente Kernel/User-mode ⚛️** non convenzionale. Lo scopo è prevenire l'hooking della memoria attraverso una risposta cinetica automatizzata.
 
 ## Procedure di Deployment e Compilazione 🏗️
 
@@ -31,16 +36,16 @@ Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere
 
 ## ⚙️🔠 Specifica Tecnica<br>DNA_signed 🧬 : 
 
-- La firma di validazione a 🔑 **1024-bit** è il parametro di autenticazione univoco tra il        
+- ✒️ La firma di validazione a 🔑 **1024-bit** è il parametro di autenticazione univoco tra il        
 **⚙️🪖 CORE: Panzer v7.6+** e il  
 🐺 Watchdog **A4 Sentinel 🚀☢️**.
 
 > [!CAUTION]
-> **CLASSIFICAZIONE: DUAL-USE SOFTWARE / HIGH-RISK BEHAVIORAL PATTERN**
+> 🚨 **CLASSIFICAZIONE: DUAL-USE SOFTWARE / HIGH-RISK BEHAVIORAL PATTERN**
 >
 > 🛠️ SPECIFICHE OPERATIVE:
 >
-> Questo script è stato ingegnerizzato esclusivamente per scopi di **Difesa Asimmetrica Civile** e protezione dell'integrità runtime per il nucleo del applicativo PWA ( 🍕 *Pizza Engine* ),    
+> 📜 Questo script è stato ingegnerizzato esclusivamente per scopi di **Difesa Asimmetrica Civile** e protezione dell'integrità runtime per il nucleo del applicativo PWA ( 🍕 *Pizza Engine* ),    
 > Il **⚙️🪖 CORE: Panzer v7.6+**    
 > Opera secondo le seguenti specifiche tecniche:
 > - ⚔️🔄🛡️ **Behavioral Pattern (Dual-Use):**    
