@@ -3,9 +3,9 @@
 > [!NOTE]
 > 🌀🧪 **Questo Capitolo:**
 >
->    - **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
+>    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
-> - Last Revision: v3.0
+>       - 🔃 Last Revision: v3.1
 
 ---
 
@@ -49,6 +49,13 @@
 
 - Il consolidamento, l'archiviazione e la trasmissione dei moduli amministrativi e dei relativi allegati binari (PDF, Immagini) all'interno del motore *🪖 Panzer v7.6+* seguono un protocollo asincrono rigoroso. Il sistema garantisce l'assenza totale di segreti o payload in chiaro all'interno dello storage persistente, isolando i dati fino al riscontro positivo del server dell'ente.
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 graph TD
     A[🏛️ UI Context: Pre-validazione File via Validation Bridge] -->|MessageChannel Isolato| B[🔬🛡️ SW: Ispezione DNA su 3 Scomparti Stagni]
@@ -76,6 +83,8 @@ graph TD
     M -- No / Eccezione --> P[🔬⚠️ SW Forensic: Attivazione Exception & Timing Noise]
     P -->| 🏴‍☠️ Anti-Profiling: Stack Trace Annichilito| F
 ```
+
+</details>
 
 ***
 
@@ -120,6 +129,13 @@ graph TD
 
 - Il **Service Worker intercetta il POST del form, impacchetta i dati strutturati e gli allegati binari in un blob unico**, applica la cifratura riciclando la logica nativa di `encryptBlob()` con la `encryptionKey` interna, aggiunge l'header di sbarramento `X-PWA-LOCKED-UPLOAD` e stiva la **Response fittizia nella cache** del motore prima di verificare la rete reale.
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -163,6 +179,10 @@ sequenceDiagram
     SW-->>UI: 📢 Broadcast UPLOAD_PROGRESS (100% Completato)
     Note over UI: 🛡️🧹 Purga atomica del sessionStorage
 ```
+
+</details>
+
+---
 
 <details>
 <summary><b>🔹Code Example 🔡</b>
@@ -308,6 +328,13 @@ self.addEventListener('fetch', (event) => {
 ​
 - ​Al ripristino della connettività reale, **l'evento sync sveglia il modulo RET_DB.** Invece di inviare i file alla cieca, il sistema interroga `getNetworkProfile()` e `checkRealOnline('sync')` **scansionando le chiavi della cache** reale ed estraendo i moduli marcati. Il parallelismo e i blocchi di spedizione sono interamente governati dal parametro fisico `.limit` del profilo attivo.
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -344,6 +371,10 @@ sequenceDiagram
     end
     Note over RET, OS: 📋 Allineamento telematico completato e RAM bonificata d'ufficio
 ```
+
+</details>
+
+---
 
 <details>
 <summary><b>🔹Code Example 🔡</b>
@@ -489,6 +520,13 @@ self.addEventListener('sync', (event) => {
 
 - 📦🫙 **Nessun pacchetto dati lascia l'ambiente isolato della PWA** utilizzando le **chiavi locali persistite**. Il **transito verso l'infrastruttura dell'ente** prevede un **handshake preliminare** e una rotazione crittografica istantanea in memoria volatile, eseguendo la **decrittazione nativa tramite la chiave globale 🔑** *encryptionKey.*
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -518,6 +556,10 @@ sequenceDiagram
     Note over SW:🛡️⏱️ CPU Thermal Shield: injectTimingNoise() basato sull'esito
     Note over SW: 🛡️🧹 Zeroization: .fill(0) su tutti i buffer nel blocco 'finally'
 ```
+
+</details>
+
+---
 
 <details>
 <summary><b>🔹Code Example 🔡</b>
@@ -681,6 +723,13 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
 </details>
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -721,6 +770,10 @@ sequenceDiagram
         Note over PHP: 🧹🪝 Sgancio totale dei puntatori prima del Garbage Collector
     end
 ```
+
+</details>
+
+---
 
 <details>
 <summary><b>🔹Code Example ( Server Side ) 🌩️🔡</b>
@@ -1222,6 +1275,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 - 🔝 Al fine di ottimizzare l'esperienza utente e garantire l'integrità dei flussi documentali prima della fase di sottomissione telematica, il motore *Panzer v7+ 🪖* espone un canale di verifica preventiva. Il frontend può delegare il controllo strutturale dei file selezionati (es. conformità dei documenti PDF) al Service Worker sfruttando l'interfaccia nativa `postMessage` e riciclando la funzione del core `isValidBlob`.
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 graph LR
     %% Stile dei nodi
@@ -1252,6 +1312,10 @@ graph LR
     class A,B,C,E,F,I,j,K,L UI;
     class D,G,H SW;
 ```
+
+</details>
+
+---
 
 <details>
 <summary><b>🔹Code Example 🔡</b>
@@ -1503,6 +1567,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 - 🏅🪟 Al fine di garantire la trasparenza dello stato telematico prevista dalle linee guida AgID sulla qualità dei servizi pubblici, il frontend non deve mostrare un'animazione di caricamento generica. Il sistema adotta una barra di progressione dinamica che riceve gli stati di avanzamento direttamente dal ciclo di sblocco parallelo del Service Worker, mostrando all'utente la segmentazione reale dei pacchetti (chunking) basata sul profilo di rete attivo.
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 graph TD
     %% Stile dei nodi
@@ -1533,6 +1604,11 @@ graph TD
     class A,B,C,D SW;
     class E,F,G,H,I,J,K,L,M UI;
 ```
+
+</details>
+
+---
+
 <details>
 <summary><b>🔹Example ( SW Core Layer Extension ) ⚙️🦈🔡</b>
 </summary>
@@ -1707,6 +1783,13 @@ if (navigator.serviceWorker) {
 
 - 🪟 Al fine di garantire la piena trasparenza dell'azione amministrativa e la certezza della trasmissione telematica (Linee Guida AgID), il frontend può richiedere un inventario in tempo reale dei moduli correntemente congelati all'interno dello storage di resilienza offline (`RET_DB` Layer). Il Service Worker esegue una scansione forense delle chiavi di cache senza esporre i dati sensibili, restituendo solo i metadati di tracciamento utili alla UI per popolare un pannello di controllo delle pratiche in coda.
 
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
 ```mermaid
 graph TD
     %% Definizione degli Stili ad Altissimo Contrasto (Testo/Sfondo)
@@ -1744,6 +1827,10 @@ graph TD
     class A,B,C,E,F,K,L,M,N UI;
     class D,G,H,I,J,NOTA_I SW;
 ```
+
+</details>
+
+---
 
 <details>
 <summary><b>🔹Example ( SW Core Layer ) ⚙️🦈🔡</b>
@@ -2032,9 +2119,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ## 🛡️🏚️ 9. Blindatura Legacy 🏛️ PA:
 
-💉 **Iniettore Forense ad Adattabilità Massima e Protocollo di Zeroization per Sistemi Legacy:**
+- 💉 **Iniettore Forense ad Adattabilità Massima e Protocollo di Zeroization per Sistemi Legacy:**
 
-- 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser.    
+   - 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser.    
 **Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**,    
 🔀 agendo dinamicamente sul flusso dei dati in transito per **neutralizzare i vettori di attacco legati alla persistenza dei dati sensibili** nella RAM del client.
 
@@ -2043,15 +2130,22 @@ document.addEventListener('DOMContentLoaded', () => {
 > 
 > ▶️💉 Per consentire il corretto funzionamento dell'iniettore e dello scudo di zeroization 🧽, è **condizione tassativa ed imperativa** che all'interno del presente **`🧞 Capitolo 7`** siano già stati implementati e attivi i **seguenti moduli e macro-concept architetturali:**
 > 
-> 1). **`📥 3. Intercettazione Forense e Messa in Sicurezza (Fetch Layer)`:**
-> Fornisce l'infrastruttura di memorizzazione transitoria isolata locale. Poiché lo scudo distrugge i dati sul front-end dopo soli 5ms, il Service Worker deve disporre di questa stiva sicura per accatastare immediatamente il blocco binario atomico estratto.
+> - ⛓️ **`📥 3. Intercettazione Forense e Messa in Sicurezza (Fetch Layer)`:**
+>    - Fornisce l'infrastruttura di memorizzazione transitoria isolata locale. Poiché lo scudo distrugge i dati sul front-end dopo soli 5ms, il Service Worker deve disporre di questa stiva sicura per accatastare immediatamente il blocco binario atomico estratto.
 >
-> 2). **`🔄 4. Motore Smart Upload Parallelo e Profilato (RET_DB Layer)`:**
-> Presiede al recupero, al campionamento RTT e al rinvio automatico a tolleranza d'errore dei payload stivati. Impedisce la perdita del documento nel momento in cui lo scudo azzera il modulo HTML in presenza di micro-interruzioni di rete.
+> - ⛓️ **`🔄 4. Motore Smart Upload Parallelo e Profilato (RET_DB Layer)`:**
+>    - Presiede al recupero, al campionamento RTT e al rinvio automatico a tolleranza d'errore dei payload stivati. Impedisce la perdita del documento nel momento in cui lo scudo azzera il modulo HTML in presenza di micro-interruzioni di rete.
 >
-> 3). **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
+> - ⛓️ **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
 (🔐 Zero-Trust Crypto Loop 🔑🔄)`:**
-> Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
+>    - Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
+
+---
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
 
 ```mermaid
 flowchart TD
@@ -2102,6 +2196,10 @@ flowchart TD
     end
     class FE feContext;
 ```
+
+</details>
+
+---
 
 - ⚙️💉 Di seguito viene riportata la **specifica tecnica dell'iniettore universale basata sul controllo dinamico del `Content-Type` e sul pattern di iniezione** a tolleranza d'errore ( *Fault-Tolerant Injection* 🪝):
 
@@ -2218,6 +2316,8 @@ self.addEventListener('fetch', (event) => {
 
 </details>
 
+---
+
 > [!WARNING]
 > 📡⚠️ **RETE E SICUREZZA:    MANIPOLAZIONE DI CORS E INTESTAZIONI IN TRANSITO**
 > 
@@ -2228,10 +2328,11 @@ Poiché il Service Worker agisce come proxy, se le risorse legacy richiamano end
 > 👩‍💻 **L'Istruttore Informatico** deve accertarsi che il perimetro operi in regime di *Same-Origin*.
 >
 > - ✍️🛃 **Riscrittura Forzata della CSP (** *Content-Security-Policy* **):**    
-Il codice intercetta l'header CSP originale emesso dal server della PA 🌩️🏛️ e ne sostituisce chirurgicamente le direttive `script-src` per iniettare il *Nonce* monouso crittografico ad alta entropia. Se il server legacy non emette alcuna CSP, il Service Worker ne genera d'ufficio una rigida (`default-src 'self'`).
+Il codice intercetta **l'header CSP originale emesso dal server della PA** 🌩️🏛️ e ne sostituisce chirurgicamente le direttive `script-src` per iniettare il *Nonce* monouso crittografico ad alta entropia. Se il **server legacy non emette alcuna CSP**, il Service Worker ne genera d'ufficio una rigida (`default-src 'self'`).
 
 > [!TIP]
-> 🚀 **VANTAGGI STRATEGICI (Sgravo Tecnologico dell'Ente 🏛️)**
+> 🚀 **VANTAGGI STRATEGICI     
+(** *Sgravo Tecnologico dell'Ente* 🏛️ **)**
 > 
 > - 🍃 **Zero Server-Overhead:**    Nessun intervento sistemistico, di patching o di ricompilazione sui server fisici ereditati (Apache, Nginx, IIS, ecc.). I tecnici della PA non devono riconfigurare i file di sistema.
 >
