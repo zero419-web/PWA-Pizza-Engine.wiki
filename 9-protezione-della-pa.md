@@ -55,9 +55,9 @@ Pertanto, il presente capitolo funge da **🚧 Sbarramento Tecnico d'Ufficio �
 
 ### 🌳 REQ-04: Sovranità del Codice Nativo e Isolamento della Telemetria (No Framework Lock-in & Anti-Supply Chain Attacks)
 
-- ⚠️ **Specifica:** Per garantire la massima eficiência cache-first, la stabilità a lungo termine e l'assenza totale di vulnerabilità nascoste nella catena di approvvigionamento (*Supply Chain Vulnerabilities*).
+- ⚠️ **Specifica:** Per garantire la massima efficienza cache-first, la stabilità a lungo termine e l'assenza totale di vulnerabilità nascoste nella catena di approvvigionamento ( ⛓️ *Supply Chain Vulnerabilities* ).
 
-- 🚨 **Obbligo contrattuale:** Il codice core e tutte le funzioni di monitoraggio, tracciamento e telemetria devono essere scritti in modalità 100% Nativa **("Vanilla Code" JavaScript nativo)**. È **tassativamente vietato l'uso di framework** pesanti commerciali di terze parti, **librerie esterne non validate dall'Istruttore Informatico 👨‍💻 dell'Ente** o script di tracciamento esterni di terze parti per le funzioni di monitoraggio, al fine di prevenire attacchi alla catena di approvvigionamento (Supply Chain Attacks).
+- 🚨 **Obbligo contrattuale:** Il codice core e tutte le funzioni di monitoraggio, tracciamento e telemetria devono essere scritti in modalità 100% Nativa **("Vanilla Code" JavaScript nativo)**. È **tassativamente vietato l'uso di framework** pesanti commerciali di terze parti, **librerie esterne non validate dall'Istruttore Informatico 👨‍💻 dell'Ente** o script di tracciamento esterni di terze parti per le funzioni di monitoraggio, al fine di prevenire attacchi alla catena di approvvigionamento ( ⚔️⛓️ *Supply Chain Attacks* ).
 
 ---
 
@@ -87,13 +87,13 @@ sequenceDiagram
 
 ## ⚖️ Clausola d'Onere Giuridico:
 
-- 👨🚚 Il **fornitore esterno** accetta esplicitamente che l'onere della prova contraria ricade interamente sulla ditta stessa. **Qualora 🧑‍💻 l'Istruttore dell'Ente rilevi tramite ispezione dei DevTools (Heap Snapshot o monitoraggio di console) una violazione ⚠️🪱 degli standard militari 🎖️ sopra descritti**, la ditta non potrà addurre come scusa i limiti dei propri **framework** o l'impossibilità tecnica, essendo **l'architettura nativa di riferimento, (Panzer v7+ 🪖) la prova matematica che tali standard sono raggiungibili** ed efficienti.
+- 👨🚚 Il **fornitore esterno** accetta esplicitamente che l'onere della prova contraria ricade interamente sulla ditta stessa. **Qualora 🧑‍💻 l'Istruttore dell'Ente rilevi tramite ispezione dei DevTools ( Heap Snapshot o monitoraggio di console ) una violazione ⚠️🪱 degli standard militari 🎖️ sopra descritti**, la ditta non potrà addurre come scusa i limiti dei propri **Framework** o l'impossibilità tecnica, essendo **l'architettura nativa di riferimento, (Panzer v7+ 🪖) la prova matematica che tali standard ✅ sono raggiungibili** ed efficienti.
 
 ## 📑 4. Formula di Sbarramento Amministrativo (Inclusione nei Bandi)
 
 - 🏛️ La PA inserisce nei bandi di gara e nelle lettere di invito il seguente testo vincolante:
 
-   - "I servizi di sviluppo software oggetto del presente affidamento dovranno obbligatoriamente integrarsi e uniformarsi agli **standard crittografici di grado militare 🎖️**, di resilienza hardware e di **bonifica della memoria RAM 🧼** che sono già adottati dal **(⚙️🪖 Core Engine Panzer v7+).** 
+   - ⛽⚙️ "I servizi di sviluppo software oggetto del presente affidamento dovranno obbligatoriamente integrarsi e uniformarsi agli **standard crittografici di grado militare 🎖️**, di resilienza hardware e di **bonifica della memoria RAM 🧼** che sono già adottati dal **(⚙️🪖 Core Engine Panzer v7+).** 
 Non saranno ammesse soluzioni **proprietarie o framework che compromettano la sovranità tecnologica** e i **principi di Privacy by Design dell'Amministrazione.**
 Ogni onere di validazione forense è a carico dell'aggiudicatario."
 
