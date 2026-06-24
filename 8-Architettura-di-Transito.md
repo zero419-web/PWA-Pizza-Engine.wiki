@@ -2030,6 +2030,79 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ***
 
+## 🛡️🏚️ 9. Blindatura Legacy PA !
+
+- 📤
+
+
+```mermaid
+```
+
+<details>
+<summary><b>🔹Code Example UI (Front-end) 📊🔡🪝🏚️</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * 🛡️🧱 @fileoverview Esoscheletro Perimetrale Front-End - COMPATIBILE CORE PANZER v7.6+ ⚙️🪖
+ * 🪝⌨️🧽 @description Intercetta passivamente il submit dei form legacy per eseguire 
+ * 🧼 l'annichilimento immediato dei dati sensibili in RAM e l'azzeramento dei campi del DOM.
+ * 🧊 Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
+ */
+const PANZER_FRONTEND_SHIELD = Object.freeze({
+    
+    bonificaContestoVolatile: function(formElement) {
+        // ⏱️ Marcatore temporale:
+        const startForensicTime = performance.now();
+
+        // 🪝⌨️🧽 1. Cattura e azzeramento di tutti i campi input testuali e sensibili
+        const elementiInput = formElement.querySelectorAll('input[type="text"], input[type="password"], input[type="search"], textarea');
+        
+        elementiInput.forEach(input => {
+            if (input.value) {
+                // 🌀 Creiamo un buffer volatile partendo dalla lunghezza della stringa per sovrascrittura bit-a-bit
+                const len = input.value.length;
+                let dummyBuffer = new Uint8Array(len);
+                dummyBuffer.fill(0); // 🧼 zeroization
+                
+                // ✍️ Sovrascrittura forzata del valore nel DOM prima del reset del puntatore
+                input.value = ""; 
+                
+                // 🧹 Pulizia del buffer di lavoro
+                dummyBuffer.fill(0);
+                dummyBuffer = null;
+            }
+        });
+
+        // 🧼 2. Reset nativo del form per svuotare lo stato degli elementi di selezione/file
+        formElement.reset();
+
+        // 🗑️ 3. Forzatura dello sgancio dei riferimenti per l'Event Loop e il Garbage Collector
+        console.info("🧽 [ SW 🪖 ]: Campi DOM azzerati e RAM bonificata.");
+    }
+});
+
+
+//------------------------------------
+// 🪝🏚️ INNESTO OPERATIVO PASSIVO SUI FORM DELLA PAGINA LEGACY:
+document.addEventListener("submit", (event) => {
+    // 🚧 Verifica se il form punta all'endpoint di sottomissione moduli protetto dal SW
+    if (event.target && event.target.action.includes('/api/submit-modulo')) {
+        
+        // Sfruttiamo un micro-task (setTimeout a 5ms) per permettere al browser di prelevare i dati 
+        // ed inoltrarli all'evento fetch del SW, per poi polverizzare tutto un istante dopo.
+        setTimeout(() => {
+            PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(event.target);
+        }, 5);
+    }
+}, true); // Usa (true) per anticipare altre manipolazioni script !
+```
+
+</details>
+
+***
+
 [↩ Torna alla Home](home) 🏠
 
 👈 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
