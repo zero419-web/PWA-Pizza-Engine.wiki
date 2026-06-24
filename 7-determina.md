@@ -1,27 +1,27 @@
 # 📑 Capitolo 6: <br> Determina di Adozione Immediata <br> ( *Pronta da Stampare* 🖨️ )
 
-Questa pagina nasce per azzerare la burocrazia ed eliminare l'ultimo scoglio che separa **l'Ente Pubblico** dall'adozione dell'architettura     
+- 📗 Questa pagina nasce per azzerare la burocrazia ed eliminare l'ultimo scoglio che separa **l'Ente Pubblico 🏛️** dall'adozione dell'architettura     
 **🪖 Panzer v7+**. 
 
-Spesso l'Istruttore Informatico e il Responsabile per la Transizione Digitale ( **RTD** ) sono sovraccarichi di lavoro ordinario e non hanno il tempo materiale per redigere la complessa documentazione amministrativa. Fornendo un atto pronto da copiare, incollare e firmare, permettiamo all'ente di adottare l'applicativo a **costo zero** e in **piena conformità di legge** in meno di cinque minuti.
+- Spesso 👩‍💻 **l'Istruttore Informatico** e il Responsabile per la Transizione Digitale ( **RTD** 🎬 ) sono sovraccarichi di lavoro ordinario e non hanno il tempo materiale per redigere la complessa documentazione amministrativa. Fornendo un atto pronto da copiare, incollare e firmare, permettiamo all'ente di adottare l'applicativo a **💰❌ costo zero** e in **piena conformità di legge ⚖️** in meno di cinque minuti.
 
 ***
 
 ## 🚀 Istruzioni Rapide per l'Ufficio IT
-- 📄 Copia l'intero testo del modulo inserito nella casella sottostante.
+- ⏺️📄 Copia l'intero testo del modulo inserito nella casella sottostante.
 
-- 📋 Incollalo nel sistema di gestione atti in uso presso il tuo Comune (es. Halley, Saga, Urbi, Towns, CiviliaNext, ecc.).
+- 🖥️📋 Incollalo nel sistema di gestione atti in uso presso il tuo Comune (es. Halley, Saga, Urbi, Towns, CiviliaNext, ecc.).
 
-- ✍️ Compila i campi personalizzabili contrassegnati dalle parentesi quadre `[ ... ]`.
+- ⌨️✍️ Compila i campi personalizzabili contrassegnati dalle parentesi quadre `[ ... ]`.
 
 - 📑🖋️ Sottoponi l'atto alla firma digitale del Dirigente o dell'RTD.
 
 ***
 
-## 📄 Schema di Determina Dirigenziale
+## 📃 Schema di Determina Dirigenziale
 
 > [!NOTE]
-> 📑 ➡️ **Istruzioni per il Riuso**: Questo schema di determina adempie agli obblighi dell'Art. 68 del CAD. Ricordati di protocollare il documento inserendo il codice CIG o CUP ove richiesto dalle normative finanziarie del tuo Ente.
+> 📑 ➡️ **Istruzioni per il Riuso**: Questo schema di determina adempie agli obblighi dell'**Art. 68 del CAD.** Ricordati di protocollare il documento inserendo il **codice CIG o CUP** ove richiesto dalle normative finanziarie del tuo Ente.
 
 ```text
 COMUNE DI [INSERIRE NOME DEL COMUNE]
@@ -30,9 +30,9 @@ Area / Settore: Innovazione Tecnologica - Transizione Digitale
 
 DETERMINA DIRIGENZIALE / REGISTRO GENERALE N. [______] del [___________]
 
-OGGETTO: Presa d'atto, acquisizione e adozione tramite riuso della soluzione software "PWA-Pizza-Engine" (⚙️🪖 Core: Panzer v7.__) ai sensi degli artt. 68 e 69 del D.Lgs. 82/2005 (Codice dell'Amministrazione Digitale). Attestazione di invarianza finanziaria.
+OGGETTO: Presa d'atto, acquisizione e adozione tramite riuso della soluzione software "PWA-Pizza-Engine" (⚙️🪖 Core: Panzer v7.__) ai sensi degli art. 68/69 del D.Lgs. 82/2005 del CAD (Codice dell'Amministrazione Digitale). Attestazione di invarianza finanziaria.
 
-IL RESPONSABILE PER LA TRANSIZIONE DIGITALE / IL DIRIGENTE DI SETTORE
+IL RESPONSABILE PER LA TRANSIZIONE DIGITALE (RTD) / IL DIRIGENTE DI SETTORE
 
 PREMESSO CHE:
 - Il D.Lgs. 7 marzo 2005, n. 82, recante il "Codice dell'Amministrazione Digitale" (CAD) e successive modifiche, impone alle Pubbliche Amministrazioni l'obbligo di modernizzare le proprie infrastrutture digitali e razionalizzare la spesa pubblica ICT;
@@ -61,7 +61,7 @@ DETERMINA
 
 1. Le premesse in fatto e in diritto formano parte integrante e sostanziale del presente dispositivo;
 
-2. DI ADOTTARE E ACQUISIRE nei sistemi dell'Ente, ai sensi e per gli effetti degli artt. 68 e 69 del D.Lgs. 82/2005 (CAD), la soluzione software open source denominata "PWA-Pizza-Engine" (⚙️🪖 Core: Panzer v7.__), rilasciata con licenza EUPL-1.2;
+2. DI ADOTTARE E ACQUISIRE nei sistemi dell'Ente, ai sensi e per gli effetti degli art. 68/69 del D.Lgs. 82/2005 (CAD), la soluzione software open source denominata "PWA-Pizza-Engine" (⚙️🪖 Core: Panzer v7.__), rilasciata con licenza EUPL-1.2;
 
 3. DI INCARICARE l'Istruttore Informatico / i Servizi Sistemi Informativi dell'Ente di procedere alle attività tecniche di implementazione, configurazione della cache locale ("Bunker Mode") e deployment del Service Worker (`sw.js`) nella cartella radice del dominio dell'amministrazione, avvalendosi della diagnostica nativa e del tracciamento log (`📦🛡 Bunker` e `📦🔓 Magazzino`) tramite i DevTools del browser;
 
@@ -73,7 +73,7 @@ DETERMINA
 
 7. DI PUBBLICARE il presente atto all'Albo Pretorio online dell'Ente in conformità alle vigenti norme sulla trasparenza amministrativa.
 
-IL RESPONSABILE PER LA TRANSIZIONE DIGITALE / IL DIRIGENTE
+IL RESPONSABILE PER LA TRANSIZIONE DIGITALE (RTD) / IL DIRIGENTE
 [Firmato digitalmente ai sensi del CAD]
 ```
 
