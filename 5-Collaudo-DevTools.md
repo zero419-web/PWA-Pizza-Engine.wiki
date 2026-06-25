@@ -68,14 +68,14 @@ Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno d
 
 ## 🚨 Protocollo di Emergenza e Purga
 
-- In presenza di anomalie hardware o tentativi di manipolazione ( ES: iniezione di chiavi corrotte 🔑🪱 ), il motore esegue il protocollo distruttivo definito nel diagramma sottostante:
+- 🤨 In presenza di anomalie hardware o tentativi di manipolazione ( ES: iniezione di chiavi corrotte 🔑🪱 ), il motore esegue il protocollo distruttivo definito nel diagramma sottostante:
 
 <details>
-<summary><b>🔹Scattato `QuotaExceededError` ( Memoria Piena )</b></summary>
+<summary><b>🔹💾🚨 Scattato `QuotaExceededError` ( Memoria Piena )</b></summary>
 <br>
-🔹 Causa: Il dispositivo client ha esaurito lo spazio disco. Durante il download o la cifratura degli asset pesanti la scrittura fallisce.
+🔹 ❗ Causa: Il dispositivo client ha esaurito lo spazio disco. Durante il download o la cifratura degli asset pesanti la scrittura fallisce.
 <br><br>
-🔹 Azione: Poiché il test del canarino eseguito all'avvio in RAM ha già dovuto convalidare l'integrità del Vault, il sistema interrompe la sincronizzazione in modo pulito.
+🔹 ✅ Azione: Poiché il test del canarino eseguito all'avvio in RAM ha già dovuto convalidare l'integrità del Vault, il sistema interrompe la sincronizzazione in modo pulito.
 <br><br>
 🔹 <b>Nessuna purga viene avviata</b>, preservando l'integrità dei file già archiviati.
 </details>
@@ -83,9 +83,9 @@ Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno d
 <details>
 <summary><b>🔹🗄️🚨💣 `VAULT_SECURITY_BREACH_INTEGRITY` (Purga Atomica)</b></summary>
 <br>
-🔹 Causa: Rilevata alterazione strutturale dei byte della chiave master, fallimento del test crittografico di decrittazione sul Canary Data, oppure totale e inspiegabile assenza del record della chiave da IndexedDB a Service Worker già inizializzato.
+🔹 ❗ Causa: Rilevata alterazione strutturale dei byte della chiave master, fallimento del test crittografico di decrittazione sul Canary Data, oppure totale e inspiegabile assenza del record della chiave da IndexedDB a Service Worker già inizializzato.
 <br><br>
-🔹 Azione del software (Tabula Rasa & Reset): Il Service Worker attiva il protocollo distruttivo immediato:
+🔹 ✅ Azione del software ( Tabula Rasa & Reset ): Il Service Worker attiva il protocollo distruttivo immediato:
 <br>
 Cancellazione radicale di tutte le cache (`CONFIG.cacheName` e `CONFIG.userCacheName`), rasa al suolo l'intera struttura di IndexedDB (`PWA_Vault`), azzera le variabili in RAM ed emette un segnale broadcast.
 
@@ -107,11 +107,11 @@ sequenceDiagram
 
 <details>
 <summary><b>🔹🏗️⚙️ Effetto Nuova Installazione:</b></summary>
-<br>🔹 Il browser si ritrova davanti a una tabula rasa assoluta e avvia un ciclo di re-installazione ex-novo.
+<br>🔹 🌐🆕 Il browser si ritrova davanti a una tabula rasa assoluta e avvia un ciclo di re-installazione ex-novo.
 <br><br>
-🔹 Se la comunicazione diretta con il frontend dovesse fallire durante la crisi, l'effetto si concretizza in modo deterministico alla primissima riapertura o aggiornamento manuale dell'applicazione da parte dell'utente, costringendo il sistema a ripartire da uno stato nativo pulito e a riscaricare tutti gli asset core integri direttamente dal server d'origine.
+🔹 ℹ️ Se la comunicazione diretta con il frontend dovesse fallire durante la crisi, l'effetto si concretizza in modo deterministico alla primissima riapertura o aggiornamento manuale dell'applicazione da parte dell'utente, costringendo il sistema a ripartire da uno stato nativo pulito e a riscaricare tutti gli asset core integri direttamente dal server d'origine.
 <br><br>
-🔹 Nel caso limite in cui la rete sia totalmente assente e il re-fetch fallisca, il motore si isolerà definitivamente nello stato logico protetto <b>`VAULT_LOCKED_NO_KEY`</b>, dirottando l'erogazione verso `CONFIG.fallbackImage` o stampando la pagina d'emergenza HTML 503.
+🔹 📵 Nel caso limite in cui la rete sia totalmente assente e il re-fetch fallisca, il motore si isolerà definitivamente nello stato logico protetto <b>`VAULT_LOCKED_NO_KEY`</b>, dirottando l'erogazione verso `CONFIG.fallbackImage` o stampando la pagina d'emergenza HTML 503.
 </details>
 
 ***
@@ -121,12 +121,12 @@ sequenceDiagram
 - Chiunque può testare la reattività e l'affidabilità del sistema seguendo questa batteria di test guidati direttamente dai DevTools del browser.
 
 <details>
-<summary><b>🔹1. 🏋️‍♂️ Test di Stabilità Asincrona (Cold Start)</b></summary>
+<summary><b>🔹1. 🏋️‍♂️ Test di Stabilità Asincrona ( Cold Start )</b></summary>
 <br>🔹 Verifica che il riavvio forzato del motore non provochi perdite di dati o falsi positivi.
 <br><br>
 🔹 Apri i DevTools (`F12`) -> scheda <b>Application</b> -> <b>Service Workers</b>.
 <br><br>
-🔹 Clicca sul pulsante <b>Stop</b> (il pallino verde diventerà bianco, svuotando la RAM del Worker).
+🔹 Clicca sul pulsante <b>Stop</b> ( il pallino verde diventerà bianco, svuotando la RAM del Worker ).
 <br><br>
 🔹 Torna sulla pagina e premi <b>`F5`</b> per ricaricare.
 <br><br>
@@ -138,7 +138,7 @@ L'applicazione si avvia normalmente senza alcun errore crittografico.
 </details>
 
 <details>
-<summary><b>🔹2. ⚠️📦 Test di Isolamento per Spazio Pieno (Quota Exceeded)</b></summary>
+<summary><b>🔹2. ⚠️📦 Test di Isolamento per Spazio Pieno ( Quota Exceeded )</b></summary>
 <br>🔹 Verifica che la saturazione della memoria non inneschi per errore la purga.
 <br><br>
 🔹 Nei DevTools, vai sulla scheda <b>Application</b> -> menu <b>Storage</b> (Archiviazione).
@@ -167,25 +167,25 @@ La scrittura dei file pesanti fallisce generando un'eccezione, ma la console mos
 <br><br>
 Il sistema isola lo stato in due scenari:
 <br><br>
-🧱 <b>SCENARIO A (Falso Positivo - I/O Stress):</b> Se l'I/O del dispositivo è bloccato, lo Scudo Termico vince la gara. Il Panzer attiva il <b>Bunker Shield (Blocco 403)</b> per congelare la sessione a scopo cautelativo, <b>MA NON esegue la purga ⛔💣</b>, preservando l'integrità dei dati cifrati in attesa di ripristino stabilità.
+🧱 <b>SCENARIO A ( Falso Positivo - I/O Stress ):</b> Se l'I/O del dispositivo è bloccato, lo 🌡️🛡️ Scudo Termico vince la gara. Il Panzer attiva il <b>Bunker Shield ( Blocco 403 )</b> per congelare la sessione a scopo cautelativo, <b>MA NON esegue la purga ⛔💣</b>, preservando l'integrità dei dati cifrati in attesa di ripristino stabilità.
 <br><br>
-💥 <b>SCENARIO B (Vero Attacco - I/O Stabile):</b> L'anomalia dolosa è confermata al 100%, Il canale risponde istantaneamente, confermando l'assenza della chiave (<code>isIOStable = true</code>). Il protocollo della v7.6+ 🪖 scatta immediatamente:
+💥 <b>SCENARIO B ( Vero Attacco - I/O Stabile ):</b> L'anomalia dolosa è confermata al 100% 🚨, Il canale risponde istantaneamente, confermando l'assenza della chiave ( <code>isIOStable = true</code> ). Il protocollo della v7.6+ 🪖 scatta immediatamente:
 <br>• <b>Attivazione Black-Hole 🕳️:</b> Sterilizzazione forense dell'errore tramite oggetto <code>SecurityOrchestrationError</code> anonimizzato.
 <br>• <b>💣 Purga Atomica Immediata:</b> Esegue <code>Destroy_ALL_Caches("VAULT_COMPROMISED")</code> e <code>indexedDB.deleteDatabase("PWA_Vault")</code>.
 <br>• <b>Bonifica & Blocco:</b> Sovrascrittura RAM (`.fill(0)`) 🧼🧹, chiusura sessione e rendering forzato di <code>HTTP 403 Forbidden</code>, impedendo ogni ricostruzione forense della logica violata.
 </details>
 
 <details>
-<summary><b>🔹4. 🪱🔑 Test di Violazione per Chiave Corrotta (Iniezione di Codice)</b></summary>
+<summary><b>🔹4. 🪱🔑 Test di Violazione per Chiave Corrotta ( 💉 Iniezione di Codice )</b></summary>
 <br>🔹 Verifica la reazione se i byte della chiave vengono manipolati dall'esterno.
 <br>
 Poiché la chiave è <b>protetta nativamente in sandbox hardware/software con `extractable: false`</b>, per simulare la corruzione è necessario iniettare un <b>Oggetto sostitutivo fasullo tramite console.</b>
 <br><br>
 🔹 Nei DevTools, posizionati sulla scheda <b>Console</b>
 <br><br>
-🔹 <b>Sblocco del Browser (Protezione Self-XSS):</b>
+🔹 <b>Sblocco del Browser ( Protezione Self-XSS ):</b>
 <br>
-Se la console blocca l'incolla, <b>digita manualmente a schermo</b> la stringa <b>`consenti incolla`</b> (o <b>`allow pasting`</b> se il browser è in inglese) e premi <b>Invio</b>.
+Se la console blocca l'incolla 🚫📋, <b>digita manualmente a schermo</b> la stringa <b>`consenti incolla`</b> (o <b>`allow pasting`</b> se il browser è in inglese) e premi <b>Invio</b>.
 <br><br>
 🔹 Copia e incolla il seguente script d'iniezione e premi <b>Invio</b>:
 <br>
@@ -207,8 +207,9 @@ req.onsuccess = function(e) {
 
 ***
 
- - Per forzare la verifica delle routine di rete, si raccomanda di configurare il pannello *Network* dei DevTools emulando profili di connessione degradati (es. *Fast 3G* o *Slow 3G*). 
- - Questo permette di validare visivamente il corretto funzionamento della routine `getNetworkProfile`, l'estrazione dei limiti da `CONFIG.networkResilient.profiles` e lo scatto automatico dei relativi timeout dinamici.
+ - 🎯 Per forzare la verifica delle routine di rete, si raccomanda di configurare il pannello *Network* dei DevTools emulando profili di connessione degradati (es. *Fast 3G* o *Slow 3G*). 
+
+ - ✅ Questo permette di validare visivamente il corretto funzionamento della routine `getNetworkProfile`, l'estrazione dei limiti da `CONFIG.networkResilient.profiles` e lo scatto automatico dei relativi timeout dinamici.
 
 > [!TIP]
 > 🌌🛡️
