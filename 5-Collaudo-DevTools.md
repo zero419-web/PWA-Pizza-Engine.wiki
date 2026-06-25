@@ -1,22 +1,22 @@
-# 🔥 Capitolo 4: La Prova del Battesimo di Fuoco (Debug & Log)
+# 🔥 Capitolo 4: La Prova del Battesimo di Fuoco ( Debug & Log 🐞📊 )
 
-Il collaudo e la manutenzione del motore *🪖 Panzer v7.6+* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite i **DevTools (F12)**, applicando il protocollo di hardening e la sterilizzazione forense dei log ( 🕳️ **Black-Hole** ).
+Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite i **DevTools (F12)**, applicando il protocollo di hardening e la sterilizzazione forense dei log ( 🕳️ **Black-Hole** ).
 
 > [!WARNING]
 > ➡️ **Falsi Positivi in Debug**:
-> Quando i **DevTools di Chrome** sono aperti con l'opzione **"Disable cache"** attiva, il *Service Worker* potrebbe bypassare le logiche del Bunker. Disattiva questa opzione per i test di resilienza reale.
+> Quando i **DevTools di Chrome** sono aperti con l'opzione **🚫💾 "Disable cache"** attiva, il *Service Worker* potrebbe bypassare le logiche del Bunker. Disattiva questa opzione per i test di resilienza reale.
 >
 > ⚠️ **Configurazione**: `getNetworkProfile` richiede monitoraggio RTT. Non disabilitare le API di rete.
 
 > [!CAUTION]
-> 🛑 **NOTA: 🪖 Panzer v7.6+**: Non alterare le costanti di cifratura *var `encryptionKey` ** o le soglie `minAbsoluteByte` in fase di runtime;
+> 🛑 **NOTA: ⚙️🪖 Panzer v7.6+**: Non alterare le costanti di cifratura *var `encryptionKey` ** o le soglie `minAbsoluteByte` in fase di runtime;
 > il protocollo 🕳️ Black-Hole interpretando la manipolazione come tentata iniezione, attiverà automaticamente la Purga Atomica.
 
 ***
 
 ## 📊 Tassonomia dei Log di Logistica e Storage
 
-- Durante le sessioni di ispezione attiva, l'operatore tecnico deve fare riferimento alla seguente mappatura semantica delle stringhe generate nativamente dal Service Worker nei log di console:
+- ⏯️🕵️ Durante le sessioni di ispezione attiva, 👩‍💻 l'operatore tecnico deve fare riferimento alla seguente **🗺️ mappatura semantica delle stringhe generate** nativamente dal Service Worker nei log di console:
 <details>
 <summary><b>🔹📄 Log</b></summary>
 <br>
@@ -51,7 +51,7 @@ Il collaudo e la manutenzione del motore *🪖 Panzer v7.6+* all'interno delle i
 ### 📦 Identificazione dei Magazzini di Memoria
 
 <details>
-<summary><b>🔹📦🛡️ (Bunker), (mappato in `CONFIG.cacheName`)</b></summary>
+<summary><b>🔹📦🛡️ (Bunker), ( mappato in `CONFIG.cacheName` )</b></summary>
 <br>Indica operazioni di lettura, scrittura o ripristino di un asset di sistema core. 
 <br><br>
 🔹 Questa zona è protetta da cifratura hardware-assisted AES-GCM 🔑, isolata e vitale per il funzionamento offline.
@@ -60,7 +60,7 @@ Il collaudo e la manutenzione del motore *🪖 Panzer v7.6+* all'interno delle i
 <b>`X-PWA-Source: Bunker-Decrypted`</b>
 </details>
 <details>
-<summary><b>🔹📦🔓 (Magazzino), (mappato in `CONFIG.userCacheName`)</b></summary>
+<summary><b>🔹📦🔓 (Magazzino), ( mappato in `CONFIG.userCacheName` )</b></summary>
 <br>🔹 Indica la gestione delle risorse utente sussidiarie. È un'area di storage dinamica, volatile, non cifrata e sacrificabile in caso di emergenza, vincolata al ciclo di vita di `CONFIG.userCacheTTL`.
 </details>
 
@@ -68,10 +68,10 @@ Il collaudo e la manutenzione del motore *🪖 Panzer v7.6+* all'interno delle i
 
 ## 🚨 Protocollo di Emergenza e Purga
 
-- In presenza di anomalie hardware o tentativi di manipolazione (es. iniezione di chiavi corrotte), il motore esegue il protocollo distruttivo definito nel diagramma sottostante:
+- In presenza di anomalie hardware o tentativi di manipolazione ( ES: iniezione di chiavi corrotte 🔑🪱 ), il motore esegue il protocollo distruttivo definito nel diagramma sottostante:
 
 <details>
-<summary><b>🔹Scattato `QuotaExceededError` (Memoria Piena)</b></summary>
+<summary><b>🔹Scattato `QuotaExceededError` ( Memoria Piena )</b></summary>
 <br>
 🔹 Causa: Il dispositivo client ha esaurito lo spazio disco. Durante il download o la cifratura degli asset pesanti la scrittura fallisce.
 <br><br>
