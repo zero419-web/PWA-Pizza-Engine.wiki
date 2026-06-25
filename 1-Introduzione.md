@@ -4,7 +4,7 @@
 
 - ⚙️🌐 La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal ( 🤥 *Lie-Fi* ). 
 
-- 🍕 `PWA-Pizza-Engine` ( Potenziato dal Core **Panzer v7+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai 💥**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client ( *edge computing* ), azzerando il debito tecnologico e blindando l'integrità del dato contro ogni profilo di minaccia.
+- 🍕 `PWA-Pizza-Engine` ( Potenziato dal Core **Panzer v7+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai 🚫💥**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client ( *edge computing* ), azzerando il debito tecnologico e blindando l'integrità del dato contro ogni profilo di minaccia.
 
 ***
 
@@ -28,7 +28,8 @@
 </details>
 
 ***
-### 🛡️ Specifiche Tecniche e Conformità PA (CAD / AgID)
+
+### 🛡️ Specifiche Tecniche e Conformità PA 🏛️ ( 📜 CAD / AgID )
 
 <details>
 <summary><b>🔹 📐🛠️ Architettura e Sviluppo Puro:</b></summary>
@@ -39,12 +40,12 @@
 <summary><b>🔹 🛡️🔐 Massimi Standard di Sicurezza dei Dati (CAD):</b></summary>
 <br>In linea con i requisiti del Codice dell'Amministrazione Digitale, Panzer v7.3 implementa la protezione locale tramite algoritmo di cifratura simmetrica <b>🔑 AES-GCM a 256 bit</b>. Le chiavi crittografiche sono isolate nella memoria RAM volatile del browser e i canali operativi sono protetti da un meccanismo di <i>Watchdog Canary</i>. Al termine di ogni elaborazione, i buffer binari vengono bonificati forzatamente (<code>Uint8Array.fill(0)</code>) per azzerare il rischio di ispezione della memoria.
 <br>
-<b>NOVITÀ 🪖 v7.6:</b> Il sistema adotta il protocollo di sterilizzazione degli errori ( 🕳️ Black-Hole ), che annulla l'esposizione di stack trace, impedendo attacchi di <i>🏴‍☠️ side-channel profiling</i>.
+<b>NOVITÀ 🪖 v7.6+:</b> Il sistema adotta il protocollo di sterilizzazione degli errori ( 🕳️ Black-Hole ), che annulla l'esposizione di stack trace, impedendo attacchi di <i>🏴‍☠️ side-channel profiling</i>.
 </details>
 
 <details>
-<summary><b>🔹 🇪🇺📜 Licenza di Riuso: EUPL-1.2 (European Union Public Licence)</b></summary>
-<br>Il software è rilasciato in conformità all'<b>Art. 69 del CAD</b> (Riuso delle soluzioni tecnologiche tra Pubbliche Amministrazioni). La licenza EUPL-1.2 garantisce la condivisione gratuita del codice tra Enti Locali, obbligando a mantenere la modalità aperta per le modifiche future e proteggendo i diritti d'autore della stesura originaria.
+<summary><b>🔹 🇪🇺📜 Licenza di Riuso: EUPL-1.2 ( European Union Public Licence )</b></summary>
+<br>Il software è rilasciato in conformità all'<b>Art. 69 del CAD 📜</b> ( Riuso delle soluzioni tecnologiche tra Pubbliche Amministrazioni ). La licenza 🇪🇺 EUPL-1.2 garantisce la condivisione gratuita del codice tra Enti Locali, obbligando a mantenere la modalità aperta per le modifiche future e proteggendo i diritti d'autore della stesura originaria.
 </details>
 
 <details>
