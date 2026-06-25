@@ -50,7 +50,8 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 ### 🏆 La Dottrina: 
 - ⚙️ L'architettura del motore non considera l'ambiente d'esecuzione del   
 browser ( *Client-Side* ) come una    
-🫙🪱 **Sandbox** intrinsecamente sicura, ma come un **Territorio ostile** ☠️, *potenzialmente compromesso o instabile.* La continuità operativa e la 🛡️💾 **Protezione del dato sensibile della Pubblica Amministrazione** vengono garantite attraverso la scomposizione geometrica del flusso telematico.
+🫙🪱 **Sandbox** intrinsecamente sicura, ma come un **Territorio ostile** ☠️, *potenzialmente compromesso o instabile.*    
+La continuità operativa e la 🛡️💾 **Protezione del dato sensibile della Pubblica Amministrazione** vengono garantite attraverso la scomposizione geometrica del flusso telematico.
 
 - 🔐 **Filosofia Zero-Trust Radicale (Mai fidarsi, verificare sempre)**
 Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente delle risposte del network o dell'integrità dei database locali.
@@ -61,15 +62,15 @@ Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente del
       - La 🔑💨 **KEY** crittografica non risiede stabilmente in memoria aperta ed è protetta da un controllo di consistenza asincrono.
 
    - 🚧⏱️ **Sbarramento - (Anti-Timing Attack):** 
-      - 💾 Il database locale non viene considerato infallibile.     
-⚙️ Il motore implementa una 🏁 gara asincrona contro un ⏱️ timeout casuale **calcolato sul reale stress della CPU.**  
+      - 💾 Il database locale non viene considerato infallibile.
+      - ⚙️ Il motore implementa una 🏁 gara asincrona contro un ⏱️ timeout casuale **calcolato sul reale stress della CPU.**  
 Questo meccanismo esclude i falsi positivi causati da freeze hardware dell'I/O e intercetta all'istante le **rimozioni dolose dei record** eseguite tramite manipolazione a caldo.
 
 - 🔬🕵️ **SW Forensics** ( *Ispezione Binaria Sequenziale* ):
    - 📦🚀 Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare, la validazione forense prima di ricevere il visto di conformità 📄🪪:
-   - 1 ( 🚫🔖👃 *Anti-MIME-Sniffing* ).
-   - 2 ( 🚫🪝⚔️ *Anti-Append Attack* ).
-   - 3 ( 🕵️⚙️📄 *Analisi Euristica PDF* ).
+      - 1 ( 🚫🔖👃 *Anti-MIME-Sniffing* ).
+      - 2 ( 🚫🪝⚔️ *Anti-Append Attack* ).
+      - 3 ( 🕵️⚙️📄 *Analisi Euristica PDF* ).
 
 - 🫙🔀 Isolamento Compartimentato dei Flussi e Continuità Cautelativa
 Il ciclo di vita degli eventi di fetch è segregato all'interno del Fetch Strict Layer, un'architettura di instradamento a 5 sezioni indipendenti.
@@ -79,7 +80,8 @@ Il ciclo di vita degli eventi di fetch è segregato all'interno del Fetch Strict
 
 Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di sovranità tecnologica:
 
-- **🟢 Zero Vendor Lock-in:** 100% codice nativo Vanilla JS. L'assenza totale di librerie o framework di terze parti azzera la superficie d'attacco sulla Supply Chain ⛓️, **garantendo conformità assoluta all'Art. 69 del CAD per il riuso software nella PA** e superando i rigidi capitolati di ispezione e censimento su **Developers Italia.**
+- **🟢 Zero Vendor Lock-in:** 100% codice nativo Vanilla JS. 🍦   
+L'assenza totale di librerie o framework di terze parti azzera la superficie d'attacco sulla Supply Chain ⛓️, **garantendo conformità assoluta all'Art. 69 del CAD per il riuso software nella PA** e superando i rigidi capitolati di ispezione e censimento su **Developers Italia.**
 
 > [!NOTE]
 > ℹ️ **Stato del Progetto**:
@@ -400,14 +402,17 @@ async function svuotaCodaLogDallaCache() {
 
 ***
 
-# ⚖️ Licenza della: 📚 Wiki
+# ⚖️ Licenza della: <br> 📚 Wiki
 
 > [!CAUTION]
-> ⚙️📜 Il codice sorgente di 🍕 **PWA Pizza Engine** è rilasciato sotto licenza:
+> ⚙️📜 Il codice sorgente di 
+>   🍕 **PWA Pizza Engine** 
+>      è rilasciato sotto licenza:
 >
 > [ 🇪🇺 **EUPL-1.2** ](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
-> 📜 I **testi e i diagrammi contenuti in questa Wiki 📚** sono distribuiti in modalità aperta secondo le **linee guida Nazionali 🇮🇹 per il riuso della Pubblica Amministrazione. 🏛️**
+> 📜 I **testi e i diagrammi contenuti in questa**
+> *Wiki* 📚 sono distribuiti in modalità aperta secondo le **linee guida Nazionali 🇮🇹 per il riuso della Pubblica Amministrazione. 🏛️**
 
 ***
 
@@ -423,11 +428,14 @@ timeline
 
 ## 🛡️ Modulo di Sicurezza Avanzata e Conformità AgID.
 
-- **Dalla v7.3+ del Motore Panzer ⚙️🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal **CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
+- **Dalla v7.3+ del Motore Panzer** ⚙️🪖, l'engine introduce la **Protezione dei Dati a livello locale ai massimi standard previsti dal CAD e dall'AgID** per la gestione delle informazioni nei servizi pubblici digitali:
 
-- 🔐 **Isolamento dei Flussi (Zero-Trust):** Separazione netta tra il magazzino di cache utente volatile in chiaro e il 🛡️⚙️ Bunker Core cifrato.
+- 🔐 **Isolamento dei Flussi (Zero-Trust):**    
+Separazione netta tra il magazzino di cache utente volatile in chiaro e il    
+🛡️⚙️ Bunker Core cifrato.
 
-- 🇪🇺📜 **Licenza EUPL 1.2:** Il codice è interamente conforme al modello di riuso software ( *Art. 69 CAD* ), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
+- 🇪🇺📜 **Licenza EUPL 1.2:**    
+Il codice è interamente conforme al modello di riuso software ( 📜 *Art. 69 CAD* ), garantendo la massima interoperabilità e la tracciabilità delle modifiche.
 
 ### ⚙️🏗️ I Tre Pilastri Tecnologici
 
