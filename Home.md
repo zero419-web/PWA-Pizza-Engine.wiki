@@ -458,10 +458,13 @@ Il codice è interamente conforme al modello di riuso software ( 📜 *Art. 69 C
 - Fase 2 ( TAIL - Anti-Append Attack ): Ispezione dei marcatori strutturali di coda (Footer). Questo livello assicura che il file non sia stato alterato tramite iniezione di codice post-compilazione, garantendo la compatibilità forense con i documenti firmati digitalmente in formato PAdES.
 
 - Fase 3 ( BODY - Analisi Euristica PDF ): Scansione stringente del flusso binario dei documenti per intercettare, isolare ed eradicare macro-istruzioni e vettori script malevoli (/JS, /JavaScript) prima dell'erogazione nel contesto isolato.
-<br><br>
+<br>
+
 🔹 🗄️ Separazione dei Magazzini:
 Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡️ Bunker`) e quella volatile delle risorse utente (`📦🔓 Magazzino`), con routine automatiche di auto-rigenerazione e tabula rasa controllata via `postMessage` in caso di corruzione del Vault.
+
 </details>
+
 <details>
 <summary><b>🔹Conformità e Riuso Open Source</b></summary>
 <br>
