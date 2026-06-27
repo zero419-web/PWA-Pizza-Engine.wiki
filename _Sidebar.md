@@ -28,7 +28,7 @@
 <sub><br>**🌀🧪 Concept: Architetturale e Framework di Sicurezza per le PA 🏛️**</sub>
 
 * 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
-<sub><br>**📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni.**</sub>
+<sub><br>**📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida per Affidamenti Esterni. 🏢**</sub>
 
 * 🚀☢️ **[Capitolo 9: La Difesa Oltre il Confine](PoC-oltre-il-confine)**
 <sub><br>**🌀🧪 Concept:** di un sistema di difesa attiva per operare in modalità *Out-of-Sandbox* 🔝🫙</sub>
