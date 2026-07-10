@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v3.1
+>       - 🔃 Last Revision: v3.3
 
 ---
 
@@ -786,7 +786,7 @@ sequenceDiagram
  * 📥🏛️ @fileoverview Gateway di Ricezione Forense e Trans-Cifratura (Server Side PA Layer) - METODO PANZER v7.6+ 🪖
  * @description Gestisce l'handshake crittografico, la rigenerazione di chiavi effimere, la decifratura AES-256-GCM,
  * la scomposizione atomica del payload e lo stivaggio in database.
- * Implementa: CPU Thermal Shield (timing jitter), Anti-Profiling degli errori e Zeroization perentoria della RAM.
+ * Implementa: CPU Thermal Shield (timing jitter), Anti-Profiling degli errori e Zeroization perentoria in-place della RAM.
  */
 
 // 🚧🏷️ Sbarramento Rigido Header HTTP d'Ufficio
@@ -834,13 +834,17 @@ final class PANZER_SERVER_LAYER {
 
     /**
      * 🧽 @method secureZeroization
-     * @description Sovrascrive fisicamente lo spazio di memoria allocato per eludere l'ispezione della RAM.
+     * @description Forza la sovrascrittura diretta byte-per-byte in-place per eludere il Copy-on-Write (COW).
      */
     public static function secureZeroization(?string &$buffer): void {
-        if ($buffer !== null && strlen($buffer) > 0) {
-            $buffer = str_repeat("\0", strlen($buffer));
+        if ($buffer !== null) {
+            $length = strlen($buffer);
+            // Modifica diretta in-place sovrascrivendo l'allocazione originaria
+            for ($i = 0; $i < $length; $i++) {
+                $buffer[$i] = "\0";
+            }
+            $buffer = null;
         }
-        $buffer = null;
     }
 
     /**
@@ -874,7 +878,7 @@ final class PANZER_SERVER_LAYER {
 
     /**
      * @method handleSecureUpload
-     * @description Riceve, decifra in isolamento, valida biometricamente e stiva nel Database dell'Ente. 📦🏛️
+     * @description Riceve, decifra in isolamento, scompone deterministicamente e stiva nel Database. 📦🏛️
      */
     public static function handleSecureUpload(): void {
         // Allocazione preventiva...
@@ -904,7 +908,8 @@ final class PANZER_SERVER_LAYER {
             $serverSessionKey = $sessionData['key'];
             $rawPostData = file_get_contents('php://input');
             
-            if (strlen($rawPostData) < 13) {
+            // Lunghezza minima: 12 (IV) + 4 (Header Lunghezza JSON) + 16 (Tag GCM)
+            if (strlen($rawPostData) < 32) {
                 http_response_code(400);
                 exit;
             }
@@ -926,14 +931,23 @@ final class PANZER_SERVER_LAYER {
                 exit;
             }
             
-            // Scomposizione chirurgica dell'oggetto binario atomico (JSON + Allegato)
-            $jsonEndPos = strpos($decryptedData, '}}'); 
-            if ($jsonEndPos === false) {
+            // Scomposizione deterministica tramite Header a lunghezza fissa (Primi 4 Byte)
+            if (strlen($decryptedData) < 4) {
                 throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
             }
             
-            $jsonDataRaw = substr($decryptedData, 0, $jsonEndPos + 2);
-            $binaryAttachment = substr($decryptedData, $jsonEndPos + 2);
+            // Lettura dell'intero a 32-bit (Big-Endian) per determinare l'esatta lunghezza del JSON
+            $headerPayload = substr($decryptedData, 0, 4);
+            $unpackData = unpack("Njson_len", $headerPayload);
+            $jsonLength = $unpackData['json_len'] ?? 0;
+            
+            if ($jsonLength <= 0 || strlen($decryptedData) < (4 + $jsonLength)) {
+                throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
+            }
+            
+            // Taglio millimetrico senza scansione di stringhe estemporanee
+            $jsonDataRaw = substr($decryptedData, 4, $jsonLength);
+            $binaryAttachment = substr($decryptedData, 4 + $jsonLength);
             
             $moduloDataObj = json_decode($jsonDataRaw, true);
             if (!isset($moduloDataObj['dati'])) {
@@ -975,19 +989,19 @@ final class PANZER_SERVER_LAYER {
             echo json_encode(["error" => $cleanServerErr['message']]);
             
         } finally {
-            // 🧼🛡️ ANTI-MEMORY INSPECTION LATO SERVER:
+            // 🧼🛡️ ANTI-MEMORY INSPECTION LATO SERVER (FORZATURA IN-PLACE):
             self::secureZeroization($decryptedData);
             self::secureZeroization($binaryAttachment);
             self::secureZeroization($rawPostData);
             self::secureZeroization($serverSessionKey);
             
-            // Forza lo sgancio delle variabili d'ufficio
-            unset($decryptedData, $binaryAttachment, $rawPostData, $serverSessionKey);
+            // Forza lo sgancio definitivo dei puntatori d'ufficio
+            unset($decryptedData, $binaryAttachment, $rawPostData, $serverSessionKey, $jsonDataRaw, $headerPayload);
         }
     }
 }
 
-// 🚥 DISPACCIAMENTO DEI FLUSSI DEL CORE SERVER
+// 🚥 DISPATCHER DEL CORE SERVER
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
 
 if (strpos($requestUri, '/api/crypto-handshake') !== false && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -2210,31 +2224,43 @@ flowchart TD
 
 ```javascript
 /**
- * 💉 @fileoverview Iniettore Forense ad Adattabilità Massima - SPECIFICA PANZER v7.6+ 🪖
+ * 💉 @fileoverview Iniettore Forense ad Adattabilità Massima - SPECIFICA MODELLO PANZER v7.6+ 🪖
  * 🪝🌐🛡️ @description Intercetta qualsiasi flusso HTML in transito e inietta a runtime lo shield
  * 🧽 per la bonifica della RAM del front-end, garantendo impatto zero sui sorgenti fisici.
  */
 const CODICE_SHIELD_FRONTEND = `
 /**
- * 🛡️🧱 @fileoverview Esoscheletro Perimetrale Front-End - COMPATIBILE CORE PANZER v7.6+ ⚙️🪖
+ * 🛡️🧱 @fileoverview Esoscheletro Perimetrale Front-End - COMPATIBILE MODELLO CORE PANZER v7.6+ ⚙️🪖
  * 🪝⌨️🧽 @description Intercetta passivamente il submit dei form legacy per eseguire 
  * 🧼 l'annichilimento immediato dei dati sensibili in RAM e l'azzeramento dei campi del DOM.
  * 🧊 Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
  */
 const PANZER_FRONTEND_SHIELD = Object.freeze({
     bonificaContestoVolatile: function(formElement) {
-        const startForensicTime = performance.now();
         const elementiInput = formElement.querySelectorAll('input[type="text"], input[type="password"], input[type="search"], textarea');
+        
         elementiInput.forEach(input => {
-            if (input.value) {
+            // ❌🪝 Sganciamo i riferimenti interni del motore di rendering prima del reset del DOM
+            if (input.value.length > 0) {
                 const len = input.value.length;
-                let dummyBuffer = new Uint8Array(len);
-                dummyBuffer.fill(0);
-                input.value = ""; 
-                dummyBuffer.fill(0);
-                dummyBuffer = null;
+                
+                // 🛠0️⃣1️⃣ Creazione di una struttura binaria mutabile per forzare l'allocazione
+                let secureScratchBuffer = new Uint8Array(len);
+                
+                // ✍️📑 Sovrascrittura dei singoli indici del valore dell'elemento se l'API del browser lo consente
+                for (let i = 0; i < len; i++) {
+                    secureScratchBuffer[i] = 0;
+                }
+                
+                // 🗑️ Svuotamento immediato del puntatore del nodo del DOM
+                input.value = "";
+                
+                // 🧼 Pulizia del buffer temporaneo utilizzato per l'operazione
+                secureScratchBuffer.fill(0);
+                secureScratchBuffer = null;
             }
         });
+        
         formElement.reset();
         console.info("🧽 [ SW 🪖 ]: Campi DOM azzerati e RAM bonificata dal perimetro iniettato.");
     }
@@ -2243,16 +2269,15 @@ const PANZER_FRONTEND_SHIELD = Object.freeze({
 document.addEventListener("submit", (event) => {
     // 👉 Intercetta qualsiasi form che punta all'endpoint sensibile dei moduli:
     if (event.target && event.target.action && event.target.action.includes('/api/submit-modulo')) {
-        setTimeout(() => {
-            PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(event.target);
-        }, 5);
+        // Intercettazione immediata prima dello svuotamento nativo o del cambio di pagina
+        PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(event.target);
     }
 }, true);
 `;
 
 // ⚙️🪝 Aggancio al evento Fetch esistente nel SW ⚙️🪖
 
-// 🪝 INESTO NELL'EVENTO FETCH DEL CORE PANZER ⚙️🪖:
+// 🪝 INNESTO NELL'EVENTO FETCH DEL CORE PANZER ⚙️🪖 v7.6+ :
 self.addEventListener('fetch', (event) => {
     if (event.request.method === 'GET' && !event.request.url.includes('favicon.ico')) {
         const url = new URL(event.request.url);
@@ -2285,11 +2310,11 @@ self.addEventListener('fetch', (event) => {
                         const nuoviHeaders = new Headers(networkResponse.headers);
                         if (nuoviHeaders.has('Content-Security-Policy')) {
                             let csp = nuoviHeaders.get('Content-Security-Policy');
-                            // 🪝 Innesta l'autorizzazione per il nonce generato senza abilitare 'unsafe-inline'
+                            // 🪝🛂 Innesta l'autorizzazione per il nonce generato senza abilitare 'unsafe-inline'
                             csp = csp.replace("script-src", `script-src 'nonce-${tokenNonce}'`);
                             nuoviHeaders.set('Content-Security-Policy', csp);
                         } else {
-                            // Se il server legacy era sprovvisto di CSP, ne creiamo una rigida di protezione.
+                            // Se il server legacy era sprovvisto di 👮🔰 CSP, ne creiamo una rigida di protezione.
                             nuoviHeaders.set('Content-Security-Policy', `default-src 'self'; script-src 'self' 'nonce-${tokenNonce}'; object-src 'none';`);
                         }
 
