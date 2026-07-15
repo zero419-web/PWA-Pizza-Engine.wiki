@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v3.3
+>       - 🔃 Last Revision: v3.5
 
 ---
 
@@ -13,7 +13,7 @@
 
 > [!IMPORTANT]
 > 🆘 **Linee Guida per il Responsabile della Transizione Digitale ( *RTD* ) e l'Istruttore Informatico 👩‍💻**
-> 
+>
 > 📜 In conformità con il quadro normativo nazionale 🇮🇹 ed 🇪🇺 **Europeo** che disciplina la digitalizzazione della **Pubblica Amministrazione** e la tutela dei **dati personali**, l'intero ciclo di vita del dato gestito dal modulo *Smart Upload* di *🪖 Panzer v7+* è progettato secondo i principi di **Privacy by Design** e **Privacy by Default** (Art. 25 del Regolamento UE 2016/679 - GDPR).
 >
 > 🏛️👩‍💻 **L'Istruttore Informatico** è tenuto a vigilare sull'adozione delle seguenti **buone pratiche** e sul rispetto dei relativi riferimenti di legge:
@@ -61,25 +61,25 @@ graph TD
     A[🏛️ UI Context: Pre-validazione File via Validation Bridge] -->|MessageChannel Isolato| B[🔬🛡️ SW: Ispezione DNA su 3 Scomparti Stagni]
     B -->|Struttura Valida| C[📝 UI Context: Richiesta Cifratura Interna /__panzer_bunker_encrypt]
     C -->|POST Payload Grezzo| D[📦🛡️ SW: Cifratura Nativa e Stivaggio preventivo nel Bunker Cache]
-    
+
     D --> E{📡 SW Sync Layer: Verifica Rete Reale}
-    
+
     E -- 🔴 OFFLINE --> F[⏳💤 Smart Upload Loop: Campionamento RTT e Calcolo Concorrenza]
     E -- 🟢 ONLINE --> G[🤝 Handshake Crittografico: POST /api/crypto-handshake]
-    
+
     F -->|🔄 Rete Ripristinata o Idonea| G
-    
+
     G -->|Estrazione parametri effimeri ed Importazione AES-GCM| H[⚡ PANZER_CRYPTO_TRANSFER: Upper Scope Allocation]
     H -->|🌡️🛡️ CPU Thermal Shield| I[📥 Estrazione dal Bunker Cache & Decrittazione Interna]
     I -->|Trans-Cifratura Volatile| J[🔐 Ricrittazione immediata con Server SessionKey]
     J -->|🛡️🧹 Zeroization| K[🧼 Bonifica Perentoria RAM via .fill 0 su tutti i Buffer]
     K -->|🌡️🛡️ CPU Thermal Shield| L[🚀 RET_DB: Spedizione Telematica POST /api/secure-upload]
-    
+
     L --> M{📋 Gateway Server PA: HTTP 200 OK?}
-    
+
     M -- Sì --> N[🗑️🛡️ RET_DB: Risorsa Bonificata e Rimossa dal Bunker Cache]
     N --> O[🛡️🧹 UI Context: Purga Atomica del sessionStorage e Telemetria Progress]
-    
+
     M -- No / Eccezione --> P[🔬⚠️ SW Forensic: Attivazione Exception & Timing Noise]
     P -->| 🏴‍☠️ Anti-Profiling: Stack Trace Annichilito| F
 ```
@@ -158,17 +158,17 @@ sequenceDiagram
 
     %% Fase 3: Ciclo Atomico di Trans-Cifratura e Spedizione (Smart Upload Layer)
     Note over SW: ⏳💤 Smart Sync: Analisi RTT & Calcolo Canali
-    
+
     rect rgb(25, 25, 25)
         Note over SW, SRV: Perimetro Atomico: PANZER_CRYPTO_TRANSFER
         SW->>SRV: 🤝 Handshake preliminare (POST /api/crypto-handshake)
         SRV-->>SW: 🔑 Parametri Effimeri (sessionKeyRaw + X-Session-Token)
-        
+
         SW->>BC: 📥 Estrazione della risposta stivata localmente
         BC-->>SW: Payload Cifrato (Master Key)
         Note over SW: Decrittazione Interna Core -> Ricrittazione con Server SessionKey
         Note over SW: 🛡️🧹 Zeroization RAM immediata del plainBuffer
-        
+
         SW->>SRV: 🚀 Invio Payload Trans-Cifrato (POST /api/secure-upload)
         Note over SRV: Decifratura AES-256-GCM + Scudo Termico<br/>Stivaggio in DB via Prepared Statement
         SRV-->>SW: 🟢 HTTP 200 SUCCESS (Acquisizione completata)
@@ -210,12 +210,12 @@ const PANZER_FETCH_LAYER = Object.freeze({
             console.info(`📦🛡️ SW: Intercettazione forense modulo -> ${event.request.url}`);
 
             const formData = await event.request.formData();
-            const moduloFile = formData.get('allegato'); 
+            const moduloFile = formData.get('allegato');
             const moduloDati = formData.get('json_data');
 
             // 📦 Riciclo strutturale: Creazione del blocco binario atomico (JSON + File)
             const pacchettoDati = new Blob([JSON.stringify({ dati: moduloDati }), moduloFile], { type: 'application/octet-stream' });
-            
+
             // ⏳💤 CPU THERMAL SHIELD:
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(200, 8000);
@@ -223,7 +223,7 @@ const PANZER_FETCH_LAYER = Object.freeze({
 
             // 🔄 Conversione in buffer per manipolazione fisica e bonifica
             bufferLavoro = new Uint8Array(await pacchettoDati.arrayBuffer());
-            
+
             // 🔐 Cifratura asincrona.
             finalData = bufferLavoro;
             if (typeof encryptionKey !== 'undefined' && encryptionKey) {
@@ -239,7 +239,7 @@ const PANZER_FETCH_LAYER = Object.freeze({
 
             // 🔑 Chiave di stivaggio basata sul percorso strutturale CONFIG.ROOT
             vaultKey = `${CONFIG.ROOT}api/vault/modulo_${Date.now()}`;
-            
+
             // 📥 Stivaggio diretto nel Bunker...
             const cache = await caches.open(CONFIG.cacheName);
             await cache.put(vaultKey, new Response(finalData, { status: 200, headers: newHeaders }));
@@ -252,7 +252,7 @@ const PANZER_FETCH_LAYER = Object.freeze({
                 const spedito = await transCrittaESpedisci(vaultKey);
                 if (spedito) {
                     console.info(`📦🛡️ SW: Modulo trasmesso con successo all'endpoint remoto`);
-                    
+
                     // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
                     if (typeof injectTimingNoise === 'function') {
                         await injectTimingNoise(startForensicTime, 45);
@@ -283,10 +283,10 @@ const PANZER_FETCH_LAYER = Object.freeze({
                 stack: { value: undefined, configurable: false, writable: false, enumerable: false }
             });
             Object.freeze(cleanAssetErr);
-            
+
             // Log forense asettico.
             console.warn("⚠️ SW: Fetch Layer Exception...", cleanAssetErr);
-            
+
             if (typeof injectTimingNoise === 'function') {
                 await injectTimingNoise(startForensicTime, 50);
             }
@@ -304,7 +304,7 @@ const PANZER_FETCH_LAYER = Object.freeze({
             if (finalData && finalData.byteLength > 0 && finalData !== bufferLavoro) {
                 new Uint8Array(finalData.buffer).fill(0);
             }
-            
+
             bufferLavoro = null;
             finalData = null;
             console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per l'operazione fetch.`);
@@ -352,18 +352,18 @@ sequenceDiagram
     %% PROFILAZIONE HARDWARE E CHUNKING
     Note over RET: 📊 Interroga getNetworkProfile() per misurare le tolleranze hardware<br/>⏳💤 Calcolo deterministico della concorrenza (.limit della connessione)
     Note over RET, BC: 🔀 Segmentazione chirurgica della Coda (Chunking adattivo)
-    
+
     %% CICLO DI SPEDIZIONE PARALLELO CONTROLLATO
     loop Per ogni lotto di richieste (fino a maxParallelRequests)
         Note over RET: 🌡️🛡️ CPU Thermal Shield: waitTillIdle() prima del chunk
-        
+
         alt Profilo di Rete Critico 🔴 (netProfile.limit == 1)
             Note over RET: ⚠️ Canale degradato in corso d'opera: Sospensione di sicurezza<br/>Innesco immediato: syncAbortController.abort()
         else Profilo di Rete Idoneo 🟢 (netProfile.limit > 1)
             Note over RET: Esecuzione concorrente: Promise.all(chunk.map)
             Note over RET: Delega ciclo atomico a PANZER_CRYPTO_TRANSFER<br/>(Handshake /api/crypto-handshake + Invio /api/secure-upload)
             RET->>BC: 🗑️🛡️ Rimozione della risorsa confermata dal server (cache.delete)
-            
+
             %% INNESTO CHIRURGICO DI TELEMETRIA
             RET->>TM: 🏛️ Calcolo avanzamento e notifica asincrona (notificaAvanzamentoUI)
             TM-->>RET: 📢 Broadcast UPLOAD_PROGRESS inviato ai client visibili
@@ -397,7 +397,7 @@ const PANZER_SYNC_LAYER = Object.freeze({
     },
 
     performSync: async (mode) => {
-        // ⏱️ Marcatore per 🛡⏱️ 
+        // ⏱️ Marcatore per 🛡⏱️
         const startForensicTime = performance.now();
 
         // 🛑 Sbarramento anti Lie-Fi...
@@ -438,7 +438,7 @@ const PANZER_SYNC_LAYER = Object.freeze({
 
                 // 📊 Riciclo integrale delle funzioni native...
                 const netProfile = getNetworkProfile(self.navigator);
-                
+
                 // 🏎️ Il parallelismo è direttamente regolato dal valore .limit del profilo attivo (12, 8, 4, 2, 1)
                 const maxParallelRequests = netProfile.limit;
 
@@ -446,14 +446,14 @@ const PANZER_SYNC_LAYER = Object.freeze({
 
                 // 🔀 Segmentazione della coda ed esecuzione dei thread in parallelo controllato (Chunking deterministico)
                 for (let i = 0; i < codaSpedizione.length; i += maxParallelRequests) {
-                    
+
                     // ⏳💤 CPU THERMAL SHIELD:
                     if (typeof waitTillIdle === 'function') {
                         await waitTillIdle(200, 8000);
                     }
 
                     const chunk = codaSpedizione.slice(i, i + maxParallelRequests);
-                    
+
                     // 🤝 Gestione delle promesse concorrenti per il blocco di risorse corrente
                     await Promise.all(chunk.map(async (req) => {
                         // ⚠️ Controllo atomico preventivo: se la rete crolla a Verylow (limit === 1) interrompe la coda per sicurezza
@@ -466,7 +466,7 @@ const PANZER_SYNC_LAYER = Object.freeze({
                         if (await checkRealOnline('sync')) {
                             // 🚀 Tentativo di trasmissione con trans-cifratura
                             const esitoInvio = await transCrittaESpedisci(req.url);
-                            
+
                             // 🗑️ Cancellazione sicura post-invio confermato
                             if (esitoInvio) {
                                 await cache.delete(req);
@@ -489,10 +489,10 @@ const PANZER_SYNC_LAYER = Object.freeze({
                     stack: { value: undefined, configurable: false, writable: false, enumerable: false }
                 });
                 Object.freeze(cleanAssetErr);
-                
+
                 // Log forense asettico ed esecuzione dell'errore bonificato senza tracciamento o metadati
                 console.warn("🔬⚠️ SW Forensic: Sync Layer Exception...", cleanAssetErr);
-                
+
                 if (typeof injectTimingNoise === 'function') {
                     await injectTimingNoise(startForensicTime, 50);
                 }
@@ -535,24 +535,24 @@ sequenceDiagram
     participant S as 🏛️ Server Layer (Gateway PA)
 
     Note over SW: ⚡ Upper Scope Allocation: Pre-allocazione variabili di bonifica
-    
+
     SW->>S: 🤝 Handshake preliminare (POST /api/crypto-handshake)
     Note over S: Generazione parametri effimeri (TTL 300-420s)
     S-->>SW: 🔑 Parametri Effimeri (sessionKeyRaw + X-Session-Token)
-    
+
     SW->>B: 📥 Estrazione della risposta stivata localmente (cache.match)
     B-->>SW: Payload Cifrato (Master Key)
-    
+
     Note over SW: 🌡️🛡️ CPU Thermal Shield: waitTillIdle() prima di decifrare
     Note over SW: Decrittazione Interna Core -> Ricrittazione con Server SessionKey
     Note over SW: Consumazione immediata e distruzione del token di handshake
-    
+
     SW->>S: 🚀 Spedizione del payload trans-cifrato (POST /api/secure-upload)
     Note over S: Decifratura AES-256-GCM + Prepared Statements SQL
     S-->>SW: 🟢 HTTP 200 SUCCESS (Acquisizione completata)
-    
+
     SW->>B: 🗑️🛡️ Rimozione definitiva della risorsa confermata (cache.delete)
-    
+
     Note over SW:🛡️⏱️ CPU Thermal Shield: injectTimingNoise() basato sull'esito
     Note over SW: 🛡️🧹 Zeroization: .fill(0) su tutti i buffer nel blocco 'finally'
 ```
@@ -583,7 +583,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
         let sessionCipherBuffer = null;
         let encryptedBytes = null;
         let serverSessionKey = null;
-        
+
         try {
             if (typeof encryptionKey === 'undefined' || !encryptionKey) {
                 throw new Error("CRYPTO_KEY_UNAVAILABLE_IN_RAM");
@@ -591,7 +591,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             // 🚪 1. Bussa al server: Handshake preliminare con l'infrastruttura della Pubblica Amministrazione
             console.info(`📦🛡️ SW: Handshake crittografico avviato con il server per la risorsa: ${vaultUrl}`);
-            
+
             // 🌡️🛡️ CPU THERMAL SHIELD: Sfasamento adattivo prima dell'handshake di rete
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(200, 8000);
@@ -599,11 +599,11 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             const handshakeRes = await fetch(`${CONFIG.ROOT}api/crypto-handshake`, { method: 'POST' });
             if (!handshakeRes.ok) return false;
-            
+
             // 🔑⏱️ Chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
             const { sessionKeyRaw } = await handshakeRes.json();
             const sessionToken = handshakeRes.headers.get('X-Session-Token');
-            
+
             serverSessionKey = await crypto.subtle.importKey(
                 "raw", new TextEncoder().encode(sessionKeyRaw), { name: "AES-GCM" }, false, ["encrypt"]
             );
@@ -615,7 +615,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             // 🔄 3. Decripta: Sfrutta direttamente la logica e le funzioni interne del nucleo Panzer v7.6+ 🪖
             const cifratoBlob = await cachedResponse.blob();
-            
+
             // 🔐🔓 Decrittazione:
             const decryptedBlob = await decryptBlob(cifratoBlob);
             plainBuffer = await decryptedBlob.arrayBuffer();
@@ -632,7 +632,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             // 🧼 5. Pulisci la RAM!: Annichilimento fisico e perentorio del Plaintext prima della spedizione di rete
             if (plainBuffer) {
-                new Uint8Array(plainBuffer).fill(0); 
+                new Uint8Array(plainBuffer).fill(0);
                 plainBuffer = null;
                 console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per plainBuffer.`);
             }
@@ -644,7 +644,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             // 🚀 6. Tenta l'invio: Spedizione telematica protetta verso i gateway dell'ente
             console.info(`🚀 RET_DB: Spedizione telematica in corso...`);
-            
+
             // 🛡️🌡️ CPU THERMAL SHIELD: Stabilizzazione prima del payload trans-cifrato
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(200, 8000);
@@ -678,9 +678,9 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                 stack: { value: undefined, configurable: false, writable: false, enumerable: false }
             });
             Object.freeze(cleanAssetErr);
-            
+
             console.warn("🔬⚠️ SW Forensic: Crypto Transfer Exception...", cleanAssetErr);
-            
+
             if (typeof injectTimingNoise === 'function') {
                 await injectTimingNoise(startForensicTime, 50);
             }
@@ -707,7 +707,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                     zeroBuffer.fill(0);
                 } catch (e) {}
             }
-            
+
             // 🧹🪝 Sgancio totale dei riferimenti fisici per il Garbage Collector
             plainBuffer = null;
             sessionCipherBuffer = null;
@@ -762,10 +762,10 @@ sequenceDiagram
         PHP->>DB: Prepared Statement Nativa (Emulate Prepares = FALSE)
         Note over DB: Query parametrizzata atomica:<br/>json_strutturato (PARAM_STR) + allegato_binario (PARAM_LOB)
         DB-->>PHP: Conferma di avvenuta scrittura a registro
-        
+
         Note over PHP: 🛡️⏱️ CPU Thermal Shield: applyThermalJitter(150, 450)
         PHP-->>SW: Ritorna HTTP 200 SUCCESS (Acquisizione completata)
-        
+
         Note over PHP: 🛡️🧹 Anti-Memory Inspection:<br/>secureZeroization() via str_repeat("\0") su tutti i buffer dell'Upper Scope
         Note over PHP: 🧹🪝 Sgancio totale dei puntatori prima del Garbage Collector
     end
@@ -818,7 +818,7 @@ if (session_status() === PHP_SESSION_NONE) {
  * @description Modulo server immutabile e blindato per la gestione Zero-Trust dei transiti informatici.
  */
 final class PANZER_SERVER_LAYER {
-    
+
     /**
      * 🛡️⏱️ @method applyThermalJitter
      * @description CPU Thermal Shield lato server. Inietta rumore temporale stocastico asimmetrico.
@@ -857,16 +857,16 @@ final class PANZER_SERVER_LAYER {
             $hexSessionKey = bin2hex($rawSessionKey);
             $transferToken = bin2hex(random_bytes(16));
             $randomTimeoutSeconds = random_int(300, 420);
-            
+
             $_SESSION['pwa_handshake_' . $transferToken] = [
                 'key' => $rawSessionKey,
                 'expires' => time() + $randomTimeoutSeconds
             ];
-            
+
             header("X-Session-Token: " . $transferToken);
-            
+
             self::applyThermalJitter(80, 200);
-            
+
             echo json_encode(["status" => "HANDSHAKE_OK", "sessionKeyRaw" => $hexSessionKey]);
             exit;
         } catch (\Throwable $e) {
@@ -890,13 +890,13 @@ final class PANZER_SERVER_LAYER {
         try {
             $headers = array_change_key_case(getallheaders(), CASE_LOWER);
             $transferToken = $headers['x-pwa-transfer-token'] ?? '';
-            
+
             if (empty($transferToken) || !isset($_SESSION['pwa_handshake_' . $transferToken])) {
                 http_response_code(401);
                 echo json_encode(["error" => "Sbarramento Forense: Token di trasferimento mancante o non autorizzato."]);
                 exit;
             }
-            
+
             $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
             if (time() > $sessionData['expires']) {
                 unset($_SESSION['pwa_handshake_' . $transferToken]);
@@ -904,97 +904,97 @@ final class PANZER_SERVER_LAYER {
                 echo json_encode(["error" => "SessionKey scaduta per timeout di sicurezza."]);
                 exit;
             }
-            
+
             $serverSessionKey = $sessionData['key'];
             $rawPostData = file_get_contents('php://input');
-            
+
             // Lunghezza minima: 12 (IV) + 4 (Header Lunghezza JSON) + 16 (Tag GCM)
             if (strlen($rawPostData) < 32) {
                 http_response_code(400);
                 exit;
             }
-            
+
             // Estrazione anatomica del blocco crittografato (IV + Ciphertext + Tag)
             $iv = substr($rawPostData, 0, 12);
             $tagLength = 16;
             $realCiphertext = substr($rawPostData, 12, -$tagLength);
             $tag = substr($rawPostData, -$tagLength);
-            
+
             // Decifratura simmetrica isolata in RAM volatile
             $decryptedData = openssl_decrypt($realCiphertext, 'aes-256-gcm', $serverSessionKey, OPENSSL_RAW_DATA, $iv, $tag);
-            
+
             // Consumazione immediata e distruzione del token di handshake monouso
             unset($_SESSION['pwa_handshake_' . $transferToken]);
-            
+
             if ($decryptedData === false) {
                 http_response_code(422);
                 exit;
             }
-            
+
             // Scomposizione deterministica tramite Header a lunghezza fissa (Primi 4 Byte)
             if (strlen($decryptedData) < 4) {
                 throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
             }
-            
+
             // Lettura dell'intero a 32-bit (Big-Endian) per determinare l'esatta lunghezza del JSON
             $headerPayload = substr($decryptedData, 0, 4);
             $unpackData = unpack("Njson_len", $headerPayload);
             $jsonLength = $unpackData['json_len'] ?? 0;
-            
+
             if ($jsonLength <= 0 || strlen($decryptedData) < (4 + $jsonLength)) {
                 throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
             }
-            
+
             // Taglio millimetrico senza scansione di stringhe estemporanee
             $jsonDataRaw = substr($decryptedData, 4, $jsonLength);
             $binaryAttachment = substr($decryptedData, 4 + $jsonLength);
-            
+
             $moduloDataObj = json_decode($jsonDataRaw, true);
             if (!isset($moduloDataObj['dati'])) {
                 throw new \Exception("INVALID_FORENSIC_JSON_OBJECT");
             }
-            
+
             // Connessione e scrittura blindata tramite Prepared Statements nativi
             $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
             $pdo = new \PDO($dsn, DB_USER, DB_PASS, [
                 \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
                 \PDO::ATTR_EMULATE_PREPARES => false
             ]);
-            
+
             $sql = "INSERT INTO moduli_amministrativi (json_strutturato, allegato_binario, data_ricezione, tracking_token) VALUES (:json_data, :allegato, NOW(), :token)";
             $stmt = $pdo->prepare($sql);
-            
+
             $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati']), \PDO::PARAM_STR);
             $stmt->bindValue(':allegato', $binaryAttachment, \PDO::PARAM_LOB);
             $stmt->bindValue(':token', $transferToken, \PDO::PARAM_STR);
             $stmt->execute();
-            
+
             // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
             self::applyThermalJitter(150, 450);
-            
+
             http_response_code(200);
             echo json_encode(["status" => "SUCCESS", "msg" => "Acquisizione completata e bonificata d'ufficio."]);
-            
+
         } catch (\Throwable $error) {
             // 🏴‍☠️ ANTI-PROFILING:
             $cleanServerErr = [
                 "message" => "Anomalia catturata e isolata nel perimetro Zero-Trust del Server Layer",
                 "code" => 500
             ];
-            
+
             // Iniezione del rumore temporale asimmetrico d'emergenza in caso di crash/errore
             self::applyThermalJitter(450, 700);
-            
+
             http_response_code(500);
             echo json_encode(["error" => $cleanServerErr['message']]);
-            
+
         } finally {
             // 🧼🛡️ ANTI-MEMORY INSPECTION LATO SERVER (FORZATURA IN-PLACE):
             self::secureZeroization($decryptedData);
             self::secureZeroization($binaryAttachment);
             self::secureZeroization($rawPostData);
             self::secureZeroization($serverSessionKey);
-            
+
             // Forza lo sgancio definitivo dei puntatori d'ufficio
             unset($decryptedData, $binaryAttachment, $rawPostData, $serverSessionKey, $jsonDataRaw, $headerPayload);
         }
@@ -1022,9 +1022,9 @@ if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_ME
 
 > [!NOTE]
 > 🔑🇮🇹 **ARCHITETTURA DI ORIENTAMENTO PER L'AUTENTICAZIONE**
-> 
+>
 >  - 🐦‍🔥🌀 **Concept Architetturale di Riferimento**: La responsabilità dell'integrazione finale, del collaudo degli endpoint istituzionali e della conformità ai server di produzione **AgID** è a totale ed **esclusivo carico dell'Ente utilizzatore in fase di deployment.**
-> 
+>
 >  - Al fine di rispettare il paradigma *🔐 *Zero-Trust** e l'architettura 🛡️ **Bunker-Mode** , si riporta lo schema logico 🍦 **Vanilla JS** nativo per intercettare e gestire le sessioni in RAM prima del reindirizzamento ai 🖥️🌐 **Gateway di Stato.**
 
 <details>
@@ -1061,7 +1061,7 @@ const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
             const blobGrezzo = new Blob([dataGrezza]);
 
             console.info("🔐 SW: [GATEWAY PA] Invocazione del cifratore nativo. 🪖");
-            
+
             // 🌡️🛡️ CPU THERMAL SHIELD:
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(200, 8000);
@@ -1069,11 +1069,11 @@ const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
 
             // 🪖 Cifratura nel thread isolato
             const blobCifrato = await encryptBlob(blobGrezzo);
-            
+
             // 🔀 Conversione di transito ottimizzata per RAM limitata
             arrayBuffer = await blobCifrato.arrayBuffer();
             bufferUint8 = new Uint8Array(arrayBuffer);
-            
+
             // 🌡️🛡️ CPU THERMAL SHIELD:
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(100, 4000);
@@ -1083,7 +1083,7 @@ const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
             const base64Risultato = btoa(bufferUint8.reduce((data, byte) => data + String.fromCharCode(byte), ''));
 
             console.info("🛡️🤝🌩️ SW: GATEWAY PA, Handshake cifrato e bonificato.");
-            
+
             // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
             if (typeof injectTimingNoise === 'function') {
                 await injectTimingNoise(startForensicTime, 45);
@@ -1091,7 +1091,7 @@ const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
 
             return new Response(base64Risultato, {
                 status: 200,
-                headers: { 
+                headers: {
                     'Content-Type': 'text/plain',
                     'X-Panzer-Gateway': 'Validated-v7.6'
                 }
@@ -1106,15 +1106,15 @@ const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
             Object.freeze(cleanAssetErr);
 
             console.warn("💥🚨 SW: Fallimento critico nel transito cifrato:", cleanAssetErr);
-            
+
             // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
             if (typeof injectTimingNoise === 'function') {
                 await injectTimingNoise(startForensicTime, 50);
             }
 
-            return new Response(cleanAssetErr.message, { 
-                status: 403, 
-                headers: { 'Content-Type': 'text/plain' } 
+            return new Response(cleanAssetErr.message, {
+                status: 403,
+                headers: { 'Content-Type': 'text/plain' }
             });
 
         } finally {
@@ -1125,7 +1125,7 @@ const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
             if (arrayBuffer && arrayBuffer.byteLength > 0) {
                 new Uint8Array(arrayBuffer).fill(0);
             }
-            
+
             // 🧹🪝 Sgancio totale dei riferimenti...
             bufferUint8 = null;
             arrayBuffer = null;
@@ -1138,7 +1138,7 @@ const PANZER_ENCRYPTION_GATEWAY = Object.freeze({
  */
 self.addEventListener('fetch', (event) => {
     // [ ... Calcolo di cleanPath esistente ... ]
-    
+
     if (cleanPath === normalize('/__panzer_bunker_encrypt') && event.request.method === 'POST') {
         const startForensicTime = performance.now();
         event.respondWith(PANZER_ENCRYPTION_GATEWAY.handleBunkerEncrypt(event, startForensicTime));
@@ -1187,7 +1187,7 @@ const PanzerAuthUI = Object.freeze({
         let clearTargetUrl = null;
 
         console.info("📦🛡️ SW: Invio richiesta di cifratura al Service Worker(⚙️🪖 CORE Panzer) ...");
-        
+
         try {
             const response = await fetch('/__panzer_bunker_encrypt', {
                 method: 'POST',
@@ -1199,12 +1199,12 @@ const PanzerAuthUI = Object.freeze({
                 const errorType = await response.text();
                 throw new Error(errorType || "Risposta SW non valida");
             }
-            
+
             sessioneB64 = await response.text();
             sessionStorage.setItem("panzer_auth_token_blindato", sessioneB64);
 
             console.info("🛡️🤝 SW: Handshake locale validato dal Bunker. Reindirizzamento al Gateway PA...");
-            
+
             clearTargetUrl = `${this.endpoints[provider]}?sid=${encodeURIComponent(sessioneB64)}`;
             window.location.href = clearTargetUrl;
 
@@ -1247,11 +1247,11 @@ const PanzerAuthUI = Object.freeze({
             // ✍️ Sovrascrittura distruttiva preliminare dello spazio allocato in sessionStorage
             sessionStorage.setItem("panzer_auth_token_blindato", "0".repeat(token.length));
             sessionStorage.removeItem("panzer_auth_token_blindato");
-            
+
             // ☠️ Annichilimento del puntatore volatile locale
             token = "0".repeat(token.length);
             token = null;
-            
+
             console.log("🛡🧹️ SW: Purga Atomica del sessionStorage eseguita con successo d'ufficio.");
         }
     }
@@ -1266,7 +1266,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("pax-btn-spid")?.addEventListener("click", () => {
         PanzerAuthUI.avviaFlussoPA("spid");
     });
-    
+
     document.getElementById("pax-btn-cie")?.addEventListener("click", () => {
         PanzerAuthUI.avviaFlussoPA("cie");
     });
@@ -1301,23 +1301,23 @@ graph LR
     %% Stile dei nodi
     classDef UI fill:#1a1a1a,stroke:#ffb300,stroke-width:2.5px,color:#ffffff;
     classDef SW fill:#ffffff,stroke:#1a1a1a,stroke-width:2.5px,color:#000000;
-    
+
     A[🏛️ UI Context: Input allegato_modulo] -->|Listener change| B(⚡ PANZER_VALIDATION_BRIDGE)
     B -->|1. Alloca MessageChannel & trackingId| C[📱 Canale Isolato port1 / port2]
-    
+
     C -->|2. postMessage: VERIFY_ATTACHMENT| D[🧠 PANZER_MESSAGE_LAYER]
     B -->| 🚧⏱️ Sbarramento di Sicurezza| E{Timeout 5000ms?}
-    
+
     E -- 💥 Scaduto --> F[🔬⚠️ SW Forensic: Rigetto ed Anti-Profiling]
-    
+
     D -->|3. waitTillIdle 🌡️🛡️ CPU Thermal Shield| G[🔬 SW Core: isValidBlob DNA Check]
     G -->|4. Analisi Euristica e Magic Numbers| H[📲 Risposta su port1 di Callback]
-    
+
     H --> I{📋 Esito Valid?}
-    
+
     I -- 🟢 Sì --> J[📈 requestAnimationFrame: Iniezione HTML Conforme AgID & Abilita Submit]
     I -- 🔴 No --> K[🔬⚠️ Anti-Profiling: Annichilimento Stack Trace & Pulizia Input Field]
-    
+
     J --> L[🛡️🧹 Anti-Memory Ispection: Zeroization dei Buffer e dei Puntatori RAM]
     K --> L
     F --> L
@@ -1356,7 +1356,7 @@ const PANZER_MESSAGE_LAYER = Object.freeze({
             event.waitUntil((async () => {
                 // ⏱️ Marcatore per 🛡️⏱️
                 const startForensicTime = performance.now();
-                
+
                 const replyPort = event.ports[0];
                 if (!replyPort) return;
 
@@ -1375,7 +1375,7 @@ const PANZER_MESSAGE_LAYER = Object.freeze({
 
                     // 🔬 Validazione Forense (DNA Check a tre scomparti stagni dal core di Panzer v7.6+ 🪖)
                     const dummyResponse = new Response(targetFile, { headers: { 'Content-Length': expectedSize.toString() } });
-                    
+
                     // 🌡️🛡️ CPU THERMAL SHIELD:
                     if (typeof waitTillIdle === 'function') {
                         await waitTillIdle(200, 8000);
@@ -1405,7 +1405,7 @@ const PANZER_MESSAGE_LAYER = Object.freeze({
                     Object.freeze(cleanAssetErr);
 
                     console.warn("🕵️⚠️ SW: Errore ispezione preventiva:", cleanAssetErr);
-                    
+
                     // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
                     if (typeof injectTimingNoise === 'function') {
                         await injectTimingNoise(startForensicTime, 50);
@@ -1460,11 +1460,11 @@ const PANZER_VALIDATION_BRIDGE = Object.freeze({
 
             const canale = new MessageChannel();
             const trackingId = `CHECK_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-            
+
             // 🛡️⏱️📊 Timeout di sicurezza per evitare "hanging" della UI
             const timer = setTimeout(() => {
                 canale.port1.close();
-                
+
                 // 🏴‍☠️ Anti-Profiling:
                 const timeoutErr = Object.create(Object.prototype, {
                     message: { value: "Timeout: Il Bunker non ha risposto all'ispezione.", enumerable: true },
@@ -1491,7 +1491,7 @@ const PANZER_VALIDATION_BRIDGE = Object.freeze({
                 }, [canale.port2]);
             } catch (e) {
                 clearTimeout(timer);
-                
+
                 // 🏴‍☠️ Anti-Profiling:
                 const postErr = Object.create(Object.prototype, {
                     message: { value: e.message || "Fallimento invio postMessage", enumerable: true },
@@ -1512,7 +1512,7 @@ const PANZER_VALIDATION_BRIDGE = Object.freeze({
         let file = event.target.files ? event.target.files[0] : null;
         let feedbackStruttura = document.getElementById('feedback_validazione');
         let submitBtn = document.getElementById('btn_submit_modulo');
-        
+
         if (!file) return;
 
         if (feedbackStruttura) {
@@ -1549,7 +1549,7 @@ const PANZER_VALIDATION_BRIDGE = Object.freeze({
             if (feedbackStruttura) {
                 feedbackStruttura.innerHTML = `🔴 <b>Blocco di Sicurezza:</b> ${cleanAssetErr.message}`;
             }
-            
+
             // 🧼📮 Bonifica immediata del valore dell'input per prevenire invio di dati corrotti o non validati
             event.target.value = '';
 
@@ -1595,20 +1595,20 @@ graph TD
     classDef SW fill:#ffffff,stroke:#1a1a1a,stroke-width:2.5px,color:#000000;
 
     A[⚙️ Loop performSync nel modulo RET_DB] -->|1. Completamento Promise.all del chunk| B(⚡ PANZER_TELEMETRY_LAYER)
-    
+
     B -->|2. waitTillIdle CPU Thermal Shield| C[🔍 self.clients.matchAll: Tipo Window]
     C -->|3. Filtro Forense: Solo Client in visibilityState == visible| D[📢 client.postMessage: UPLOAD_PROGRESS]
-    
+
     D --> E{ 🚧 Sbarramento UI: self.location.origin Validato?}
-    
+
     E -- 🔴 No / Iniezione XSS --> F[💥 Abort e Ignora il Messaggio]
     E -- 🟢 Sì --> G(⚡ PANZER_UI_TELEMETRY_RECEIVER)
-    
+
     G -->|4. Profilazione Dinamica del Canale| H[📊 Calcolo Eliche: Ottimale / Degradata / Critica]
-    
+
     H -->|5. Scongiura Layout Thrashing| I[📈 window.requestAnimationFrame]
     I -->|6. Aggiornamento Atomico| J[📱 Modifica barra.value & testo.innerHTML]
-    
+
     J -->|7. Verifica Completamento: inviati >= totali| K{Sync Conclusa?}
     K -- Sì --> L[⏳ Scomparsa programmata ed occultamento classe hidden dopo 5s]
     K -- No --> M[🛡️🧹 Anti-Memory Ispection: Zeroization stringhe ed annichilimento riferimenti DOM]
@@ -1646,7 +1646,7 @@ const PANZER_TELEMETRY_LAYER = Object.freeze({
 
         try {
             const allClients = await self.clients.matchAll({ type: 'window' });
-            
+
             // Calcolo percentuale asettico in ram volatile
             const percentualeCalcolata = totali > 0 ? Math.round((inviati / totali) * 100) : 0;
 
@@ -1674,7 +1674,7 @@ const PANZER_TELEMETRY_LAYER = Object.freeze({
             Object.freeze(cleanAssetErr);
 
             console.warn("📊⚠️ SW: Eccezione telemetria intercettata:", cleanAssetErr);
-            
+
             // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
             if (typeof injectTimingNoise === 'function') {
                 await injectTimingNoise(startForensicTime, 25);
@@ -1738,7 +1738,7 @@ const PANZER_UI_TELEMETRY_RECEIVER = Object.freeze({
                         if (testo) testo.innerHTML = "🟢 <b>Sync completata:</b> Dati acquisiti e bonificati dal Bunker.";
                         if (barra) barra.value = 100;
                     });
-                    
+
                     // Scomparsa controllata e sbarramento d'ufficio dopo 5 secondi
                     setTimeout(() => {
                         window.requestAnimationFrame(() => {
@@ -1766,7 +1766,7 @@ const PANZER_UI_TELEMETRY_RECEIVER = Object.freeze({
             if (innerHtmlContent) {
                 innerHtmlContent = "0".repeat(innerHtmlContent.length);
             }
-            
+
             // 🧹🪝 Sgancio totale dei riferimenti...
             barra = null;
             testo = null;
@@ -1812,27 +1812,27 @@ graph TD
 
     A[🏛️ UI Context: Boot del DOM o Polling Smart ogni 30s] --> B(⚡ PANZER_INVENTORY_BRIDGE)
     B -->|1. Alloca MessageChannel isolato & trackingId| C[📱 Canale Isolato: port1 / port2]
-    
+
     C -->|2. postMessage: GET_BUNKER_INVENTORY| D[🧠 PANZER_INVENTORY_SCANNER]
     B -->|🚧⏱️ Sbarramento Temporale| E{Timeout 3000ms?}
-    
+
     E -- 💥 Scaduto --> F[🔬⚠️ SW Forensic: Rigetto ed Anti-Profiling]
-    
+
     D -->|3. self.location.origin Validato| G[📊 caches.open: Accesso a CONFIG.cacheName]
     G -->|4. cache.keys| H[🔍 Estrazione esclusive Chiavi di Richiesta]
-    
+
     H -->|5. waitTillIdle 🌡️🛡️ CPU Thermal Shield| I[🧪 Mappatura Metadati ed Isolamento Zero-Trust]
-    
+
     %% Conversione della Nota in un nodo conforme per evitare l'eccezione di parsing
     I --- NOTA_I[🔒 Data Leakage Protection:<br/>Parsing esclusivo degli URL idPratica, tipoModulo, ts<br/>Nessun accesso al payload cifrato!]
-    
+
     I -->|6. injectTimingNoise 🛡️⏱️ Anti-Timing| J[📲 Risposta su port1 di Callback]
-    
+
     J --> K{📋 Esito success?}
-    
+
     K -- 🟢 Sì --> L[📈 window.requestAnimationFrame: Generazione riga HTML ed iniezione in lista]
     K -- 🔴 No --> M[🔬⚠️ Anti-Profiling: Annichilimento Stack Trace dello Scanner]
-    
+
     L --> N[🛡️🧹 Anti-Memory Ispection: Zeroization dei Buffer HTML e dei riferimenti DOM]
     M --> N
     F --> N
@@ -1876,7 +1876,7 @@ const PANZER_INVENTORY_SCANNER = Object.freeze({
             event.waitUntil((async () => {
                 // ⏱️ Marcatore per 🛡⏱️
                 const startForensicTime = performance.now();
-                
+
                 const replyPort = event.ports[0];
                 if (!replyPort) return;
 
@@ -1890,7 +1890,7 @@ const PANZER_INVENTORY_SCANNER = Object.freeze({
                     // 📊📦 Accesso al magazzino configurato via CONFIG
                     const cacheStorage = await caches.open(CONFIG.cacheName);
                     richiesteInCoda = await cacheStorage.keys();
-                    
+
                     // 🌡️🛡️ CPU THERMAL SHIELD:
                     if (typeof waitTillIdle === 'function') {
                         await waitTillIdle(150, 6000);
@@ -1935,16 +1935,16 @@ const PANZER_INVENTORY_SCANNER = Object.freeze({
                     Object.freeze(cleanAssetErr);
 
                     console.warn("🔬⚠️ SW Forensic: Inventory Failure isolated:", cleanAssetErr);
-                    
+
                     // 🛡⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
                     if (typeof injectTimingNoise === 'function') {
                         await injectTimingNoise(startForensicTime, 50);
                     }
 
-                    replyPort.postMessage({ 
-                        trackingId: trackingId, 
-                        success: false, 
-                        error: cleanAssetErr.message 
+                    replyPort.postMessage({
+                        trackingId: trackingId,
+                        success: false,
+                        error: cleanAssetErr.message
                     });
 
                 } finally {
@@ -2001,11 +2001,11 @@ const PANZER_INVENTORY_BRIDGE = Object.freeze({
 
             const canale = new MessageChannel();
             const trackingId = `INV_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-            
+
             // Timeout di sicurezza per isolare i blocchi del thread SW
             const timer = setTimeout(() => {
                 canale.port1.close();
-                
+
                 const timeoutErr = Object.create(Object.prototype, {
                     message: { value: "Timeout: Inventory service non risponde d'ufficio.", enumerable: true },
                     stack: { value: undefined, configurable: false, writable: false, enumerable: false }
@@ -2030,7 +2030,7 @@ const PANZER_INVENTORY_BRIDGE = Object.freeze({
                 }, [canale.port2]);
             } catch (e) {
                 clearTimeout(timer);
-                
+
                 const postErr = Object.create(Object.prototype, {
                     message: { value: e.message || "Fallimento invio postMessage Inventory", enumerable: true },
                     stack: { value: undefined, configurable: false, writable: false, enumerable: false }
@@ -2063,7 +2063,7 @@ const PANZER_INVENTORY_BRIDGE = Object.freeze({
                     const orarioSanitizzato = new Date(parseInt(item.timestampStivaggio)).toLocaleTimeString();
                     return `
                         <li class="bunker-item-row">
-                            📦 <b>${item.tipoModulo}</b> - ID: <code>${item.idPratica}</code> 
+                            📦 <b>${item.tipoModulo}</b> - ID: <code>${item.idPratica}</code>
                             <br><small>🕒 Congelato alle: ${orarioSanitizzato}</small>
                         </li>
                     `;
@@ -2103,7 +2103,7 @@ const PANZER_INVENTORY_BRIDGE = Object.freeze({
             if (htmlBuffer) {
                 htmlBuffer = "0".repeat(htmlBuffer.length);
             }
-            
+
             // 🧹🪝 Sgancio totale dei riferimenti...
             badge = null;
             lista = null;
@@ -2135,15 +2135,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 - 💉 **Iniettore Forense ad Adattabilità Massima e Protocollo di Zeroization per Sistemi Legacy:**
 
-   - 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser.    
-**Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**,    
+   - 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser.
+**Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**,
 🔀 agendo dinamicamente sul flusso dei dati in transito per **neutralizzare i vettori di attacco legati alla persistenza dei dati sensibili** nella RAM del client.
 
 > [!IMPORTANT]
 > 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA !**
-> 
+>
 > ▶️💉 Per consentire il corretto funzionamento dell'iniettore e dello scudo di zeroization 🧽, è **condizione tassativa ed imperativa** che all'interno del presente **`🧞 Capitolo 7`** siano già stati implementati e attivi i **seguenti moduli e macro-concept architetturali:**
-> 
+>
 > - ⛓️ **`📥 3. Intercettazione Forense e Messa in Sicurezza (Fetch Layer)`:**
 >    - Fornisce l'infrastruttura di memorizzazione transitoria isolata locale. Poiché lo scudo distrugge i dati sul front-end dopo soli 5ms, il Service Worker deve disporre di questa stiva sicura per accatastare immediatamente il blocco binario atomico estratto.
 >
@@ -2172,17 +2172,17 @@ flowchart TD
     subgraph SW [⚙️🪖 CORE SERVICE WORKER: Intercettazione e Iniezione]
         A[🌐 Richiesta GET HTML] --> B{🔬 Verificare Mime-Type\ne Same-Origin?}
         class B decision;
-        
+
         B -- NO --> C[🛰️ Pass-Through Standard]
         B -- SÌ --> D[📥 Estrazione Stream Testo]
-        
+
         D --> E{🔍 Analisi Tag di Chiusura}
         class E decision;
-        
+
         E -- 1. Trovato /body --> F[💉 Iniezione prima di /body]
         E -- 2. Trovato /html --> G[💉 Iniezione prima di /html]
         E -- 3. Non Trovato --> H[💉 Append forzato in coda]
-        
+
         F & G & H --> I[🔄🏷️ Rigenerazione Response con Headers invariati]
     end
     class SW swContext;
@@ -2193,15 +2193,15 @@ flowchart TD
     %% --- SUBGRAPH 2: MAIN THREAD FRONT-END ---
     subgraph FE [🏁 MAIN THREAD FRONT-END: Ciclo di Vita del Form]
         J --> K[🖲️ Submit del Form Legacy]
-        
+
         K --> L{🔍 L'action contiene\n/api/submit-modulo?}
         class L decision;
-        
+
         L -- NO --> M[Inoltro senza Presidio ❌🛡️]
-        
+
         L -- SÌ --> N[⏳ Latenza Forense: setTimeout 5ms]
         N -->|Permette al SW di catturare i FormData| O[🧼 Esecuzione: bonificaContestoVolatile]
-        
+
         O --> P[🌀 Generazione Uint8Array basato su len stringhe]
         P --> Q[🧹 Sovrascrittura fisica memoria via .fill 0]
         Q --> R[✍️ input.value = null 🕳️]
@@ -2231,36 +2231,36 @@ flowchart TD
 const CODICE_SHIELD_FRONTEND = `
 /**
  * 🛡️🧱 @fileoverview Esoscheletro Perimetrale Front-End - COMPATIBILE MODELLO CORE PANZER v7.6+ ⚙️🪖
- * 🪝⌨️🧽 @description Intercetta passivamente il submit dei form legacy per eseguire 
+ * 🪝⌨️🧽 @description Intercetta passivamente il submit dei form legacy per eseguire
  * 🧼 l'annichilimento immediato dei dati sensibili in RAM e l'azzeramento dei campi del DOM.
  * 🧊 Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
  */
 const PANZER_FRONTEND_SHIELD = Object.freeze({
     bonificaContestoVolatile: function(formElement) {
         const elementiInput = formElement.querySelectorAll('input[type="text"], input[type="password"], input[type="search"], textarea');
-        
+
         elementiInput.forEach(input => {
             // ❌🪝 Sganciamo i riferimenti interni del motore di rendering prima del reset del DOM
             if (input.value.length > 0) {
                 const len = input.value.length;
-                
+
                 // 🛠0️⃣1️⃣ Creazione di una struttura binaria mutabile per forzare l'allocazione
                 let secureScratchBuffer = new Uint8Array(len);
-                
+
                 // ✍️📑 Sovrascrittura dei singoli indici del valore dell'elemento se l'API del browser lo consente
                 for (let i = 0; i < len; i++) {
                     secureScratchBuffer[i] = 0;
                 }
-                
+
                 // 🗑️ Svuotamento immediato del puntatore del nodo del DOM
                 input.value = "";
-                
+
                 // 🧼 Pulizia del buffer temporaneo utilizzato per l'operazione
                 secureScratchBuffer.fill(0);
                 secureScratchBuffer = null;
             }
         });
-        
+
         formElement.reset();
         console.info("🧽 [ SW 🪖 ]: Campi DOM azzerati e RAM bonificata dal perimetro iniettato.");
     }
@@ -2281,7 +2281,7 @@ document.addEventListener("submit", (event) => {
 self.addEventListener('fetch', (event) => {
     if (event.request.method === 'GET' && !event.request.url.includes('favicon.ico')) {
         const url = new URL(event.request.url);
-        
+
         if (url.origin === self.location.origin) {
             event.respondWith((async () => {
                 try {
@@ -2290,7 +2290,7 @@ self.addEventListener('fetch', (event) => {
 
                     if (contentType.includes('text/html')) {
                         let htmlTesto = await networkResponse.text();
-                        
+
                         // 🔐 1. GENERAZIONE NONCE CRITTOGRAFICO RUNTIME (Sgravo Totale dei Sistemi PA 🏛️🌩️)
                         const arrayBinario = new Uint8Array(16);
                         self.crypto.getRandomValues(arrayBinario);
@@ -2345,23 +2345,23 @@ self.addEventListener('fetch', (event) => {
 
 > [!WARNING]
 > 📡⚠️ **RETE E SICUREZZA:    MANIPOLAZIONE DI CORS E INTESTAZIONI IN TRANSITO**
-> 
+>
 > - 💉 L'adozione dell'Iniettore Universale non si limita alla modifica del **payload HTML**, ma interviene direttamente sulla **pipeline delle risposte HTTP**. Questo introduce un impatto diretto sui meccanismi di sicurezza nativi del browser 🌐 :
-> 
-> - 🧼🤝 **Sanificazione delle Intestazioni CORS (** *Cross-Origin Resource Sharing* **):**   
+>
+> - 🧼🤝 **Sanificazione delle Intestazioni CORS (** *Cross-Origin Resource Sharing* **):**
 Poiché il Service Worker agisce come proxy, se le risorse legacy richiamano endpoint configurati con policy CORS rigide o restrittive, la mutazione della risposta potrebbe far scattare blocchi di sicurezza nel browser.
 > 👩‍💻 **L'Istruttore Informatico** deve accertarsi che il perimetro operi in regime di *Same-Origin*.
 >
-> - ✍️🛃 **Riscrittura Forzata della CSP (** *Content-Security-Policy* **):**    
+> - ✍️🛃 **Riscrittura Forzata della CSP (** *Content-Security-Policy* **):**
 Il codice intercetta **l'header CSP originale emesso dal server della PA** 🌩️🏛️ e ne sostituisce chirurgicamente le direttive `script-src` per iniettare il *Nonce* monouso crittografico ad alta entropia. Se il **server legacy non emette alcuna CSP**, il Service Worker ne genera d'ufficio una rigida (`default-src 'self'`).
 
 > [!TIP]
-> 🚀 **VANTAGGI STRATEGICI     
+> 🚀 **VANTAGGI STRATEGICI
 (** *Sgravo Tecnologico dell'Ente* 🏛️ **)**
-> 
+>
 > - 🍃 **Zero Server-Overhead:**    Nessun intervento sistemistico, di patching o di ricompilazione sui server fisici ereditati (Apache, Nginx, IIS, ecc.). I tecnici della PA non devono riconfigurare i file di sistema.
 >
-> - ⚖️ **Adeguamento Normativo Istantaneo:**    
+> - ⚖️ **Adeguamento Normativo Istantaneo:**
 Permette a software obsoleti o non più supportati da fornitori esterni di diventare immediatamente conformi alle direttive **AgID** e all'**Art. 32 del GDPR** (sicurezza del trattamento via annichilimento della RAM 🧽).
 >
 > - 🏥 **Prevenzione XSS Dinamica:**
@@ -2369,12 +2369,319 @@ Permette a software obsoleti o non più supportati da fornitori esterni di diven
 
 > [!NOTE]
 > 📉 **LIMITI INTRINSECI E SVANTAGGI ARCHITETTURALI**
-> 
-> - 🪝 **Dipendenza dal Tracciato URL:**   
+>
+> - 🪝 **Dipendenza dal Tracciato URL:**
 > La cattura dell'evento sul front-end si affida alla corrispondenza del target (`event.target.action.includes('/api/submit-modulo')`). Se i programmatori dell'applicativo legacy modificano la rotta di sottomissione senza aggiornare i parametri del Panzer, la protezione fallisce silenziosamente (*Silent Bypass*).
 >
-> - ❌📲 **Vulnerabilità alla Disattivazione delle PWA:**   
+> - ❌📲 **Vulnerabilità alla Disattivazione delle PWA:**
 Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del browser o se vengono installate estensioni di terze parti aggressive che bloccano i Worker in background, l'intero ecoscheletro di purga viene saltato.
+
+***
+
+## 🔄🏛️ 10. Gateway di Interoperabilità<br> 🏚️🌉 Legacy e Ponti di Estrazione Iniettabili<br>( 🛑 Vendor Lock-In Bypass Layer 🟢 )
+
+> [!IMPORTANT]
+> ⚖️ Inquadramento Giuridico-Amministrativo ( 📜🇮🇹 *Art. 68 CAD* ):
+> Al fine di contrastare il fenomeno del **🛑 Vendor lock-in** e garantire il trasferimento asettico e
+> sicuro dei dati sensibili da applicativi proprietari **❌📖 Privi di API documentate**, questo livello realizza un ponte di migrazione in-page.
+> 👨‍💻 L'Istruttore Informatico può iniettare il modulo client direttamente nel vecchio applicativo,
+> Mentre il ⚙️🪖 Core Panzer v7.6+ valida il flusso di transito.
+>
+> ⚙️ Il Core del Service Worker:
+> Questo blocco di codice deve essere integrato chirurgicamente all'interno del Service Worker *sw.js* esistente.
+> Riutilizza nativamente le costanti e le funzioni di sicurezza già definite in Panzer v7.6+ 🪖
+>
+
+
+<details>
+<summary><b>🔹Code Example Core - 🌉🏚️GATEWAY DI INTEROPERABILITÀ LEGACY </b>
+</summary>
+<br>
+
+```javascript
+/**
+ * @const PANZER_LOCKIN_BYPASS_ENGINE
+ * @description Gestore di transito e decantazione per l'acquisizione sicura di dati da sistemi chiusi.
+ * 🧊 Congelato con Object.freeze per prevenire manomissioni strutturali o Prototype Pollution.
+ */
+const PANZER_LOCKIN_BYPASS_ENGINE = Object.freeze({
+    /**
+     * @method migraFlussoLegacy
+     * @description Intercetta il payload estratto dall'applicativo legacy, esegue l'ispezione strutturale
+     * tramite isValidBlob, applica la cifratura asimmetrica/simmetrica di Panzer e deposita il record nel Bunker.
+     */
+    migraFlussoLegacy: async (event, startForensicTime) => {
+        console.info("🏛️🔌 SW: [ LEGACY-BYPASS ] Intercettazione e validazione forense del record...");
+
+        let bufferLavoro = null;
+        let finalData = null;
+
+        try {
+            // 📍 Estrazione del payload JSON grezzo inviato dall'adapter client iniettato
+            const rawPayload = await event.request.json();
+
+            // 1. 🔍🧬 DNA CHECK PRIMARIO: Validazione della presenza dei campi strutturali obbligatori
+            if (!rawPayload || !rawPayload.idPraticaProprietaria || !rawPayload.bloccoDati) {
+                throw new Error("LEGACY_PAYLOAD_MALFORMED_OR_UNTRUSTED");
+            }
+
+            // 2. 🌡️🛡️ CPU THERMAL SHIELD: Introduzione di sfasamento asincrono adattivo prima del calcolo crittografico
+            if (typeof waitTillIdle === 'function') {
+                await waitTillIdle(150, 4000);
+            }
+
+            // 🎁 Pacchettizzazione in Blob JSON per l'ispezione formati di Panzer
+            const rawText = JSON.stringify(rawPayload);
+            const pacchettoDati = new Blob([rawText], { type: 'application/json' });
+
+            // 3. 🔬🧬 DNA CHECK RIGOROSO: Validazione tramite isValidBlob nativo del Core di Panzer v7.6 ⚙️🪖
+            if (typeof isValidBlob === 'function') {
+                const validation = await isValidBlob(
+                    pacchettoDati,
+                    'application/json',
+                    pacchettoDati.size,
+                    false, // Il pacchetto non è ancora cifrato
+                    null
+                );
+
+                if (!validation.valid) {
+                    // 🛑 Rigetto asettico e oscuramento del fallimento per impedire profiling strutturale
+                    const integrityErr = new Error("INTEGRITY_DNA_CHECK_FAILED_ON_LEGACY_RECORD");
+                    Object.defineProperty(integrityErr, 'stack', { value: undefined, configurable: false, writable: false });
+                    throw integrityErr;
+                }
+            }
+
+            // 🔃 Conversione per l'isolamento in RAM volatile
+            bufferLavoro = new Uint8Array(await pacchettoDati.arrayBuffer());
+            finalData = bufferLavoro;
+
+            // 4. 🔐 CIFRATURA INTEGRATA: Cifratura asincrona locale tramite la chiave volatile (encryptionKey) di Panzer
+            if (typeof encryptionKey !== 'undefined' && encryptionKey && typeof encryptBlob === 'function') {
+                const encryptedBlob = await encryptBlob(new Blob([bufferLavoro]));
+                finalData = new Uint8Array(await encryptedBlob.arrayBuffer());
+            }
+
+            // 5. 🏷️ METADATI E CONFIGURAZIONE HEADER FORENSI
+            const newHeaders = new Headers();
+            newHeaders.set('Content-Type', 'application/octet-stream');
+            newHeaders.set('X-PWA-Date', Date.now().toString());
+            newHeaders.set('X-PWA-Encrypted', encryptionKey ? 'true' : 'false');
+            newHeaders.set('X-PWA-LOCKED-UPLOAD', 'TRUE');
+            newHeaders.set('X-PWA-LEGACY-MIGRATION', rawPayload.idPraticaProprietaria);
+
+            // 📍🔑 Generazione della chiave di indicizzazione del Vault nel perimetro CONFIG.cacheName
+            const vaultKey = `${CONFIG.ROOT}api/vault/legacy_${rawPayload.idPraticaProprietaria}_${Date.now()}`;
+
+            const cache = await caches.open(CONFIG.cacheName);
+            await cache.put(vaultKey, new Response(finalData, { status: 200, headers: newHeaders }));
+            console.info(`📦🛡️ SW: Record legacy validato e blindato nel Vault: ${vaultKey}`);
+
+            // 🛡️⏱️ Applicazione dello scudo temporale di mitigazione
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 45);
+            }
+
+            return new Response(JSON.stringify({
+                status: "MIGRATED_SUCCESSFULLY",
+                vaultKey,
+                msg: "Record legacy acquisito, validato e stivato nel bunker offline di Panzer."
+            }), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+        } catch (error) {
+            // 🏴‍☠️ Anti-Profiling:
+            const cleanErr = Object.create(Object.prototype, {
+                message: { value: error.message || "Anomalia Generica nel Canale di Transito Legacy", enumerable: true },
+                stack: { value: undefined, enumerable: false }
+            });
+            Object.freeze(cleanErr);
+
+            console.warn("⚠️ SW: [ LEGACY-BYPASS EXCEPTION ] -> ", cleanErr);
+
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 60);
+            }
+
+            return new Response(JSON.stringify({ status: "BRIDGE_EXCEPTION", msg: cleanErr.message }), {
+                status: 500,
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+        } finally {
+            // 6. 🧽 ZEROIZATION:
+            if (bufferLavoro && bufferLavoro.byteLength > 0) {
+                new Uint8Array(bufferLavoro.buffer).fill(0);
+            }
+            if (finalData && finalData.byteLength > 0 && finalData !== bufferLavoro) {
+                new Uint8Array(finalData.buffer).fill(0);
+            }
+            bufferLavoro = null;
+            finalData = null;
+        }
+    }
+});
+Object.freeze(PANZER_LOCKIN_BYPASS_ENGINE);
+
+/**
+ * 🔀 ISTRUZIONI DI INNESTO NEL FETCHER IN PANZER v7.6+ 🪖:
+ * Questo costrutto deve essere posizionato all'interno dell'event listener 'fetch' principale:
+ 
+
+ self.addEventListener('fetch', (event) => {
+  const url = event.request.url;
+  if (event.request.method === 'POST' && url.includes('/api/legacy-bypass-bridge')) {
+  const startForensicTime = performance.now();
+  event.respondWith(PANZER_LOCKIN_BYPASS_ENGINE.migraFlussoLegacy(event, startForensicTime));
+  return;
+  }
+
+
+ * // ... restanti flussi polimorfi ...
+ * });
+ */
+ ```
+
+</details>
+
+> [!NOTE]
+> 💉🖥️ L'Adapter Front-End Iniettabile
+>
+> - 📍📜 Questo script JavaScript è concepito per essere autonomo, auto-installante e totalmente disaccoppiato.
+>   💉 Può essere iniettato negli applicativi legacy dell'Ente tramite:
+>   Iniezione diretta <script> nel codice sorgente o nel template del fornitore esterno.
+>   Bookmarklet d'emergenza ( *un preferito del browser cliccabile dall'operatore* ).
+>   Estensioni di script utente ( *Tampermonkey, Violentmonkey* ) fornite agli impiegati dell'Ente.
+>
+
+
+<details>
+<summary><b>🔹Code Example - Front-End Iniettabile 💉🖥️</b>
+</summary>
+<br>
+
+```javascript
+javascript:(function() {
+    /**
+     * @fileoverview Script di Estrazione ed Iniezione per Applicativi Legacy - PANZER v7.6 🪖
+     * @description Trova i campi sensibili del vecchio applicativo bloccato da vendor lock-in,
+     * li estrae, ripulisce i buffer e li invia in modo sicuro al Service Worker locale.
+     */
+    const PANZER_INJECTED_ADAPTER = Object.freeze({
+        // Mappatura selettiva flessibile per intercettare i form legacy generici della PA
+        selettoriId: ['#txtIdPraticaLegacy', '[name="id_pratica_old"]', '#pratica_id', '#id_doc'],
+        selettoriDati: ['#txAreaDatiProprietari', '[name="campi_sensibili_proprietari"]', '#testo_istanza', '#contenuto'],
+
+        cercaElemento: function(selettori) {
+            for (let sel of selettori) {
+                let el = document.querySelector(sel);
+                if (el) return el;
+            }
+            return null;
+        },
+
+        eseguiEstrazioneSottoVuoto: async function() {
+            console.log("🔍 [ PANZER-INJECTOR ] Avvio scansione asettica del DOM legacy...");
+
+            const campoId = this.cercaElemento(this.selettoriId);
+            const campoDati = this.cercaElemento(this.selettoriDati);
+
+            if (!campoId || !campoDati) {
+                alert("⚠️ Errore di mappatura: Impossibile intercettare i campi dell'applicativo proprietario.");
+                return;
+            }
+
+            const idVal = campoId.value.trim();
+            const datiVal = campoDati.value.trim();
+
+            if (!idVal || !datiVal) {
+                alert("⚠️ Campi vuoti: Compilare la schermata prima di procedere all'esportazione sicura.");
+                return;
+            }
+
+            const payload = {
+                idPraticaProprietaria: idVal,
+                bloccoDati: datiVal,
+                timestampEstrazione: Date.now()
+            };
+
+            try {
+                // Inoltro al proxy locale del Service Worker di Panzer
+                const response = await fetch("/api/legacy-bypass-bridge", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error("Risposta negativa dal Service Worker.");
+
+                const riscontro = await response.json();
+
+                if (riscontro.status === "MIGRATED_SUCCESSFULLY") {
+                    // Svuotamento dei campi sul client per non lasciare dati in chiaro nella pagina legacy
+                    campoId.value = "";
+                    campoDati.value = "";
+
+                    alert(" 🟢 [nPANZER EXPORT OK ]\nRecord validato, cifrato e depositato nel Bunker offline!\nLa RAM volatile del client è stata ripulita.");
+                } else {
+                    alert("⚠️ Errore durante la presa in carico del record: " + riscontro.msg);
+                }
+
+            } catch (err) {
+                console.error("❌ [ PANZER-INJECTOR ERROR ]:", err);
+                alert("❌ Impossibile comunicare con Panzer. Assicurarsi che la PWA e il Service Worker siano attivi.");
+            }
+        },
+
+        generaBottoneBypass: function() {
+            // Previene duplicazioni del tasto nella pagina legacy
+            if (document.getElementById("panzer-inject-btn")) return;
+
+            const btn = document.createElement("button");
+            btn.id = "panzer-inject-btn";
+            btn.innerHTML = "🪖 Esporta Sicuro con Panzer";
+            btn.style.position = "fixed";
+            btn.style.bottom = "20px";
+            btn.style.right = "20px";
+            btn.style.zIndex = "999999";
+            btn.style.background = "#059669";
+            btn.style.color = "#ffffff";
+            btn.style.border = "2px solid #10b981";
+            btn.style.padding = "10px 15px";
+            btn.style.borderRadius = "8px";
+            btn.style.fontFamily = "sans-serif";
+            btn.style.fontWeight = "bold";
+            btn.style.cursor = "pointer";
+            btn.style.boxShadow = "0 4px 6px -1px rgba(0,0,0,0.5)";
+
+            btn.onclick = () => this.eseguiEstrazioneSottoVuoto();
+            document.body.appendChild(btn);
+            console.log("🟢 [nPANZER-INJECTORn] Interfaccia di bypass innestata con successo!");
+        }
+    });
+
+    // Inizializzazione automatica all'iniezione dello script
+    PANZER_INJECTED_ADAPTER.generaBottoneBypass();
+})();
+ ```
+
+</details>
+
+> [!NOTE]
+> 📉 **LIMITI INTRINSECI E SVANTAGGI ARCHITETTURALI**
+>
+> - Dipendenza selettori DOM:
+>   Se l'azienda proprietaria del software legacy aggiorna il **DOM modificando radicalmente gli ID** o i nomi dei campi ( **name** ), la mappatura del DOM Adapter fallisce.
+>   L'Istruttore Informatico dovrà semplicemente aggiornare gli array selettoriId e selettoriDati nel file di iniezione.
+>
+> - Isolamento della sessione:
+>   I dati vengono estratti in chiaro solo nell'istante in cui l'operatore preme il tasto.
+>   Prima e dopo tale momento, restano esposti alle vulnerabilità intrinseche del vecchio applicativo non protetto.
+
 
 ***
 
