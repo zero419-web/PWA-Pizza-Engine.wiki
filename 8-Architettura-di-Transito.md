@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v3.6
+>       - 🔃 Last Revision: v3.7
 
 ---
 
@@ -2674,13 +2674,13 @@ javascript:(function() {
 > [!NOTE]
 > 📉 **LIMITI INTRINSECI E SVANTAGGI ARCHITETTURALI**
 >
-> - Dipendenza selettori DOM:
->   Se l'azienda proprietaria del software legacy aggiorna il **DOM modificando radicalmente gli ID** o i nomi dei campi ( **name** ), la mappatura del DOM Adapter fallisce.
->   L'Istruttore Informatico dovrà semplicemente aggiornare gli array selettoriId e selettoriDati nel file di iniezione.
+> - 🪝 Dipendenza selettori DOM:
+>   🏢 Se l'azienda proprietaria del software legacy aggiorna il **DOM modificando radicalmente gli ID** o i nomi dei campi ( **name** ), la **Mappatura del DOM Adapter** fallisce.
+>   👨‍💻 L'Istruttore Informatico dovrà semplicemente aggiornare gli array `selettoriId` e `selettoriDati` nel file di iniezione.
 >
-> - Isolamento della sessione:
+> - 🔀 Isolamento della sessione:
 >   I dati vengono estratti in chiaro solo nell'istante in cui l'operatore preme il tasto.
->   Prima e dopo tale momento, restano esposti alle vulnerabilità intrinseche del vecchio applicativo non protetto.
+>   **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo non protetto.
 
 
 ***
