@@ -2383,7 +2383,8 @@ Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del brow
 > [!IMPORTANT]
 > ⚖️ Inquadramento Giuridico-Amministrativo ( 📜🇮🇹 *Art. 68 CAD* ):    
 > - Al fine di contrastare il fenomeno del **🛑 Vendor lock-in** e garantire il trasferimento asettico e       
-> sicuro dei dati sensibili da applicativi proprietari **❌📖 Privi di API documentate**, questo livello realizza un ponte di migrazione in-page.    
+> sicuro dei dati sensibili da applicativi proprietari     
+> **❌📖 Privi di API documentate**, questo livello realizza un ponte di migrazione in-page.    
 >
 > - 👨‍💻 L'Istruttore Informatico può iniettare il modulo client direttamente nel vecchio applicativo,        
 > Mentre il ⚙️🪖 Core Panzer v7.6+ valida il flusso di transito.
@@ -2454,7 +2455,7 @@ flowchart LR
 ```javascript
 /**
  * @const PANZER_LOCKIN_BYPASS_ENGINE
- * @description Gestore di transito e decantazione per l'acquisizione sicura di dati da sistemi chiusi.
+ * @description 🧪 Gestore di transito e decantazione per l'acquisizione sicura di dati da sistemi chiusi.
  * 🧊 Congelato con Object.freeze per prevenire manomissioni strutturali o Prototype Pollution.
  */
 const PANZER_LOCKIN_BYPASS_ENGINE = Object.freeze({
@@ -2470,7 +2471,7 @@ const PANZER_LOCKIN_BYPASS_ENGINE = Object.freeze({
         let finalData = null;
 
         try {
-            // 📍 Estrazione del payload JSON grezzo inviato dall'adapter client iniettato
+            // 🧪 Estrazione del payload JSON grezzo inviato dall'adapter client iniettato
             const rawPayload = await event.request.json();
 
             // 1. 🔍🧬 DNA CHECK PRIMARIO: Validazione della presenza dei campi strutturali obbligatori
@@ -2498,7 +2499,7 @@ const PANZER_LOCKIN_BYPASS_ENGINE = Object.freeze({
                 );
 
                 if (!validation.valid) {
-                    // 🛑 Rigetto asettico e oscuramento del fallimento per impedire profiling strutturale
+                    // 🏴‍☠️ Anti-profiling:
                     const integrityErr = new Error("INTEGRITY_DNA_CHECK_FAILED_ON_LEGACY_RECORD");
                     Object.defineProperty(integrityErr, 'stack', { value: undefined, configurable: false, writable: false });
                     throw integrityErr;
