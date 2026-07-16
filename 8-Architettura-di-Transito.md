@@ -2382,12 +2382,12 @@ Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del brow
 
 > [!IMPORTANT]
 > ⚖️ Inquadramento Giuridico-Amministrativo ( 📜🇮🇹 *Art. 68 CAD* ):
-> Al fine di contrastare il fenomeno del **🛑 Vendor lock-in** e garantire il trasferimento asettico e
+> Al fine di contrastare il fenomeno del **🛑 Vendor lock-in** e garantire il trasferimento asettico e    
 > sicuro dei dati sensibili da applicativi proprietari **❌📖 Privi di API documentate**, questo livello realizza un ponte di migrazione in-page.
-> 👨‍💻 L'Istruttore Informatico può iniettare il modulo client direttamente nel vecchio applicativo,
+> 👨‍💻 L'Istruttore Informatico può iniettare il modulo client direttamente nel vecchio applicativo,    
 > Mentre il ⚙️🪖 Core Panzer v7.6+ valida il flusso di transito.
 >
-> ⚙️ Il Core del Service Worker:
+> ⚙️ Il Core del Service Worker:    
 > Questo blocco di codice deve essere integrato chirurgicamente all'interno del Service Worker *sw.js* esistente.
 > Riutilizza nativamente le costanti e le funzioni di sicurezza già definite in Panzer v7.6+ 🪖
 >
@@ -2549,11 +2549,11 @@ Object.freeze(PANZER_LOCKIN_BYPASS_ENGINE);
 > [!NOTE]
 > 💉🖥️ L'Adapter Front-End Iniettabile
 >
-> - 📍📜 Questo script JavaScript è concepito per essere autonomo, auto-installante e totalmente disaccoppiato.
->   💉 Può essere iniettato negli applicativi legacy dell'Ente tramite:
->   Iniezione diretta <script> nel codice sorgente o nel template del fornitore esterno.
->   Bookmarklet d'emergenza ( *un preferito del browser cliccabile dall'operatore* ).
->   Estensioni di script utente ( *Tampermonkey, Violentmonkey* ) fornite agli impiegati dell'Ente.
+> - 📍📜 Questo script JavaScript è concepito per essere autonomo, auto-installante e totalmente disaccoppiato.    
+> 💉🏛️ Può essere iniettato negli applicativi legacy dell'Ente tramite:    
+> Iniezione diretta <script> nel codice sorgente o nel template del fornitore esterno.    
+> 📑 Bookmarklet d'emergenza ( *un preferito del browser cliccabile dall'operatore* ).   
+> 🧩📜 Estensioni di script utente ( *Tampermonkey, Violentmonkey* ) fornite agli impiegati dell'Ente. 🏛️
 >
 
 
@@ -2674,12 +2674,12 @@ javascript:(function() {
 > [!NOTE]
 > 📉 **LIMITI INTRINSECI E SVANTAGGI ARCHITETTURALI**
 >
-> - 🪝 Dipendenza selettori DOM:
->   🏢 Se l'azienda proprietaria del software legacy aggiorna il **DOM modificando radicalmente gli ID** o i nomi dei campi ( **name** ), la **Mappatura del DOM Adapter** fallisce.
->   👨‍💻 L'Istruttore Informatico dovrà semplicemente aggiornare gli array `selettoriId` e `selettoriDati` nel file di iniezione.
+> - 🪝 Dipendenza selettori DOM:    
+> 🏢 Se l'azienda proprietaria del software legacy aggiorna il **DOM modificando radicalmente gli ID** o i nomi dei campi ( **name** ), la **Mappatura del DOM Adapter** fallisce.     
+> 👨‍💻 L'Istruttore Informatico dovrà semplicemente aggiornare gli array `selettoriId` e `selettoriDati` nel file di iniezione.
 >
-> - 🔀 Isolamento della sessione:
->   I dati vengono estratti in chiaro solo nell'istante in cui l'operatore preme il tasto.
+> - 🔀 Isolamento della sessione:     
+> I dati vengono estratti in chiaro solo nell'istante in cui l'operatore preme il tasto.
 >   **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo non protetto.
 
 
