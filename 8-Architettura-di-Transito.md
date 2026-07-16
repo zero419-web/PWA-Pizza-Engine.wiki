@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v4.0
+>       - 🔃 Last Revision: v4.1
 
 ---
 
@@ -2395,6 +2395,58 @@ Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del brow
 
 
 <details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+flowchart LR
+    %% Definizione degli Stili ad Alta Leggibilità
+    classDef avvio fill:#3B82F6,stroke:#1D4ED8,stroke-width:3px,color:#FFF,font-weight:bold;
+    classDef processo fill:#1E293B,stroke:#475569,stroke-width:2px,color:#F8FAFC;
+    classDef controllo fill:#F59E0B,stroke:#D97706,stroke-width:3px,color:#000,font-weight:bold;
+    classDef successo fill:#10B981,stroke:#047857,stroke-width:3px,color:#FFF,font-weight:bold;
+    classDef fallimento fill:#EF4444,stroke:#B91C1C,stroke-width:3px,color:#FFF,font-weight:bold;
+
+    %% Nodi del Diagramma
+    A([🔌 FETCH EVENT<br>/api/legacy-bypass-bridge]) --> B[⏱️ Start Tempo Forense<br>performance.now]
+    B --> C[🧪 Estrazione Payload<br>JSON in RAM Volatile]
+    
+    C --> D{🧬 1. DNA CHECK:<br>Campi Presenti?}
+    
+    D -- 🟢 SI --> E[🌡️ 2. CPU THERMAL SHIELD<br>waitTillIdle Adattivo]
+    D -- ❌ NO --> Err[🏴‍☠️ ANTI-PROFILING<br>Rimozione Stack Trace]
+    
+    E --> F[🎁 Impacchettamento<br>Blob JSON]
+    
+    F --> G{🔬 3. DNA CHECK RIGOROSO:<br>isValidBlob di Panzer v7.6?}
+    
+    G -- 🟢 SUPERATO --> H[🔐 4. CIFRATURA LOCAL:<br>encryptBlob con Key Volatile]
+    G -- ❌ AUTENTICAZIONE FALLITA --> Err
+    
+    H --> I[🏷️ Generazione Metadati<br>& Header Forensi]
+    I --> J[📦 Deposito Cifrato nel Vault<br>CONFIG.cacheName]
+    
+    J --> K[🛡️ 5. TIMING NOISE:<br>injectTimingNoise per Allineamento]
+    K --> L[🟢 Risposta Successo<br>HTTP 200]
+    
+    Err --> M[🛡️ 5. TIMING NOISE<br>per Copertura Errore]
+    M --> N[❌ Risposta Errore<br>HTTP 500]
+    
+    L --> Z([🧽 6. ZEROIZATION:<br>Scrittura Zero su Buffer RAM])
+    N --> Z
+
+    %% Applicazione degli Stili ai Nodi
+    class A avvio;
+    class B,C,E,F,I,J,K,L,M,N processo;
+    class D,G controllo;
+    class Z successo;
+    class Err fallimento;
+```
+
+</details>
+
+<details>
 <summary><b>🔹Code Example Core - 🌉🏚️GATEWAY DI INTEROPERABILITÀ LEGACY </b>
 </summary>
 <br>
@@ -2559,6 +2611,51 @@ Object.freeze(PANZER_LOCKIN_BYPASS_ENGINE);
 > - 🧩📜 Estensioni di script utente ( *Tampermonkey, Violentmonkey* ) fornite agli impiegati dell'Ente. 🏛️
 >
 
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+flowchart LR
+    %% Definizione degli Stili ad Alta Leggibilità
+    classDef avvio fill:#10B981,stroke:#047857,stroke-width:3px,color:#FFF,font-weight:bold;
+    classDef processo fill:#1E293B,stroke:#475569,stroke-width:2px,color:#F8FAFC;
+    classDef controllo fill:#F59E0B,stroke:#D97706,stroke-width:3px,color:#000,font-weight:bold;
+    classDef successo fill:#059669,stroke:#065F46,stroke-width:3px,color:#FFF,font-weight:bold;
+    classDef fallimento fill:#EF4444,stroke:#B91C1C,stroke-width:3px,color:#FFF,font-weight:bold;
+
+    %% Nodi del Diagramma
+    A([💉 INIEZIONE SCRIPT<br>Click Bookmarklet]) --> B[🧩 Generazione Bottone<br>Bypass nel DOM]
+    B --> C{🖱️ Click Operatore<br>Esporta con Panzer?}
+    
+    C -- 🟢 CLICCATO --> D[🔍 Scansione Asettica<br>DOM via Selettori]
+    C -- 🛑 ANNULLATO --> F[❌ Aborto Sicuro<br>Nessuna Azione]
+    
+    D --> E{🧬 Campi Trovati<br>e Compilati?}
+    
+    E -- ❌ NO --> G[⚠️ Alert Errore:<br>Campi Mancanti]
+    E -- 🟢 SI --> H[📦 Estrazione Payload<br>in RAM Volatile]
+    
+    H --> I[🚀 Fetch POST a<br>/api/legacy-bypass-bridge]
+    I --> J{🔌 Risposta HTTP<br>dal SW = 200 OK?}
+    
+    J -- ❌ NO --> K[🚨 Alert Errore:<br>Contattare Panzer SW]
+    J -- 🟢 SI --> L[🧽 ZEROIZATION DOM:<br>Svuotamento Campi Input]
+    
+    L --> M([🟢 EXPORT OK:<br>Record Blindato nel Vault!])
+
+    %% Applicazione degli Stili ai Nodi
+    class A avvio;
+    class B,D,H,I,L processo;
+    class C,E,J controllo;
+    class M successo;
+    class F,G,K,L fallimento;
+    class L successo;
+```
+
+</details>
 
 <details>
 <summary><b>🔹Code Example - Front-End Iniettabile 💉🖥️</b>
