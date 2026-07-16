@@ -20,26 +20,26 @@
 
 #### 1. 🧼 Annichilimento Obbligatorio della RAM e Forensics anti-Memory Inspection
 
-- **🔹 🧹 Buona pratica:** L'uso sistematico del metodo `.fill(0)` sugli ArrayBuffer contenenti il plaintext decifrato è una misura tecnica imperativa. L'Istruttore Informatico deve verificare che nessuna eccezione o crash a runtime lasci residui informativi nella memoria volatile del browser, bloccando preventivamente attacchi di tipo *memory scraping*.
+- **🧹 Buona pratica:** L'uso sistematico del metodo `.fill(0)` sugli ArrayBuffer contenenti il plaintext decifrato è una misura tecnica imperativa. L'Istruttore Informatico deve verificare che nessuna eccezione o crash a runtime lasci residui informativi nella memoria volatile del browser, bloccando preventivamente attacchi di tipo *memory scraping*.
 ⚠️ Aggiornamento Tecnico 🪖 v7.6+: L'annichilimento tramite `.fill(0)` deve essere implementato utilizzando un blocco **finally** in ogni funzione asincrona che gestisce payload in chiaro, garantendo che la memoria venga bonificata anche in presenza di eccezioni non gestite nel thread del Service Worker.
 
 - **⚖️ Riferimento di Legge:** **Art. 5, par. 1, lett. f) del GDPR** (Integrità e riservatezza) e l'**Art. 51 del CAD (Codice dell'Amministrazione Digitale - D.Lgs. 82/2005)** riguardante la sicurezza dei dati e dei sistemi delle PA.
 
 #### 2. 🗑️ Diritto alla Cancellazione d'Ufficio e Tracciabilità dei Log (Data Retention)
 
-- **🔹 Buona pratica:** La risorsa locale stivata temporaneamente per garantire la resilienza offline (RET_DB Layer) deve essere distrutta tramite `cache.delete()` immediatamente dopo il riscontro positivo del server. Non è ammesso alcun backup locale persistente dei moduli inviati sul terminale del dipendente o del cittadino. I log di console devono registrare esclusivamente gli stati forensi delle transizioni (es. `🧼🛡️ SW: Annichilimento RAM plaintext eseguito.`) senza mai includere stringhe di dati personali o identificativi dei moduli.
+- **Buona pratica:** La risorsa locale stivata temporaneamente per garantire la resilienza offline (RET_DB Layer) deve essere distrutta tramite `cache.delete()` immediatamente dopo il riscontro positivo del server. Non è ammesso alcun backup locale persistente dei moduli inviati sul terminale del dipendente o del cittadino. I log di console devono registrare esclusivamente gli stati forensi delle transizioni (es. `🧼🛡️ SW: Annichilimento RAM plaintext eseguito.`) senza mai includere stringhe di dati personali o identificativi dei moduli.
 
 - **⚖️ Riferimento di Legge:** **Art. 17 del GDPR** (Diritto alla cancellazione / Diritto all'oblio) e **Art. 5, par. 1, lett. e) del GDPR** (Limitazione della conservazione).
 
 #### 3. 🛡️ Minimizzazione e Separazione dei Ruoli (Data Minimization)
 
-- **🔹 🧹 Buona pratica:** I dati dei dipendenti pubblici e dei cittadini intercettati dal modulo `fetch` non devono mai essere persistiti sul dispositivo client in chiaro, nemmeno in strutture di storage temporanee o di log applicativo. La crittografia asincrona non esportabile e volatile (AES-GCM 256-bit) deve attivarsi *prima* di qualsiasi operazione di scrittura sul disco (Cache Storage).
+- **🧹 Buona pratica:** I dati dei dipendenti pubblici e dei cittadini intercettati dal modulo `fetch` non devono mai essere persistiti sul dispositivo client in chiaro, nemmeno in strutture di storage temporanee o di log applicativo. La crittografia asincrona non esportabile e volatile (AES-GCM 256-bit) deve attivarsi *prima* di qualsiasi operazione di scrittura sul disco (Cache Storage).
 
 - **⚖️ Riferimento di Legge:** **Art. 5, par. 1, lett. c) del GDPR** (Principio di minimizzazione dei dati) e **Art. 22 del D.Lgs. 196/2003 (Codice Privacy)** in materia di misure di sicurezza per i dati sensibili trattati dai soggetti pubblici.
 
 #### 4. 🤝 Integrità e Rotazione delle Chiavi Volatili (Handshake & Zero-Trust)
 
-- **🔹 🧹 Buona pratica:** Il meccanismo di trans-cifratura (Handshake) impone l'adozione di chiavi effimere fornite dal server dell'Ente per ogni singola sessione di trasmissione. L'Istruttore Informatico deve assicurarsi che gli endpoint dell'Ente (`/api/crypto-handshake`) rigenerino i token di trasferimento ed eliminino le chiavi simmetriche mono-uso lato server non appena la richiesta HTTP 200 OK viene completata.
+- **🧹 Buona pratica:** Il meccanismo di trans-cifratura (Handshake) impone l'adozione di chiavi effimere fornite dal server dell'Ente per ogni singola sessione di trasmissione. L'Istruttore Informatico deve assicurarsi che gli endpoint dell'Ente (`/api/crypto-handshake`) rigenerino i token di trasferimento ed eliminino le chiavi simmetriche mono-uso lato server non appena la richiesta HTTP 200 OK viene completata.
 
 - **⚖️ Riferimento di Legge:** **Art. 32 del GDPR** (Sicurezza del trattamento - cifratura dei dati personali) e linee guida **AgID (Agenzia per l'Italia Digitale)** sulle Raccomandazioni di Sicurezza per le Pubbliche Amministrazioni.
 
