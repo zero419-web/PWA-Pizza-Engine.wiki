@@ -2794,19 +2794,16 @@ javascript:(function() {
 - 🧩 Pipeline di verifica e intelligenza artificiale eseguita interamente sul client ( *Local-First* ).   
      Prima che qualsiasi pacchetto dati venga firmato, ricrittato e preparato per l'handshake di rete verso i gateway della Pubblica Amministrazione, **il Service Worker** intercetta il flusso decifrato in RAM, ne estrae un campione semantico e lo sottopone a un'analisi euristica o basata su **modelli LLM locali** ( *WebNN/Built-in AI* ) per verificarne la conformità strutturale.
 
-
 > [!IMPORTANT]
 > 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA !**
 >
-> ▶️ Per consentire il corretto funzionamento, è **condizione tassativa ed imperativa** che all'interno del presente **`🧞 Capitolo 7`** siano già stati implementato e attivo il **seguente modulo e macro-concept architetturale:**
+> ▶️ Per consentire il corretto funzionamento, è **condizione tassativa ed imperativa** che all'interno del presente **`🧞 Capitolo 7`** sia già stato implementato e attivo il **seguente modulo e macro-concept architetturale:**
 >
-> - ⛓️ **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
-(🔐 Zero-Trust Crypto Loop 🔑🔄)`:**
+> - ⛓️ **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile (🔐 Zero-Trust Crypto Loop 🔑🔄)`:**
 >    - Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
+>    - ⚠️ **AVVERTENZA DI INTEGRAZIONE:** Non devono essere assolutamente utilizzate le porzioni parziali o i frammenti originari del `🤝 5.` È obbligatorio implementare ed integrare le parti **complete ( Full )** del protocollo, includendo tassativamente sia la logica **lato Client** ( Service Worker/PWA 📱💻 ) sia la logica ** Lato Server ** ( Gateway di ricezione PHP 🌩️🏛️).
 
 ---
-
-
 
 <details>
 <summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
@@ -2896,7 +2893,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🔹Code Example - 🔡 Il Modulo di Validazione️</b>
+<summary><b>🔹Code Example - 🔡 Il Modulo di Validazione️ 🏛️🤖</b>
 </summary>
 <br>
 
@@ -2986,119 +2983,7 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
             estrattoTestuale = null;
         }
     }
-});
-
-// ------------------------------------
-
-/**
- * ============================================================================
- * 📍 INTERCETTAZIONE E VALUTAZIONE CHIRURGICA DELLA PIPELINE:
- * ` PANZER_CRYPTO_TRANSFER `
- * ============================================================================
- * @description Modulo 'PANZER_CRYPTO_TRANSFER' originario con integrazione
- * atomica dei quattro innesti (A, B, C, D) per il consolidamento del report IA.
- */
-const PANZER_CRYPTO_TRANSFER = Object.freeze({
-    transCrittaESpedisci: async (vaultUrl) => {
-        const startForensicTime = performance.now();
-
-        // --------------------------------------------------------------------
-        // 📍 INNESTO PUNTO A: Upper Scope (Allocazione preventiva)
-        // 🔐 Inizializzazione controllata dei puntatori per la bonifica nel 'finally'.
-        // --------------------------------------------------------------------
-        let plainBuffer = null;
-        let sessionCipherBuffer = null;
-        let encryptedBytes = null;
-        let serverSessionKey = null;
-        let localAiReportBuffer = null; // 💾 Buffer volatile allocato per ospitare il report IA locale
-
-        try {
-            // [... logica di caricamento risorsa dal Bunker Cache ...]
-            // [... decryptBlob e scompattamento del file in RAM ...]
-            const decryptedBlob = await decryptBlob(cifratoBlob);
-            plainBuffer = await decryptedBlob.arrayBuffer();
-
-            // --------------------------------------------------------------------
-            // 📍 INNESTO PUNTO B: Core Pipeline (Intercettazione e Ispezione IA)
-            // 🧠 Analisi locale immediata non appena i dati in chiaro toccano la RAM.
-            // --------------------------------------------------------------------
-            console.info("🧠 SW: Estrazione parametri per validazione semantica IA locale...");
-            const urlParametri = new URL(vaultUrl, self.location.href);
-            const idPratica = urlParametri.searchParams.get("idPratica") || "GENERIC_DOC";
-
-            // 📞 Chiamata al validatore locale autonomo dichiarato sopra
-            const reportIA = await PANZER_LOCAL_AI_VALIDATOR.analizzaContenuto(idPratica, plainBuffer);
-            console.info(`🤖 SW: Validazione IA Locale superata (${reportIA.engine}) - Score: ${reportIA.complianceScore}`);
-
-            // 🧾 Serializzazione immediata del report in byte per preparare la spedizione
-            localAiReportBuffer = new TextEncoder().encode(JSON.stringify(reportIA));
-            // --------------------------------------------------------------------
-
-
-            // [... logica originale di handshake con il Gateway PA ...]
-            // [... importazione della serverSessionKey volatile ...]
-
-
-            // --------------------------------------------------------------------
-            // 📍 INNESTO PUNTO C: Coalescenza fisica (Unione Dati + Report IA)
-            // 🧩 Unione atomica in RAM prima del processo di crittografia.
-            // --------------------------------------------------------------------
-            const payloadUnito = new Uint8Array(plainBuffer.byteLength + localAiReportBuffer.byteLength);
-            payloadUnito.set(new Uint8Array(plainBuffer), 0);
-            payloadUnito.set(localAiReportBuffer, plainBuffer.byteLength);
-
-            const ivSession = crypto.getRandomValues(new Uint8Array(12));
-            const encryptedPayload = await crypto.subtle.encrypt(
-                { name: "AES-GCM", iv: ivSession },
-                serverSessionKey,
-                payloadUnito // 🔒 Cifriamo il payload consolidato contenente il file + il report IA
-            );
-
-            // 🧼 Annichilimento immediato del buffer in chiaro temporaneo
-            payloadUnito.fill(0);
-            // --------------------------------------------------------------------
-
-
-            // [... assemblaggio sessionCipherBuffer (IV + encryptedPayload) ...]
-            // [... spedizione fetch secure-upload e rimozione risorsa dalla cache ...]
-
-
-        } catch (err) {
-            // [... catch originale anti-profiling ...]
-        } finally {
-            
-            // --------------------------------------------------------------------
-            // 📍 INNESTO PUNTO D: Zeroization e Bonifica (Nel blocco 'finally')
-            // 🧹 Hard Zeroization perentoria dei dati sensibili residui nei registri.
-            // --------------------------------------------------------------------
-            if (plainBuffer && plainBuffer.byteLength > 0) {
-                new Uint8Array(plainBuffer).fill(0);
-            }
-            if (sessionCipherBuffer && sessionCipherBuffer.byteLength > 0) {
-                sessionCipherBuffer.fill(0);
-            }
-            if (encryptedBytes && encryptedBytes.byteLength > 0) {
-                encryptedBytes.fill(0);
-            }
-            
-            // 🧹 Azzeramento fisico del buffer del report IA locale
-            if (localAiReportBuffer && localAiReportBuffer.byteLength > 0) {
-                localAiReportBuffer.fill(0);
-            }
-
-            // 🗑️ Sgancio totale dei riferimenti per forzare l'attivazione immediata del Garbage Collector
-            plainBuffer = null;
-            sessionCipherBuffer = null;
-            encryptedBytes = null;
-            localAiReportBuffer = null; // 🔌 Sgancio della referenza del buffer del report IA
-            serverSessionKey = null;
-
-            console.log(`🛡️🧹 SW: Pipeline RAM bonificata con successo d'ufficio.`);
-            // --------------------------------------------------------------------
-        }
-        return false;
-    }
-});
+});     
 ```
 
 </details>
