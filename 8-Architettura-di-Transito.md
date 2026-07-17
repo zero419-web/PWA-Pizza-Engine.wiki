@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v5.0
+>       - 🔃 Last Revision: v5.1
 
 ---
 
@@ -2791,8 +2791,9 @@ javascript:(function() {
 
 ## 🤖🛡️ 11. Validazione Semantica Offline con <br> IA Locale e Innesto su ➡️<br>🤝 5. Crypto Transfer
 
-- 🧩 Pipeline di verifica e intelligenza artificiale eseguita interamente sul client ( *Local-First* ).   
-     Prima che qualsiasi pacchetto dati venga firmato, ricrittato e preparato per l'handshake di rete verso i gateway della Pubblica Amministrazione, **il Service Worker** intercetta il flusso decifrato in RAM, ne estrae un campione semantico e lo sottopone a un'analisi euristica o basata su **modelli LLM locali** ( *WebNN/Built-in AI* ) per verificarne la conformità strutturale.
+- 🧩 Pipeline di verifica e intelligenza artificiale `IA` eseguita interamente sul client ( *Local-First* 📵 ).   
+   - 📦 **Prima che qualsiasi pacchetto dati venga Firmato, Ricriptato e Preparato per l'handshake di rete verso i gateway della PA** 🌩️🏛️.    
+   - 🕵️ **il Service Worker ( Core Panzer v7.6+ ⚙️🪖** intercetta il flusso decifrato in RAM, 🧬🔍 ne estrae un campione semantico e lo sottopone a un'analisi euristica o basata su **modelli LLM locali** ( *WebNN/Built-in AI* 🤖 ) per verificarne la conformità strutturale.
 
 > [!IMPORTANT]
 > 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA !**
@@ -2800,9 +2801,13 @@ javascript:(function() {
 > ▶️ Per consentire il corretto funzionamento, è **condizione tassativa ed imperativa** che all'interno del presente **`🧞 Capitolo 7`** sia già stato implementato e attivo il **seguente modulo e macro-concept architetturale:**
 >
 > - ⛓️ **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile (🔐 Zero-Trust Crypto Loop 🔑🔄)`:**
->    - Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
+>    - 🧩🔐 Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente. 🌩️🏛️
 >
->    - ⚠️ **AVVERTENZA DI INTEGRAZIONE:**<br>Non devono essere assolutamente utilizzate le porzioni parziali o i frammenti originari del `🤝 5.` È obbligatorio implementare ed integrare le parti **complete ( Full )** del protocollo, includendo tassativamente sia la logica **lato Client** ( Service Worker/PWA 📱💻 ) sia la logica **Lato Server** ( Gateway di ricezione PHP 🌩️🏛️).
+
+> [!warning]
+>    - ⚠️ **AVVERTENZA DI INTEGRAZIONE:**<br>Non devono essere assolutamente utilizzate le porzioni parziali o i frammenti originari del    
+`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
+( 🔐 Zero-Trust Crypto Loop 🔑🔄 )` È obbligatorio implementare ed integrare le parti **complete con IA 🤖 ( Full )** del protocollo, includendo tassativamente sia la logica **lato Client** ( Service Worker/PWA 📱💻 ) sia la logica **Lato Server** ( Gateway di ricezione PHP 🌩️🏛️).
 
 ---
 
