@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v4.4
+>       - 🔃 Last Revision: v4.5
 
 ---
 
@@ -2789,7 +2789,7 @@ javascript:(function() {
 
 ***
 
-## 🤖🛡️ 11. Validazione Semantica Offline con IA Locale e Innesto su 5. Crypto Transfer
+## 🤖🛡️ 11. Validazione Semantica Offline con <br> IA Locale e Innesto su ➡️<br>🤝 5. Crypto Transfer
 
 - 🧩 Pipeline di verifica e intelligenza artificiale eseguita interamente sul client ( *Local-First* ).   
      Prima che qualsiasi pacchetto dati venga firmato, ricrittato e preparato per l'handshake di rete verso i gateway della Pubblica Amministrazione, **il Service Worker** intercetta il flusso decifrato in RAM, ne estrae un campione semantico e lo sottopone a un'analisi euristica o basata su **modelli LLM locali** ( *WebNN/Built-in AI* ) per verificarne la conformità strutturale.
@@ -2896,7 +2896,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🔹Code Example - 🔡 Il Modulo Autonomo di Validazione️</b>
+<summary><b>🔹Code Example - 🔡 Il Modulo di Validazione️</b>
 </summary>
 <br>
 
