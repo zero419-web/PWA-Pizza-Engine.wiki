@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v5.1
+>       - 🔃 Last Revision: v5.2
 
 ---
 
@@ -3067,7 +3067,7 @@ sequenceDiagram
 </details>
 
 <details>
-<summary><b>🔹 🔡📱💻 Code Example Full ( 🤝Protocollo di Trans-Crittazion con IA 🏛️🤖 )</b>
+<summary><b>🔹 🔡📱💻 Code Example Full ( 🤝Protocollo di Trans-Crittazione con IA 🏛️🤖 )</b>
 </summary>
 <br>
 
@@ -3132,10 +3132,10 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             console.info(`📦🛡️ SW: Avvio trans-crittazione per la risorsa: ${vaultUrl}`);
 
-            // 🤖👮 INTEGRAZIONE PASSO 11: Recupero dei Dati Strutturati e del Report IA Locale
+            // 🤖👮 Recupero dei Dati Strutturati e del Report IA Locale
             // Estraiamo i metadati e il report di conformità associati a questa transazione.
-            // Nota: In un'architettura reale, questi dati possono essere estratti dagli header personalizzati
-            // del file memorizzato, o da un database IndexedDB di appoggio indicizzato per 'vaultUrl'.
+            // 📖 Nota: In un'architettura reale, questi dati possono essere estratti dagli header personalizzati
+            // 🗒️ del file memorizzato, o da un database IndexedDB di appoggio indicizzato per 'vaultUrl'.
             const percorsoDatiSorgente = vaultUrl + "_meta";
             const cachedMetaResponse = await cache.match(percorsoDatiSorgente);
             
