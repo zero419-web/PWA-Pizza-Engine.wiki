@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v4.7
+>       - 🔃 Last Revision: v4.8
 
 ---
 
@@ -2801,7 +2801,8 @@ javascript:(function() {
 >
 > - ⛓️ **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile (🔐 Zero-Trust Crypto Loop 🔑🔄)`:**
 >    - Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
->    - ⚠️ **AVVERTENZA DI INTEGRAZIONE:** Non devono essere assolutamente utilizzate le porzioni parziali o i frammenti originari del `🤝 5.` È obbligatorio implementare ed integrare le parti **complete ( Full )** del protocollo, includendo tassativamente sia la logica **lato Client** ( Service Worker/PWA 📱💻 ) sia la logica ** Lato Server ** ( Gateway di ricezione PHP 🌩️🏛️).
+>
+>    - ⚠️ **AVVERTENZA DI INTEGRAZIONE:**<br>Non devono essere assolutamente utilizzate le porzioni parziali o i frammenti originari del `🤝 5.` È obbligatorio implementare ed integrare le parti **complete ( Full )** del protocollo, includendo tassativamente sia la logica **lato Client** ( Service Worker/PWA 📱💻 ) sia la logica **Lato Server** ( Gateway di ricezione PHP 🌩️🏛️).
 
 ---
 
@@ -2989,7 +2990,7 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
 </details>
 
 <details>
-<summary><b>🔹 🔡 Code Example Full ( 🤝Protocollo di Trans-Crittazion con IA 🏛️🤖 )</b>
+<summary><b>🔹 🔡📱💻 Code Example Full ( 🤝Protocollo di Trans-Crittazion con IA 🏛️🤖 )</b>
 </summary>
 <br>
 
