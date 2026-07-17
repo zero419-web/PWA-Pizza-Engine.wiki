@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v4.8
+>       - 🔃 Last Revision: v5.0
 
 ---
 
@@ -2990,6 +2990,78 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
 </details>
 
 <details>
+<summary><b>Flusso Grafico 📱 ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    
+    box #E0F2FE 🖥️ Thread UI (PWA)
+    participant UI as 📱 client.js (Context)
+    end
+    
+    box #FEF3C7 🗄️ Storage Locale
+    participant Cache as 🧊 Cache Bunker (PWA)
+    end
+    
+    box #CCFBF1 🧪 Service Worker (RAM)
+    participant SW as 🪖 PANZER_CRYPTO (SW)
+    participant Crypto as 🔐 subtle.crypto (Engine)
+    end
+
+    Note over UI, Crypto: ⏱️ FASE 1: AVVIO DI SICUREZZA & HANDSHAKE EFFIMERO
+    UI->>SW: 🚀 transCrittaESpedisci(vaultUrl)
+    Note over SW: 🌡️🛡️ waitTillIdle()<br/>CPU Thermal Shield Attivo
+    SW->>SW: 🌐 fetch('/api/crypto-handshake', POST)
+    Note over SW: 🔑 Riceve sessionKeyRaw (Hex)<br/>+ Header X-Session-Token
+
+    Note over UI, Crypto: 🔑 FASE 2: IMPORTAZIONE VOLATILE DELLA CHIAVE SERVER
+    SW->>Crypto: 📥 importKey("raw", sessionKeyRaw, "AES-GCM")
+    Crypto-->>SW: 🔑 Ritorna CryptoKey: serverSessionKey
+
+    Note over UI, Crypto: 📥 FASE 3: ESTRAZIONE ASSET DAL BUNKER CACHE
+    SW->>Cache: 🔍 match(vaultUrl) [File Cifrato]
+    Cache-->>SW: 📦 Ritorna cifratoBlob
+    SW->>Cache: 🔍 match(vaultUrl + "_meta") [Metadati IA]
+    Cache-->>SW: 🤖 Ritorna cachedMetaResponse<br/>(datiModulo + reportIaLocale)
+
+    Note over UI, Crypto: 🔓 FASE 4: DECRITTAZIONE TEMPORANEA IN MEMORIA RAM
+    SW->>Crypto: 🔓 decryptBlob(cifratoBlob) [Chiave Locale]
+    Crypto-->>SW: 🧠 Alloca in RAM: plainBuffer (File in chiaro)
+
+    Note over UI, Crypto: ⛓️ FASE 5: COALESCENZA DEI BUFFER (INTEGRAZIONE PASSO 11)
+    Note over SW: 📐 Calcola spazi e alloca combinedPlainBuffer<br/>1. [0-4B]: Header Int32BE (Lunghezza JSON)<br/>2. jsonBytes (Dati Modulo)<br/>3. plainBuffer (Allegato)<br/>4. aiReportBytes (Esito IA)
+    SW->>SW: 🧩 Assembla pacchetto unico in RAM
+
+    Note over UI, Crypto: 🔒 FASE 6: TRANS-CIFRATURA FINALE PER IL GATEWAY
+    Note over SW: 🎲 Genera ivSession (12 byte casuali)
+    SW->>Crypto: 🔒 encrypt(AES-GCM, serverSessionKey, combinedPlainBuffer)
+    Crypto-->>SW: 📦 Ritorna ArrayBuffer: encryptedPayload
+
+    Note over UI, Crypto: 🧼 FASE 7: BONIFICA PERENTORIA DELLA RAM (ZEROIZATION)
+    Note over SW: 🧼 Esegue .fill(0) immediato su:<br/>- plainBuffer<br/>- combinedPlainBuffer<br/>- jsonBytes<br/>- aiReportBytes
+    SW->>SW: 📦 Concatena: ivSession + encryptedPayload<br/>-> Genera sessionCipherBuffer
+
+    Note over UI, Crypto: 🚀 FASE 8: SPEDIZIONE TELEMATICA ZERO-TRUST
+    Note over SW: 🌡️ waitTillIdle() CPU Shield
+    SW->>SW: 🚀 fetch('/api/secure-upload', POST, sessionCipherBuffer)
+    Note over SW: 📡 Gateway PA ritorna HTTP 200 OK
+    Note over SW: ⏱️ injectTimingNoise() Anti-Forensic
+
+    Note over UI, Crypto: 🗑️ FASE 9: PULIZIA E ANNICHILIMENTO POST-INVIO
+    SW->>Cache: 🗑️ delete(vaultUrl)
+    SW->>Cache: 🗑️ delete(vaultUrl + "_meta")
+
+    Note over UI, Crypto: 🧽 FASE 10: NEUTRALIZZAZIONE CHIAVE E RIGETTO GC
+    SW->>Crypto: 🧽 Sovrascrive serverSessionKey con Buffer di Zeri
+    Note over SW: 🪝 Sgancia tutti i puntatori di memoria a null<br/>(Buffer pronti per il Garbage Collector)
+```
+
+</details>
+
+<details>
 <summary><b>🔹 🔡📱💻 Code Example Full ( 🤝Protocollo di Trans-Crittazion con IA 🏛️🤖 )</b>
 </summary>
 <br>
@@ -3227,6 +3299,75 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
         return false;
     }
 });
+```
+
+</details>
+
+<details>
+<summary><b>Flusso Grafico 🌩️🏛️ ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    
+    box #E0F2FE 📡 Rete / Client PWA
+    participant Client as 📱 Fetch (Service Worker)
+    end
+    
+    box #FFE4E6 🌩️ Server Gateway (PHP RAM)
+    participant Srv as ⚙️ secure_receiver.php
+    participant Session as 🔐 $_SESSION Volatile
+    participant OpenSSL as 🔓 openssl_decrypt()
+    end
+    
+    box #FEF3C7 🗄️ Database Amministrativo
+    participant DB as 🏛️ MySQL (Bunker DB)
+    end
+
+    Note over Client, DB: 🤝 FLUSSO A: CRYPTO-HANDSHAKE (INNESCO PARAMETRI EFFIMERI)
+    Client->>Srv: 🌐 POST /api/crypto-handshake
+    Note over Srv: Genera rawSessionKey (32B) e transferToken
+    Srv->>Session: 💾 Stiva in $_SESSION con scadenza temporale (300-420s)
+    Srv->>Client: 🔑 Risposta JSON + Header X-Session-Token<br/>(Inietta applyThermalJitter 80-200ms)
+
+    Note over Client, DB: 📦 FLUSSO B: SECURE-UPLOAD (RICEZIONE E DECRITTAZIONE GCM)
+    Client->>Srv: 🚀 POST /api/secure-upload (sessionCipherBuffer)<br/>con Header X-PWA-Transfer-Token
+    
+    Note over Srv: 🔍 SBARRAMENTO FORENSE: Verifica esistenza e scadenza Token in $_SESSION
+    alt Token Invalido o Scaduto
+        Srv-->>Client: ❌ Aborta con HTTP 401 / 410 (Sessione Scaduta)
+    end
+
+    Srv->>Srv: 📥 Carica stream input in RAM: rawPostData
+    Note over Srv: Estrazione anatomica del pacchetto:<br/>- Primi 12B -> IV<br/>- Ultimi 16B -> Tag GCM<br/>- Blocco Centrale -> Ciphertext
+    
+    Srv->>OpenSSL: 🔓 Decifra con serverSessionKey, IV e Tag
+    OpenSSL-->>Srv: 🧠 Ritorna stringa plaintext in RAM: decryptedData
+    Srv->>Session: 🗑️ Consumazione immediata: unset() del Token monouso
+
+    Note over Client, DB: ⛓️ FLUSSO C: UNPACKING BINARIO & ESTRAZIONE IA (PASSO 11)
+    Note over Srv: 📐 Scomposizione deterministica:<br/>1. Legge primi 4 Byte con unpack("N") -> jsonLength<br/>2. Isola jsonDataRaw (Dati modulo)<br/>3. remainingBuffer = tutto il resto del payload
+    
+    Srv->>Srv: 🔍 Cerca offset IA via strrpos(remainingBuffer, '{"complianceScore":')
+    Note over Srv: Isola millimetricamente:<br/>- binaryAttachment (Allegato centrale)<br/>- localAiReportRaw (JSON Report IA)
+
+    Note over Client, DB: 🤖 FLUSSO D: SBARRAMENTO DI COMPLIANCE & BLINDATURA DB
+    Note over Srv: Array check: approved !== true OPPURE complianceScore < 0.50
+    alt Sbarramento ❌🤖 IA Fallito o Manomesso
+        Note over Srv: 🏴‍☠️ Errore Anti-Profiling + Thermal Jitter (450-700ms)
+        Srv-->>Client: ❌ Aborta con HTTP 500 (Errore Isolato Generico)
+    else Sbarramento IA Superato (Conforme)
+        Srv->>DB: 🏛️ Prepared Statement: INSERT INTO moduli_amministrativi
+        Note over DB: Stiva Dati Modulo, Allegato Binario (LOB) e JSON Report IA
+        DB-->>Srv: Query OK
+        Srv->>Client: 📋 Risposta HTTP 200 OK<br/>(Inietta applyThermalJitter 150-450ms)
+    end
+
+    Note over Client, DB: 🧽 FASE FINALE: ZEROIZATION PERENTORIA IN-PLACE (FINALLY)
+    Note over Srv: 🧽 Esegue secureZeroization() sovrascrivendo con "\0":<br/>- decryptedData<br/>- binaryAttachment<br/>- rawPostData<br/>- serverSessionKey<br/>- localAiReportRaw
+    Note over Srv: 🗑️ unset() di tutti i restanti puntatori e buffer residui
 ```
 
 </details>
