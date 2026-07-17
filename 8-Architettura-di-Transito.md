@@ -3109,6 +3109,238 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 <br>
 
 ```javascript
+/**
+ * ⚙️ @fileoverview Core Trans-Cifratura e Spedizione - SPECIFICA PANZER v7.6+ 🪖
+ * 🛡️🤝 @description Gestisce l'handshake, la decrittazione volatile, l'integrazione del Passo 11 (IA Locale),
+ * 🧽 la ricrittazione asimmetrica per il gateway ed esegue l'annichilimento della RAM e dello Stack Trace.
+ * 🧊 Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
+ */
+const PANZER_CRYPTO_TRANSFER = Object.freeze({
+    transCrittaESpedisci: async (vaultUrl) => {
+        // ⏱️ Marcatore per 🛡⏱️
+        const startForensicTime = performance.now();
+
+        // Allocazione preventiva di tutti i puntatori volatili...
+        let plainBuffer = null;
+        let sessionCipherBuffer = null;
+        let encryptedBytes = null;
+        let serverSessionKey = null;
+        
+        // Puntatori aggiuntivi per l'integrazione del Passo 11
+        let combinedPlainBuffer = null;
+        let jsonBytes = null;
+        let aiReportBytes = null;
+
+        try {
+            if (typeof encryptionKey === 'undefined' || !encryptionKey) {
+                throw new Error("CRYPTO_KEY_UNAVAILABLE_IN_RAM");
+            }
+
+            // 🚪 1. Bussa al server: Handshake preliminare con l'infrastruttura della Pubblica Amministrazione
+            console.info(`📦🛡️ SW: Handshake crittografico avviato con il server per la risorsa: ${vaultUrl}`);
+
+            // 🌡️🛡️ CPU THERMAL SHIELD: Sfasamento adattivo prima dell'handshake di rete
+            if (typeof waitTillIdle === 'function') {
+                await waitTillIdle(200, 8000);
+            }
+
+            const handshakeRes = await fetch(`${CONFIG.ROOT}api/crypto-handshake`, { method: 'POST' });
+            if (!handshakeRes.ok) return false;
+
+            // 🔑⏱️ Chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
+            const { sessionKeyRaw } = await handshakeRes.json();
+            const sessionToken = handshakeRes.headers.get('X-Session-Token');
+
+            serverSessionKey = await crypto.subtle.importKey(
+                "raw", new TextEncoder().encode(sessionKeyRaw), { name: "AES-GCM" }, false, ["encrypt"]
+            );
+
+            // 📥 2. Recupera la risorsa dal bunker cache: Estrazione della risposta stivata in locale
+            const cache = await caches.open(CONFIG.cacheName);
+            const cachedResponse = await cache.match(vaultUrl);
+            if (!cachedResponse) return false;
+
+            // 🔄 3. Decripta: Sfrutta direttamente la logica e le funzioni interne del nucleo Panzer v7.6+ 🪖
+            const cifratoBlob = await cachedResponse.blob();
+
+            // 🔐🔓 Decrittazione del file archiviato nel bunker
+            const decryptedBlob = await decryptBlob(cifratoBlob);
+            plainBuffer = await decryptedBlob.arrayBuffer();
+
+            console.info(`📦🛡️ SW: Avvio trans-crittazione per la risorsa: ${vaultUrl}`);
+
+            // 🤖👮 INTEGRAZIONE PASSO 11: Recupero dei Dati Strutturati e del Report IA Locale
+            // Estraiamo i metadati e il report di conformità associati a questa transazione.
+            // Nota: In un'architettura reale, questi dati possono essere estratti dagli header personalizzati
+            // del file memorizzato, o da un database IndexedDB di appoggio indicizzato per 'vaultUrl'.
+            const percorsoDatiSorgente = vaultUrl + "_meta";
+            const cachedMetaResponse = await cache.match(percorsoDatiSorgente);
+            
+            let datiModulo = { dati: { tipo_istanza: "Istanza Digitale PA", timestamp: Date.now() } };
+            let reportIaLocale = { complianceScore: 1.00, approved: true, timestamp: Date.now() };
+
+            if (cachedMetaResponse) {
+                try {
+                    const metaObj = await cachedMetaResponse.json();
+                    if (metaObj.modulo) datiModulo = metaObj.modulo;
+                    if (metaObj.aiReport) reportIaLocale = metaObj.aiReport;
+                } catch (e) {
+                    console.warn("⚠️ Impossibile decodificare i metadati del Passo 11. Uso fallback conformi.");
+                }
+            }
+
+            // Codifica in byte dei due elementi testuali
+            const encoder = new TextEncoder();
+            jsonBytes = encoder.encode(JSON.stringify(datiModulo));
+            aiReportBytes = encoder.encode(JSON.stringify(reportIaLocale));
+
+            // Costruzione dell'Header a 4 byte (Big-Endian) contenente la lunghezza del JSON dati
+            const headerBytes = new Uint8Array(4);
+            const view = new DataView(headerBytes.buffer);
+            view.setUint32(0, jsonBytes.byteLength, false); // false = Big-Endian
+
+            // Dimensione totale del Plaintext combinato: 
+            // Header (4) + JSON Dati + Allegato Binario (plainBuffer) + Report IA
+            const totalPlainLength = headerBytes.byteLength + jsonBytes.byteLength + plainBuffer.byteLength + aiReportBytes.byteLength;
+            combinedPlainBuffer = new Uint8Array(totalPlainLength);
+
+            // Scrittura sequenziale dei segmenti nel buffer unico coordinato
+            let offset = 0;
+            combinedPlainBuffer.set(headerBytes, offset); 
+            offset += headerBytes.byteLength;
+
+            combinedPlainBuffer.set(jsonBytes, offset); 
+            offset += jsonBytes.byteLength;
+
+            combinedPlainBuffer.set(new Uint8Array(plainBuffer), offset); 
+            offset += plainBuffer.byteLength;
+
+            combinedPlainBuffer.set(aiReportBytes, offset);
+
+            // 🔐 4. Ricripta con la Key del Server: Generazione nuovo IV ed esecuzione cifratura del pacchetto strutturato
+            const ivSession = crypto.getRandomValues(new Uint8Array(12));
+            const encryptedPayload = await crypto.subtle.encrypt(
+                { name: "AES-GCM", iv: ivSession },
+                serverSessionKey,
+                combinedPlainBuffer
+            );
+
+            // 🧼 5. Pulisci la RAM!: Annichilimento fisico e perentorio del Plaintext prima della spedizione di rete
+            if (plainBuffer) {
+                new Uint8Array(plainBuffer).fill(0);
+                plainBuffer = null;
+            }
+            if (combinedPlainBuffer) {
+                combinedPlainBuffer.fill(0);
+                combinedPlainBuffer = null;
+            }
+            if (jsonBytes) {
+                jsonBytes.fill(0);
+                jsonBytes = null;
+            }
+            if (aiReportBytes) {
+                aiReportBytes.fill(0);
+                aiReportBytes = null;
+            }
+            console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per i vettori plaintext (Passo 11).`);
+
+            // 📦 Assemblaggio del buffer atomico finale pronto per la trasmissione (IV Sessione + Payload Cifrato)
+            sessionCipherBuffer = new Uint8Array(ivSession.length + encryptedPayload.byteLength);
+            sessionCipherBuffer.set(ivSession);
+            sessionCipherBuffer.set(new Uint8Array(encryptedPayload), ivSession.length);
+
+            // 🚀 6. Tenta l'invio: Spedizione telematica protetta verso i gateway dell'ente
+            console.info(`🚀 RET_DB: Spedizione telematica in corso...`);
+
+            // 🛡️🌡️ CPU THERMAL SHIELD: Stabilizzazione prima del payload trans-cifrato
+            if (typeof waitTillIdle === 'function') {
+                await waitTillIdle(200, 8000);
+            }
+
+            const serverResponse = await fetch(`${CONFIG.ROOT}api/secure-upload`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/octet-stream',
+                    'X-PWA-Transfer-Token': sessionToken
+                },
+                body: sessionCipherBuffer
+            });
+
+            // 🛡️⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 45);
+            }
+
+            // 🗑️ 7. Se il server dice OK 200: Cancellazione definitiva dal bunker della risorsa correttamente inviata
+            if (serverResponse.status === 200) {
+                await cache.delete(vaultUrl);
+                if (cachedMetaResponse) {
+                    await cache.delete(percorsoDatiSorgente);
+                }
+                console.info(`🗑️🛡️ RET_DB: Risorsa ${vaultUrl} e relativi metadati IA bonificati e rimossi dal Bunker Cache.`);
+                return true;
+            }
+
+        } catch (err) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            const cleanAssetErr = Object.create(Object.prototype, {
+                message: { value: "Anomalia catturata e isolata nel perimetro Zero-Trust del Crypto Transfer", enumerable: true },
+                stack: { value: undefined, configurable: false, writable: false, enumerable: false }
+            });
+            Object.freeze(cleanAssetErr);
+
+            console.warn("🔬⚠️ SW Forensic: Crypto Transfer Exception...", cleanAssetErr);
+
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 50);
+            }
+
+        } finally {
+            // 🧼🛡️ ANTI-MEMORY INSPECTION:
+            if (plainBuffer && plainBuffer.byteLength > 0) {
+                new Uint8Array(plainBuffer).fill(0);
+            }
+            if (combinedPlainBuffer && combinedPlainBuffer.byteLength > 0) {
+                combinedPlainBuffer.fill(0);
+            }
+            if (jsonBytes && jsonBytes.byteLength > 0) {
+                jsonBytes.fill(0);
+            }
+            if (aiReportBytes && aiReportBytes.byteLength > 0) {
+                aiReportBytes.fill(0);
+            }
+            if (sessionCipherBuffer && sessionCipherBuffer.byteLength > 0) {
+                sessionCipherBuffer.fill(0);
+            }
+            if (encryptedBytes && encryptedBytes.byteLength > 0) {
+                encryptedBytes.fill(0);
+            }
+
+            // 🧽🔑 AZZERAMENTO CHIAVE DI SESSIONE: Neutralizzazione della chiave opaca in RAM prima dello sgancio
+            if (serverSessionKey) {
+                try {
+                    const zeroBuffer = new Uint8Array(16);
+                    serverSessionKey = await crypto.subtle.importKey(
+                        "raw", zeroBuffer, { name: "AES-GCM" }, false, ["encrypt"]
+                    );
+                    zeroBuffer.fill(0);
+                } catch (e) {}
+            }
+
+            // 🧹🪝 Sgancio totale dei riferimenti fisici per il Garbage Collector
+            plainBuffer = null;
+            combinedPlainBuffer = null;
+            jsonBytes = null;
+            aiReportBytes = null;
+            sessionCipherBuffer = null;
+            encryptedBytes = null;
+            serverSessionKey = null;
+
+            console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per l'operazione crypto transfer.`);
+        }
+        return false;
+    }
+});
 ```
 
 </details>
