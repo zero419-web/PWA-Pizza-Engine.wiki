@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v4.3
+>       - 🔃 Last Revision: v4.4
 
 ---
 
@@ -2901,16 +2901,15 @@ flowchart LR
 <br>
 
 ```javascript
-
 /**
  * ⚙️🪖 PANZER v7.6+ - 🧩 MODULO ADDIZIONALE: VALUTAZIONE IA LOCALE ZERO-TRUST 🤖🔐
- * @description Sottosistema isolato per l'ispezione semantica offline dei file.
- * Opera esclusivamente in RAM volatile senza alcuna persistenza su disco o chiamate WAN.
+ * @description 🛡️ Sottosistema isolato per l'ispezione semantica offline dei file.
+ * 🔌 Opera esclusivamente in RAM volatile senza alcuna persistenza su disco o chiamate WAN.
  *
- * Sottopone a scansione l'estratto del documento decifrato in memoria.
-     * @param {string} idPratica - Identificativo univoco della pratica PA di riferimento.
-     * @param {ArrayBuffer} plainBuffer - Il buffer grezzo decifrato in RAM.
-     * @returns {Promise<Object>} Report di conformità semantica con punteggio e metadati.
+ * 🔍 Sottopone a scansione l'estratto del documento decifrato in memoria.
+ * @param {string} idPratica - 🎫 Identificativo univoco della pratica PA di riferimento.
+ * @param {ArrayBuffer} plainBuffer - 💾 Il buffer grezzo decifrato in RAM.
+ * @returns {Promise<Object>} 📝 Report di conformità semantica con punteggio e metadati.
  */
 const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
     analizzaContenuto: async function(idPratica, plainBuffer) {
@@ -2918,6 +2917,7 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
         let estrattoTestuale = null;
 
         try {
+            // 🚨 Controllo di integrità sullo stato del buffer in transito
             if (!plainBuffer || plainBuffer.byteLength === 0) {
                 throw new Error("ERR_VAL_IA_BUFFER_VUOTO");
             }
@@ -2937,6 +2937,7 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
                 
                 const report = JSON.parse(rispostaIA);
                 
+                // 🛑 Sbarramento di conformità: aborto immediato se lo score è insufficiente
                 if (report.score < 0.75) {
                     throw new Error(`REQUISITI_IA_FALLITI: ${report.motivo}`);
                 }
@@ -2949,7 +2950,7 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
                 };
             }
 
-            // ❌🤖S🌐 CENARIO B: Fallback deterministico-euristico ad alta velocità (Offline Fallback)
+            // ❌🤖 SCENARIO B: 🌐 Fallback deterministico-euristico ad alta velocità (Offline Fallback)
             // Se l'IA nativa del browser non è abilitata, Panzer 🪖 esegue la scansione euristica delle impronte semantiche 👣
             const impronteSemantiche = ["domanda", "istanza", "dichiarazione", "sottoscritto", idPratica];
             const testoAnalizzato = estrattoTestuale.toLowerCase();
@@ -2969,7 +2970,7 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
             };
 
         } catch (errore) {
-            // 🏴‍☠️ Anti-Profiling
+            // 🏴‍☠️ Anti-Profiling: incapsulamento dell'errore asettico anti-forensic privo di Stack Trace leggibile
             throw Object.freeze(
                 Object.create(Object.prototype, {
                     message: { value: errore.message || "ECCEZIONE_VALUTATORE_IA_LOCALE", enumerable: true },
@@ -2987,14 +2988,15 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
     }
 });
 
-
+// ------------------------------------
 
 /**
  * ============================================================================
- * 📍 MAPPA CHIRURGICA DEGLI INNESTI DA INSERIRE NEL PASSO 5 ORIGINALE
+ * 📍 INTERCETTAZIONE E VALUTAZIONE CHIRURGICA DELLA PIPELINE:
+ * ` PANZER_CRYPTO_TRANSFER `
  * ============================================================================
- * @description Modifica la funzione 'transCrittaESpedisci' di PANZER_CRYPTO_TRANSFER
- * inserendo solo le porzioni di codice commentate sotto nei rispettivi punti strategici.
+ * @description Modulo 'PANZER_CRYPTO_TRANSFER' originario con integrazione
+ * atomica dei quattro innesti (A, B, C, D) per il consolidamento del report IA.
  */
 const PANZER_CRYPTO_TRANSFER = Object.freeze({
     transCrittaESpedisci: async (vaultUrl) => {
@@ -3002,13 +3004,13 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
         // --------------------------------------------------------------------
         // 📍 INNESTO PUNTO A: Upper Scope (Allocazione preventiva)
-        // Inserire questa variabile all'inizio per la bonifica nel blocco 'finally'.
+        // 🔐 Inizializzazione controllata dei puntatori per la bonifica nel 'finally'.
         // --------------------------------------------------------------------
         let plainBuffer = null;
         let sessionCipherBuffer = null;
         let encryptedBytes = null;
         let serverSessionKey = null;
-        let localAiReportBuffer = null; // <-- INSERIRE QUESTA RIGA[span_10](start_span)[span_10](end_span)
+        let localAiReportBuffer = null; // 💾 Buffer volatile allocato per ospitare il report IA locale
 
         try {
             // [... logica di caricamento risorsa dal Bunker Cache ...]
@@ -3018,17 +3020,17 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             // --------------------------------------------------------------------
             // 📍 INNESTO PUNTO B: Core Pipeline (Intercettazione e Ispezione IA)
-            // Inserire questo blocco subito dopo aver decifrato il 'plainBuffer'.
+            // 🧠 Analisi locale immediata non appena i dati in chiaro toccano la RAM.
             // --------------------------------------------------------------------
             console.info("🧠 SW: Estrazione parametri per validazione semantica IA locale...");
             const urlParametri = new URL(vaultUrl, self.location.href);
             const idPratica = urlParametri.searchParams.get("idPratica") || "GENERIC_DOC";
 
-            // Chiamata al validatore locale autonomo dichiarato sopra[span_11](start_span)[span_11](end_span)
+            // 📞 Chiamata al validatore locale autonomo dichiarato sopra
             const reportIA = await PANZER_LOCAL_AI_VALIDATOR.analizzaContenuto(idPratica, plainBuffer);
             console.info(`🤖 SW: Validazione IA Locale superata (${reportIA.engine}) - Score: ${reportIA.complianceScore}`);
 
-            // Serializzazione immediata del report in byte per preparare la spedizione[span_12](start_span)[span_12](end_span)
+            // 🧾 Serializzazione immediata del report in byte per preparare la spedizione
             localAiReportBuffer = new TextEncoder().encode(JSON.stringify(reportIA));
             // --------------------------------------------------------------------
 
@@ -3039,7 +3041,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             // --------------------------------------------------------------------
             // 📍 INNESTO PUNTO C: Coalescenza fisica (Unione Dati + Report IA)
-            // Sostituisci la cifratura originale con questa unione atomica in RAM.
+            // 🧩 Unione atomica in RAM prima del processo di crittografia.
             // --------------------------------------------------------------------
             const payloadUnito = new Uint8Array(plainBuffer.byteLength + localAiReportBuffer.byteLength);
             payloadUnito.set(new Uint8Array(plainBuffer), 0);
@@ -3049,10 +3051,10 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             const encryptedPayload = await crypto.subtle.encrypt(
                 { name: "AES-GCM", iv: ivSession },
                 serverSessionKey,
-                payloadUnito // <-- CIFRIAMO IL PAYLOAD CONSOLIDATO CON DENTRO IL REPORT IA[span_13](start_span)[span_13](end_span)
+                payloadUnito // 🔒 Cifriamo il payload consolidato contenente il file + il report IA
             );
 
-            // Annichilimento immediato del buffer in chiaro unito[span_14](start_span)[span_14](end_span)
+            // 🧼 Annichilimento immediato del buffer in chiaro temporaneo
             payloadUnito.fill(0);
             // --------------------------------------------------------------------
 
@@ -3067,7 +3069,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             
             // --------------------------------------------------------------------
             // 📍 INNESTO PUNTO D: Zeroization e Bonifica (Nel blocco 'finally')
-            // Aggiungi questo sbarramento di azzeramento d'ufficio per l'IA locale.
+            // 🧹 Hard Zeroization perentoria dei dati sensibili residui nei registri.
             // --------------------------------------------------------------------
             if (plainBuffer && plainBuffer.byteLength > 0) {
                 new Uint8Array(plainBuffer).fill(0);
@@ -3079,19 +3081,19 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                 encryptedBytes.fill(0);
             }
             
-            // Azzeramento perentorio del buffer del report IA locale[span_15](start_span)[span_15](end_span)
+            // 🧹 Azzeramento fisico del buffer del report IA locale
             if (localAiReportBuffer && localAiReportBuffer.byteLength > 0) {
                 localAiReportBuffer.fill(0);
             }
 
-            // Sgancio dei riferimenti fisici per forzare il Garbage Collector
+            // 🗑️ Sgancio totale dei riferimenti per forzare l'attivazione immediata del Garbage Collector
             plainBuffer = null;
             sessionCipherBuffer = null;
             encryptedBytes = null;
-            localAiReportBuffer = null; // <-- COMPLETARE CON QUESTA ASSEGNAZIONE[span_16](start_span)[span_16](end_span)
+            localAiReportBuffer = null; // 🔌 Sgancio della referenza del buffer del report IA
             serverSessionKey = null;
 
-            console.log(`🛡🧹️ SW: Pipeline RAM bonificata con successo d'ufficio.`);
+            console.log(`🛡️🧹 SW: Pipeline RAM bonificata con successo d'ufficio.`);
             // --------------------------------------------------------------------
         }
         return false;
