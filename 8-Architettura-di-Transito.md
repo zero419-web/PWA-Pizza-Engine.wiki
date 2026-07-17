@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v4.2
+>       - 🔃 Last Revision: v4.3
 
 ---
 
@@ -2786,6 +2786,321 @@ javascript:(function() {
 > I dati vengono estratti in chiaro solo nell'istante in cui l'operatore preme il tasto.    
 > **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo non protetto.
 
+
+***
+
+## 🤖🛡️ 11. Validazione Semantica Offline con IA Locale e Innesto su 5. Crypto Transfer
+
+- 🧩 Pipeline di verifica e intelligenza artificiale eseguita interamente sul client ( *Local-First* ).   
+     Prima che qualsiasi pacchetto dati venga firmato, ricrittato e preparato per l'handshake di rete verso i gateway della Pubblica Amministrazione, **il Service Worker** intercetta il flusso decifrato in RAM, ne estrae un campione semantico e lo sottopone a un'analisi euristica o basata su **modelli LLM locali** ( *WebNN/Built-in AI* ) per verificarne la conformità strutturale.
+
+
+> [!IMPORTANT]
+> 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA !**
+>
+> ▶️ Per consentire il corretto funzionamento, è **condizione tassativa ed imperativa** che all'interno del presente **`🧞 Capitolo 7`** siano già stati implementato e attivo il **seguente modulo e macro-concept architetturale:**
+>
+> - ⛓️ **`🤝 5. Protocollo di Trans-Crittazione e Annichilimento Volatile
+(🔐 Zero-Trust Crypto Loop 🔑🔄)`:**
+>    - Il modulo di crittografia asimmetrica end-to-end che agguanta il plaintext nel buffer volatile del Service Worker prima dell'effettivo inoltro di rete verso i gateway remoti dell'ente.
+
+---
+
+
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+flowchart LR
+    %% =============================================================
+    %% CONFIGURAZIONE DELLO STILE (Alta Leggibilità Scura)
+    %% =============================================================
+    classDef default fill:#1a1b23,stroke:#3b3f54,stroke-width:1.5px,color:#ffffff,font-family:'Segoe UI',Helvetica,sans-serif;
+    classDef colonna fill:#0d0e12,stroke:#ff9f43,stroke-width:2px,color:#ff9f43,font-weight:bold;
+    classDef highlightIA fill:#1b253c,stroke:#00b4d8,stroke-width:2px,color:#90e0ef;
+    classDef highlightRete fill:#2c1921,stroke:#f25c54,stroke-width:2px,color:#f8ad9d;
+    classDef highlightOk fill:#13231b,stroke:#2a9d8f,stroke-width:2px,color:#8dd3c7;
+
+    %% =============================================================
+    %% COLONNA 1: ESTRAZIONE & DECRITTAZIONE
+    %% =============================================================
+    subgraph Col1 ["📂 COLONNA 1: ESTRAZIONE"]
+        A1["📥 Estrazione file crittografato<br>(Bunker Cache.match)"]
+        A2["🔓 Decrittazione volatile in RAM<br>(decryptBlob)"]
+        A3["⚡ plainBuffer pronto in RAM<br>(Upper Scope)"]
+        
+        A1 --> A2 --> A3
+    end
+
+    %% =============================================================
+    %% COLONNA 2: VALIDAZIONE IA (Passo 11)
+    %% =============================================================
+    subgraph Col2 ["🧠 COLONNA 2: VALIDAZIONE IA ( 11. )"]
+        B1["🔍 Estrazione estratto<br>(Primi 1200 byte)"]
+        B2{"🤖 Scegli Motore IA"}
+        B3_Native["✨ LLM Nativo Browser<br>(self.ai.languageModel)"]
+        B3_Fallback["⚙️ Controllo Euristico<br>(Fallback offline)"]
+        B4{"Soglia OK?"}
+        B_KO["🚨 Abort immediato<br>& Errore Blindato"]
+        B_OK["🟢 Generazione Report IA<br>(localAiReportBuffer)"]
+
+        A3 --> B1
+        B1 --> B2
+        B2 -->|Scenario A| B3_Native
+        B2 -->|Scenario B| B3_Fallback
+        B3_Native & B3_Fallback --> B4
+        B4 -->|No| B_KO
+        B4 -->|Sì| B_OK
+    end
+
+    %% =============================================================
+    %% COLONNA 3: COALESCENZA & RETE
+    %% =============================================================
+    subgraph Col3 ["🔐 COLONNA 3: TRASMISSIONE"]
+        C1["🤝 Handshake di rete<br>(POST /crypto-handshake)"]
+        C2["📦 payloadUnito =<br>[Dati] + [Report IA]"]
+        C3["🔒 Ricrittazione asimmetrica<br>(AES-GCM con SessionKey)"]
+        C4["🚀 Spedizione telematica<br>(POST /secure-upload)"]
+
+        B_OK --> C1
+        C1 --> C2 --> C3 --> C4
+    end
+
+    %% =============================================================
+    %% COLONNA 4: ANNICHILIMENTO & BONIFICA
+    %% =============================================================
+    subgraph Col4 ["🧼 COLONNA 4: BONIFICA"]
+        D1["🗑️ Rimozione file<br>(Bunker Cache.delete)"]
+        D2["🛡️ Blocco 'finally'<br>(Zeroization totale)"]
+        D3["🔄 .fill(0) su:<br>plainBuffer, payloadUnito, IA Buffer"]
+        D4["🧹 Sgancio puntatori<br>(Garbage Collector)"]
+
+        C4 -->|Upload completato 200| D1
+        D1 --> D2
+        B_KO -->|Bypass di sicurezza| D2
+        D2 --> D3 --> D4
+    end
+
+    %% =============================================================
+    %% ASSEGNAZIONE CLASSI PER IMPATTO VISIVO
+    %% =============================================================
+    class Col1,Col2,Col3,Col4 colonna;
+    class B2,B3_Native,B_OK highlightIA;
+    class C1,C3,C4 highlightRete;
+    class D2,D3,D4 highlightOk;
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code Example - 🔡 Il Modulo Autonomo di Validazione️</b>
+</summary>
+<br>
+
+```javascript
+
+/**
+ * ⚙️🪖 PANZER v7.6+ - 🧩 MODULO ADDIZIONALE: VALUTAZIONE IA LOCALE ZERO-TRUST 🤖🔐
+ * @description Sottosistema isolato per l'ispezione semantica offline dei file.
+ * Opera esclusivamente in RAM volatile senza alcuna persistenza su disco o chiamate WAN.
+ *
+ * Sottopone a scansione l'estratto del documento decifrato in memoria.
+     * @param {string} idPratica - Identificativo univoco della pratica PA di riferimento.
+     * @param {ArrayBuffer} plainBuffer - Il buffer grezzo decifrato in RAM.
+     * @returns {Promise<Object>} Report di conformità semantica con punteggio e metadati.
+ */
+const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
+    analizzaContenuto: async function(idPratica, plainBuffer) {
+        let session = null;
+        let estrattoTestuale = null;
+
+        try {
+            if (!plainBuffer || plainBuffer.byteLength === 0) {
+                throw new Error("ERR_VAL_IA_BUFFER_VUOTO");
+            }
+
+            // 📤 Estrazione di sicurezza: analizziamo solo i primi 1200 byte per prevenire memory bloat
+            const decoder = new TextDecoder("utf-8");
+            estrattoTestuale = decoder.decode(new Uint8Array(plainBuffer, 0, Math.min(plainBuffer.byteLength, 1200)));
+
+            // 🤖 SCENARIO A: 🌐 Il browser supporta le API sperimentali di IA locale nativa (Built-in AI)
+            if (typeof self.ai !== 'undefined' && self.ai.languageModel) {
+                session = await self.ai.languageModel.create({
+                    systemPrompt: "Sei l'ispettore di conformità. Analizza il testo e rispondi rigorosamente in formato JSON: {\"conforme\": true/false, \"score\": 0.0-1.0, \"motivo\": \"...\"}"
+                });
+
+                const prompt = `Valuta la coerenza logica e la corrispondenza con l'ID Pratica: ${idPratica} del seguente testo: "${estrattoTestuale}"`;
+                const rispostaIA = await session.prompt(prompt);
+                
+                const report = JSON.parse(rispostaIA);
+                
+                if (report.score < 0.75) {
+                    throw new Error(`REQUISITI_IA_FALLITI: ${report.motivo}`);
+                }
+
+                return {
+                    complianceScore: report.score,
+                    engine: "Web_Local_LLM_Native",
+                    approved: true,
+                    timestamp: Date.now()
+                };
+            }
+
+            // ❌🤖S🌐 CENARIO B: Fallback deterministico-euristico ad alta velocità (Offline Fallback)
+            // Se l'IA nativa del browser non è abilitata, Panzer 🪖 esegue la scansione euristica delle impronte semantiche 👣
+            const impronteSemantiche = ["domanda", "istanza", "dichiarazione", "sottoscritto", idPratica];
+            const testoAnalizzato = estrattoTestuale.toLowerCase();
+            const riscontri = impronteSemantiche.filter(chiave => testoAnalizzato.includes(chiave.toLowerCase())).length;
+            const scoreCalcolato = riscontri / impronteSemantiche.length;
+
+            // 🚧 Sbarramento di conformità euristica impostato al 50%
+            if (scoreCalcolato < 0.50) {
+                throw new Error("CONFORMITA_SEMANTICA_FALLITA: Mancanza di indicatori chiave nel documento.");
+            }
+
+            return {
+                complianceScore: scoreCalcolato,
+                engine: "Local_Static_Heuristics",
+                approved: true,
+                timestamp: Date.now()
+            };
+
+        } catch (errore) {
+            // 🏴‍☠️ Anti-Profiling
+            throw Object.freeze(
+                Object.create(Object.prototype, {
+                    message: { value: errore.message || "ECCEZIONE_VALUTATORE_IA_LOCALE", enumerable: true },
+                    stack: { value: undefined, configurable: false, writable: false }
+                })
+            );
+        } finally {
+            // 🧽 Distruzione immediata della sessione LLM volatile per liberare memoria di calcolo GPU/NPU
+            if (session) {
+                await session.destroy();
+            }
+            // ❌🪝 Sgancio immediato della referenza stringa per forzare il Garbage Collection
+            estrattoTestuale = null;
+        }
+    }
+});
+
+
+
+/**
+ * ============================================================================
+ * 📍 MAPPA CHIRURGICA DEGLI INNESTI DA INSERIRE NEL PASSO 5 ORIGINALE
+ * ============================================================================
+ * @description Modifica la funzione 'transCrittaESpedisci' di PANZER_CRYPTO_TRANSFER
+ * inserendo solo le porzioni di codice commentate sotto nei rispettivi punti strategici.
+ */
+const PANZER_CRYPTO_TRANSFER = Object.freeze({
+    transCrittaESpedisci: async (vaultUrl) => {
+        const startForensicTime = performance.now();
+
+        // --------------------------------------------------------------------
+        // 📍 INNESTO PUNTO A: Upper Scope (Allocazione preventiva)
+        // Inserire questa variabile all'inizio per la bonifica nel blocco 'finally'.
+        // --------------------------------------------------------------------
+        let plainBuffer = null;
+        let sessionCipherBuffer = null;
+        let encryptedBytes = null;
+        let serverSessionKey = null;
+        let localAiReportBuffer = null; // <-- INSERIRE QUESTA RIGA[span_10](start_span)[span_10](end_span)
+
+        try {
+            // [... logica di caricamento risorsa dal Bunker Cache ...]
+            // [... decryptBlob e scompattamento del file in RAM ...]
+            const decryptedBlob = await decryptBlob(cifratoBlob);
+            plainBuffer = await decryptedBlob.arrayBuffer();
+
+            // --------------------------------------------------------------------
+            // 📍 INNESTO PUNTO B: Core Pipeline (Intercettazione e Ispezione IA)
+            // Inserire questo blocco subito dopo aver decifrato il 'plainBuffer'.
+            // --------------------------------------------------------------------
+            console.info("🧠 SW: Estrazione parametri per validazione semantica IA locale...");
+            const urlParametri = new URL(vaultUrl, self.location.href);
+            const idPratica = urlParametri.searchParams.get("idPratica") || "GENERIC_DOC";
+
+            // Chiamata al validatore locale autonomo dichiarato sopra[span_11](start_span)[span_11](end_span)
+            const reportIA = await PANZER_LOCAL_AI_VALIDATOR.analizzaContenuto(idPratica, plainBuffer);
+            console.info(`🤖 SW: Validazione IA Locale superata (${reportIA.engine}) - Score: ${reportIA.complianceScore}`);
+
+            // Serializzazione immediata del report in byte per preparare la spedizione[span_12](start_span)[span_12](end_span)
+            localAiReportBuffer = new TextEncoder().encode(JSON.stringify(reportIA));
+            // --------------------------------------------------------------------
+
+
+            // [... logica originale di handshake con il Gateway PA ...]
+            // [... importazione della serverSessionKey volatile ...]
+
+
+            // --------------------------------------------------------------------
+            // 📍 INNESTO PUNTO C: Coalescenza fisica (Unione Dati + Report IA)
+            // Sostituisci la cifratura originale con questa unione atomica in RAM.
+            // --------------------------------------------------------------------
+            const payloadUnito = new Uint8Array(plainBuffer.byteLength + localAiReportBuffer.byteLength);
+            payloadUnito.set(new Uint8Array(plainBuffer), 0);
+            payloadUnito.set(localAiReportBuffer, plainBuffer.byteLength);
+
+            const ivSession = crypto.getRandomValues(new Uint8Array(12));
+            const encryptedPayload = await crypto.subtle.encrypt(
+                { name: "AES-GCM", iv: ivSession },
+                serverSessionKey,
+                payloadUnito // <-- CIFRIAMO IL PAYLOAD CONSOLIDATO CON DENTRO IL REPORT IA[span_13](start_span)[span_13](end_span)
+            );
+
+            // Annichilimento immediato del buffer in chiaro unito[span_14](start_span)[span_14](end_span)
+            payloadUnito.fill(0);
+            // --------------------------------------------------------------------
+
+
+            // [... assemblaggio sessionCipherBuffer (IV + encryptedPayload) ...]
+            // [... spedizione fetch secure-upload e rimozione risorsa dalla cache ...]
+
+
+        } catch (err) {
+            // [... catch originale anti-profiling ...]
+        } finally {
+            
+            // --------------------------------------------------------------------
+            // 📍 INNESTO PUNTO D: Zeroization e Bonifica (Nel blocco 'finally')
+            // Aggiungi questo sbarramento di azzeramento d'ufficio per l'IA locale.
+            // --------------------------------------------------------------------
+            if (plainBuffer && plainBuffer.byteLength > 0) {
+                new Uint8Array(plainBuffer).fill(0);
+            }
+            if (sessionCipherBuffer && sessionCipherBuffer.byteLength > 0) {
+                sessionCipherBuffer.fill(0);
+            }
+            if (encryptedBytes && encryptedBytes.byteLength > 0) {
+                encryptedBytes.fill(0);
+            }
+            
+            // Azzeramento perentorio del buffer del report IA locale[span_15](start_span)[span_15](end_span)
+            if (localAiReportBuffer && localAiReportBuffer.byteLength > 0) {
+                localAiReportBuffer.fill(0);
+            }
+
+            // Sgancio dei riferimenti fisici per forzare il Garbage Collector
+            plainBuffer = null;
+            sessionCipherBuffer = null;
+            encryptedBytes = null;
+            localAiReportBuffer = null; // <-- COMPLETARE CON QUESTA ASSEGNAZIONE[span_16](start_span)[span_16](end_span)
+            serverSessionKey = null;
+
+            console.log(`🛡🧹️ SW: Pipeline RAM bonificata con successo d'ufficio.`);
+            // --------------------------------------------------------------------
+        }
+        return false;
+    }
+});
+```
+
+
+</details>
 
 ***
 
