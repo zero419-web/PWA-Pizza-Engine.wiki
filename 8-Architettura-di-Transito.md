@@ -3101,6 +3101,305 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 });
 ```
 
+</details>
+
+<details>
+<summary><b>🔹 🔡 Code Example Full ( 🤝Protocollo di Trans-Crittazion con IA 🏛️🤖 )</b>
+</summary>
+<br>
+
+```javascript
+```
+
+</details>
+
+<details>
+<summary><b>🔹 🌩️🔡 Code Example Full ( Server Side With IA 🏛️🤖 )</b>
+</summary>
+<br>
+
+```php
+<?php
+/**
+ * 📥🏛️ @fileoverview Gateway di Ricezione Forense e Trans-Cifratura ( Server Side PA Layer 🌩️🏛️ ) - METODO PANZER v7.6+ 🪖
+ * @description Gestisce l'handshake crittografico, la decifratura AES-256-GCM, la scomposizione atomica
+ * del payload ( Dati + Allegato + Report IA Locale del PA 🏛️🤖 ) e lo stivaggio sicuro in database.
+ * Implementa: CPU Thermal Shield (timing jitter), Anti-Profiling degli errori e Zeroization in-place della RAM.
+ */
+
+// 🚧🏷️ Sbarramento Rigido Header HTTP d'Ufficio
+header("Access-Control-Allow-Origin: " . ($_SERVER['REQUEST_SCHEME'] ?? 'https') . "://" . ($_SERVER['HTTP_HOST'] ?? 'localhost'));
+header("Access-Control-Allow-Headers: Content-Type, X-Session-Token, X-PWA-Transfer-Token");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Content-Type: application/json; charset=UTF-8");
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    exit(0);
+}
+
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'pa_bunker_db');
+define('DB_USER', 'rtd_secure_user');
+define('DB_PASS', 'Blindatura_Totale_2026!');
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start([
+        'cookie_lifetime' => 0,
+        'cookie_secure' => true,
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Strict'
+    ]);
+}
+
+/**
+ * 🪖 @class PANZER_SERVER_LAYER 🌩️
+ * @description Modulo server immutabile e blindato per la gestione Zero-Trust dei transiti informatici.
+ */
+final class PANZER_SERVER_LAYER {
+
+    /**
+     * 🛡️⏱️ @method applyThermalJitter
+     * @description CPU Thermal Shield lato server. Inietta rumore temporale stocastico asimmetrico.
+     */
+    private static function applyThermalJitter(int $minMs = 150, int $maxMs = 650): void {
+        try {
+            $drift = random_int($minMs, $maxMs);
+            usleep($drift * 1000);
+        } catch (\Throwable $e) {
+            usleep(250 * 1000); // Fallback deterministico ad alta entropia
+        }
+    }
+
+    /**
+     * 🧽 @method secureZeroization
+     * @description Forza la sovrascrittura diretta byte-per-byte in-place per eludere il Copy-on-Write (COW).
+     */
+    public static function secureZeroization(?string &$buffer): void {
+        if ($buffer !== null) {
+            $length = strlen($buffer);
+            // Modifica diretta in-place sovrascrivendo l'allocazione originaria
+            for ($i = 0; $i < $length; $i++) {
+                $buffer[$i] = "\0";
+            }
+            $buffer = null;
+        }
+    }
+
+    /**
+     * 🤝 @method handleHandshake
+     * @description Avvia l'handshake crittografico generando chiavi di sessione volatili ed effimere.
+     */
+    public static function handleHandshake(): void {
+        try {
+            $rawSessionKey = random_bytes(32);
+            $hexSessionKey = bin2hex($rawSessionKey);
+            $transferToken = bin2hex(random_bytes(16));
+            $randomTimeoutSeconds = random_int(300, 420);
+
+            $_SESSION['pwa_handshake_' . $transferToken] = [
+                'key' => $rawSessionKey,
+                'expires' => time() + $randomTimeoutSeconds
+            ];
+
+            header("X-Session-Token: " . $transferToken);
+
+            self::applyThermalJitter(80, 200);
+
+            echo json_encode(["status" => "HANDSHAKE_OK", "sessionKeyRaw" => $hexSessionKey]);
+            exit;
+        } catch (\Throwable $e) {
+            http_response_code(500);
+            echo json_encode(["error" => "Fallimento critico nell'innesco dell'entropia di sicurezza."]);
+            exit;
+        }
+    }
+
+    /**
+     * @method handleSecureUpload
+     * @description Riceve, decifra, estrae in isolamento dati, allegato e Report IA, poi stiva nel DB. 📦🏛️🤖
+     */
+    public static function handleSecureUpload(): void {
+        // Allocazione preventiva d'ufficio per la bonifica RAM nel blocco finally
+        $rawPostData = null;
+        $decryptedData = null;
+        $binaryAttachment = null;
+        $serverSessionKey = null;
+        $localAiReportRaw = null;
+
+        try {
+            $headers = array_change_key_case(getallheaders(), CASE_LOWER);
+            $transferToken = $headers['x-pwa-transfer-token'] ?? '';
+
+            if (empty($transferToken) || !isset($_SESSION['pwa_handshake_' . $transferToken])) {
+                http_response_code(401);
+                echo json_encode(["error" => "Sbarramento Forense: Token di trasferimento mancante o non autorizzato."]);
+                exit;
+            }
+
+            $sessionData = $_SESSION['pwa_handshake_' . $transferToken];
+            if (time() > $sessionData['expires']) {
+                unset($_SESSION['pwa_handshake_' . $transferToken]);
+                http_response_code(410);
+                echo json_encode(["error" => "SessionKey scaduta per timeout di sicurezza."]);
+                exit;
+            }
+
+            $serverSessionKey = $sessionData['key'];
+            $rawPostData = file_get_contents('php://input');
+
+            // Lunghezza minima di sicurezza per evitare buffer underflow
+            if (strlen($rawPostData) < 32) {
+                http_response_code(400);
+                exit;
+            }
+
+            // Estrazione anatomica dell'involucro crittografato (IV + Ciphertext + Tag)
+            $iv = substr($rawPostData, 0, 12);
+            $tagLength = 16;
+            $realCiphertext = substr($rawPostData, 12, -$tagLength);
+            $tag = substr($rawPostData, -$tagLength);
+
+            // Decifratura AES-256-GCM isolata in RAM volatile
+            $decryptedData = openssl_decrypt($realCiphertext, 'aes-256-gcm', $serverSessionKey, OPENSSL_RAW_DATA, $iv, $tag);
+
+            // Consumazione immediata e distruzione del token monouso
+            unset($_SESSION['pwa_handshake_' . $transferToken]);
+
+            if ($decryptedData === false) {
+                http_response_code(422);
+                exit;
+            }
+
+            // Scomposizione deterministica tramite Header a lunghezza fissa (Primi 4 Byte)
+            if (strlen($decryptedData) < 4) {
+                throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
+            }
+
+            // Lettura dell'intero a 32-bit (Big-Endian) per determinare l'esatta lunghezza del JSON
+            $headerPayload = substr($decryptedData, 0, 4);
+            $unpackData = unpack("Njson_len", $headerPayload);
+            $jsonLength = $unpackData['json_len'] ?? 0;
+
+            if ($jsonLength <= 0 || strlen($decryptedData) < (4 + $jsonLength)) {
+                throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
+            }
+
+            // Isolamento millimetrico dei dati JSON del modulo
+            $jsonDataRaw = substr($decryptedData, 4, $jsonLength);
+            
+            // 📍 RISOLUZIONE DI COALESCENZA DEL PASSO 11:
+            // Il rimanente buffer contiene sia l'allegato binario che il Report IA locale accodato.
+            // Poiché il report IA è memorizzato alla fine come stringa JSON codificata in UTF-8,
+            // individuiamo l'inizio dell'oggetto JSON del report cercando l'ultimo carattere '{' corrispondente.
+            $remainingBuffer = substr($decryptedData, 4 + $jsonLength);
+            
+            $reportStartPos = strrpos($remainingBuffer, '{"complianceScore":');
+            
+            if ($reportStartPos === false) {
+                throw new \Exception("MISSING_LOCAL_AI_COMPLIANCE_REPORT");
+            }
+
+            // Scomposizione millimetrica finale del payload unito
+            $binaryAttachment = substr($remainingBuffer, 0, $reportStartPos);
+            $localAiReportRaw = substr($remainingBuffer, $reportStartPos);
+
+            $moduloDataObj = json_decode($jsonDataRaw, true);
+            $reportAiObj = json_decode($localAiReportRaw, true);
+
+            if (!isset($moduloDataObj['dati'])) {
+                throw new \Exception("INVALID_FORENSIC_JSON_OBJECT");
+            }
+
+            // 🤖👮 SBARRAMENTO DI COMPLIANCE LATO SERVER (FORZATURA ZERO-TRUST):
+            // Rifiuto categorico se il client non ha superato o ha manomesso la validazione semantica offline.
+            if (!isset($reportAiObj['approved']) || $reportAiObj['approved'] !== true || $reportAiObj['complianceScore'] < 0.50) {
+                throw new \Exception("INVALID_OR_FAILED_LOCAL_AI_REPORT");
+            }
+
+            // Connessione e scrittura blindata tramite Prepared Statements nativi
+            $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
+            $pdo = new \PDO($dsn, DB_USER, DB_PASS, [
+                \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+                \PDO::ATTR_EMULATE_PREPARES => false
+            ]);
+
+            // Query di inserimento estesa per archiviare in modo nativo il report di conformità dell'IA locale
+            $sql = "INSERT INTO moduli_amministrativi (
+                        json_strutturato, 
+                        allegato_binario, 
+                        ai_compliance_report, 
+                        data_ricezione, 
+                        tracking_token
+                    ) VALUES (
+                        :json_data, 
+                        :allegato, 
+                        :ai_report, 
+                        NOW(), 
+                        :token
+                    )";
+            
+            $stmt = $pdo->prepare($sql);
+
+            $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati']), \PDO::PARAM_STR);
+            $stmt->bindValue(':allegato', $binaryAttachment, \PDO::PARAM_LOB);
+            $stmt->bindValue(':ai_report', json_encode($reportAiObj), \PDO::PARAM_STR);
+            $stmt->bindValue(':token', $transferToken, \PDO::PARAM_STR);
+            $stmt->execute();
+
+            // 🛡️⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+            self::applyThermalJitter(150, 450);
+
+            http_response_code(200);
+            echo json_encode(["status" => "SUCCESS", "msg" => "Acquisizione e validazione IA completata con successo."]);
+
+        } catch (\Throwable $error) {
+            // 🏴‍☠️ ANTI-PROFILING:
+            $cleanServerErr = [
+                "message" => "Anomalia catturata e isolata nel perimetro Zero-Trust del Server Layer",
+                "code" => 500
+            ];
+
+            // Iniezione del rumore temporale asimmetrico d'emergenza in caso di crash/errore
+            self::applyThermalJitter(450, 700);
+
+            http_response_code(500);
+            echo json_encode(["error" => $cleanServerErr['message']]);
+
+        } finally {
+            // 🧼🛡️ ANTI-MEMORY INSPECTION LATO SERVER (FORZATURA IN-PLACE):
+            self::secureZeroization($decryptedData);
+            self::secureZeroization($binaryAttachment);
+            self::secureZeroization($rawPostData);
+            self::secureZeroization($serverSessionKey);
+            self::secureZeroization($localAiReportRaw);
+
+            // Forza lo sgancio definitivo dei puntatori d'ufficio
+            unset(
+                $decryptedData, 
+                $binaryAttachment, 
+                $rawPostData, 
+                $serverSessionKey, 
+                $localAiReportRaw, 
+                $jsonDataRaw, 
+                $headerPayload, 
+                $remainingBuffer
+            );
+        }
+    }
+}
+
+// 🚥 DISPATCHER LATO SERVER
+$requestUri = $_SERVER['REQUEST_URI'] ?? '';
+
+if (strpos($requestUri, '/api/crypto-handshake') !== false && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    PANZER_SERVER_LAYER::handleHandshake();
+}
+
+if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    PANZER_SERVER_LAYER::handleSecureUpload();
+}
+?>
+```
 
 </details>
 
