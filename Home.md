@@ -4,9 +4,9 @@
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
->   - **📚 Wiki:** `v2.0`
+>   - **📚 Wiki:** `v2.1`
 
-### ⚙️ il **CORE** di questa *PWA*   
+### `⚙️ il CORE = Service Worker`<br>**( SW )** di questa *PWA =*<br>`Progressive Web App`   
 Applica la filosofia:        
 🔐 **Zero-Trust** & 🔬 **SW Forensics**    
 alla connettività di rete 📡🌐, garantendo l'isolamento dei   
