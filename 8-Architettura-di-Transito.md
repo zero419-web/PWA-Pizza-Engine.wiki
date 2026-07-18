@@ -2784,8 +2784,247 @@ javascript:(function() {
 > [!CAUTION]
 > - 🔀 Isolamento della sessione:     
 > I dati vengono estratti in chiaro solo nell'istante in cui l'operatore preme il tasto.    
-> **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo non protetto.
+> **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo.
+>
 
+## 🏛️🧱🎯 Gateway RESTful Automatizzato
+
+- 🧩 Questo modulo viene integrato stabilmente all'interno del Service Worker ( `sw.js` ). Agisce come un endpoint **API RESTful asettico** che riceve le instradazioni automatiche, pre-struttura il payload inserendo l'header binario a 4-byte richiesto dal server PHP ( `🤝 5. Crypto Transfer` ), e deposita il record nel Bunker in background per il passaggio successivo al Sync Layer. 
+
+<details>
+<summary><b>🔹Code Example -> 🧱 CORE RESTFUL INTEROPERABILITY GATEWAY</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * ⚙️ @fileoverview CORE RESTFUL INTEROPERABILITY GATEWAY
+ * 🪖 @description Modulo di ricezione automatica asincrona per il bypass del lock-in proprietario. 🛑
+ * 🦾 Si comporta come una RESTful API nativa all'interno del Service Worker: intercetta i payload,
+ * 📊 inserisce l'header di lunghezza a 4-byte Big-Endian per la compatibilità con il backend PHP,
+ * 🔐 valida l'integrità del DNA del Blob ed esegue lo stivaggio nel Bunker Cache in background.
+ * 🧊 Isolato in una costante immutabile congelata a runtime tramite Object.freeze per eludere attacchi Prototype Pollution.
+ */
+const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
+    
+    /**
+     * 📐 @method impacchetta4BytePayload
+     * @description Normalizzatore strutturale a basso livello del flusso binario di transito.
+     * 🧠 Prende il JSON astratto, calcola la lunghezza esatta in byte della stringa codificata in UTF-8
+     * 🧱 e inietta nei primi 4 byte del buffer un intero a 32-bit in notazione Big-Endian.
+     * 🎯 Questo garantisce che l'istruzione PHP unpack("Njson_len", ...) decodifichi il payload senza sollevare eccezioni.
+     * @param {Object} jsonData - Il contenitore strutturato con la chiave d'ufficio ['dati'].
+     * @returns {Uint8Array} Il buffer binario atomico (4 Byte Header + Corpo JSON UTF-8).
+     */
+    impacchetta4BytePayload: function(jsonData) {
+        // 🧪 Inizializzazione dell'encoder standard per mappare la stringa in una sequenza di byte UTF-8
+        const encoder = new TextEncoder();
+        const jsonBytes = encoder.encode(JSON.stringify(jsonData));
+        const jsonLength = jsonBytes.length;
+
+        // 🏗️ Allocazione preventiva della memoria: 4 byte per l'header di lunghezza + i byte effettivi del JSON
+        // Nota: In questa configurazione di bypass automatizzato l'allegato binario iniziale è inizializzato a 0 byte
+        const targetBuffer = new Uint8Array(4 + jsonLength);
+
+        // 🕹️ Creazione di una DataView speculare sul buffer per manipolare i singoli byte a livello di architettura
+        const view = new DataView(targetBuffer.buffer);
+        
+        // 📥 Scrittura dei 4 byte dell'header: Big-Endian forzato impostando il flag 'littleEndian' a false
+        view.setUint32(0, jsonLength, false); 
+
+        // 🔄 Accodamento chirurgico dei byte del JSON subito dopo i primi 4 byte di testata
+        targetBuffer.set(jsonBytes, 4);
+        
+        // 🚀 Ritorno del buffer binario normalizzato pronto per la cifratura locale o il transito
+        return targetBuffer;
+    },
+
+    /**
+     * 🎯 @method riceviEdElaboraRest
+     * @description Endpoint RESTful asettico attivato dal fetcher del Service Worker.
+     * 📥 Intercetta le chiamate POST automatiche spogliandole dei flussi estemporanei,
+     * 🔬 invoca il validatore forense nativo isValidBlob, applica la cifratura del Local Vault
+     * 📦 ed esegue il drop preventivo nel Bunker Cache per l'ingaggio da parte del Sync Layer.
+     * @param {FetchEvent} event - L'evento fetch intercettato dal browser.
+     * @param {number} startForensicTime - Il marcatore temporale ad alta precisione preso all'ingresso della rotta.
+     * @returns {Promise<Response>} Risposta REST conforme allo standard HTTP (201 Created o 400 Bad Request).
+     */
+    riceviEdElaboraRest: async (event, startForensicTime) => {
+        console.info("🏛️🤖 SW: [ PASSO 10.1 ] Intercettazione automatica del payload via endpoint RESTful...");
+
+        // Allocazione preventiva nello stack dei puntatori volatili per il monitoraggio della memoria
+        let plainNormalizzato = null;
+        let bufferLavoro = null;
+        let finalData = null;
+
+        try {
+            // 📥 1. Estrazione asincrona del corpo JSON grezzo inoltrato dall'applicazione automatizzata
+            const rawPayload = await event.request.json();
+
+            // 🔍🧬 DNA CHECK PRIMARIO: Ispezione strutturale dei campi obbligatori di migrazione
+            if (!rawPayload || !rawPayload.idPraticaProprietaria || !rawPayload.bloccoDati) {
+                throw new Error("REST_PAYLOAD_MALFORMED_OR_UNTRUSTED");
+            }
+
+            // 🌡️🛡️ CPU THERMAL SHIELD: Introduzione di un Jitter stocastico asincrono per disorientare attacchi di temporizzazione side-channel
+            if (typeof waitTillIdle === 'function') {
+                await waitTillIdle(150, 4000);
+            }
+
+            // 🛠️ 2. CONFIGURAZIONE CONTAINER: Allineamento con l'oggetto atteso dal backend adibito alla ricezione
+            // Il dizionario incapsula i campi recuperati all'interno della chiave protetta "dati"
+            const paJsonContainer = {
+                dati: {
+                    idPratica: rawPayload.idPraticaProprietaria,
+                    contenutoBypass: rawPayload.bloccoDati,
+                    timestampBypass: rawPayload.timestampEstrazione || Date.now()
+                }
+            };
+
+            // 📐 3. CONVERSIONE E STRUTTURAZIONE BINARIA: Generazione del plaintext a 4-byte conforme a PHP
+            plainNormalizzato = PANZER_RESTFUL_BYPASS_GATEWAY.impacchetta4BytePayload(paJsonContainer);
+
+            // 🎁 Pacchettizzazione provvisoria in Blob per consentire la scansione formati da parte del nucleo di sicurezza
+            const pacchettoDati = new Blob([plainNormalizzato], { type: 'application/octet-stream' });
+
+            // 🔬🧬 4. DNA CHECK RIGOROSO: Validazione profonda tramite il validatore atomico nativo di Panzer v7.6+
+            if (typeof isValidBlob === 'function') {
+                const validation = await isValidBlob(
+                    pacchettoDati,
+                    'application/octet-stream',
+                    pacchettoDati.size,
+                    false, // Stato cifratura locale: falso (il pacchetto è ancora in plaintext)
+                    null
+                );
+
+                // Sbarramento forense in caso di firma strutturale non conforme o corrotta
+                if (!validation.valid) {
+                    const integrityErr = new Error("INTEGRITY_DNA_CHECK_FAILED_ON_REST_RECORD");
+                    // ❌ Eliminazione immediata dello stack trace per eludere tentativi di reverse engineering sui cammini d'errore
+                    Object.defineProperty(integrityErr, 'stack', { value: undefined, configurable: false, writable: false });
+                    throw integrityErr;
+                }
+            }
+
+            // 🔃 Trasferimento dei byte in un array tipizzato isolato in RAM volatile per la cifratura locale
+            bufferLavoro = new Uint8Array(await pacchettoDati.arrayBuffer());
+            finalData = bufferLavoro;
+
+            // 🔐 5. CIFRATURA INTEGRATA LOCAL VAULT: Cifratura simmetrica asincrona di isolamento offline
+            // Sfrutta la chiave volatile (encryptionKey) presente nella memoria protetta del Service Worker
+            if (typeof encryptionKey !== 'undefined' && encryptionKey && typeof encryptBlob === 'function') {
+                const encryptedBlob = await encryptBlob(new Blob([bufferLavoro]));
+                finalData = new Uint8Array(await encryptedBlob.arrayBuffer());
+            }
+
+            // 🏷️ 6. METADATI E CONFIGURAZIONE HEADER FORENSI: Marcatura univoca del transito per il Sync Layer
+            const newHeaders = new Headers();
+            newHeaders.set('Content-Type', 'application/octet-stream');
+            newHeaders.set('X-PWA-Date', Date.now().toString());
+            newHeaders.set('X-PWA-Encrypted', encryptionKey ? 'true' : 'false');
+            newHeaders.set('X-PWA-LOCKED-UPLOAD', 'TRUE'); // Flag d'ufficio per attivare il modulo PANZER_CRYPTO_TRANSFER
+            newHeaders.set('X-PWA-LEGACY-MIGRATION', rawPayload.idPraticaProprietaria);
+
+            // 📍🔑 Generazione della chiave di indicizzazione univoca temporale all'interno del Cache Storage (Bunker)
+            const vaultKey = `${CONFIG.ROOT}api/vault/legacy_${rawPayload.idPraticaProprietaria}_${Date.now()}`;
+
+            // 📦 Apertura del perimetro protetto di sosta e stivaggio del record pre-formattato
+            const cache = await caches.open(CONFIG.cacheName);
+            await cache.put(vaultKey, new Response(finalData, { status: 200, headers: newHeaders }));
+            console.info(`📦🛡️ SW: Record REST blindato nel Bunker Cache: ${vaultKey}`);
+
+            // 🛡️⏱️ SHIELD TEMPORALE: Iniezione di rumore temporale calibrato prima del rilascio della risposta di rete
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 45);
+            }
+
+            // 🚥 Ritorno della risposta RESTful standard 201 (Created) confermando l'accettazione e l'accodamento
+            return new Response(JSON.stringify({
+                status: "ACCEPTED_AND_QUEUED",
+                vaultKey,
+                msg: "Payload normalizzato inserito con successo nella coda di trasmissione automatica di Panzer."
+            }), {
+                status: 201,
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+        } catch (error) {
+            // 🏴☠️ ANTI-PROFILING: Isolamento ed eliminazione delle informazioni di diagnostica sensibili
+            const cleanErr = Object.create(Object.prototype, {
+                message: { value: error.message || "Anomalia nell'Endpoint REST di Acquisizione", enumerable: true },
+                stack: { value: undefined, enumerable: false }
+            });
+            Object.freeze(cleanErr);
+
+            console.warn("⚠️ SW: [ Gateway RESTful - EXCEPTION ] -> ", cleanErr);
+
+            // Iniezione del rumore temporale esteso in caso di fallimento per mitigare scansioni automatizzate
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 60);
+            }
+
+            // Ritorno dello stato d'errore REST conforme (400 Bad Request) privo di stack trace strutturale
+            return new Response(JSON.stringify({ status: "REST_API_ERROR", msg: cleanErr.message }), {
+                status: 400,
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+        } finally {
+            // 🧽 7. ZEROIZATION PERENTORIA: Annichilimento fisico dei buffer in RAM per eludere memory inspection tardive
+            if (plainNormalizzato) {
+                plainNormalizzato.fill(0); // Sovrascrittura diretta byte per byte a 0
+            }
+            if (bufferLavoro && bufferLavoro.byteLength > 0) {
+                new Uint8Array(bufferLavoro.buffer).fill(0); // Neutralizzazione della RAM allocata dal Blob
+            }
+            if (finalData && finalData.byteLength > 0 && finalData !== bufferLavoro) {
+                new Uint8Array(finalData.buffer).fill(0); // Pulizia del buffer cifrato finale
+            }
+            
+            // ❌🪝 Sgancio completo e azzeramento dei puntatori logici per accelerare il Garbage Collector
+            plainNormalizzato = null;
+            bufferLavoro = null;
+            finalData = null;
+            console.log(`🛡🧹️ SW: Bonifica e azzeramento RAM dell Gateway RESTful completati d'ufficio.`);
+        }
+    }
+});
+Object.freeze(PANZER_RESTFUL_BYPASS_GATEWAY);
+```
+
+</details>
+
+### 🔀 INNESTO DENTRO IL LISTENER 'FETCH' DEL SERVICE WORKER:
+​
+- 🧩 Questo blocco deve essere posizionato in cima alla logica del gestore dei flussi di rete, sostituendo le vecchie intercettazioni manuali del Passo 10 per abilitare l'automazione RESTful pulita:
+
+<details>
+<summary><b>🔹Code Example -> 🔀 INNESTO DENTRO IL LISTENER 'FETCH' del SW.js</b>
+</summary>
+<br>
+
+```javascript
+/** self.addEventListener('fetch', (event) => {
+    const url = event.request.url;
+ /*   
+    /**
+     * 🚥 DISPATCHER AUTOMATIZZATO - Gateway RESTful
+     * 📣🔍🔀 Intercetta le chiamate POST RESTful asettiche e le devia sul gateway di acquisizione.
+     */
+    if (event.request.method === 'POST' && url.includes('/api/v1/rest-bypass-receiver')) {
+        // Cattura immediata del marcatore temporale forense ad alta precisione
+        const startForensicTime = performance.now();
+        
+        // ▶️ Esecuzione isolata e asincrona dell'acquisizione e normalizzazione a 4-byte
+        event.respondWith(PANZER_RESTFUL_BYPASS_GATEWAY.riceviEdElaboraRest(event, startForensicTime));
+        return;
+    }
+    
+    // ... restanti flussi polimorfi e immutabili del Core Panzer (es. PANZER_CRYPTO_TRANSFER) ...
+// });
+```
+
+</details>
 
 ***
 
