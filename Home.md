@@ -1,6 +1,11 @@
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
 ## 📢 Benvenuti nella *Documentazione tecnica Ufficiale !*
+
+> [!NOTE]
+> ℹ️ **Stato della Documentazione**:
+>   - **📚 Wiki:** `v2.0`
+
 ### ⚙️ il **CORE** di questa *PWA*   
 Applica la filosofia:        
 🔐 **Zero-Trust** & 🔬 **SW Forensics**    
@@ -47,6 +52,27 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 ![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-Logo_SVG-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
 
+> [!NOTE]
+> ℹ️ **Stato del Progetto**:
+>   - `( Stable )`
+>     - **Service Worker:**
+>       - ⚙️ **CORE:** `🪖 Panzer v7.6+`
+> - 📄 **Licenza**:
+>   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
+>
+> - 🏛️ **PA Compliance**:
+>   - 📜 AgID / CAD Art. 68-69.
+>
+> - 🔒 **Security**:
+>   - 🔐 Zero-Trust
+>   - 🔑 AES-GCM 256-bit
+>   - 🫙 RAM Isolation 🧹
+>   - 🐤 Canary String 💎
+>   - 🔬 SW Forensics 🕵️
+>   - ❌⏱️ Anti-Timing Attack
+>   - 🚫🕳️🏴‍☠️ Anti-Profiling
+>
+
 ### 🏆 La Dottrina: 
 - ⚙️ L'architettura del motore non considera l'ambiente d'esecuzione del   
 browser ( *Client-Side* ) come una    
@@ -82,28 +108,6 @@ Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di s
 
 - **🟢 Zero Vendor Lock-in:** 100% codice nativo Vanilla JS. 🍦   
 L'assenza totale di librerie o framework di terze parti azzera la superficie d'attacco sulla Supply Chain ⛓️, **garantendo conformità assoluta all'Art. 69 del CAD per il riuso software nella PA** e superando i rigidi capitolati di ispezione e censimento su **Developers Italia.**
-
-> [!NOTE]
-> ℹ️ **Stato del Progetto**:
->   - Stable:
->     - **Service Worker:**
->       - ⚙️ **CORE:**
->          - 🪖 Panzer v7.6
-> - 📄 **Licenza**:
->   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
->
-> - 🏛️ **PA Compliance**:
->   - 📜 AgID / CAD Art. 68-69.
->
-> - 🔒 **Security**:
->   - 🔐 Zero-Trust
->   - 🔑 AES-GCM 256-bit
->   - 🫙 RAM Isolation 🧹
->   - 🐤 Canary String 💎
->   - 🔬 SW Forensics 🕵️
->   - ❌⏱️ Anti-Timing Attack
->   - 🚫🕳️🏴‍☠️ Anti-Profiling
->
 
 > [!WARNING]
 > 📦🚨 **PROTOCOLLO DI BLINDATURA IN PRODUZIONE** <br> ( *OVERRIDE NATIVO DEGLI INTERCETTORI GLOBALI* )
