@@ -2787,7 +2787,7 @@ javascript:(function() {
 > **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo.
 >
 
-## 🏛️🧱🎯 Gateway RESTful Automatizzato
+### 🏛️🧱🎯 10-1. Gateway RESTful Automatizzato
 
 - 🧩 Questo modulo viene integrato stabilmente all'interno del Service Worker ( `sw.js` ). Agisce come un endpoint **API RESTful asettico** che riceve le instradazioni automatiche, pre-struttura il payload inserendo l'header binario a 4-byte richiesto dal server PHP ( `🤝 5. Crypto Transfer` ), e deposita il record nel Bunker in background per il passaggio successivo al Sync Layer. 
 
