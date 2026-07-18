@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v5.4
+>       - 🔃 Last Revision: v5.5
 
 ---
 
@@ -2394,6 +2394,10 @@ Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del brow
 > Riutilizza nativamente le costanti e le funzioni di sicurezza già definite in Panzer v7.6+ 🪖
 >
 
+> [!NOTE]
+> IL Passo 10-1. che è il passo 10. in modo **Automatizzato** e perfezionato quindi quello **più consigliato da utilizzare** come esempio !
+>
+
 
 <details>
 <summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
@@ -2619,41 +2623,76 @@ Object.freeze(PANZER_LOCKIN_BYPASS_ENGINE);
 <br>
 
 ```mermaid
-flowchart LR
-    %% Definizione degli Stili ad Alta Leggibilità
-    classDef avvio fill:#10B981,stroke:#047857,stroke-width:3px,color:#FFF,font-weight:bold;
-    classDef processo fill:#1E293B,stroke:#475569,stroke-width:2px,color:#F8FAFC;
-    classDef controllo fill:#F59E0B,stroke:#D97706,stroke-width:3px,color:#000,font-weight:bold;
-    classDef successo fill:#059669,stroke:#065F46,stroke-width:3px,color:#FFF,font-weight:bold;
-    classDef fallimento fill:#EF4444,stroke:#B91C1C,stroke-width:3px,color:#FFF,font-weight:bold;
+graph TD
+    %% Configurazione Stili ad Alto Contrasto
+    classDef legacy fill:#ECEFF1,stroke:#607D8B,stroke-width:2px,stroke-dasharray: 5 5,color:#000000;
+    classDef sw fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#000000;
+    classDef crypto fill:#E8EAF6,stroke:#3F51B5,stroke-width:2px,color:#000000;
+    classDef storage fill:#efebe9,stroke:#4e342e,stroke-width:2px,color:#000000;
+    classDef server fill:#F3E5F5,stroke:#8E24AA,stroke-width:2px,color:#000000;
+    classDef alert fill:#FFEB3B,stroke:#F57F17,stroke-width:2px,color:#000000;
+    classDef purga fill:#FFEBEE,stroke:#C62828,stroke-width:3px,color:#B71C1C;
 
-    %% Nodi del Diagramma
-    A([💉 INIEZIONE SCRIPT<br>Click Bookmarklet]) --> B[🧩 Generazione Bottone<br>Bypass nel DOM]
-    B --> C{🖱️ Click Operatore<br>Esporta con Panzer?}
+    %% --- FLUSSO PRINCIPALE ---
     
-    C -- 🟢 CLICCATO --> D[🔍 Scansione Asettica<br>DOM via Selettori]
-    C -- 🛑 ANNULLATO --> F[❌ Aborto Sicuro<br>Nessuna Azione]
-    
-    D --> E{🧬 Campi Trovati<br>e Compilati?}
-    
-    E -- ❌ NO --> G[⚠️ Alert Errore:<br>Campi Mancanti]
-    E -- 🟢 SI --> H[📦 Estrazione Payload<br>in RAM Volatile]
-    
-    H --> I[🚀 Fetch POST a<br>/api/legacy-bypass-bridge]
-    I --> J{🔌 Risposta HTTP<br>dal SW = 200 OK?}
-    
-    J -- ❌ NO --> K[🚨 Alert Errore:<br>Contattare Panzer SW]
-    J -- 🟢 SI --> L[🧽 ZEROIZATION DOM:<br>Svuotamento Campi Input]
-    
-    L --> M([🟢 EXPORT OK:<br>Record Blindato nel Vault!])
+    A["⚙️ Applicativo Legacy Chiuso"] -->|1. POST JSON Grezzo| B("🛸 Endpoint: /api/v1/rest-bypass-receiver")
+    class A legacy;
+    class B sw;
 
-    %% Applicazione degli Stili ai Nodi
-    class A avvio;
-    class B,D,H,I,L processo;
-    class C,E,J controllo;
-    class M successo;
-    class F,G,K,L fallimento;
-    class L successo;
+    B -->|2. Ispezione Strutturale| C{"🧬 DNA Check: isValidBlob?"}
+    class C sw;
+
+    %% Ramificazione Fallimento Validazione
+    C -->|Firma Corrotta o Manipolata| X1["⚠️ One-Shot Penalty: Elimina Singolo Pacchetto"]
+    class X1 alert;
+
+    %% Ramificazione Successo
+    C -->|Firma Valida| D["📦 impacchetta4BytePayload"]
+    class D sw;
+
+    D -->|3. Configurazione Container| E["🏷️ Header 4 Byte Big-Endian + JSON"]
+    class E sw;
+
+    E -->|4. Generazione Segreto Volatile| F["🔑 Web Crypto API: extractable = false"]
+    class F crypto;
+
+    F -->|5. Isolamento Hardware| G("🧠 Chiave Opaca in RAM Browser")
+    class G crypto;
+
+    G -->|6. Iniezione Stringa Immutabile| H["🦜 Il Canarino di Sicurezza"]
+    class H crypto;
+
+    H -->|7. Monitoraggio Continuo| I{"🛡️ Verifica Integrità Chiave"}
+    class I crypto;
+
+    %% Ramificazione Attacco alla Chiave
+    I -->|KO: Chiave Modificata o Memory Attack| X2["☢️ PURGA ATOMICA: Rasa al suolo Cache Storage + Zeroization RAM + Nuova Installazione Clean"]
+    class X2 purga;
+
+    %% Ramificazione Chiave Integra
+    I -->|OK: Chiave Integra| J["🔐 Cifratura Locale AES-GCM 256"]
+    class J crypto;
+
+    J -->|8. Sosta Sicura Offline| K[("🗄️ Bunker Locale: Cache Storage")]
+    class K storage;
+
+    K -->|9. Rilevamento Record Uploader| L["🔄 Sync Layer: PANZER_CRYPTO_TRANSFER"]
+    class L storage;
+
+    L -->|10. Bonifica RAM Perentoria| M["🧼 Zeroization Volatile tramite .fill 0"]
+    class M storage;
+
+    M -->|11. Trans-Cifratura e Spedizione| N["🚀 Spedizione su Rete a Server PA"]
+    class N storage;
+
+    N -->|12. Ricezione Gateway Ente| O["🔓 Decifratura con Chiave di Sessione"]
+    class O server;
+
+    O -->|13. Estrazione Nativa| P["🐘 PHP: unpack Njson_len"]
+    class P server;
+
+    P -->|14. Database Centrale PA| Q["💾 Salvataggio Record e Fine Flusso"]
+    class Q server;
 ```
 
 </details>
@@ -2795,6 +2834,41 @@ javascript:(function() {
 
 ### 🏛️🧱🎯 10-1. Gateway RESTful Automatizzato:
 - 🧩 Questo modulo viene integrato stabilmente all'interno del Service Worker ( `sw.js` ). Agisce come un endpoint **API RESTful asettico** che riceve le instradazioni automatiche, pre-struttura il payload inserendo l'header binario a 4-byte richiesto dal server PHP ( `🤝 5. Crypto Transfer` ), e deposita il record nel Bunker in background per il passaggio successivo al Sync Layer. 
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+graph TD
+    %% Stili Generali
+    classDef legacy fill:#f9f9f9,stroke:#ccc,stroke-width:2px,stroke-dasharray: 5 5;
+    classDef sw fill:#e1f5fe,stroke:#0288d1,stroke-width:2px;
+    classDef crypto fill:#ffebee,stroke:#c62828,stroke-width:2px;
+    classDef storage fill:#efebe9,stroke:#4e342e,stroke-width:2px;
+    classDef server fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px;
+    classDef distruttivo fill:#ffeb3b,stroke:#f57f17,stroke-width:2px;
+
+    %% --- INGRESSO DATI ---
+    subgraph INGRESSO_LEGACY [Perimetro App Legacy]
+        A[Applicativo Proprietario] -->|POST JSON grezzo| B["Endpoint: /api/v1/rest-bypass-receiver"]
+    end
+    class INGRESSO_LEGACY legacy;
+
+    %% --- SERVICE WORKER / ENGINE ---
+    subgraph SW_ENGINE [Service Worker / Panzer Engine]
+        B -->|Intercettazione Flusso| C{DNA Check: isValidBlob?}
+        
+        %% Fallimento validazione
+        C -->|KO: Manipolazione| X1[Elimina Singolo Pacchetto]
+        class X1 distruttivo;
+
+        %% Successo validazione
+        C -->|OK| 
+```
+
+</details>
 
 <details>
 <summary><b>🔹Code Example -> 🧱 CORE RESTFUL INTEROPERABILITY GATEWAY</b>
