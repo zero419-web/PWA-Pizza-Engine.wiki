@@ -2787,8 +2787,13 @@ javascript:(function() {
 > **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo.
 >
 
-### 🏛️🧱🎯 10-1. Gateway RESTful Automatizzato
+---
 
+> [!NOTE]
+> Qui c'è il Passo 10-1 che è il passo 10 in modo automatizzato e perfezionato quindi quello più consigliato da utilizzare come esempio !
+>
+
+### 🏛️🧱🎯 10-1. Gateway RESTful Automatizzato:
 - 🧩 Questo modulo viene integrato stabilmente all'interno del Service Worker ( `sw.js` ). Agisce come un endpoint **API RESTful asettico** che riceve le instradazioni automatiche, pre-struttura il payload inserendo l'header binario a 4-byte richiesto dal server PHP ( `🤝 5. Crypto Transfer` ), e deposita il record nel Bunker in background per il passaggio successivo al Sync Layer. 
 
 <details>
@@ -2994,8 +2999,8 @@ Object.freeze(PANZER_RESTFUL_BYPASS_GATEWAY);
 
 </details>
 
+
 ### 🔀 INNESTO DENTRO IL LISTENER 'FETCH' DEL SERVICE WORKER:
-​
 - 🧩 Questo blocco deve essere posizionato in cima alla logica del gestore dei flussi di rete, sostituendo le vecchie intercettazioni manuali del Passo 10 per abilitare l'automazione RESTful pulita:
 
 <details>
