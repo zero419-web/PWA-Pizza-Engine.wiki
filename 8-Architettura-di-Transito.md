@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v5.5
+>       - 🔃 Last Revision: v5.6
 
 ---
 
@@ -2395,7 +2395,7 @@ Se l'utente disabilita i **Service Worker** dalle impostazioni avanzate del brow
 >
 
 > [!NOTE]
-> IL Passo 10-1. che è il passo 10. in modo **Automatizzato** e perfezionato quindi quello **più consigliato da utilizzare** come esempio !
+> IL [Passo 10-1.](https://github.com/zero419-web/PWA-Pizza-Engine/wiki/8-Architettura-di-Transito#%EF%B8%8F-10-1-gateway-restful-automatizzato) che è il passo 10. in modo **Automatizzato** e perfezionato quindi quello **più consigliato da utilizzare** come esempio !
 >
 
 
@@ -2492,7 +2492,7 @@ const PANZER_LOCKIN_BYPASS_ENGINE = Object.freeze({
             const rawText = JSON.stringify(rawPayload);
             const pacchettoDati = new Blob([rawText], { type: 'application/json' });
 
-            // 3. 🔬🧬 DNA CHECK RIGOROSO: Validazione tramite isValidBlob nativo del Core di Panzer v7.6 ⚙️🪖
+            // 3. 🔬🧬 DNA CHECK RIGOROSO: Validazione tramite isValidBlob nativo del Core di Panzer v7.6+ ⚙️🪖
             if (typeof isValidBlob === 'function') {
                 const validation = await isValidBlob(
                     pacchettoDati,
@@ -2705,7 +2705,7 @@ graph TD
 ```javascript
 javascript:(function() {
     /**
-     * @fileoverview Script di Estrazione ed Iniezione per Applicativi Legacy - PANZER v7.6 🪖
+     * @fileoverview Script di Estrazione ed Iniezione per Applicativi Legacy - PANZER v7.6+ 🪖
      * @description Trova i campi sensibili del vecchio applicativo bloccato da vendor lock-in,
      * li estrae, ripulisce i buffer e li invia in modo sicuro al Service Worker locale.
      */
@@ -2723,7 +2723,7 @@ javascript:(function() {
         },
 
         eseguiEstrazioneSottoVuoto: async function() {
-            console.log("🔍 [ PANZER-INJECTOR ] Avvio scansione asettica del DOM legacy...");
+            console.log("🔍🪖 [ PANZER-INJECTOR ] Avvio scansione asettica del DOM legacy...");
 
             const campoId = this.cercaElemento(this.selettoriId);
             const campoDati = this.cercaElemento(this.selettoriDati);
@@ -2766,7 +2766,7 @@ javascript:(function() {
                     campoId.value = "";
                     campoDati.value = "";
 
-                    alert(" 🟢 [nPANZER EXPORT OK ]\nRecord validato, cifrato e depositato nel Bunker offline!\nLa RAM volatile del client è stata ripulita.");
+                    alert("🟢🪖 [ PANZER EXPORT OK ]\nRecord validato, cifrato e depositato nel Bunker offline!\nLa RAM volatile del client è stata ripulita.");
                 } else {
                     alert("⚠️ Errore durante la presa in carico del record: " + riscontro.msg);
                 }
@@ -2800,7 +2800,7 @@ javascript:(function() {
 
             btn.onclick = () => this.eseguiEstrazioneSottoVuoto();
             document.body.appendChild(btn);
-            console.log("🟢 [ PANZER-INJECTOR ] Interfaccia di bypass innestata con successo!");
+            console.log("🟢🪖 [ PANZER-INJECTOR ] Interfaccia di bypass innestata con successo!");
         }
     });
 
@@ -2821,7 +2821,7 @@ javascript:(function() {
 >
 
 > [!CAUTION]
-> - 🔀 Isolamento della sessione:     
+> - 🔀 **Isolamento della sessione:**     
 > I dati vengono estratti in chiaro solo nell'istante in cui l'operatore preme il tasto.    
 > **Prima e dopo tale momento**, restano esposti alle vulnerabilità intrinseche del vecchio applicativo.
 >
@@ -2829,7 +2829,7 @@ javascript:(function() {
 ---
 
 > [!NOTE]
-> Qui c'è il Passo 10-1 che è il passo 10 in modo automatizzato e perfezionato quindi quello più consigliato da utilizzare come esempio !
+> ▶️🧩 **Qui c'è il Passo 10-1. che è il passo 10. in modo automatizzato** e perfezionato quindi quello più **consigliato da utilizzare come esempio !**
 >
 
 ### 🏛️🧱🎯 10-1. Gateway RESTful Automatizzato:
