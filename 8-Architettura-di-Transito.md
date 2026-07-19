@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v5.6
+>       - 🔃 Last Revision: v5.7
 
 ---
 
@@ -2892,8 +2892,8 @@ const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
      * 🧠 Prende il JSON astratto, calcola la lunghezza esatta in byte della stringa codificata in UTF-8
      * 🧱 e inietta nei primi 4 byte del buffer un intero a 32-bit in notazione Big-Endian.
      * 🎯 Questo garantisce che l'istruzione PHP unpack("Njson_len", ...) decodifichi il payload senza sollevare eccezioni.
-     * @param {Object} jsonData - Il contenitore strutturato con la chiave d'ufficio ['dati'].
-     * @returns {Uint8Array} Il buffer binario atomico (4 Byte Header + Corpo JSON UTF-8).
+     * @param {Object} 📜📦 jsonData - Il contenitore strutturato con la chiave d'ufficio ['dati'].
+     * @returns {Uint8Array} 📚0️⃣1️⃣ Il buffer binario atomico (4 Byte Header + Corpo JSON UTF-8).
      */
     impacchetta4BytePayload: function(jsonData) {
         // 🧪 Inizializzazione dell'encoder standard per mappare la stringa in una sequenza di byte UTF-8
@@ -2924,14 +2924,14 @@ const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
      * 📥 Intercetta le chiamate POST automatiche spogliandole dei flussi estemporanei,
      * 🔬 invoca il validatore forense nativo isValidBlob, applica la cifratura del Local Vault
      * 📦 ed esegue il drop preventivo nel Bunker Cache per l'ingaggio da parte del Sync Layer.
-     * @param {FetchEvent} event - L'evento fetch intercettato dal browser.
-     * @param {number} startForensicTime - Il marcatore temporale ad alta precisione preso all'ingresso della rotta.
-     * @returns {Promise<Response>} Risposta REST conforme allo standard HTTP (201 Created o 400 Bad Request).
+     * @param {FetchEvent} 🔀 event - L'evento fetch intercettato dal browser.
+     * @param {number} startForensicTime - ⏱️ Il marcatore temporale ad alta precisione preso all'ingresso della rotta.
+     * @returns {Promise<Response>} 🟢 Risposta REST conforme allo standard HTTP (201 Created o 400 Bad Request).
      */
     riceviEdElaboraRest: async (event, startForensicTime) => {
-        console.info("🏛️🤖 SW: [ PASSO 10.1 ] Intercettazione automatica del payload via endpoint RESTful...");
+        console.info("🏛️📖 SW: [ RESTful ] Intercettazione automatica del payload via endpoint...");
 
-        // Allocazione preventiva nello stack dei puntatori volatili per il monitoraggio della memoria
+        // 🕹️ Allocazione preventiva nello stack dei puntatori volatili per il monitoraggio della memoria
         let plainNormalizzato = null;
         let bufferLavoro = null;
         let finalData = null;
@@ -2945,13 +2945,13 @@ const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
                 throw new Error("REST_PAYLOAD_MALFORMED_OR_UNTRUSTED");
             }
 
-            // 🌡️🛡️ CPU THERMAL SHIELD: Introduzione di un Jitter stocastico asincrono per disorientare attacchi di temporizzazione side-channel
+            // 🌡️🛡️ CPU THERMAL SHIELD:
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(150, 4000);
             }
 
-            // 🛠️ 2. CONFIGURAZIONE CONTAINER: Allineamento con l'oggetto atteso dal backend adibito alla ricezione
-            // Il dizionario incapsula i campi recuperati all'interno della chiave protetta "dati"
+            // 🛠️ 2. CONFIGURAZIONE CONTAINER: Allineamento con l'oggetto atteso dal backend 🤝 adibito alla ricezione
+            // 📑 Il dizionario incapsula i campi recuperati all'interno della chiave protetta "dati"
             const paJsonContainer = {
                 dati: {
                     idPratica: rawPayload.idPraticaProprietaria,
@@ -2966,17 +2966,17 @@ const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
             // 🎁 Pacchettizzazione provvisoria in Blob per consentire la scansione formati da parte del nucleo di sicurezza
             const pacchettoDati = new Blob([plainNormalizzato], { type: 'application/octet-stream' });
 
-            // 🔬🧬 4. DNA CHECK RIGOROSO: Validazione profonda tramite il validatore atomico nativo di Panzer v7.6+
+            // 🔬🧬 4. DNA CHECK RIGOROSO: Validazione profonda tramite il validatore atomico nativo di Panzer v7.6+ ⚙️🪖
             if (typeof isValidBlob === 'function') {
                 const validation = await isValidBlob(
                     pacchettoDati,
                     'application/octet-stream',
                     pacchettoDati.size,
-                    false, // Stato cifratura locale: falso (il pacchetto è ancora in plaintext)
+                    false, // 🔴 Stato cifratura locale: falso (il pacchetto è ancora in plaintext)
                     null
                 );
 
-                // Sbarramento forense in caso di firma strutturale non conforme o corrotta
+                // 🚧🧬 Sbarramento forense in caso di firma strutturale non conforme o corrotta
                 if (!validation.valid) {
                     const integrityErr = new Error("INTEGRITY_DNA_CHECK_FAILED_ON_REST_RECORD");
                     // ❌ Eliminazione immediata dello stack trace per eludere tentativi di reverse engineering sui cammini d'errore
@@ -3001,7 +3001,7 @@ const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
             newHeaders.set('Content-Type', 'application/octet-stream');
             newHeaders.set('X-PWA-Date', Date.now().toString());
             newHeaders.set('X-PWA-Encrypted', encryptionKey ? 'true' : 'false');
-            newHeaders.set('X-PWA-LOCKED-UPLOAD', 'TRUE'); // Flag d'ufficio per attivare il modulo PANZER_CRYPTO_TRANSFER
+            newHeaders.set('X-PWA-LOCKED-UPLOAD', 'TRUE'); // 🏳️ Flag d'ufficio per attivare il modulo PANZER_CRYPTO_TRANSFER
             newHeaders.set('X-PWA-LEGACY-MIGRATION', rawPayload.idPraticaProprietaria);
 
             // 📍🔑 Generazione della chiave di indicizzazione univoca temporale all'interno del Cache Storage (Bunker)
@@ -3028,7 +3028,7 @@ const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
             });
 
         } catch (error) {
-            // 🏴☠️ ANTI-PROFILING: Isolamento ed eliminazione delle informazioni di diagnostica sensibili
+            // 🏴☠️ ANTI-PROFILING:
             const cleanErr = Object.create(Object.prototype, {
                 message: { value: error.message || "Anomalia nell'Endpoint REST di Acquisizione", enumerable: true },
                 stack: { value: undefined, enumerable: false }
@@ -3037,27 +3037,27 @@ const PANZER_RESTFUL_BYPASS_GATEWAY = Object.freeze({
 
             console.warn("⚠️ SW: [ Gateway RESTful - EXCEPTION ] -> ", cleanErr);
 
-            // Iniezione del rumore temporale esteso in caso di fallimento per mitigare scansioni automatizzate
+            // 💉🔈⏱️ Jittering:
             if (typeof injectTimingNoise === 'function') {
                 await injectTimingNoise(startForensicTime, 60);
             }
 
-            // Ritorno dello stato d'errore REST conforme (400 Bad Request) privo di stack trace strutturale
+            // ◀️ Ritorno dello stato d'errore REST conforme (400 Bad Request) privo di stack trace strutturale
             return new Response(JSON.stringify({ status: "REST_API_ERROR", msg: cleanErr.message }), {
                 status: 400,
                 headers: { 'Content-Type': 'application/json' }
             });
 
         } finally {
-            // 🧽 7. ZEROIZATION PERENTORIA: Annichilimento fisico dei buffer in RAM per eludere memory inspection tardive
+            // 🧽 7. ZEROIZATION:
             if (plainNormalizzato) {
                 plainNormalizzato.fill(0); // Sovrascrittura diretta byte per byte a 0
             }
             if (bufferLavoro && bufferLavoro.byteLength > 0) {
-                new Uint8Array(bufferLavoro.buffer).fill(0); // Neutralizzazione della RAM allocata dal Blob
+                new Uint8Array(bufferLavoro.buffer).fill(0); // Neutralizzazione della RAM allocata dal Blob 🧼
             }
             if (finalData && finalData.byteLength > 0 && finalData !== bufferLavoro) {
-                new Uint8Array(finalData.buffer).fill(0); // Pulizia del buffer cifrato finale
+                new Uint8Array(finalData.buffer).fill(0); // Pulizia del buffer cifrato finale 🧹
             }
             
             // ❌🪝 Sgancio completo e azzeramento dei puntatori logici per accelerare il Garbage Collector
