@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v6.2
+>       - 🔃 Last Revision: v6.3
 
 ---
 
@@ -3987,7 +3987,7 @@ if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_ME
 
 ***
 
-## 🏛️🗺️ 12. GEOFENCING PASSIVO SILENZIOSO ( 🏷️ ENDER TAG )
+## 🏛️🗺️ 12. GEOFENCING PASSIVO SILENZIOSO<br>( 🏷️ ENDER TAG )
 - 🧩 **IL Modulo di Isolamento Territoriale dei payload cifrati.**   
 Il sistema applica un vincolo geografico granulare al blocco binario prima del salvataggio in cache, verificandone la conformità in fase di ripristino ed eseguendo un fallimento controllato ( soft-fail ❌💨 ) senza sollevare eccezioni fatali.
 
@@ -4059,19 +4059,28 @@ graph TD
 
 </details>
 
-> [!WARNING] 
-> 🛂 INTEGRAZIONE OBBLIGATORIA DEL VINCOLO TERRITORIALE ( GEOFENCING 🗺️🛡️ )
-DEPRECAZIONE DELLE FUNZIONI PRECEDENTI:
-Le vecchie implementazioni di `encryptBlob & decryptBuffer` **sprovviste del parametro di localizzazione geografica** sono *ufficialmente deprecate* e devono essere interamente sostituite dalle nuove versioni con supporto all'Ender Geografico.
+> [!Important] 
+> 🚨 INTEGRAZIONE OBBLIGATORIA DEL VINCOLO TERRITORIALE 
 >
-> 💉 Vincolo di Iniezione:    
-> Qualsiasi operazione di scrittura o lettura sui flussi di memoria del Vault deve obbligatoriamente transitare dall'innesco asincrono generateCurrentGeoTag().
-Prevenzione Fallimenti Gravi: Le nuove funzioni integrano una logica di soft-fail nativa. In caso di mancata corrispondenza del perimetro o di diniego del **GPS**, il sistema non solleva eccezioni fatali nell'Event Loop, ma restituisce un valore null sterile dopo aver bonificato i buffer in RAM tramite .fill(0).
-Allineamento dei Puntatori: Si ricorda che il layout binario del pacchetto è modificato: la testata ora alloca 32 byte aggiuntivi dedicati al sigillo territoriale subito dopo i primi 12 byte del vettore IV. L'utilizzo di funzioni non aggiornate provocherà la corruzione immediata del flusso in fase di lettura.
+> - ( GEOFENCING 🗺️🛡️ )            
+DEPRECAZIONE DELLE FUNZIONI PRECEDENTI:     
+> Le vecchie implementazioni di `encryptBlob & decryptBuffer` **sprovviste del parametro di localizzazione geografica** sono *ufficialmente deprecate* e devono essere interamente sostituite dalle nuove versioni con supporto all'Ender Geografico.
+>
+
+> [!Warning]
+> - 💉 Vincolo di Iniezione:    
+> Qualsiasi operazione di scrittura o lettura sui flussi di memoria del Vault deve obbligatoriamente transitare dall'innesco asincrono `generateCurrentGeoTag()`.    
+> Prevenzione Fallimenti Gravi:           
+> Le nuove funzioni integrano una logica di *soft-fail* nativa.      
+> ❌🗺️ In caso di **mancata corrispondenza del perimetro** o di diniego del **GPS**, il sistema non solleva eccezioni fatali nell'Event Loop, ma restituisce un **valore null sterile** dopo aver bonificato i buffer in RAM tramite .fill(0).
+> Allineamento dei Puntatori:   
+> 📌 Si ricorda che il layout binario del pacchetto è modificato:                   
+> 📐 **la testata ora alloca 32 byte aggiuntivi dedicati al sigillo** territoriale subito dopo i primi 12 byte del vettore IV.         
+> 🚨 L'utilizzo di funzioni non aggiornate provocherà la corruzione immediata del flusso in fase di lettura.
 >
 
 <details>
-<summary><b>🔹Code Example 🔡</b>
+<summary><b>🔹Code Example 🔡🪖</b>
 </summary>
 <br>
 
@@ -4220,11 +4229,8 @@ Object.freeze(decryptBuffer);
 
 </details>
 
-
-
-
 <details>
-<summary><b>🔹Code Example 🔡🎛️ GENERATORE DINAMICO DEL GEOTAG 🗺️🏷️</b>
+<summary><b>🔹Code Example 🎛️ <br>GENERATORE DINAMICO DEL GEOTAG 🗺️🏷️</b>
 </summary>
 <br>
 
