@@ -4220,6 +4220,9 @@ Object.freeze(decryptBuffer);
 
 </details>
 
+
+
+
 <details>
 <summary><b>🔹Code Example 🔡🎛️ GENERATORE DINAMICO DEL GEOTAG 🗺️🏷️</b>
 </summary>
@@ -4228,12 +4231,24 @@ Object.freeze(decryptBuffer);
 ```javascript
 /**
  * 🛰️🗺️ INNESCO GEOSPAZIALE: Calcola il marcatore territoriale in base alle coordinate vive.
- * 🎯📍 Obiettivo: Intercettare la posizione hardware e mappare il perimetro amministrativo.
+ * 🎯📍 Obiettivo: Intercettare la posizione hardware e mappare il perimetro amministrativo dinamico.
  * 🛡️ Sicurezza: Ritorna un tag di fail o di safe-zone senza esporre dati grezzi in chiaro.
  *  
- * @returns {Promise<string>} Il Geotag formattato pronto per i moduli Bunker (es. "X-PWA-GEO_Noto").
+ * @param {Object} [geoConfig] - ⚙️ Oggetto contenente i confini del perimetro e il tag identificativo.
+ * @param {number} geoConfig.latMin - 📐 Latitudine minima della recinzione.
+ * @param {number} geoConfig.latMax - 📐 Latitudine massima della recinzione.
+ * @param {number} geoConfig.lonMin - 📐 Longitudine minima della recinzione.
+ * @param {number} geoConfig.lonMax - 📐 Longitudine massima della recinzione.
+ * @param {string} geoConfig.targetTag - 🏷️ Il tag da restituire in caso di successo (es. "X-PWA-GEO_Noto").
+ * @returns {Promise<string>} Il Geotag formattato pronto per i moduli Bunker.
  */
-const generateCurrentGeoTag = () => {
+const generateCurrentGeoTag = (geoConfig = Object.freeze({
+    latMin: 36.85,
+    latMax: 36.95,
+    lonMin: 15.00,
+    lonMax: 15.15,
+    targetTag: "X-PWA-GEO_Noto"
+})) => {
     return new Promise((resolve) => {
         // 🔍 [PASSO 1] Verifica hardware: controllo presenza dei servizi di geolocalizzazione nel browser
         if (!("geolocation" in navigator)) {
@@ -4249,53 +4264,87 @@ const generateCurrentGeoTag = () => {
                 const lat = position.coords.latitude;
                 const lon = position.coords.longitude;
 
-                // 🗺️ [PASSO 4] POLIGONO DI VERIFICA (Geofencing Logico)
-                // Esempio: Perimetro di tolleranza per il comune di Noto
-                const NOTO_LAT_MIN = 36.85;
-                const NOTO_LAT_MAX = 36.95;
-                const NOTO_LON_MIN = 15.00;
-                const NOTO_LON_MAX = 15.15;
+                // 🗺️ [PASSO 4] POLIGONO DI VERIFICA DINAMICO (Geofencing Logico da parametro OBJ)
+                const { latMin, latMax, lonMin, lonMax, targetTag } = geoConfig;
 
                 // 🧭 [PASSO 5] Mappatura della zona e generazione dell'Ender specifico
-                if (lat >= NOTO_LAT_MIN && lat <= NOTO_LAT_MAX && 
-                    lon >= NOTO_LON_MIN && lon <= NOTO_LON_MAX) {
+                if (lat >= latMin && lat <= latMax && 
+                    lon >= lonMin && lon <= lonMax) {
                     
-                    resolve("X-PWA-GEO_Noto"); // 🎉 All'interno del perimetro autorizzato
+                    resolve(targetTag); // 🎉 All'interno del perimetro autorizzato passato in input
                 } else {
                     resolve("X-PWA-GEO_OUTSIDE_BOUNDS"); // 🚨 Fuori perimetro (Tentativo esfiltrazione)
                 }
             },
             (error) => {
-                // 🕊️ [PASSO 6] Gestione delle eccezioni hardware (GPS spento, diniego permessi dall'utente)
-                console.error("❌🛡️ SW: Errore sensore o permessi di posizione negati:", error.message);
+                // 🏴‍☠️ [PASSO 6] ANTI-PROFILING & ACCECAMENTO DELLO STACK ERROR
+                // Viene iniettata una severa sanitizzazione per evitare il leakage dei percorsi interni del SW
+                const sterileError = new Error("LOCATION_SENSOR_FAILED");
+                
+                // Rimozione forzata delle proprietà di tracciamento e dello stack nativo
+                Object.defineProperty(sterileError, "stack", { value: null, configurable: false, writable: false });
+                Object.defineProperty(sterileError, "message", { value: "GEOLOCATION_MUTED", configurable: false, writable: false });
+                Object.freeze(sterileError);
+
+                console.error("❌🛡️ SW: Errore sensore o permessi di posizione negati. [Stack Blblindato]", sterileError.message);
                 
                 // 🏷️❌ Ritorna un tag di blocco controllato per far scattare il soft-fail di sicurezza
                 resolve("X-PWA-GEO_DENIED");
             },
             // ⚙️ [PASSO 7] Opzioni di precisione: bilanciamento tra accuratezza e velocità di risposta
-            { 
+            Object.freeze({ 
                 enableHighAccuracy: true,  // 🎯 Massima precisione (richiede GPS attivo se disponibile)
                 timeout: 6000,             // ⏱️ Tempo massimo di attesa del segnale (6 secondi)
                 maximumAge: 30000          // ♻️ Riutilizzo della posizione in cache se più recente di 30 secondi
-            }
+            })
         );
     });
 };
 Object.freeze(generateCurrentGeoTag);
 
 
-// 🔋 Innesco: calcola dove si trova il dispositivo in questo secondo
-const tagTerritoriale = await generateCurrentGeoTag(); 
+// =================================================================================
+// 📦🚧 CONFIGURAZIONE DEL PERIMETRO AMMINISTRATIVO (BLINDATA ALL'ESTERNO)
+// =================================================================================
+// 🗺️📍 L'oggetto viene isolato ed esplicitamente congelato per impedire injection a runtime.
+const geoConfig = Object.freeze({
+    latMin: 36.85,
+    latMax: 36.95,
+    lonMin: 15.00,
+    lonMax: 15.15,
+    targetTag: "X-PWA-GEO_Noto"
+});
+
+
+// =================================================================================
+// 🔒 FASE DI CIFRATURA E PERSISTENZA TERRITORIALE (SCRITTURA NELLA STIVA CACHE)
+// =================================================================================
+
+// 🔋 Innesco: calcola dove si trova il dispositivo in questo secondo passando il perimetro
+// Il modulo analizza la posizione live basandosi sui confini definiti nell'oggetto geoConfig passato.
+const tagTerritoriale = await generateCurrentGeoTag(geoConfig); 
 
 // 🔒 Passaggio del tag come parametro vincolante
+// Cifra il payload e sigilla l'impronta geometrica di 32 byte nella testata del Blob.
 const pacchettoCifrato = await encryptBlob(fileGrezzo, tagTerritoriale);
 
 
-// 🔋 Innesco: ricontrolla la posizione prima di sbloccare
-const tagAttuale = await generateCurrentGeoTag(); 
+// =================================================================================
+// 🔓 FASE DI DECRITTAZIONE E VERIFICA PERIMETRALE (LETTURA ED EROGAZIONE)
+// =================================================================================
+
+// 🔋 Innesco: ricontrolla la posizione prima di sbloccare passando lo stesso perimetro
+// Esegue un secondo campionamento hardware forzando la verifica sui medesimi confini geometrici.
+const tagAttuale = await generateCurrentGeoTag(geoConfig); 
 
 // 🔓 Il buffer si decifra solo se il tag generato ora è identico a quello nel file, altrimenti restituisce null
+// Se il confronto fallisce (fuori zona), scatta il soft-fail con la distruzione dei buffer tramite .fill(0).
 const datiInChiaro = await decryptBuffer(bufferCifrato, tagAttuale);
+
+// ❄️ Blindatura finale anti-manipolazione dell'output decifrato in memoria volatile
+if (datiInChiaro) {
+    Object.freeze(datiInChiaro);
+}
 ```
 
 </details>
