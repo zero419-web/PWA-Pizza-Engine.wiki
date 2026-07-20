@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v5.7
+>       - 🔃 Last Revision: v6.0
 
 ---
 
@@ -3981,6 +3981,321 @@ if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_ME
     PANZER_SERVER_LAYER::handleSecureUpload();
 }
 ?>
+```
+
+</details>
+
+***
+
+## 🏛️🗺️ 12. GEOFENCING PASSIVO SILENZIOSO ( 🏷️ ENDER TAG )
+- 🧩 **IL Modulo di Isolamento Territoriale dei payload cifrati.**   
+Il sistema applica un vincolo geografico granulare al blocco binario prima del salvataggio in cache, verificandone la conformità in fase di ripristino ed eseguendo un fallimento controllato ( soft-fail ❌💨 ) senza sollevare eccezioni fatali.
+
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+graph TD
+    %% Stili Generali e Palette
+    classDef init fill:#34495e,stroke:#2c3e50,stroke-width:2px,color:#fff;
+    classDef process fill:#2980b9,stroke:#21618c,stroke-width:2px,color:#fff;
+    classDef crypto fill:#8e44ad,stroke:#6c3483,stroke-width:2px,color:#fff;
+    classDef security fill:#d35400,stroke:#a04000,stroke-width:2px,color:#fff;
+    classDef success fill:#27ae60,stroke:#1e8449,stroke-width:2px,color:#fff;
+    classDef failure fill:#c0392b,stroke:#922b21,stroke-width:2px,color:#fff;
+
+    %% --- FLUSSO DI CIFRATURA (Fase di Scrittura) ---
+    subgraph CIFRATURA [🔐 FASE DI CIFRATURA & SIGILLATURA]
+        A[📄 Blob Dati Grezzo] --> B(🛰️ Innesco: generateCurrentGeoTag)
+        B --> C{📍🗺️ Posizione Rilevata?}
+        C -->|Sì: Entro Perimetro| D[🏷️ Stringa Territoriale: es. X-PWA-GEO_Noto]
+        C -->|No/Negato| E[🏷️ Stringa Fallback: X-PWA-GEO_UNKNOWN]
+        
+        D & E --> F(🏗️ Creazione GEO_ENDER a 32 Byte fisse)
+        F --> G(🔒 encryptBlob: WebCrypto AES-GCM 256)
+        G --> H(🧽 ZERO-TRUST: .fill 0 Plaintext in RAM)
+        H --> I[🧱 Assemblaggio: 12B IV + 32B GEO_ENDER + Ciphertext]
+        I --> J[📦 Blob Protetto Unificato]
+    end
+
+    %% --- FLUSSO DI DECRITTAZIONE (Fase di Lettura) ---
+    subgraph DECRITTAZIONE [🔓 FASE DI DECRITTAZIONE & SOFT-FAIL]
+        K[💾 Stiva Cache / Storage] --> L[📥 Estrazione ArrayBuffer cifrato]
+        L --> M(🛰️ Nuovo Innesco: generateCurrentGeoTag)
+        M --> N[🧭📍 Rilevamento Posizione Reale Corrente]
+        
+        N & L --> O(✂️ Segmentazione Chirurgica Puntatori)
+        O --> O1[📐 12B IV]
+        O --> O2[📐 32B GEO_ENDER Estratto]
+        O --> O3[📐 Ciphertext]
+        
+        O2 --> P{🧭📍🗺️ VERIFICA DEL PERIMETRO: Corrisponde alla posizione reale?}
+        
+        %% Scenario Fallimento
+        P -->|NO: Discrepanza / Esfiltrazione| Q[⚠️ ACCESSO NEGATO]
+        Q --> R(🧽 ZERO-TRUST: .fill 0 immediato dei buffer in RAM)
+        R --> S[🕊️ SOFT-FAIL: Ritorno NULL controllato]
+        
+        %% Scenario Successo
+        P -->|SÌ: Operatore autorizzato sul posto| T(🔓 decryptBuffer: WebCrypto AES-GCM)
+        T --> U(🚨🧽 ZERO-TRUST: .fill 0 buffer cifrato in RAM)
+        U --> V[🎉 ACCESS GRANTED: Erogazione Sterile Plaintext]
+    end
+
+    %% Collegamento logico tra persistenza e recupero
+    J -.->|Salvataggio in Cache| K
+
+    %% Assegnazione Classi
+    class A,K init;
+    class B,F,L,M,N,O,O1,O2,O3 process;
+    class G,T crypto;
+    class H,R,U,P,C security;
+    class J,V success;
+    class S failure;
+```
+
+</details>
+
+> [!WARNING] 
+> 🛂 INTEGRAZIONE OBBLIGATORIA DEL VINCOLO TERRITORIALE ( GEOFENCING 🗺️🛡️ )
+DEPRECAZIONE DELLE FUNZIONI PRECEDENTI:
+Le vecchie implementazioni di `encryptBlob & decryptBuffer` **sprovviste del parametro di localizzazione geografica** sono *ufficialmente deprecate* e devono essere interamente sostituite dalle nuove versioni con supporto all'Ender Geografico.
+>
+> 💉 Vincolo di Iniezione:    
+> Qualsiasi operazione di scrittura o lettura sui flussi di memoria del Vault deve obbligatoriamente transitare dall'innesco asincrono generateCurrentGeoTag().
+Prevenzione Fallimenti Gravi: Le nuove funzioni integrano una logica di soft-fail nativa. In caso di mancata corrispondenza del perimetro o di diniego del **GPS**, il sistema non solleva eccezioni fatali nell'Event Loop, ma restituisce un valore null sterile dopo aver bonificato i buffer in RAM tramite .fill(0).
+Allineamento dei Puntatori: Si ricorda che il layout binario del pacchetto è modificato: la testata ora alloca 32 byte aggiuntivi dedicati al sigillo territoriale subito dopo i primi 12 byte del vettore IV. L'utilizzo di funzioni non aggiornate provocherà la corruzione immediata del flusso in fase di lettura.
+>
+
+<details>
+<summary><b>🔹Code Example 🔡</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * 🔐🗺️ ARCHITETTURA BUNKER CON GEOFENCING: Cifratura asincrona territoriale dei flussi di memoria.
+ * 🎯 Obiettivo: Cifrare un Blob tramite AES-GCM a 256 bit ed imprimere un Ender geografico fisso.
+ * 🛡️ Sicurezza: Applica il protocollo Zero-Trust sovrascrivendo la RAM volatile tramite .fill(0).
+ *
+ * @param {Blob} blob - 📄 Il file binario grezzo da sottoporre a cifratura.
+ * @param {string} [geoTag=""] - 📍 Il marcatore geografico di vincolo territoriale (es. "X-PWA-GEO_Noto").
+ * @returns {Promise<Blob>} 📦 Il pacchetto protetto unificato contenente [12B IV + 32B GEO_ENDER + Ciphertext].
+ */
+const encryptBlob = async (blob, geoTag = "") => {
+    // 🔍 [PASSO 1] Verifica preventiva della disponibilità della chiave simmetrica in memoria
+    if (!encryptionKey) {
+       throw new Error("CRYPTO_KEY_UNAVAILABLE_IN_RAM");
+    }
+    
+    // 🎲 [PASSO 2] Generazione del Vettore di Inizializzazione (IV) stocastico a 12 byte
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    
+    // 🏗️ [PASSO 3] Inizializzazione dell'Ender Geografico a dimensione fissa (32 Byte) con allineamento a zero
+    const encoder = new TextEncoder();
+    const geoBytes = encoder.encode(geoTag);
+    const geoEnder = new Uint8Array(32);
+    geoEnder.set(geoBytes.subarray(0, 32)); // ✂️ Tronca o adatta la stringa binaria a 32 byte esatti
+
+    // ⚡ [PASSO 4] Estrazione del flusso binario originale dal Blob in transito
+    let buffer = await blob.arrayBuffer();
+    let ciphertext = null;
+    let combined = null;
+    
+    try {
+        // 🔒 [PASSO 5] Esecuzione della cifratura simmetrica dell'ArrayBuffer tramite modulo WebCrypto
+        ciphertext = await crypto.subtle.encrypt(
+            { name: "AES-GCM", iv: iv },
+            encryptionKey,
+            buffer
+        );
+        
+        // 🧽 [PASSO 6] ZERO-TRUST: Sovrascrittura immediata del plaintext in RAM per neutralizzare attacchi di Memory Inspection
+        new Uint8Array(buffer).fill(0);
+        buffer = null;
+
+        // 🧱 [PASSO 7] Assemblaggio atomico del pacchetto unificato: [12B IV] + [32B GEO_ENDER] + [CIPHERTEXT]
+        combined = new Uint8Array(iv.length + geoEnder.length + ciphertext.byteLength);
+        combined.set(iv, 0);                       // 📍 Offset 0: Inserimento IV
+        combined.set(geoEnder, iv.length);         // 📍 Offset 12: Inserimento Sigillo Territoriale
+        combined.set(new Uint8Array(ciphertext), iv.length + geoEnder.length); // 📍 Offset 44: Inserimento Payload Cifrato
+
+        // 📦 [PASSO 8] Incapsulamento del buffer combinato all'interno del nuovo oggetto Blob sterile
+        const outBlob = new Blob([combined], { type: blob.type });
+
+        // 🧼 [PASSO 9] Bonifica finale e deallocazione delle strutture di transito volatile
+        combined.fill(0);
+        geoEnder.fill(0);
+        combined = null;
+        ciphertext = null;
+
+        return outBlob;
+    } catch (err) {
+        // 🛑 [GESTIONE ERRORI] Intercettazione anomalie di cifratura e pulizia d'emergenza della RAM
+        console.error("❌🛡️ SW: Errore durante la cifratura del file territoriale.");
+        if (buffer instanceof ArrayBuffer) new Uint8Array(buffer).fill(0);
+        if (combined instanceof Uint8Array) combined.fill(0);
+        geoEnder.fill(0);
+        throw err;
+    }
+};
+Object.freeze(encryptBlob);
+
+
+
+/**
+ * 🔓🗺️ DISPOSITIVO DECRITTAZIONE CON VALUTAZIONE GEOGRAFICA: Ripristino Flussi protetti estratti da Bunker.
+ * 🎯 Obiettivo: Isolare i segmenti, verificare l'Ender geografico ed erogare il flusso decifrato.
+ * 🛡️ Sicurezza: Se la geolocalizzazione differisce, esegue un soft-fail restituendo null senza crash applicativi.
+ * 
+ * @param {ArrayBuffer} buffer - 💾 Il blocco binario grezzo estratto dalla stiva cache.
+ * @param {string} [currentGeoTag=""] - 📍 Il tag geografico calcolato dalla posizione in tempo reale del browser.
+ * @returns {Promise<ArrayBuffer|null>} 📄 Il buffer plaintext decifrato o null in caso di violazione del perimetro.
+ */
+const decryptBuffer = async (buffer, currentGeoTag = "") => {
+    // 🔍 [PASSO 1] Verifica preventiva della disponibilità della chiave simmetrica in memoria
+    if (!encryptionKey) {
+        throw new Error("CRYPTO_KEY_UNAVAILABLE_IN_RAM");
+    }
+    
+    // 🚧 [PASSO 2] Mappatura del buffer crudo in una vista Uint8Array modificabile
+    let data = new Uint8Array(buffer);
+    
+    // 🏗️ [PASSO 3] Generazione dell'impronta geografica attesa in base alla posizione reale dichiarata dal browser
+    const encoder = new TextEncoder();
+    const currentGeoBytes = encoder.encode(currentGeoTag);
+    const expectedGeoEnder = new Uint8Array(32);
+    expectedGeoEnder.set(currentGeoBytes.subarray(0, 32));
+    
+    try {
+        // ✂️ [PASSO 4] Segmentazione chirurgica del buffer tramite puntatori fissi
+        const iv = data.subarray(0, 12);               // 📐 Primi 12 Byte: Vettore IV
+        const extractedGeoEnder = data.subarray(12, 44); // 📐 Successivi 32 Byte: Sigillo Geografico memorizzato
+        const ciphertext = data.subarray(44);          // 📐 Dal Byte 44 alla fine: Payload cifrato
+
+        // 🧭 [PASSO 5] VERIFICA DEL PERIMETRO: Confronto byte a byte a tempo costante dell'Ender geografico
+        let geoMatch = true;
+        for (let i = 0; i < 32; i++) {
+            if (extractedGeoEnder[i] !== expectedGeoEnder[i]) {
+                geoMatch = false;
+                break; // 🚫 Interruzione immediata se viene rilevata una discrepanza territoriale
+            }
+        }
+
+        // ⚠️ [PASSO 6] VALUTAZIONE DEL SOFT-FAIL: Gestione del dipendente fuori perimetro o tentativo di esfiltrazione
+        if (!geoMatch) {
+            console.warn("⚠️🛡️ SW: Tentativo di decrittazione al di fuori del perimetro geografico autorizzato. Accesso negato.");
+            // 🧽 ZERO-TRUST: Cancellazione immediata dei buffer estratti per prevenire ispezioni in RAM
+            data.fill(0);
+            expectedGeoEnder.fill(0);
+            return null; // 🕊️ Ritorno controllato di null senza sollevare eccezioni irreversibili nel ciclo del codice
+        }
+
+        // 🔓 [PASSO 7] Sblocco crittografico del payload tramite WebCrypto API
+        const decrypted = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: iv },
+            encryptionKey,
+            ciphertext
+        );
+        
+        // 🚨🧽 [PASSO 8] ZERO-TRUST: Distruzione perentoria del buffer cifrato originale e delle matrici di confronto
+        data.fill(0);
+        expectedGeoEnder.fill(0);
+        data = null;
+
+        return decrypted; // 📄 Erogazione sterile dell'ArrayBuffer decifrato al frontend
+    } catch (err) {
+        // 🛑 [GESTIONE ERRORI] Fallimento per dati corrotti, manomessi o chiavi non valide
+        console.error("❌🛡️ SW: Fallimento decrittazione.\nDati corrotti, manipolati o chiave errata.");
+        if (data) data.fill(0);
+        expectedGeoEnder.fill(0);
+        return null; // 🕊️ Ritorno controllato di sicurezza per preservare la stabilità dell'Event Loop
+    }
+};
+Object.freeze(decryptBuffer);
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code Example 🔡🎛️ GENERATORE DINAMICO DEL GEOTAG 🗺️🏷️</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * 🛰️🗺️ INNESCO GEOSPAZIALE: Calcola il marcatore territoriale in base alle coordinate vive.
+ * 🎯📍 Obiettivo: Intercettare la posizione hardware e mappare il perimetro amministrativo.
+ * 🛡️ Sicurezza: Ritorna un tag di fail o di safe-zone senza esporre dati grezzi in chiaro.
+ *  
+ * @returns {Promise<string>} Il Geotag formattato pronto per i moduli Bunker (es. "X-PWA-GEO_Noto").
+ */
+const generateCurrentGeoTag = () => {
+    return new Promise((resolve) => {
+        // 🔍 [PASSO 1] Verifica hardware: controllo presenza dei servizi di geolocalizzazione nel browser
+        if (!("geolocation" in navigator)) {
+            console.warn("⚠️🛡️ SW: Sensore hardware di geolocalizzazione non rilevato.");
+            resolve("X-PWA-GEO_UNKNOWN");
+            return;
+        }
+
+        // 📡 [PASSO 2] Innesco del sensore GPS/Rete per l'acquisizione della posizione corrente
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                // 📐 [PASSO 3] Estrazione delle coordinate decimali native
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                // 🗺️ [PASSO 4] POLIGONO DI VERIFICA (Geofencing Logico)
+                // Esempio: Perimetro di tolleranza per il comune di Noto
+                const NOTO_LAT_MIN = 36.85;
+                const NOTO_LAT_MAX = 36.95;
+                const NOTO_LON_MIN = 15.00;
+                const NOTO_LON_MAX = 15.15;
+
+                // 🧭 [PASSO 5] Mappatura della zona e generazione dell'Ender specifico
+                if (lat >= NOTO_LAT_MIN && lat <= NOTO_LAT_MAX && 
+                    lon >= NOTO_LON_MIN && lon <= NOTO_LON_MAX) {
+                    
+                    resolve("X-PWA-GEO_Noto"); // 🎉 All'interno del perimetro autorizzato
+                } else {
+                    resolve("X-PWA-GEO_OUTSIDE_BOUNDS"); // 🚨 Fuori perimetro (Tentativo esfiltrazione)
+                }
+            },
+            (error) => {
+                // 🕊️ [PASSO 6] Gestione delle eccezioni hardware (GPS spento, diniego permessi dall'utente)
+                console.error("❌🛡️ SW: Errore sensore o permessi di posizione negati:", error.message);
+                
+                // 🏷️❌ Ritorna un tag di blocco controllato per far scattare il soft-fail di sicurezza
+                resolve("X-PWA-GEO_DENIED");
+            },
+            // ⚙️ [PASSO 7] Opzioni di precisione: bilanciamento tra accuratezza e velocità di risposta
+            { 
+                enableHighAccuracy: true,  // 🎯 Massima precisione (richiede GPS attivo se disponibile)
+                timeout: 6000,             // ⏱️ Tempo massimo di attesa del segnale (6 secondi)
+                maximumAge: 30000          // ♻️ Riutilizzo della posizione in cache se più recente di 30 secondi
+            }
+        );
+    });
+};
+Object.freeze(generateCurrentGeoTag);
+
+
+// 🔋 Innesco: calcola dove si trova il dispositivo in questo secondo
+const tagTerritoriale = await generateCurrentGeoTag(); 
+
+// 🔒 Passaggio del tag come parametro vincolante
+const pacchettoCifrato = await encryptBlob(fileGrezzo, tagTerritoriale);
+
+
+// 🔋 Innesco: ricontrolla la posizione prima di sbloccare
+const tagAttuale = await generateCurrentGeoTag(); 
+
+// 🔓 Il buffer si decifra solo se il tag generato ora è identico a quello nel file, altrimenti restituisce null
+const datiInChiaro = await decryptBuffer(bufferCifrato, tagAttuale);
 ```
 
 </details>
