@@ -4,13 +4,15 @@
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
->   - **📚 Wiki:** `v2.3.1`
+>   - **📚 Wiki:** `v2.3.3`
 
 ### `⚙️ il CORE = Service Worker`<br>**( SW )** di questa *PWA =*<br>`Progressive Web App`   
 Applica la filosofia:        
 🔐 **Zero-Trust** & 🔬 **SW Forensics**    
 alla connettività di rete 📡🌐, garantendo l'isolamento dei   
 🔀 flussi e la continuità in contesti isolati.
+
+---
 
 <p align="center">
 🍕 PWA Pizza Engine !
@@ -20,9 +22,13 @@ alla connettività di rete 📡🌐, garantendo l'isolamento dei
   </a>
 </p>
 
+---
+
 > [!IMPORTANT]
 > 🤝 **Contribuire**:
 > - Per bug o migliorie CAD <br> apri una [Issue](https://github.com) o una Pull Request.
+
+---
 
 > [!NOTE]
 > - Nota Metodologica e Approccio Ingegneristico...
@@ -40,6 +46,8 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 > 💾🏛️ **Dati della Pubblica Amministrazione**, in piena conformità con le linee guida    
 > 📜 **AgID** e il *Codice dell'Amministrazione Digitale.*
 
+---
+
 > [!TIP]
 > ➡️ Benvenuto!
 > - 💥 Se riscontri crash...
@@ -51,6 +59,8 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 
 ![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-Logo_SVG-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
+
+---
 
 > [!NOTE]
 > ℹ️ **Stato del Progetto**:
@@ -72,6 +82,8 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 >   - ❌⏱️ Anti-Timing Attack
 >   - 🚫🕳️🏴‍☠️ Anti-Profiling
 >
+
+---
 
 ### 🏆 La Dottrina: 
 - ⚙️ L'architettura del motore non considera l'ambiente d'esecuzione del   
@@ -108,6 +120,8 @@ Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di s
 
 - **🟢 Zero Vendor Lock-in:** 100% codice nativo Vanilla JS. 🍦   
 L'assenza totale di librerie o framework di terze parti azzera la superficie d'attacco sulla Supply Chain ⛓️, **garantendo conformità assoluta all'Art. 69 del CAD per il riuso software nella PA** e superando i rigidi capitolati di ispezione e censimento su **Developers Italia.**
+
+---
 
 > [!WARNING]
 > 📦🚨 **PROTOCOLLO DI BLINDATURA IN PRODUZIONE** <br> ( *OVERRIDE NATIVO DEGLI INTERCETTORI GLOBALI* )
@@ -194,7 +208,7 @@ function blindaTelemetriaPA() {
      * Vincola l'Ente alla tracciabilità perentoria dei crash ai fini della responsabilità oggettiva.
      */
     console.error = function(...args) {
-        originaleConsoleError.apply(console, ["[🚨 CRITICAL PA ADAPTER]", ...args]);
+        originaleConsoleError.apply(console, ["[ 🚨 CRITICAL PA ADAPTER ]", ...args]);
         const messaggioErrore = args.join(" ");
         if (typeof spedisciLogAllEnte === "function") {
             spedisciLogAllEnte({
@@ -230,7 +244,7 @@ async function spedisciLogAllEnte(logPayload) {
     } catch (criticalError) {
         // Blocco di emergenza assoluta: usa il descrittore nativo sterilizzato per il protocollo Black-Hole
         originaleConsoleError.apply(console, [
-            "[🚨 PA AUDIT - CATASTROPHIC FAILURE]", 
+            "[ 🚨 PA AUDIT - CATASTROPHIC FAILURE ]", 
             "Impossibile blindare la telemetria nel bunker criptato: ERR_SECURITY_ORCHESTRATION_DATA_MUTED"
         ]);
     }
@@ -281,7 +295,7 @@ async function stivaLogInCache(logPayload) {
 
         } catch (errore) {
         originaleConsoleError.apply(console, [
-            "[🚨 PA AUDIT - CACHE STOWAGE FAULT]", 
+            "[ 🚨 PA AUDIT - CACHE STOWAGE FAULT ]", 
             "ERR_CACHE_STOWAGE_DENIED"
         ]);
     }
@@ -362,7 +376,7 @@ async function svuotaCodaLogDallaCache() {
                 }
             } catch (erroreInvio) {
                 // 🚨 SE CEDE LA RETE DURANTE IL TRANSITO, IL LOG RIMANE SALVO E PROTETTO NELLA RISORSA CACHE
-                originaleConsoleError.apply(console, ["[🚨 PA AUDIT - RETRANSMIT NETWORK INTERRUPTED]", errorelnvio.message]);
+                originaleConsoleError.apply(console, ["[ 🚨 PA AUDIT - RETRANSMIT NETWORK INTERRUPTED ]", errorelnvio.message]);
                 break; 
             } finally {
                 // 🧹 DISATTIVAZIONE MONITOR DI TIMEOUT E DISTRUZIONE MEMORIA RESIDUA
@@ -375,7 +389,7 @@ async function svuotaCodaLogDallaCache() {
         }
     } catch (erroreGenerale) {
         originaleConsoleError.apply(console, [
-            "[🚨 PA AUDIT - CACHE ENGINE CRITICAL]", 
+            "[ 🚨 PA AUDIT - CACHE ENGINE CRITICAL ]", 
             "ERR_CACHE_ENGINE_FAULT"
         ]);
     }
@@ -404,7 +418,7 @@ async function svuotaCodaLogDallaCache() {
 
 </details>
 
-***
+---
 
 # ⚖️ Licenza della: <br> 📚 Wiki
 
