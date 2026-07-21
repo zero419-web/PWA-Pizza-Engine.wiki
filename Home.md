@@ -15,15 +15,13 @@ alla connettività di rete 📡🌐, garantendo l'isolamento dei
 ---
 
 <h2 align="center">
- <div align="center">
-  <strong>🍕 PWA Pizza Engine !</strong>
-  <br><br>
+ <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
   <strong>
-    <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
-      📱 Prova la Demo Live
-    </a>
+   🍕 PWA Pizza Engine !
+    <br>
+   📱 Prova la Demo Live
   </strong>
- </div>
+ </a>
 </h2>
 
 ---
