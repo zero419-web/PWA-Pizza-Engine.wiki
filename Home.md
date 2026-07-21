@@ -19,7 +19,7 @@ alla connettività di rete 📡🌐, garantendo l'isolamento dei
   <strong>🍕 PWA Pizza Engine !</strong>
   <br><br>
   <strong>
-    <a href="https://github.io">
+    <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
       📱 Prova la Demo Live
     </a>
   </strong>
