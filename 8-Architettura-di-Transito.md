@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v6.3
+>       - 🔃 Last Revision: v6.4
 
 ---
 
@@ -3392,7 +3392,7 @@ sequenceDiagram
 ```javascript
 /**
  * ⚙️ @fileoverview Core Trans-Cifratura e Spedizione - SPECIFICA PANZER v7.6+ 🪖
- * 🛡️🤝 @description Gestisce l'handshake, la decrittazione volatile, l'integrazione del Passo 11 (IA Locale),
+ * 🛡️🤝 @description Gestisce l'handshake, la decrittazione volatile, l'integrazione IA Locale. 🤖
  * 🧽 la ricrittazione asimmetrica per il gateway ed esegue l'annichilimento della RAM e dello Stack Trace.
  * 🧊 Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
  */
@@ -3401,13 +3401,13 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
         // ⏱️ Marcatore per 🛡⏱️
         const startForensicTime = performance.now();
 
-        // Allocazione preventiva di tutti i puntatori volatili...
+        // ➕ Allocazione preventiva di tutti i puntatori volatili...
         let plainBuffer = null;
         let sessionCipherBuffer = null;
         let encryptedBytes = null;
         let serverSessionKey = null;
         
-        // Puntatori aggiuntivi per l'integrazione del Passo 11
+        // ➕🤖 Puntatori aggiuntivi pe IA
         let combinedPlainBuffer = null;
         let jsonBytes = null;
         let aiReportBytes = null;
@@ -3420,7 +3420,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             // 🚪 1. Bussa al server: Handshake preliminare con l'infrastruttura della Pubblica Amministrazione
             console.info(`📦🛡️ SW: Handshake crittografico avviato con il server per la risorsa: ${vaultUrl}`);
 
-            // 🌡️🛡️ CPU THERMAL SHIELD: Sfasamento adattivo prima dell'handshake di rete
+            // 🌡️🛡️ CPU THERMAL SHIELD:
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(200, 8000);
             }
@@ -3451,7 +3451,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             console.info(`📦🛡️ SW: Avvio trans-crittazione per la risorsa: ${vaultUrl}`);
 
             // 🤖👮 Recupero dei Dati Strutturati e del Report IA Locale
-            // Estraiamo i metadati e il report di conformità associati a questa transazione.
+            // 💬 Estraiamo i metadati e il report di conformità associati a questa transazione.
             // 📖 Nota: In un'architettura reale, questi dati possono essere estratti dagli header personalizzati
             // 🗒️ del file memorizzato, o da un database IndexedDB di appoggio indicizzato per 'vaultUrl'.
             const percorsoDatiSorgente = vaultUrl + "_meta";
@@ -3470,22 +3470,22 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                 }
             }
 
-            // Codifica in byte dei due elementi testuali
+            // ↔️ Codifica in byte dei due elementi testuali
             const encoder = new TextEncoder();
             jsonBytes = encoder.encode(JSON.stringify(datiModulo));
             aiReportBytes = encoder.encode(JSON.stringify(reportIaLocale));
 
-            // Costruzione dell'Header a 4 byte (Big-Endian) contenente la lunghezza del JSON dati
+            // 🏗️ Costruzione dell'Header a 4 byte (Big-Endian) contenente la lunghezza del JSON dati
             const headerBytes = new Uint8Array(4);
             const view = new DataView(headerBytes.buffer);
             view.setUint32(0, jsonBytes.byteLength, false); // false = Big-Endian
 
-            // Dimensione totale del Plaintext combinato: 
+            // ◀️ Dimensione totale del Plaintext combinato: 
             // Header (4) + JSON Dati + Allegato Binario (plainBuffer) + Report IA
             const totalPlainLength = headerBytes.byteLength + jsonBytes.byteLength + plainBuffer.byteLength + aiReportBytes.byteLength;
             combinedPlainBuffer = new Uint8Array(totalPlainLength);
 
-            // Scrittura sequenziale dei segmenti nel buffer unico coordinato
+            // ✍️ Scrittura sequenziale dei segmenti nel buffer unico coordinato
             let offset = 0;
             combinedPlainBuffer.set(headerBytes, offset); 
             offset += headerBytes.byteLength;
@@ -3498,7 +3498,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
 
             combinedPlainBuffer.set(aiReportBytes, offset);
 
-            // 🔐 4. Ricripta con la Key del Server: Generazione nuovo IV ed esecuzione cifratura del pacchetto strutturato
+            // 🔃🔐 4. Ricripta con la Key del Server: Generazione nuovo IV ed esecuzione cifratura del pacchetto strutturato
             const ivSession = crypto.getRandomValues(new Uint8Array(12));
             const encryptedPayload = await crypto.subtle.encrypt(
                 { name: "AES-GCM", iv: ivSession },
@@ -3523,7 +3523,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                 aiReportBytes.fill(0);
                 aiReportBytes = null;
             }
-            console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per i vettori plaintext (Passo 11).`);
+            console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio.`);
 
             // 📦 Assemblaggio del buffer atomico finale pronto per la trasmissione (IV Sessione + Payload Cifrato)
             sessionCipherBuffer = new Uint8Array(ivSession.length + encryptedPayload.byteLength);
@@ -3533,7 +3533,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             // 🚀 6. Tenta l'invio: Spedizione telematica protetta verso i gateway dell'ente
             console.info(`🚀 RET_DB: Spedizione telematica in corso...`);
 
-            // 🛡️🌡️ CPU THERMAL SHIELD: Stabilizzazione prima del payload trans-cifrato
+            // 🛡️🌡️ CPU THERMAL SHIELD:
             if (typeof waitTillIdle === 'function') {
                 await waitTillIdle(200, 8000);
             }
@@ -3547,12 +3547,12 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                 body: sessionCipherBuffer
             });
 
-            // 🛡️⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK)
+            // 🛡️⏱️ SHIELD TEMPORALE (ANTI-TIMING ATTACK) :
             if (typeof injectTimingNoise === 'function') {
                 await injectTimingNoise(startForensicTime, 45);
             }
 
-            // 🗑️ 7. Se il server dice OK 200: Cancellazione definitiva dal bunker della risorsa correttamente inviata
+            // 🗑️ 7. Se il server dice OK 200: Cancellazione definitiva dal bunker della risorsa correttamente inviata ✅📤
             if (serverResponse.status === 200) {
                 await cache.delete(vaultUrl);
                 if (cachedMetaResponse) {
@@ -3617,7 +3617,7 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             encryptedBytes = null;
             serverSessionKey = null;
 
-            console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per l'operazione crypto transfer.`);
+            console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per l'operazione crypto-transfer. 🤝`);
         }
         return false;
     }
