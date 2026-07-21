@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v6.4
+>       - 🔃 Last Revision: v6.5
 
 ---
 
@@ -3238,9 +3238,9 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
         let estrattoTestuale = null;
 
         try {
-            // 🚨 Controllo di integrità sullo stato del buffer in transito
-            if (!plainBuffer || plainBuffer.byteLength === 0) {
-                throw new Error("ERR_VAL_IA_BUFFER_VUOTO");
+            // 🚨 Controllo di integrità sullo stato dei parametri e del buffer in transito
+            if (!idPratica || typeof idPratica !== 'string' || !plainBuffer || plainBuffer.byteLength === 0) {
+                throw new Error("ERR_VAL_IA_PARAMETRI_INVALIDI");
             }
 
             // 📤 Estrazione di sicurezza: analizziamo solo i primi 1200 byte per prevenire memory bloat
@@ -3254,13 +3254,19 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
                 });
 
                 const prompt = `Valuta la coerenza logica e la corrispondenza con l'ID Pratica: ${idPratica} del seguente testo: "${estrattoTestuale}"`;
-                const rispostaIA = await session.prompt(prompt);
+                const rispostaGrezza = await session.prompt(prompt);
                 
-                const report = JSON.parse(rispostaIA);
+                // 🧹 Sanitizzazione dell'output JSON (estrazione blocco tra parentesi graffe)
+                const jsonMatch = rispostaGrezza.match(/{[\s\S]*}/);
+                if (!jsonMatch) {
+                    throw new Error("ERR_VAL_IA_FORMATO_JSON_NON_VALIDO");
+                }
+                
+                const report = JSON.parse(jsonMatch[0]);
                 
                 // 🛑 Sbarramento di conformità: aborto immediato se lo score è insufficiente
-                if (report.score < 0.75) {
-                    throw new Error(`REQUISITI_IA_FALLITI: ${report.motivo}`);
+                if (typeof report.score !== 'number' || report.score < 0.75) {
+                    throw new Error(`REQUISITI_IA_FALLITI: ${report.motivo || 'Score insufficiente'}`);
                 }
 
                 return {
@@ -3273,9 +3279,11 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
 
             // ❌🤖 SCENARIO B: 🌐 Fallback deterministico-euristico ad alta velocità (Offline Fallback)
             // Se l'IA nativa del browser non è abilitata, Panzer 🪖 esegue la scansione euristica delle impronte semantiche 👣
-            const impronteSemantiche = ["domanda", "istanza", "dichiarazione", "sottoscritto", idPratica];
+            const impronteSemantiche = ["domanda", "istanza", "dichiarazione", "sottoscritto", idPratica]
+                .map(chiave => chiave.toLowerCase());
+            
             const testoAnalizzato = estrattoTestuale.toLowerCase();
-            const riscontri = impronteSemantiche.filter(chiave => testoAnalizzato.includes(chiave.toLowerCase())).length;
+            const riscontri = impronteSemantiche.filter(chiave => testoAnalizzato.includes(chiave)).length;
             const scoreCalcolato = riscontri / impronteSemantiche.length;
 
             // 🚧 Sbarramento di conformità euristica impostato al 50%
@@ -3299,15 +3307,19 @@ const PANZER_LOCAL_AI_VALIDATOR = Object.freeze({
                 })
             );
         } finally {
-            // 🧽 Distruzione immediata della sessione LLM volatile per liberare memoria di calcolo GPU/NPU
+            // 🧽 Distruzione della sessione LLM in blocco isolato per prevenire blocchi di esecuzione
             if (session) {
-                await session.destroy();
+                try {
+                    await session.destroy();
+                } catch (_) {
+                    // Isolamento eccezione di pulizia sessione
+                }
             }
             // ❌🪝 Sgancio immediato della referenza stringa per forzare il Garbage Collection
             estrattoTestuale = null;
         }
     }
-});     
+});
 ```
 
 </details>
