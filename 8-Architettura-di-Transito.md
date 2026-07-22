@@ -4002,14 +4002,14 @@ if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_ME
 ## ​🪖👮 11-1. VALUTAZIONE IA LOCALE<br> ZERO-TRUST WITH MP-AI PANZER GUARD 🤖🔐
 
 - 🧩 Il `11.` ora racchiude al suo interno `11-1.` :
-   - 🪖👮 **Polizia Militare MP-AI.*** Prima di ogni analisi semantica del buffer decifrato in RAM volatile 💾:
+   - 🪖👮 **Polizia Militare MP-AI.** Prima di ogni analisi semantica del buffer decifrato in RAM volatile 💾:
 ​Pattugliamento Attivo 🛡️: 
-Attiva e mantiene il controllo su DevTools 🛠️, iniezioni di script non approvati (MutationObserver) ☣️, chiamate fetch uscenti 🌐 e messaggi entranti window.postMessage 📩.
+Attiva e mantiene il controllo su DevTools 🛠️, iniezioni di script non approvati ( MutationObserver ) 💉☣️, chiamate fetch uscenti 🌐 e messaggi entranti window.postMessage 📩.
 
 ​   -  🧠 Ispezione Semantica:     
-Esegue l'analisi tramite le API native dell'IA locale (self.ai.languageModel) 🤖 con fallback euristico offline 👣.
+Esegue l'analisi tramite le API native dell'IA locale ( self.ai.languageModel ) 🤖 con fallback euristico offline 👣.
 
-​   - 🧊 Immutabilità & Sigillo MP-AI:     Appone la firma di garanzia `mpaiVerified:` true nel report e congela l'output finale tramite Object.freeze prima di restituirlo.
+​   - 🧊 Immutabilità & Sigillo MP-AI:           Appone la firma di garanzia `mpaiVerified:` true nel report e congela l'output finale tramite Object.freeze prima di restituirlo.
 
 <details>
 <summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
