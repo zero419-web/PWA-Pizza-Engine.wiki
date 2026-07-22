@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v6.6
+>       - 🔃 Last Revision: v6.7
 
 ---
 
@@ -4006,9 +4006,10 @@ if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_ME
 ​Pattugliamento Attivo 🛡️: 
 Attiva e mantiene il controllo su DevTools 🛠️, iniezioni di script non approvati (MutationObserver) ☣️, chiamate fetch uscenti 🌐 e messaggi entranti window.postMessage 📩.
 
-​   - Ispezione Semantica 🧠: Esegue l'analisi tramite le API native dell'IA locale (self.ai.languageModel) 🤖 con fallback euristico offline 👣.
+​   -  🧠 Ispezione Semantica:     
+Esegue l'analisi tramite le API native dell'IA locale (self.ai.languageModel) 🤖 con fallback euristico offline 👣.
 
-​   - Immutabilità & Sigillo MP-AI 🧊: Appone la firma di garanzia mpaiVerified: true nel report e congela l'output finale tramite Object.freeze prima di restituirlo.
+​   - 🧊 Immutabilità & Sigillo MP-AI:     Appone la firma di garanzia `mpaiVerified:` true nel report e congela l'output finale tramite Object.freeze prima di restituirlo.
 
 <details>
 <summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
@@ -4016,7 +4017,61 @@ Attiva e mantiene il controllo su DevTools 🛠️, iniezioni di script non appr
 <br>
 
 ```mermaid
+flowchart TD
+    %% NODI INIZIALI
+    Start(["🚀 Chiamata a PANZER_LOCAL_AI_VALIDATOR.analizzaContenuto(idPratica, plainBuffer)"])::::boot --> BootGuard["🪖👮 Esecuzione MPAI_Guard.boot()"]
 
+    %% SUBMODULE 1: MP-AI SECURITY CHECK
+    subgraph MPAI ["🛡️ MP-AI Panzer Guard (Pattugliamento Attivo)"]
+        BootGuard --> DevToolsCheck["🔍 DevTools Detector Loop 🛠️"]
+        BootGuard --> AntiInjection["🛡️ MutationObserver Anti-Script Injection ☣️"]
+        BootGuard --> FetchCheck["🌐 Fetch Interceptor (Blocco Protocolli Pericolosi) 🛰️"]
+        BootGuard --> MsgSecurity["📩 Message Security (Verifica Origin e Firma) ✉️"]
+    end
+
+    %% SUBMODULE 2: IA LOCALE & FALLBACK (PASSO 11)
+    MPAI --> ParamCheck{"🚨 Verifica Parametri e Buffer in RAM"}
+    ParamCheck -- "Invalidi 🔴" --> ThrowParamErr["💥 Throw ERR_VAL_IA_PARAMETRI_INVALIDI"]
+    ParamCheck -- "Validi 🟢" --> ExtractText["📤 Estrazione Primi 1200 Byte in RAM Volatile"]
+
+    ExtractText --> CheckNativeAI{"🤖 Built-in AI supportata? (self.ai.languageModel)"}
+
+    %% SCENARIO A: BUILT-IN AI
+    CheckNativeAI -- "Sì 🟢" --> CreateSession["🧠 Sessione LLM Locale Create (System Prompt)"]
+    CreateSession --> PromptLLM["💬 Prompt Esecuzione su Estratto"]
+    PromptLLM --> ParseJSON{"🧹 Sanitizzazione e JSON.parse()"}
+    ParseJSON -- "Fallito 🔴" --> ThrowJSONErr["💥 Throw ERR_VAL_IA_FORMATO_JSON_NON_VALIDO"]
+    ParseJSON -- "Valido 🟢" --> CheckScore{"🛑 Score >= 0.75?"}
+    CheckScore -- "No 🔴" --> ThrowScoreErr["💥 Throw REQUISITI_IA_FALLITI"]
+    CheckScore -- "Sì 🟢" --> NativeReport[" Object.freeze() Report Native LLM + mpaiVerified: true ✅"]
+
+    %% SCENARIO B: FALLBACK EURISTICO
+    CheckNativeAI -- "No ❌" --> HeuristicCheck["👣 Scansione Euristica Impronte Semantiche"]
+    HeuristicCheck --> CalcScore{"🚧 Score Calcolato >= 0.50?"}
+    CalcScore -- "No 🔴" --> ThrowHeuristicErr["💥 Throw CONFORMITA_SEMANTICA_FALLITA"]
+    CalcScore -- "Sì 🟢" --> HeuristicReport[" Object.freeze() Report Heuristics + mpaiVerified: true ✅"]
+
+    %% CLEANUP & FINALLY
+    NativeReport --> FinallyBlock
+    HeuristicReport --> FinallyBlock
+    ThrowParamErr --> CatchBlock
+    ThrowJSONErr --> CatchBlock
+    ThrowScoreErr --> CatchBlock
+    ThrowHeuristicErr --> CatchBlock
+
+    CatchBlock["🏴‍☠️ Anti-Profiling Error Encapsulation (No Stack Trace)"] --> FinallyBlock
+
+    subgraph Cleanup ["🧽 Clean-up & Garbage Collection"]
+        FinallyBlock["🧹 Blocco Finally"] --> DestroySession["🪓 session.destroy() (Se Esistente)"]
+        DestroySession --> NullifyRef["❌🪝 estrattoTestuale = null (Forza GC)"]
+    end
+
+    NullifyRef --> End(["🔚 Restituzione Report / Throw Eccezione"])::::boot
+
+    %% STILI MERMAID
+    classDef boot fill:#1a1a2e,stroke:#00fff5,stroke-width:2px,color:#fff;
+    classDef danger fill:#4a0e17,stroke:#ff2a2a,stroke-width:1px,color:#fff;
+    classDef success fill:#0b3c5d,stroke:#328cc1,stroke-width:1px,color:#fff;
 ```
 
 </details>
