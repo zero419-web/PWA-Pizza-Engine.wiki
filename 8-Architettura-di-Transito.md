@@ -3997,6 +3997,316 @@ if (strpos($requestUri, '/api/secure-upload') !== false && ($_SERVER['REQUEST_ME
 
 </details>
 
+---
+
+## 🤖🛡️ 11-1. IA Sentinel:<br>Presidio Euristico Forense e Pre-Ispezione Prompt / Payload
+
+- 🧩 Il modulo **IA Sentinel** opera come livello di sbarramento proattivo e ad altissima priorità, posizionato all'ingresso del **Perimetro 🔐 Zero-Trust per analizzare preventivamente ogni payload di input**, form field o prompt diretto prima che possa accedere ai livelli di trans-cifratura o elaborazione.
+
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+graph TD
+    classDef UI fill:#1a1a1a,stroke:#ffb300,stroke-width:2.5px,color:#ffffff;
+    classDef SW fill:#ffffff,stroke:#1a1a1a,stroke-width:2.5px,color:#000000;
+
+    A[🏛️ UI Context: Input Form / Prompt Request] -->|MessageChannel / Fetch| B(🤖 IA Sentinel: Pre-Filter Layer)
+    B -->|1. Ingestione Payload in RAM Volatile| C[🔬 Analisi Sintattica ed Euristica Anomalie]
+    
+    C --> D{🛡️ Sbarramento Euristico: Anomalia Rilevata?}
+
+    D -- 🔴 SÌ (Prompt Injection / Pattern Anomalo) --> E[🔬⚠️ Sentinel Isolation: Block & Timing Noise]
+    E --> F[🧼 Bonifica RAM via .fill 0 ed Errore Anti-Profiling]
+
+    D -- 🟢 NO (Payload Pulito) --> G[⚡ Pass-Through: Avanzamento verso Fetch / Validation Bridge]
+    G --> H[🛡️🧹 Zeroization RAM Buffer temporanei Sentinel]
+
+    class A,B,C,D,E,F,G,H UI;
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code Example ( IA Sentinel Core Extension ) ⚙️🤖🔡</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * 🤖🛡️ @fileoverview IA Sentinel: Presidio Euristico e Sbarramento Payload - SPECIFICA CORE PANZER v7.6+ ⚙️🪖
+ * @description Modulo per l'ispezione proattiva di prompt, input di testo ed allegati
+ * ❌💉📐 contro iniezioni, pattern anomali ed esfiltrazione dati prima del transito nel Bunker.
+ * 🧊 Incapsulato in costante immutabile congelata a runtime tramite Object.freeze.
+ */
+const PANZER_IA_SENTINEL = Object.freeze({
+    // Mappatura regex e pattern euristici per il rilevamento immediato
+    heuristics: Object.freeze({
+        injectionPatterns: [/ignore\s+previous\s+instructions/i, /system\s+prompt/i, /<script[\s\S]*?>/i],
+        maxStringLength: 32000
+    }),
+
+    /**
+     * 🔬 @method inspectPayload
+     * @description Valuta la conformità del payload di testo in RAM volatile.
+     */
+    inspectPayload: async (inputPayload) => {
+        const startForensicTime = performance.now();
+        let scratchBuffer = null;
+
+        try {
+            if (!inputPayload || typeof inputPayload !== 'string') {
+                return { safe: true, code: 'EMPTY_OR_BINARY' };
+            }
+
+            if (inputPayload.length > PANZER_IA_SENTINEL.heuristics.maxStringLength) {
+                console.warn("🤖⚠️ IA Sentinel: Soglia massima lunghezza payload superata.");
+                return { safe: false, code: 'PAYLOAD_OVERFLOW' };
+            }
+
+            // 🔎🔡 Verifica pattern euristici
+            for (const pattern of PANZER_IA_SENTINEL.heuristics.injectionPatterns) {
+                if (pattern.test(inputPayload)) {
+                    console.warn(`🤖🚨 IA Sentinel: Pattern anomalo intercettato -> ${pattern}`);
+                    return { safe: false, code: 'HEURISTIC_ANOMALY_DETECTED' };
+                }
+            }
+
+            return { safe: true, code: 'CLEAN' };
+
+        } catch (err) {
+🏴‍☠️ Anti-profiling: 
+            const cleanErr = Object.create(Object.prototype, {
+                message: { value: "IA Sentinel: Eccezione isolata nel perimetro euristico", enumerable: true },
+                stack: { value: undefined, enumerable: false }
+            });
+            Object.freeze(cleanErr);
+
+            console.warn("🔬⚠️ SW Forensic: Sentinel Exception...", cleanErr);
+            return { safe: false, code: 'SENTINEL_EXCEPTION' };
+
+        } finally {
+            if (typeof injectTimingNoise === 'function') {
+                await injectTimingNoise(startForensicTime, 20);
+            }
+        }
+    }
+});
+```
+
+</details>
+
+---
+
+## 🪖👮 11-2. MP-AI PANZER GUARD:
+- 🧩 Descrizione del Modulo
+L'unita MP-AI ( Military Police Artificial Intelligence ) 🪖👮, funge da sovrintendente alla sicurezza di bordo 🛡️ e pattuglia costantemente l'intero sistema Panzer 🚜.          
+Il suo compito principale è prevenire manomissioni, ispezioni non autorizzate e attacchi di iniezione di codice malevolo 💉☣️.
+
+- 🎯 Funzionalita Principali:
+   - 🔍 DevTools Detector:     
+Rileva istantaneamente l'apertura degli strumenti di sviluppo 🛠️ tramite il monitoraggio delle dimensioni del viewport 📐, registrando gli eventi di ispezione 🚨.
+
+   - 🛑 Anti-Script Injection:    
+ Sfrutta un MutationObserver 👁️ per intercettare e rimuovere al volo qualsiasi tag <script> 📜 non preventivamente approvato (data-mpai-approved) ❌.
+
+   - 🌐 Fetch Interceptor:    
+Sovrascrive il metodo globale fetch 🔄 per analizzare ogni richiesta di rete in uscita 🛰️ e bloccare protocolli pericolosi (javascript:, data:) 🚫.
+
+   - ✉️ Message Security: Filtra ed esamina tutti gli eventi window.postMessage 📩, verificando sia l'origine origin 🌍 sia la presenza della firma di verifica MP-AI ✍️.
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+flowchart TD
+    %% NODI INIZIALI ED EVENTI
+    Start(["🚀 Boot MP-AI Panzer Guard 🪖👮"])::::boot --> FreezeCfg["🧊 Freeze Configurazione & Export API"]
+    FreezeCfg --> Submodules["⚙️ Inizializzazione Moduli di Pattuglia"]
+
+    %% SUBMODULE 1: DEVTOOLS
+    Submodules --> DevTools["🔍 DevTools Detector Loop 🛠️"]
+    DevTools --> CheckResize{"📐 Window Delta > Threshold?"}
+    CheckResize -- "Sì 🔴" --> WarnDevTools["🚨 Log Warning: Panzer Sotto Sorveglianza!"]
+    CheckResize -- "No 🟢" --> NormalState["✅ Stato Nominale"]
+
+    %% SUBMODULE 2: ANTI-INJECTION
+    Submodules --> Injection["🛡️ MutationObserver (Anti-Script) ☣️"]
+    Injection --> ScriptAdded{"📜 Nuovo Tag <script> nel DOM?"}
+    ScriptAdded -- "Ha data-mpai-approved 🟢" --> AllowScript["✅ Script Autorizzato & Eseguito"]
+    ScriptAdded -- "Senza Flag 🔴" --> RemoveScript["🛑 Block & Remove Node da DOM"]
+
+    %% SUBMODULE 3: FETCH INTERCEPTOR
+    Submodules --> FetchInt["🌐 Fetch Interceptor Override 🛰️"]
+    FetchInt --> FetchCall{"🔎 Ispezione URL Chiamata"}
+    FetchCall -- "Contiene javascript: o data: 🔴" --> RejectFetch["⛔ Reject Promise (Security Policy)"]
+    FetchCall -- "URL Sicuro 🟢" --> ExecFetch["✅ Esegui Fetch Originale"]
+
+    %% SUBMODULE 4: MESSAGE SECURITY & SENTINEL
+    Submodules --> MsgSec["📩 Message Listener Security ✉️"]
+    MsgSec --> MsgRecv{"📩 Ricezione window.postMessage"}
+    MsgRecv --> CheckOrigin{"🌍 Origine Autorizzata?"}
+    CheckOrigin -- "No 🔴" --> DropMsg["🚫 Scarta Messaggio"]
+    CheckOrigin -- "Sì 🟢" --> CheckSignature{"✍️ Presenza mpaiVerified: true?"}
+    CheckSignature -- "Assente 🔴" --> WarnUnverified["⚠️ Log Warning: Payload non firmato"]
+    CheckSignature -- "Verificato 🟢" --> ProcessSentinel["🤖 Processing IA Sentinel Core Payload ✅"]
+
+    %% STILI GRAFICI MERMAID
+    classDef boot fill:#1a1a2e,stroke:#00fff5,stroke-width:2px,color:#fff;
+    classDef danger fill:#4a0e17,stroke:#ff2a2a,stroke-width:1px,color:#fff;
+    classDef success fill:#0b3c5d,stroke:#328cc1,stroke-width:1px,color:#fff;
+```
+
+</details>
+
+<details>
+<summary><b>🔹🤖 Code Example 🔡🪖👮</b>
+</summary>
+<br>
+
+```javascript
+/* ==========================================================================
+   🪖👮 MP-AI PANZER GUARD 🛡️⚡ Modulo di Sicurezza, Controllo ed Anti-Tampering di Bordo 🚜💥
+   ========================================================================== */
+
+const MPAI_Guard = (function () {
+  'use strict';
+
+  // ⚙️ CONFIGURAZIONE DI PATTUGLIA (IMMUTABILE) 🧊
+  const CONFIG = Object.freeze({
+    badge: '🪖👮 [MP-AI Panzer Guard]:',
+    devtoolsThreshold: 160,
+    allowedOrigins: Object.freeze([window.location.origin])
+  });
+
+  // 🔍 1. DETECTOR DEVTOOLS (ISPEZIONE NON AUTORIZZATA) 🛠️
+  function initDevToolsDetector() {
+    let devtoolsOpen = false;
+    const threshold = CONFIG.devtoolsThreshold;
+
+    const check = function () {
+      const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+      const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+
+      if ((widthThreshold || heightThreshold) && !devtoolsOpen) {
+        devtoolsOpen = true;
+        console.warn(`${CONFIG.badge} 🚨 ATTENZIONE! Apertura DevTools rilevata! Stato del Panzer sotto sorveglianza speciale! 👁️‍🗨️`);
+      } else if (!(widthThreshold || heightThreshold) && devtoolsOpen) {
+        devtoolsOpen = false;
+        console.log(`${CONFIG.badge} ✅ DevTools chiusi. Ripristinato pattugliamento standard di bordo. 🚜`);
+      }
+    };
+
+    window.addEventListener('resize', check);
+    setInterval(check, 1000);
+  }
+
+  // 🛡️ 2. ANTI-SCRIPT INJECTION (MUTATION OBSERVER) ☣️
+  function initAntiInjection() {
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.tagName === 'SCRIPT') {
+            // 🚫 Blocca script non provvisti del flag di autorizzazione MP-AI
+            if (!node.hasAttribute('data-mpai-approved')) {
+              console.error(`${CONFIG.badge} 🛑 TENTATIVO DI INIEZIONE BLOCATO! Script non autorizzato rimosso:`, node);
+              node.parentNode.removeChild(node);
+            } else {
+              console.log(`${CONFIG.badge} 🟢 Script approvato ed autorizzato dall'MP-AI. 📜`);
+            }
+          }
+        });
+      });
+    });
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  // 🛰️ 3. INTERCETTORE FETCH (SICUREZZA RETE) 🌐
+  function initFetchInterceptor() {
+    const originalFetch = window.fetch;
+
+    window.fetch = async function (...args) {
+      let [resource] = args;
+      const url = typeof resource === 'string' ? resource : resource.url;
+
+      console.log(`${CONFIG.badge} 🔎 Ispezione traffico di rete Fetch -> ${url}`);
+
+      // 💥 Controllo di sicurezza su schemi ed endpoint a rischio
+      if (url.startsWith('javascript:') || url.startsWith('data:text/html')) {
+        console.error(`${CONFIG.badge} ⛔ MINACCIA RILEVATA! Richiesta Fetch malevola bloccata: ${url}`);
+        return Promise.reject(new Error('🪖👮 MP-AI Security Policy: Fetch Request Intercepted & Blocked!'));
+      }
+
+      return originalFetch.apply(this, args);
+    };
+  }
+
+  // 📩 4. FILTRO MESSAGGI ED EVENTI DI BORDO ✉️
+  function initMessageSecurity() {
+    window.addEventListener('message', function (event) {
+      // 🌍 Validazione Origine
+      if (CONFIG.allowedOrigins.length > 0 && !CONFIG.allowedOrigins.includes(event.origin)) {
+        console.warn(`${CONFIG.badge} ⚠️ Messaggio scartato: provenienza non autorizzata da [${event.origin}] 🚫`);
+        return;
+      }
+
+      // ✍️ Validazione Firma e Dati
+      if (!event.data || typeof event.data !== 'object' || !event.data.mpaiVerified) {
+        console.warn(`${CONFIG.badge} ⚠️ Payload non verificato o privo della sigilla MP-AI! 🔒`);
+      } else {
+        console.log(`${CONFIG.badge} 📩 Messaggio cifrato e verificato ricevuto con successo! ✅`);
+      }
+    }, true);
+  }
+
+  // 🚀 AVVIO SISTEMI DI PROTEZIONE MP-AI
+  function boot() {
+    console.log(`${CONFIG.badge} 🚀 Unità di Polizia Militare attiva! Controllo di sicurezza totale sul Panzer avviato! 🚜💥`);
+    initDevToolsDetector();
+    initAntiInjection();
+    initFetchInterceptor();
+    initMessageSecurity();
+  }
+
+  // 🧊 ESPOSTO IMMUTABILE PER EVITARE TAMPERING DA CONSOLE
+  return Object.freeze({
+    boot: boot
+  });
+})();
+
+// 🎯 Attivazione automatica del MP-AI Panzer Guard
+MPAI_Guard.boot();
+
+
+/* ==========================================================================
+   🤖🪖👮 CODE EXAMPLE:
+   Esempio di invio messaggio sicuro verificato dall'MP-AI Guard
+   ========================================================================== */
+
+// 1. Creazione di un messaggio con firma di sicurezza MP-AI e Freeze 🧊
+const sentinelPayload = Object.freeze({
+  mpaiVerified: true,
+  agent: '🤖 IA Sentinel Core Extension',
+  status: 'PATTUGLIAMENTO_OK',
+  timestamp: Date.now()
+});
+
+// 2. Inizio trasmissione sicura verso il Panzer 🚜
+window.postMessage(sentinelPayload, window.location.origin);
+
+```
+
+</details>
+
 ***
 
 ## 🏛️🗺️ 12. GEOFENCING PASSIVO SILENZIOSO<br>( 🏷️ ENDER TAG )
