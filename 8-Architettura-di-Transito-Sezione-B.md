@@ -856,7 +856,7 @@ flowchart TD
 
 ```javascript
 /* ==========================================================================
-   🛡️ SEZIONE 15: DIAGNOSTIC & AUDIT LOG CONTROLLER
+ * 📒🛡️ DIAGNOSTIC & AUDIT LOG CONTROLLER
    ========================================================================== */
 
 const DiagnosticController = (() => {
