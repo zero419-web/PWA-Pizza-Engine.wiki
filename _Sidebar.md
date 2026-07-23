@@ -25,6 +25,7 @@
 <sub><br>**🖨️ Modello pronto ed esecutivo per i dirigenti 💼**</sub>
 
 * 🧞 **[Capitolo 7: Estensione Zero-Trust 🔐](8-architettura-di-transito)**
+*  🧞‍♀️ **[Sezione B](8-Architettura-di-Transito-Sezione-B)**
 <sub><br>**🌀🧪 Concept: Architetturale e Framework di Sicurezza per le PA 🏛️**</sub>
 
 * 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
