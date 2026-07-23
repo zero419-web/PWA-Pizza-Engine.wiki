@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v1.2
+>       - 🔃 Last Revision: v1.3
 
 ---
 
@@ -222,15 +222,15 @@ Object.freeze(PANZER_AUDIT_DOS_SHIELD);
 
 ---
 
-## 📄✂️ 14. Client-Side Modular Redaction & 📡 Inter-Office P2P Sync Engine
-- 🔐 In contesti ad alta riservatezza ( *Zero-Trust* ), il trasferimento di estratti di atti amministrativi tra postazioni di lavoro ( `es. scambio inter-ufficio in Intranet` ) richiede una disciplina rigorosa:
+## 📄✂️ 14. Client-Side Modular Redaction, Practice Lifecycle Payload & 📡 Inter-Office P2P Sync Engine
 
-- 📄✂️ Censura Modulare & Estensibile in RAM:<br>I filtri di mascheramento non sono rigidi, ma definiti tramite un registry dinamico di regole e 🏛️ Profili Ufficio ( `es. Ufficio Tributi, Polizia Locale, Anagrafe` ).     
-Il documento sorgente viene censurato in RAM in base al profilo di destinazione e il buffer originale viene subito azzerato tramite .fill(0).
+- 🔐 In contesti ad alta riservatezza ( *Zero-Trust* ), il trasferimento di fascicoli amministrativi e il passaggio di carico di pratiche tra postazioni di lavoro ( `es. scambio inter-ufficio tra Protocollo, Anagrafe, Tributi e Polizia Locale` ) richiede una disciplina rigorosa:
 
-- 📄📡 Handshake P2P Zero-Server ( WebRTC + DTLS ):<br>La trasmissione avviene direttamente tra le **due postazioni tramite un'architettura P2P pura.**.   
-Non vi sono server *STUN/TURN* o intermediari:<br>l'Handshake di rete e di cifratura ( `DTLS/ECDHE` ) avviene scambiando due stringhe compatte ( `Base64` ) tra l'ufficio mittente e quello destinatario.
+- 📦📄✂️ Fascicolo Digitale, Iter & Censura Modulare in RAM:<br>L'engine non gestisce semplici estratti testuali, ma un vero e proprio **Payload di Carico Pratica** ( `metadati di protocollo, stato avanzamento iter, storico lavorazioni e documenti allegati PDF / PDF firmati digitalmente .p7m` ).  
+I filtri di mascheramento sono definiti tramite un registry dinamico di regole e ➕🏛️ Profili Ufficio ( `es. Ufficio Tributi, Polizia Locale, Anagrafe` ). Il testo sorgente viene censurato selettivamente in RAM in base al profilo di destinazione, e ogni buffer temporaneo originale viene subito azzerato e bonificato tramite `.fill(0)`. 🧽
 
+- 📑📡 Handshake & Trasmissione P2P Chunked Zero-Server ( WebRTC + DTLS ):<br>La trasmissione del fascicolo completo e dei relativi allegati binari ( `PDF e PDF Firmati Digitalmente` ) avviene direttamente tra le **due postazioni tramite un'architettura P2P pura a frammenti (Chunked)**.  
+Non vi sono server *STUN/TURN* o intermediari remoti:<br>l'Handshake di rete e di cifratura ( `DTLS/ECDHE` ) avviene scambiando due stringhe compatte ( `Base64` ) tra l'ufficio mittente e quello destinatario, mentre il trasferimento dei file binari e dell'iter avviene ad alte prestazioni sul canale cifrato nativo in rete locale LAN.
 
 <details>
 <summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
@@ -240,28 +240,35 @@ Non vi sono server *STUN/TURN* o intermediari:<br>l'Handshake di rete e di cifra
 ```mermaid
 sequenceDiagram
     autonumber
-    actor PCA as 💻 PC A ( es. Mittente: Uff. Anagrafe )
-    participant RED as 📄✂️RedactionEngine Modulare
-    participant RAMA as 🧠 RAM PC A
-    actor PCB as 💻 PC B (Ricevente: Uff. Tributi)
+    actor PCA as 💻 PC A (Ufficio Mittente)
+    participant RED as ✂️ Redaction Engine (RAM)
+    participant DC as 🔒 RTCDataChannel (DTLS)
+    actor PCB as 💻 PC B (Ufficio Destinatario)
 
-    Note over PCA,RED: 1. ⚙️ REGISTRAZIONE REGOLAMENTARE & PROFILO
-    PCA->>RED: 🎯 Selezione Profilo Censura (es. "UFF_TRIBUTI")
-    RED->>RAMA: 🧹 Applica regole dinamiche associate (CF, IBAN, ecc.)
+    Note over PCA,RED: 1. 📂 ASSEMBLAGGIO FASCICOLO & CENSURA IN RAM
+    PCA->>RED: 📜 Testo Pratica + 📑 PDF / 🖋️ PDF Firmato
+    RED->>RED: 🧹 Filtro Modulare dinamico basato sul Profilo Ufficio
+    RED->>PCA: 📦 Payload di Carico Pratica pronto in RAM
 
-    Note over PCA,RAMA: 2. 🧽 BONIFICA SORGENTE IN RAM
-    RAMA->>RAMA: 💥 Zeronizzazione memoria buffer originale (.fill(0))
+    Note over PCA,PCB: 2. 🤝 HANDSHAKE P2P WEBRTC (ZERO-SERVER)
+    PCA->>PCA: 🔑 Genera offerSignal (SDP + mDNS ICE Candidates locali)
+    PCA->>PCB: 📦 Invia offerSignal Base64 (via QR / Protocollo / Chat interna)
+    PCB->>PCB: 🔍 Valida Offerta e genera answerSignal Base64
+    PCB->>PCA: 📨 Restituisce answerSignal Base64
 
-    Note over PCA,PCB: 3. 🤝 HANDSHAKE P2P ZERO-SERVER WEBRTC
-    PCA->>PCA: 🔑 Genera OFFERTA SDP + Certificato DTLS in RAM
-    PCA->>PCB: 📦 Invia OFFERTA ( Base64 ) con meta ( es. Mittente: Anagrafe -> Tributi )
-    PCB->>PCB: 🔍 Valida profilo destinazione e genera RISPOSTA SDP
-    PCB->>PCA: 📨 Invia RISPOSTA ( Base64 )
+    Note over PCA,PCB: 3. 🚀 TRASMISSIONE CIFRATA P2P CHUNKED DIRECT-TO-RAM
+    PCA->>DC: 🔗 Canale DTLS/ECDHE stabilito in LAN (iceServers: [])
+    PCA->>DC: 📤 Invio Metadati Pratica + Iter (JSON)
+    loop Frammenti Binari Allegati (32 KiB Chunk)
+        PCA->>DC: 📦 Chunk Binario PDF / Documento Firmato
+        DC->>PCB: 📥 Ricezione & Append in RAM
+    end
+    PCA->>DC: 📤 Signal EOF Transfer
 
-    Note over PCA,PCB: 4. 🔒 CANALE DTLS E TRASMISSIONE CIFRATA
-    PCA->>PCB: 🔗 Connessione DTLS/ECDHE stabilita in RAM
-    PCA->>PCB: 📤 Invio Payload Censurato Modulare
-    PCA->>PCA: 🗑️ Chiusura canale e distruzione chiavi di sessione
+    Note over PCA,PCB: 4. 🏁 RICEZIONE, RICOSTRUZIONE & BONIFICA RAM
+    PCB->>PCB: 🧩 Assemblaggio Blob Pratica & Salvataggio Locale
+    PCA->>PCA: 💥 Zeronizzazione aggressiva di tutti i Buffer (.fill(0))
+    PCB->>PCB: 🗑️ Autodistruzione Canale e Pulizia Memoria Volatile
 ```
 
 </details>
@@ -272,20 +279,24 @@ sequenceDiagram
 <br>
 
 ```javascript
-/**
+ /**
  * ⚙️🪖 PANZER CORE FRAMEWORK v7.6+
  * 
  * 📖 14. 📄✂️ Client-Side Modular Redaction & 📄📡 Inter-Office P2P Sync Engine
  * 
- * 🛡️ Modulo PWA Zero-Trust per la censura modulare/estensibile di dati sensibili in RAM
+ * 🛡️ Modulo PWA Zero-Trust per la censura modulare/estensibile di dati sensibili in RAM,
+ * 📑 gestione del Payload di Carico Pratica (Iter, Metadati, PDF e PDF Firmati Digitalmente)
  * 📡 e lo scambio P2P cifrato (WebRTC/DTLS) diretto tra uffici della PA senza server intermedi.
  */
 
 const PANZER_REDACT_P2P_SYNC = (function () {
     "use strict";
 
+    // ⚙️ Dimensione ottimale di ciascun frammento binario su RTCDataChannel (32 KiB)
+    const CHUNK_SIZE = 32 * 1024;
+
     // =========================================================================
-    // ✂️ REGISTRY MODULARE DI CENSURA ( Estensibile per vario tipo e Ufficio )
+    // 📒✂️ REGISTRY MODULARE DI CENSURA ( Estensibile per vario tipo e Ufficio )
     // =========================================================================
 
     const _rulesRegistry = new Map();
@@ -305,7 +316,7 @@ const PANZER_REDACT_P2P_SYNC = (function () {
     }
 
     /**
-     * 🏛️ Associa un profilo d'ufficio ad un insieme specifico di regole di censura
+     * ➕🏛️ Associa un profilo d'ufficio ad un insieme specifico di regole di censura
      * @param {string} idUfficio - Es. "UFF_TRIBUTI", "UFF_ANAGRAFE", "UFF_LEGALE"
      * @param {Array<string>} listaIdRegole - Regole attive per l'ufficio
      */
@@ -316,14 +327,14 @@ const PANZER_REDACT_P2P_SYNC = (function () {
         _officeProfiles.set(idUfficio, Object.freeze([...listaIdRegole]));
     }
 
-    // 📌 Regole di base pre-caricate
+    // ⚙️📌 Regole di base pre-caricate
     registraRegolaCensura("CF", /[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]/gi, "[CF_OSCURATO]");
     registraRegolaCensura("IBAN", /IT\d{2}[A-Z]\d{10}[0-9A-Z]{12}/gi, "[IBAN_OSCURATO]");
     registraRegolaCensura("EMAIL", /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/gi, "[EMAIL_OSCURATA]");
     registraRegolaCensura("PHONE", /(?:\+39\s?)?3\d{2}[\s\-]?\d{6,7}/g, "[TEL_OSCURATO]");
     registraRegolaCensura("TARGA", /[A-Z]{2}\d{3}[A-Z]{2}/gi, "[TARGA_OSCURATA]");
 
-    // 🏬 Profili Ufficio Predefiniti
+    // ⚙️🏬 Profili Ufficio Predefiniti
     definisciProfiloUfficio("STANDARD_PA", ["CF", "IBAN", "EMAIL", "PHONE"]);
     definisciProfiloUfficio("UFF_TRIBUTI", ["CF", "IBAN", "PHONE"]);
     definisciProfiloUfficio("UFF_POLIZIA_LOCALE", ["CF", "TARGA", "PHONE"]);
@@ -348,7 +359,7 @@ const PANZER_REDACT_P2P_SYNC = (function () {
     }
 
     // =========================================================================
-    // 📡 CORE WEBRTC P2P HANDSHAKE ENGINE ( ZERO-SERVER INTER-UFFICIO )
+    // ⚙️📡 CORE WEBRTC P2P HANDSHAKE ENGINE ( ZERO-SERVER INTER-UFFICIO )
     // =========================================================================
 
     /**
@@ -358,6 +369,7 @@ const PANZER_REDACT_P2P_SYNC = (function () {
         // 🛑 Server STUN/TURN disabilitati per vincolare il traffico alla sola rete locale
         const pc = new RTCPeerConnection({ iceServers: [] });
         const dc = pc.createDataChannel("panzer-inter-office-p2p", { ordered: true });
+        dc.binaryType = "arraybuffer"; // 👈 Configurazione cruciale per il trasferimento dei PDF binari
 
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
@@ -409,7 +421,7 @@ const PANZER_REDACT_P2P_SYNC = (function () {
     }
 
     // =========================================================================
-    // 🚀 INTERFACCIA PUBBLICA
+    // 🧊🚀 INTERFACCIA PUBBLICA
     // =========================================================================
     return Object.freeze({
 
@@ -420,28 +432,78 @@ const PANZER_REDACT_P2P_SYNC = (function () {
         aggiungiProfiloUfficio: definisciProfiloUfficio,
 
         /**
-         * 📦 1. PREPARAZIONE, CENSURA MODULARE & OFFERTA ( PC A - Ufficio Mittente )
+         * 📦 1. PREPARAZIONE FASCICOLO, CENSURA MODULARE & OFFERTA ( PC A - Ufficio Mittente )
+         * @param {string} idPratica - Identificativo Pratica
+         * @param {ArrayBuffer} plainTextBuffer - Buffer testuale con il contenuto della pratica
+         * @param {Object} documenti - Oggetto contenente file PDF e PDF Firmati { pdfFile: File, pdfFirmatoFile: File }
+         * @param {Object} opzioni - Opzioni di instradamento e storico { daUfficio, aUfficio, profiloCensura, statoIter, storicoLavorazioni }
          */
-        async creaSessioneInizioP2P(idPratica, plainBuffer, opzioni = { daUfficio: "GENERICO", aUfficio: "GENERICO", profiloCensura: "STANDARD_PA" }) {
+        async creaSessioneInizioP2P(idPratica, plainTextBuffer, documenti = {}, opzioni = {}) {
             let estrattoTestuale = null;
             let testoCensurato = null;
 
+            // Buffer binari locali per la sessione
+            let pdfBuffer = null;
+            let pdfFirmatoBuffer = null;
+
+            const opts = Object.assign({
+                daUfficio: "GENERICO",
+                aUfficio: "GENERICO",
+                profiloCensura: "STANDARD_PA",
+                statoIter: "IN_TRASFERIMENTO",
+                storicoLavorazioni: []
+            }, opzioni);
+
             try {
-                if (!idPratica || !plainBuffer || plainBuffer.byteLength === 0) {
+                if (!idPratica || !plainTextBuffer || plainTextBuffer.byteLength === 0) {
                     throw new Error("❌ ERR_PARAMETRI_INVALIDI");
                 }
 
-                // 🧠 Censura Modulare in RAM basata sul profilo scelto
+                // 🧠 Censura Modulare del testo in RAM basata sul profilo d'ufficio selezionato
                 const decoder = new TextDecoder("utf-8");
-                estrattoTestuale = decoder.decode(new Uint8Array(plainBuffer, 0, Math.min(plainBuffer.byteLength, 4096)));
-                testoCensurato = eseguiCensuraModulare(estrattoTestuale, opzioni.profiloCensura);
+                estrattoTestuale = decoder.decode(new Uint8Array(plainTextBuffer, 0, Math.min(plainTextBuffer.byteLength, 8192)));
+                testoCensurato = eseguiCensuraModulare(estrattoTestuale, opts.profiloCensura);
 
-                const payload = Object.freeze({
+                // 📑 Estrazione ed elaborazione buffer PDF (se presenti)
+                let metaPdf = null;
+                if (documenti.pdfFile && documenti.pdfFile instanceof File) {
+                    pdfBuffer = await documenti.pdfFile.arrayBuffer();
+                    metaPdf = {
+                        nome: documenti.pdfFile.name,
+                        tipo: "application/pdf",
+                        dimensione: documenti.pdfFile.size,
+                        totaleChunk: Math.ceil(documenti.pdfFile.size / CHUNK_SIZE)
+                    };
+                }
+
+                // 🖋️ Estrazione ed elaborazione buffer PDF Firmato Digitalmente (.p7m / PAdES)
+                let metaPdfFirmato = null;
+                if (documenti.pdfFirmatoFile && documenti.pdfFirmatoFile instanceof File) {
+                    pdfFirmatoBuffer = await documenti.pdfFirmatoFile.arrayBuffer();
+                    metaPdfFirmato = {
+                        nome: documenti.pdfFirmatoFile.name,
+                        tipo: documenti.pdfFirmatoFile.type || "application/pkcs7-mime",
+                        dimensione: documenti.pdfFirmatoFile.size,
+                        totaleChunk: Math.ceil(documenti.pdfFirmatoFile.size / CHUNK_SIZE)
+                    };
+                }
+
+                // 📋 Costruzione Payload di Carico Pratica
+                const payloadPraticaMeta = Object.freeze({
                     idPratica: idPratica,
-                    daUfficio: opzioni.daUfficio,
-                    aUfficio: opzioni.aUfficio,
-                    profiloCensuraApplicato: opzioni.profiloCensura,
+                    daUfficio: opts.daUfficio,
+                    aUfficio: opts.aUfficio,
+                    profiloCensuraApplicato: opts.profiloCensura,
+                    statoIter: opts.statoIter,
+                    storicoLavorazioni: Object.freeze([...opts.storicoLavorazioni, {
+                        azione: "TRASFERIMENTO_P2P_AVVIATO",
+                        da: opts.daUfficio,
+                        a: opts.aUfficio,
+                        timestamp: Date.now()
+                    }]),
                     contenutoCensurato: testoCensurato,
+                    allegatoPdf: metaPdf,
+                    allegatoPdfFirmato: metaPdfFirmato,
                     timestamp: Date.now()
                 });
 
@@ -451,43 +513,107 @@ const PANZER_REDACT_P2P_SYNC = (function () {
                 return Object.freeze({
                     success: true,
                     offerSignal: offerSignal, // 🔑 Stringa Base64 per PC B
-                    _internalCtx: { peerConnection, dataChannel, payload }
+                    _internalCtx: { 
+                        peerConnection, 
+                        dataChannel, 
+                        payloadPraticaMeta, 
+                        pdfBuffer, 
+                        pdfFirmatoBuffer 
+                    }
                 });
 
             } finally {
-                // 💥 Bonifica aggressiva in RAM dei buffer temporanei
-                if (plainBuffer && plainBuffer.byteLength > 0) {
-                    try { new Uint8Array(plainBuffer).fill(0); } catch (_) {}
+                // 💥 Anti-Profiling: Bonifica aggressiva in RAM dei buffer temporanei usati per la censura
+                if (plainTextBuffer && plainTextBuffer.byteLength > 0) {
+                    try { new Uint8Array(plainTextBuffer).fill(0); } catch (_) {}
                 }
                 estrattoTestuale = null;
                 testoCensurato = null;
-                plainBuffer = null;
+                plainTextBuffer = null;
             }
         },
 
         /**
-         * 📤 2. TRASMISSIONE P2P FINALE ( PC A )
+         * 📤 2. TRASMISSIONE P2P CHUNKED DEL FASCICOLO PRATICA & ALLEGATI BINARI ( PC A )
          */
-        async trasmettiPayloadInP2P(ctxSessione, answerSignalBase64) {
+        async trasmettiPayloadInP2P(ctxSessione, answerSignalBase64, onProgress = null) {
             if (!ctxSessione || !ctxSessione._internalCtx || !answerSignalBase64) {
                 throw new Error("❌ ERR_SESSIONE_O_RISPOSTA_NON_VALIDA");
             }
 
-            const { peerConnection, dataChannel, payload } = ctxSessione._internalCtx;
+            const { 
+                peerConnection, 
+                dataChannel, 
+                payloadPraticaMeta, 
+                pdfBuffer, 
+                pdfFirmatoBuffer 
+            } = ctxSessione._internalCtx;
 
             return new Promise((resolve, reject) => {
-                dataChannel.onopen = () => {
-                    // 🔐 Invio dati sul canale cifrato DTLS
-                    dataChannel.send(JSON.stringify(payload));
+                dataChannel.onopen = async () => {
+                    try {
+                        // 1. Invia Metadati Fascicolo Pratica ed Iter (JSON)
+                        dataChannel.send(JSON.stringify({ type: "META_PRATICA", data: payloadPraticaMeta }));
 
-                    // 🗑️ Chiusura pulita delle risorse e rimozione chiavi dalla RAM
-                    setTimeout(() => {
-                        try {
-                            dataChannel.close();
-                            peerConnection.close();
-                        } catch (_) {}
-                        resolve(Object.freeze({ status: "P2P_TRANSMITTED_SUCCESSFULLY", officeVerified: true }));
-                    }, 300);
+                        // Helper interno per l'invio binario a chunk con gestione Backpressure
+                        const trasmettiBufferChunked = async (buffer, targetType) => {
+                            if (!buffer || buffer.byteLength === 0) return;
+
+                            dataChannel.send(JSON.stringify({ type: "START_STREAM", target: targetType }));
+
+                            const totalBytes = buffer.byteLength;
+                            let offset = 0;
+
+                            while (offset < totalBytes) {
+                                const slice = buffer.slice(offset, offset + CHUNK_SIZE);
+
+                                // Controllo Backpressure della memoria buffer del socket WebRTC
+                                while (dataChannel.bufferedAmount > 1024 * 1024) {
+                                    await new Promise(r => setTimeout(r, 40));
+                                }
+
+                                dataChannel.send(slice);
+                                offset += CHUNK_SIZE;
+
+                                if (typeof onProgress === "function") {
+                                    onProgress({ target: targetType, progress: Math.min(100, Math.round((offset / totalBytes) * 100)) });
+                                }
+                            }
+
+                            dataChannel.send(JSON.stringify({ type: "EOF_STREAM", target: targetType }));
+                        };
+
+                        // 2. Invio del PDF standard (se allegato)
+                        if (pdfBuffer) {
+                            await trasmettiBufferChunked(pdfBuffer, "PDF");
+                        }
+
+                        // 3. Invio del PDF Firmato Digitalmente (se allegato)
+                        if (pdfFirmatoBuffer) {
+                            await trasmettiBufferChunked(pdfFirmatoBuffer, "PDF_FIRMATO");
+                        }
+
+                        // Signal EOF finale fascicolo
+                        dataChannel.send(JSON.stringify({ type: "EOF_FASCICOLO" }));
+
+                        // 🗑️ Bonifica aggressiva dei buffer binari e chiusura canale
+                        setTimeout(() => {
+                            if (pdfBuffer) {
+                                try { new Uint8Array(pdfBuffer).fill(0); } catch (_) {}
+                            }
+                            if (pdfFirmatoBuffer) {
+                                try { new Uint8Array(pdfFirmatoBuffer).fill(0); } catch (_) {}
+                            }
+                            try {
+                                dataChannel.close();
+                                peerConnection.close();
+                            } catch (_) {}
+                            resolve(Object.freeze({ status: "P2P_FASCICOLO_TRANSMITTED_SUCCESSFULLY", officeVerified: true }));
+                        }, 400);
+
+                    } catch (err) {
+                        reject(new Error("❌ ERR_DURING_P2P_TRANSMISSION: " + err.message));
+                    }
                 };
 
                 dataChannel.onerror = (err) => reject(new Error("❌ ERR_P2P_CHANNEL_ERROR: " + err));
@@ -497,39 +623,93 @@ const PANZER_REDACT_P2P_SYNC = (function () {
         },
 
         /**
-         * 📥 3. RICEZIONE & ACCETTAZIONE INTER-UFFICIO (PC B - Ufficio Destinatario)
+         * 📥 3. RICEZIONE, ASSEMBLE FASCICOLO & SALVATAGGIO IN RAM ( PC B - Ufficio Destinatario )
          */
-        async accettaOffertaERiceviP2P(offerSignalBase64) {
+        async accettaOffertaERiceviP2P(offerSignalBase64, onProgress = null) {
             if (!offerSignalBase64) throw new Error("❌ ERR_OFFERTA_MANCANTE");
 
             const { peerConnection, answerSignal } = await rispondiHandshakeRicevente(offerSignalBase64);
 
             const promiseRicezioneData = new Promise((resolve, reject) => {
-                const timeout = setTimeout(() => reject(new Error("⏱️ ERR_P2P_RECEIVE_TIMEOUT")), 30000);
+                const timeout = setTimeout(() => reject(new Error("⏱️ ERR_P2P_RECEIVE_TIMEOUT")), 90000);
+
+                let metaFascicolo = null;
+                let currentTargetStream = null;
+
+                // Accumulatori di Chunk Binari
+                let pdfChunkList = [];
+                let pdfFirmatoChunkList = [];
 
                 peerConnection.ondatachannel = (evt) => {
                     const receiveChannel = evt.channel;
-                    receiveChannel.onmessage = (msgEvt) => {
-                        clearTimeout(timeout);
-                        const payloadRicevuto = Object.freeze(JSON.parse(msgEvt.data));
+                    receiveChannel.binaryType = "arraybuffer";
 
-                        // 🗑️ Auto-distruzione del canale dopo la lettura
+                    receiveChannel.onmessage = (msgEvt) => {
+                        const payloadData = msgEvt.data;
+
+                        // 🅰️ Ricezione Pacchetti Binari (Chunk PDF)
+                        if (payloadData instanceof ArrayBuffer) {
+                            if (currentTargetStream === "PDF") {
+                                pdfChunkList.push(payloadData);
+                            } else if (currentTargetStream === "PDF_FIRMATO") {
+                                pdfFirmatoChunkList.push(payloadData);
+                            }
+                            return;
+                        }
+
+                        // 🅱️ Ricezione Pacchetti di Controllo JSON
+                        try {
+                            const parsed = JSON.parse(payloadData);
+
+                            if (parsed.type === "META_PRATICA") {
+                                metaFascicolo = parsed.data;
+                            } else if (parsed.type === "START_STREAM") {
+                                currentTargetStream = parsed.target;
+                            } else if (parsed.type === "EOF_STREAM") {
+                                currentTargetStream = null;
+                            } else if (parsed.type === "EOF_FASCICOLO") {
+                                clearTimeout(timeout);
+
+                                // Ricostruzione Blob PDF standard in RAM
+                                let pdfBlobFinal = null;
+                                if (pdfChunkList.length > 0 && metaFascicolo.allegatoPdf) {
+                                    pdfBlobFinal = new Blob(pdfChunkList, { type: metaFascicolo.allegatoPdf.tipo });
+                                }
+
+                                // Ricostruzione Blob PDF Firmato in RAM
+                                let pdfFirmatoBlobFinal = null;
+                                if (pdfFirmatoChunkList.length > 0 && metaFascicolo.allegatoPdfFirmato) {
+                                    pdfFirmatoBlobFinal = new Blob(pdfFirmatoChunkList, { type: metaFascicolo.allegatoPdfFirmato.tipo });
+                                }
+
+                                chiudiESalvaFascicolo({
+                                    metaPratica: metaFascicolo,
+                                    pdfBlob: pdfBlobFinal,
+                                    pdfFirmatoBlob: pdfFirmatoBlobFinal
+                                });
+                            }
+                        } catch (err) {
+                            reject(new Error("❌ ERR_PARSING_P2P_FASCICOLO: " + err.message));
+                        }
+                    };
+
+                    function chiudiESalvaFascicolo(risultatoFascicolo) {
                         setTimeout(() => {
                             try {
                                 receiveChannel.close();
                                 peerConnection.close();
                             } catch (_) {}
-                        }, 200);
+                        }, 250);
+                        resolve(Object.freeze(risultatoFascicolo));
+                    }
 
-                        resolve(payloadRicevuto);
-                    };
                     receiveChannel.onerror = (err) => reject(new Error("❌ ERR_RECEIVE_CHANNEL_ERROR: " + err));
                 };
             });
 
             return Object.freeze({
-                answerSignal: answerSignal, // 📨 Stringa Base64 da restituire a PC A
-                inAscolto: promiseRicezioneData // ⏳ Promise che restituisce il dato
+                answerSignal: answerSignal, // 📨 Stringa Base64 da restituire al PC A
+                inAscolto: promiseRicezioneData // ⏳ Promise con il Fascicolo Pratica assemblato
             });
         }
     });
