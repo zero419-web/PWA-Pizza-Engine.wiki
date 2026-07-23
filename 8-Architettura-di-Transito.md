@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v6.7
+>       - 🔃 Last Revision: v6.8
 
 ---
 
@@ -4701,5 +4701,6 @@ if (datiInChiaro) {
 👈 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
  - 🏛️💼 Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
 
-👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
- - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
+
+👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust 🔐 - Sezione B](8-Architettura-di-Transito-Sezione-B)**
+ - 🌀🧪 **Concept: architetturale e framework di sicurezza** per le **Pubbliche Amministrazioni** 🏛️ intenzionate ad adottare il modello.
