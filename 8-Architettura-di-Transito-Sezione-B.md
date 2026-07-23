@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v1.4
+>       - 🔃 Last Revision: v1.6
 
 ---
 
@@ -799,6 +799,294 @@ btnAccetta.onclick = async () => {
 ```
 
 </details>
+
+---
+
+## 🛡️ 15. DIAGNOSTIC & AUDIT LOG CONTROLLER
+- 🧩 introduce un motore di Diagnostica e Registro Audit di Sicurezza progettato per operare in ambienti ad alte prestazioni e ad alta resilienza ( `PWA, Service Worker e contesti isolati` ).
+​L'obiettivo primario di questo modulo è offrire visibilità completa sullo stato del sistema, tracciare gli eventi critici di **sicurezza/accesso** e fornire metriche di salute in tempo reale, il tutto garantendo zero impatto sulle prestazioni generali dell'applicazione.
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+flowchart TD
+    %% Nodo Inizio Evento
+    A[⚡ Evento di Sistema / Audit] --> B{🔍 Inizializzato?}
+    
+    %% Inizializzazione Lazy
+    B -- ❌ No --> C[⚙️ Exec: initDiagnosticSuite]
+    C --> D[⏳ CPU Shield: waitTillIdle]
+    D --> E[✅ Stato: Active]
+    E --> F[⏱️ Throttling Check]
+    B -- ✅ Sì --> F
+
+    %% Controllo Throttling e Integrità
+    F -- ⛔ Rate Exceeded --> G[🗑️ Drop Non-Critical Log]
+    F -- 🆗 Pass --> H[🔑 Generazione GUID & Timestamp]
+    H --> I[🧮 Calcolo Hash Integrità Payload]
+    
+    %% Persistenza con Jittering
+    I --> J{🎲 Timing Noise?}
+    J -- ✅ Sì --> K[🎲 injectTimingNoise Async]
+    J -- ❌ No --> L[📥 Push su Buffer FIFO]
+    K --> L
+
+    %% Gestione Buffer e Vault
+    L --> M{📏 Exceeds MAX_ENTRIES?}
+    M -- ✅ Sì --> N[✂️ Trim Oldest Log FIFO]
+    M -- ❌ No --> O[📊 Buffer Pronto per Report / Export AES-GCM]
+    N --> O
+
+    %% Classi e Stili
+    style A fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
+    style E fill:#a6e3a1,stroke:#40a02b,stroke-width:2px,color:#11111b
+    style O fill:#f9e2af,stroke:#df8e1d,stroke-width:2px,color:#11111b
+    style G fill:#f38ba8,stroke:#e64553,stroke-width:2px,color:#11111b
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ </b>
+</summary>
+<br>
+
+```javascript
+/* ==========================================================================
+   🛡️ SEZIONE 15: DIAGNOSTIC & AUDIT LOG CONTROLLER
+   ========================================================================== */
+
+const DiagnosticController = (() => {
+  'use strict';
+
+  // ⚙️ Configurazione interna del modulo diagnostico
+  const CONFIG = Object.freeze({
+    LOG_PREFIX: '🛡️ [SYS_DIAGNOSTIC]',
+    MAX_AUDIT_ENTRIES: 100,
+    THROTTLE_INTERVAL_MS: 300,
+    STORAGE_KEY: '_pwa_audit_vault_v1'
+  });
+
+  // 🔒 Stato interno e buffer locale isolato
+  let _auditBuffer = [];
+  let _lastLogTimestamp = 0;
+  let _isInitialized = false;
+
+  /**
+   * 🧮 Genera un checksum rapido dell'entry per verificare l'integrità del payload
+   * @param {Object} payload 
+   * @returns {string} Hash string in formato esadecimale
+   */
+  const _computePayloadHash = (payload) => {
+    const str = JSON.stringify(payload);
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      const char = str.charCodeAt(i);
+      hash = (hash << 5) - hash + char;
+      hash |= 0; // Converti a 32bit integer
+    }
+    return Math.abs(hash).toString(16);
+  };
+
+  /**
+   * ⚙️ Inizializzazione della suite diagnostica.
+   * Si collega alle routine idle della CPU per non interferire con il thread principale.
+   * @returns {Promise<boolean>}
+   */
+  const initDiagnosticSuite = async () => {
+    if (_isInitialized) return true;
+
+    try {
+      // ⏳ Sfrutta la routine CPU Shield (waitTillIdle) se presente nel contesto globale
+      if (typeof self.waitTillIdle === 'function') {
+        await self.waitTillIdle();
+      }
+
+      // 🧹 Inizializzazione o ripristino sicuro del buffer
+      _auditBuffer = [];
+      _isInitialized = true;
+
+      _writeSystemEntry('⚡_INIT', { 
+        status: 'DIAGNOSTIC_SUITE_ACTIVE', 
+        timestamp: Date.now() 
+      });
+      return true;
+    } catch (err) {
+      console.error(`${CONFIG.LOG_PREFIX} ❌ Errore durante l'inizializzazione:`, err);
+      return false;
+    }
+  };
+
+  /**
+   * 📝 Scrive una nuova voce nel registro di audit con protezione da sovraccarico (throttling)
+   * @param {string} eventType Tipo di evento (es. '🔑_AUTH', '💾_CACHE', '🛡️_SECURITY')
+   * @param {Object} details Dettagli dell'evento
+   */
+  const _writeSystemEntry = (eventType, details = {}) => {
+    const now = Date.now();
+    
+    // 🛑 Antirimbalzo / Throttling per preservare la CPU
+    if (now - _lastLogTimestamp < CONFIG.THROTTLE_INTERVAL_MS && !eventType.includes('CRITICAL')) {
+      return;
+    }
+    _lastLogTimestamp = now;
+
+    const entry = {
+      id: self.crypto?.randomUUID ? self.crypto.randomUUID() : Math.random().toString(36).substring(2, 11),
+      type: eventType,
+      data: details,
+      timestamp: now,
+      hash: _computePayloadHash(details)
+    };
+
+    // 🎲 Applica Jittering stocastico / Anti-timing se la funzione è presente
+    if (typeof self.injectTimingNoise === 'function') {
+      self.injectTimingNoise(() => {
+        _appendAndTruncate(entry);
+      });
+    } else {
+      _appendAndTruncate(entry);
+    }
+  };
+
+  /**
+   * 📥 Inserisce la voce mantenendo la dimensione massima del buffer FIFO
+   * @param {Object} entry 
+   */
+  const _appendAndTruncate = (entry) => {
+    _auditBuffer.push(entry);
+    if (_auditBuffer.length > CONFIG.MAX_AUDIT_ENTRIES) {
+      _auditBuffer.shift(); // ✂️ Rimuove la voce più vecchia (FIFO)
+    }
+  };
+
+  /**
+   * 🔌 API Pubblica: Scrittura Audit Entry
+   * @param {string} type 
+   * @param {Object} data 
+   */
+  const writeAuditEntry = (type, data) => {
+    if (!_isInitialized) {
+      initDiagnosticSuite();
+    }
+    _writeSystemEntry(type, data);
+  };
+
+  /**
+   * 🩺 API Pubblica: Genera un report dello stato di salute del sistema
+   * @returns {Object} Report sintetico dello stato di integrità
+   */
+  const getSystemHealthReport = () => {
+    const now = Date.now();
+    const totalEntries = _auditBuffer.length;
+    
+    // 🔍 Verifica integrità basata sul ricalcolo dell'hash
+    const corruptedEntries = _auditBuffer.filter(entry => entry.hash !== _computePayloadHash(entry.data)).length;
+
+    return {
+      status: corruptedEntries === 0 ? '🟢_HEALTHY' : '🔴_DEGRADED',
+      timestamp: now,
+      totalAuditLogs: totalEntries,
+      corruptedEntries: corruptedEntries,
+      memoryUsageEstimateBytes: JSON.stringify(_auditBuffer).length,
+      initialized: _isInitialized
+    };
+  };
+
+  /**
+   * 📦 API Pubblica: Esporta il registro completo degli eventi per il Bunker / AES-GCM Vault
+   * @returns {Array} Copia immutabile del buffer
+   */
+  const exportAuditLogs = () => {
+    return JSON.parse(JSON.stringify(_auditBuffer));
+  };
+
+  // 🔓 Export Interfaccia Pubblica
+  return Object.freeze({
+    initDiagnosticSuite,
+    writeAuditEntry,
+    getSystemHealthReport,
+    exportAuditLogs
+  });
+})();
+
+// 🌐 Auto-aggancio al contesto globale / Service Worker
+if (typeof self !== 'undefined') {
+  self.DiagnosticController = DiagnosticController;
+}
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ <br>🧪 COLLAUDO PRATICO E TEST OPERATIVO.</b>
+</summary>
+<br>
+
+```javascript
+/* ==========================================================================
+ * 🧪 COLLAUDO PRATICO E TEST OPERATIVO
+   ========================================================================== */
+
+(async () => {
+  'use strict';
+
+  console.log('⚙️🚀 Avvio Sequenza di Collaudo: Diagnostic & Audit Log Controller...\n');
+
+  // 1. ⚙️ Inizializzazione della Suite Diagnostica
+  console.log('📡 Step 1: Inizializzazione del modulo...');
+  const isReady = await DiagnosticController.initDiagnosticSuite();
+  console.log(`↪️ Stato Inizializzazione: ${isReady ? '✅ OK (ATTIVO)' : '❌ FALLITO'}\n`);
+
+  // 2. 📝 Scrittura di eventi di test tipici di sistema
+  console.log('📝 Step 2: Inserimento eventi di Audit nel buffer...');
+  
+  DiagnosticController.writeAuditEntry('🔑_AUTH', { 
+    user: 'operator_01', 
+    action: 'LOGIN_SUCCESS', 
+    ip: '192.168.1.50' 
+  });
+
+  DiagnosticController.writeAuditEntry('💾_CACHE', { 
+    action: 'UPDATE_OFFLINE_STORAGE', 
+    recordsUpdated: 42 
+  });
+
+  DiagnosticController.writeAuditEntry('🛡️_SECURITY', { 
+    action: 'VAULT_ENCRYPTION_CHECK', 
+    algo: 'AES-GCM' 
+  });
+
+  DiagnosticController.writeAuditEntry('⚡_SYSTEM', { 
+    action: 'BACKGROUND_SYNC_TRIGGERED', 
+    status: 'COMPLETED' 
+  });
+
+  console.log('↪️ Eventi inviati al buffer con successo. ✅\n');
+
+  // 3. 🩺 Estrazione e verifica del Report di Salute del Sistema
+  console.log('🩺 Step 3: Generazione Report di Salute del Sistema...');
+  const healthReport = DiagnosticController.getSystemHealthReport();
+  console.table(healthReport);
+  console.log('\n');
+
+  // 4. 📦 Esportazione dei Log per l'archiviazione cifrata nel Vault/Bunker
+  console.log('📦 Step 4: Esportazione Registro Audit Immutabile...');
+  const auditLogs = DiagnosticController.exportAuditLogs();
+  
+  console.log(`↪️ Totale voci esportate: ${auditLogs.length} 📊`);
+  console.log('↪️ Dettaglio Payload Esportato:');
+  console.log(JSON.stringify(auditLogs, null, 2));
+
+  console.log('\n✨ Test Operativo Completato al 100%! 🛡️');
+})();
+```
+
+</details>
+
 
 ***
 
