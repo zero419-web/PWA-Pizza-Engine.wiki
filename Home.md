@@ -595,7 +595,7 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 👉 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
  - 🏛️💼 Modello documentale pronto ed esecutivo per i **dirigenti della Pubblica Amministrazione.**
 
-👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust 🔐](8-architettura-di-transito)**
+👉 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust 🔐](8-architettura-di-transito)** & 🧞‍♀️ **[Sezione B](8-Architettura-di-Transito-Sezione-B)**
  - 🌀🧪 **Concept: architetturale e framework di sicurezza** per le **Pubbliche Amministrazioni** 🏛️ intenzionate ad adottare il modello.
 
 👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
