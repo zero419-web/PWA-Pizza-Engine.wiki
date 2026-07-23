@@ -9,7 +9,7 @@
 
 ---
 
-## 🎯 13. Offline Rate-Limiting & Dynamic HMAC Audit Chain ( Protezione DoS & Catena di Custodia in RAM )
+## 🎯 13. Offline Rate-Limiting & Dynamic 📒 HMAC Audit Chain 🔗 ( Protezione DoS & Catena di Custodia in RAM )
 - ​🧩 Il modulo `PANZER_AUDIT_DOS_SHIELD` si posiziona all'interno della pipeline di caricamento e svolge tre ruoli fondamentali:<br>**Verifica Anti-Flooding** ( SW Rate-Limiting* ):<br>Controlla le chiamate ravvicinate in un intervallo di tempo **T in RAM.**
 Se **l'utente/operatore 👤** ( `o uno script malevolo` ) **supera la soglia di burst** ( *es. max 5 tentativi in 10 secondi* ), la **pipeline viene bloccata immediatamente** prima di impegnare il **motore IA o la decifrazione estesa.**
 
@@ -225,10 +225,10 @@ Object.freeze(PANZER_AUDIT_DOS_SHIELD);
 ## 📄✂️ 14. Client-Side Modular Redaction & 📡 Inter-Office P2P Sync Engine
 - 🔐 In contesti ad alta riservatezza ( *Zero-Trust* ), il trasferimento di estratti di atti amministrativi tra postazioni di lavoro ( `es. scambio inter-ufficio in Intranet` ) richiede una disciplina rigorosa:
 
-- ✂️ Censura Modulare & Estensibile in RAM:<br>I filtri di mascheramento non sono rigidi, ma definiti tramite un registry dinamico di regole e 🏛️ Profili Ufficio ( `es. Ufficio Tributi, Polizia Locale, Anagrafe` ).     
+- 📄✂️ Censura Modulare & Estensibile in RAM:<br>I filtri di mascheramento non sono rigidi, ma definiti tramite un registry dinamico di regole e 🏛️ Profili Ufficio ( `es. Ufficio Tributi, Polizia Locale, Anagrafe` ).     
 Il documento sorgente viene censurato in RAM in base al profilo di destinazione e il buffer originale viene subito azzerato tramite .fill(0).
 
-- 📡 Handshake P2P Zero-Server (WebRTC + DTLS):<br>La trasmissione avviene direttamente tra le **due postazioni tramite un'architettura P2P pura.**.   
+- 📄📡 Handshake P2P Zero-Server ( WebRTC + DTLS ):<br>La trasmissione avviene direttamente tra le **due postazioni tramite un'architettura P2P pura.**.   
 Non vi sono server *STUN/TURN* o intermediari:<br>l'Handshake di rete e di cifratura ( `DTLS/ECDHE` ) avviene scambiando due stringhe compatte ( `Base64` ) tra l'ufficio mittente e quello destinatario.
 
 
@@ -240,8 +240,8 @@ Non vi sono server *STUN/TURN* o intermediari:<br>l'Handshake di rete e di cifra
 ```mermaid
 sequenceDiagram
     autonumber
-    actor PCA as 💻 PC A (Mittente: Uff. Anagrafe)
-    participant RED as ✂️ RedactionEngine Modulare
+    actor PCA as 💻 PC A ( es. Mittente: Uff. Anagrafe )
+    participant RED as 📄✂️RedactionEngine Modulare
     participant RAMA as 🧠 RAM PC A
     actor PCB as 💻 PC B (Ricevente: Uff. Tributi)
 
@@ -254,9 +254,9 @@ sequenceDiagram
 
     Note over PCA,PCB: 3. 🤝 HANDSHAKE P2P ZERO-SERVER WEBRTC
     PCA->>PCA: 🔑 Genera OFFERTA SDP + Certificato DTLS in RAM
-    PCA->>PCB: 📦 Invia OFFERTA (Base64) con meta (Mittente: Anagrafe -> Tributi)
+    PCA->>PCB: 📦 Invia OFFERTA ( Base64 ) con meta ( es. Mittente: Anagrafe -> Tributi )
     PCB->>PCB: 🔍 Valida profilo destinazione e genera RISPOSTA SDP
-    PCB->>PCA: 📨 Invia RISPOSTA (Base64)
+    PCB->>PCA: 📨 Invia RISPOSTA ( Base64 )
 
     Note over PCA,PCB: 4. 🔒 CANALE DTLS E TRASMISSIONE CIFRATA
     PCA->>PCB: 🔗 Connessione DTLS/ECDHE stabilita in RAM
@@ -267,7 +267,7 @@ sequenceDiagram
 </details>
 
 <details>
-<summary><b>🔹Code's Example 🎛️ <br>Offline Rate-Limiting & Dynamic HMAC Audit Chain 📵📒🔗</b>
+<summary><b>🔹Code's Example 🎛️ <br>📄✂️ Client-Side Modular Redaction & 📡 Inter-Office P2P Sync Engine</b>
 </summary>
 <br>
 
@@ -275,7 +275,7 @@ sequenceDiagram
 /**
  * ⚙️🪖 PANZER CORE FRAMEWORK v7.6+
  * 
- * 📖 14. Client-Side Modular Redaction & Inter-Office P2P Sync Engine
+ * 📖 14. 📄✂️ Client-Side Modular Redaction & 📄📡 Inter-Office P2P Sync Engine
  * 
  * 🛡️ Modulo PWA Zero-Trust per la censura modulare/estensibile di dati sensibili in RAM
  * 📡 e lo scambio P2P cifrato (WebRTC/DTLS) diretto tra uffici della PA senza server intermedi.
@@ -285,7 +285,7 @@ const PANZER_REDACT_P2P_SYNC = (function () {
     "use strict";
 
     // =========================================================================
-    // ✂️ REGISTRY MODULARE DI CENSURA (Estensibile per vario tipo e Ufficio)
+    // ✂️ REGISTRY MODULARE DI CENSURA ( Estensibile per vario tipo e Ufficio )
     // =========================================================================
 
     const _rulesRegistry = new Map();
