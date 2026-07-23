@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v1.3
+>       - 🔃 Last Revision: v1.4
 
 ---
 
@@ -716,6 +716,86 @@ const PANZER_REDACT_P2P_SYNC = (function () {
 })();
 
 Object.freeze(PANZER_REDACT_P2P_SYNC);
+```
+
+</details>
+
+> [!NOTE]
+> 🛠️ Collegare questo script alla tua Interfaccia Grafica.
+>
+> - ⚙️ Nel tuo codice HTML/JS frontend, non devi far altro che chiamare i metodi del modulo `PANZER_REDACT_P2P_SYNC` .
+Ecco l'esempio di integrazione minimale tra i pulsanti dell'interfaccia e lo script:
+>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ <br>📤 Nel Frontend del PC A ( Mittente ):</b>
+</summary>
+<br>
+
+```javascript
+// 👤 Quando l'utente clicca sul pulsante "Genera Codice Invio"
+btnGeneraInvio.onclick = async () => {
+    const filePdf = inputPdfFile.files[0];
+    const testoPratica = new TextEncoder().encode(inputTesto.value).buffer;
+
+    // 1. Prepara il fascicolo e crea l'Offerta P2P
+    sessioneInvio = await PANZER_REDACT_P2P_SYNC.creaSessioneInizioP2P(
+        "PRATICA-2026-001", 
+        testoPratica, 
+        { pdfFile: filePdf }, 
+        { aUfficio: "UFF_TRIBUTI" }
+    );
+
+    // 2. Mostra a schermo il codice da dare al collega
+    textareaCodiceOfferta.value = sessioneInvio.offerSignal;
+    alert("Invia questo codice al PC B!");
+};
+
+// Quando l'utente incolla la risposta del collega e clicca "Invia File"
+btnInviaDavvero.onclick = async () => {
+    const rispostaDalPcB = textareaRispostaPcB.value;
+
+    // 3. Trasmette i file e la pratica a 100 Mbps in LAN!
+    await PANZER_REDACT_P2P_SYNC.trasmettiPayloadInP2P(
+        sessioneInvio, 
+        rispostaDalPcB, 
+        (progresso) => {
+            console.log(`Caricamento: ${progresso.progress}%`);
+        }
+    );
+    alert("Pratica inviata con successo direttamente al PC B!");
+};
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ <br>📥 Nel Frontend del PC B ( Ricevente ):/b>
+</summary>
+<br>
+
+```javascript
+// Quando il collega incolla il codice del PC A e clicca "Prepara Ricezione"
+btnAccetta.onclick = async () => {
+    const codiceDalPcA = textareaCodicePcA.value;
+
+    // 1. Accetta l'offerta e genera la risposta
+    const sessioneRicezione = await PANZER_REDACT_P2P_SYNC.accettaOffertaERiceviP2P(codiceDalPcA);
+
+    // 2. Mostra la risposta da rimandare al PC A
+    textareaRispostaPerPcA.value = sessioneRicezione.answerSignal;
+
+    // 3. Resta in attesa del flusso di dati
+    const fascicoloRicevuto = await sessioneRicezione.inAscolto;
+
+    // 4. Ricezione completata! Hai i file e la pratica in RAM
+    console.log("Metadati:", fascicoloRicevuto.metaPratica);
+    console.log("PDF Ricevuto:", fascicoloRicevuto.pdfBlob);
+    
+    // Puoi far scaricare il PDF o mostrarlo nell'interfaccia
+    const urlPdf = URL.createObjectURL(fascicoloRicevuto.pdfBlob);
+    iframeAnteprima.src = urlPdf;
+};
 ```
 
 </details>
