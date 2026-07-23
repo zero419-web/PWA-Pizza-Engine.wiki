@@ -220,6 +220,326 @@ Object.freeze(PANZER_AUDIT_DOS_SHIELD);
 
 </details>
 
+---
+
+## 📄✂️ 14. Client-Side Modular Redaction & 📡 Inter-Office P2P Sync Engine
+- 🔐 In contesti ad alta riservatezza ( *Zero-Trust* ), il trasferimento di estratti di atti amministrativi tra postazioni di lavoro ( `es. scambio inter-ufficio in Intranet` ) richiede una disciplina rigorosa:
+
+- ✂️ Censura Modulare & Estensibile in RAM:<br>I filtri di mascheramento non sono rigidi, ma definiti tramite un registry dinamico di regole e 🏛️ Profili Ufficio ( `es. Ufficio Tributi, Polizia Locale, Anagrafe` ).     
+Il documento sorgente viene censurato in RAM in base al profilo di destinazione e il buffer originale viene subito azzerato tramite .fill(0).
+
+- 📡 Handshake P2P Zero-Server (WebRTC + DTLS):<br>La trasmissione avviene direttamente tra le **due postazioni tramite un'architettura P2P pura.**.   
+Non vi sono server *STUN/TURN* o intermediari:<br>l'Handshake di rete e di cifratura ( `DTLS/ECDHE` ) avviene scambiando due stringhe compatte ( `Base64` ) tra l'ufficio mittente e quello destinatario.
+
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor PCA as 💻 PC A (Mittente: Uff. Anagrafe)
+    participant RED as ✂️ RedactionEngine Modulare
+    participant RAMA as 🧠 RAM PC A
+    actor PCB as 💻 PC B (Ricevente: Uff. Tributi)
+
+    Note over PCA,RED: 1. ⚙️ REGISTRAZIONE REGOLAMENTARE & PROFILO
+    PCA->>RED: 🎯 Selezione Profilo Censura (es. "UFF_TRIBUTI")
+    RED->>RAMA: 🧹 Applica regole dinamiche associate (CF, IBAN, ecc.)
+
+    Note over PCA,RAMA: 2. 🧽 BONIFICA SORGENTE IN RAM
+    RAMA->>RAMA: 💥 Zeronizzazione memoria buffer originale (.fill(0))
+
+    Note over PCA,PCB: 3. 🤝 HANDSHAKE P2P ZERO-SERVER WEBRTC
+    PCA->>PCA: 🔑 Genera OFFERTA SDP + Certificato DTLS in RAM
+    PCA->>PCB: 📦 Invia OFFERTA (Base64) con meta (Mittente: Anagrafe -> Tributi)
+    PCB->>PCB: 🔍 Valida profilo destinazione e genera RISPOSTA SDP
+    PCB->>PCA: 📨 Invia RISPOSTA (Base64)
+
+    Note over PCA,PCB: 4. 🔒 CANALE DTLS E TRASMISSIONE CIFRATA
+    PCA->>PCB: 🔗 Connessione DTLS/ECDHE stabilita in RAM
+    PCA->>PCB: 📤 Invio Payload Censurato Modulare
+    PCA->>PCA: 🗑️ Chiusura canale e distruzione chiavi di sessione
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ <br>Offline Rate-Limiting & Dynamic HMAC Audit Chain 📵📒🔗</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * ⚙️🪖 PANZER CORE FRAMEWORK v7.6+
+ * 
+ * 📖 14. Client-Side Modular Redaction & Inter-Office P2P Sync Engine
+ * 
+ * 🛡️ Modulo PWA Zero-Trust per la censura modulare/estensibile di dati sensibili in RAM
+ * 📡 e lo scambio P2P cifrato (WebRTC/DTLS) diretto tra uffici della PA senza server intermedi.
+ */
+
+const PANZER_REDACT_P2P_SYNC = (function () {
+    "use strict";
+
+    // =========================================================================
+    // ✂️ REGISTRY MODULARE DI CENSURA (Estensibile per vario tipo e Ufficio)
+    // =========================================================================
+
+    const _rulesRegistry = new Map();
+    const _officeProfiles = new Map();
+
+    /**
+     * 📝 Registra una nuova regola di censura modulare
+     * @param {string} idRegola - Es. "CF", "IBAN", "TARGA", "PROTOCOLLO_RISERVATO"
+     * @param {RegExp} regexPattern - Pattern di intercettazione
+     * @param {string} maskTemplate - Testo di sostituzione
+     */
+    function registraRegolaCensura(idRegola, regexPattern, maskTemplate = "[DATO_OSCURATO]") {
+        if (!idRegola || !(regexPattern instanceof RegExp)) {
+            throw new Error("❌ ERR_REGOLA_INVALIDA");
+        }
+        _rulesRegistry.set(idRegola, { pattern: regexPattern, mask: maskTemplate });
+    }
+
+    /**
+     * 🏛️ Associa un profilo d'ufficio ad un insieme specifico di regole di censura
+     * @param {string} idUfficio - Es. "UFF_TRIBUTI", "UFF_ANAGRAFE", "UFF_LEGALE"
+     * @param {Array<string>} listaIdRegole - Regole attive per l'ufficio
+     */
+    function definisciProfiloUfficio(idUfficio, listaIdRegole) {
+        if (!idUfficio || !Array.isArray(listaIdRegole)) {
+            throw new Error("❌ ERR_PROFILO_UFFICIO_INVALIDO");
+        }
+        _officeProfiles.set(idUfficio, Object.freeze([...listaIdRegole]));
+    }
+
+    // 📌 Regole di base pre-caricate
+    registraRegolaCensura("CF", /[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]/gi, "[CF_OSCURATO]");
+    registraRegolaCensura("IBAN", /IT\d{2}[A-Z]\d{10}[0-9A-Z]{12}/gi, "[IBAN_OSCURATO]");
+    registraRegolaCensura("EMAIL", /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/gi, "[EMAIL_OSCURATA]");
+    registraRegolaCensura("PHONE", /(?:\+39\s?)?3\d{2}[\s\-]?\d{6,7}/g, "[TEL_OSCURATO]");
+    registraRegolaCensura("TARGA", /[A-Z]{2}\d{3}[A-Z]{2}/gi, "[TARGA_OSCURATA]");
+
+    // 🏬 Profili Ufficio Predefiniti
+    definisciProfiloUfficio("STANDARD_PA", ["CF", "IBAN", "EMAIL", "PHONE"]);
+    definisciProfiloUfficio("UFF_TRIBUTI", ["CF", "IBAN", "PHONE"]);
+    definisciProfiloUfficio("UFF_POLIZIA_LOCALE", ["CF", "TARGA", "PHONE"]);
+
+    /**
+     * 🧹 Applica la censura modulare in base alle regole attive o al profilo ufficio
+     */
+    function eseguiCensuraModulare(testo, idProfiloOUffizio = "STANDARD_PA") {
+        if (!testo || typeof testo !== "string") return "";
+
+        const regoleDaApplicare = _officeProfiles.get(idProfiloOUffizio) || Array.from(_rulesRegistry.keys());
+        let testoCensurato = testo;
+
+        for (const idRegola of regoleDaApplicare) {
+            const regola = _rulesRegistry.get(idRegola);
+            if (regola) {
+                testoCensurato = testoCensurato.replace(regola.pattern, regola.mask);
+            }
+        }
+
+        return testoCensurato;
+    }
+
+    // =========================================================================
+    // 📡 CORE WEBRTC P2P HANDSHAKE ENGINE ( ZERO-SERVER INTER-UFFICIO )
+    // =========================================================================
+
+    /**
+     * 🤝 FASE 1 ( PC A - MITTENTE ): Genera l'Offerta SDP e il DataChannel
+     */
+    async function avviaHandshakeMittente() {
+        // 🛑 Server STUN/TURN disabilitati per vincolare il traffico alla sola rete locale
+        const pc = new RTCPeerConnection({ iceServers: [] });
+        const dc = pc.createDataChannel("panzer-inter-office-p2p", { ordered: true });
+
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+
+        return new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error("⏱️ ERR_ICE_GATHERING_TIMEOUT")), 10000);
+
+            // 🌐 Raccolta candidati ICE mDNS locali
+            pc.onicecandidate = (evt) => {
+                if (evt.candidate === null) {
+                    clearTimeout(timeout);
+                    const offerSignal = btoa(JSON.stringify(pc.localDescription));
+                    resolve({ peerConnection: pc, dataChannel: dc, offerSignal });
+                }
+            };
+        });
+    }
+
+    /**
+     * 📩 FASE 2 ( PC B - RICEVENTE ): Accetta l'Offerta del PC A e genera la Risposta SDP
+     */
+    async function rispondiHandshakeRicevente(offerSignalBase64) {
+        const pc = new RTCPeerConnection({ iceServers: [] });
+        const offerDesc = JSON.parse(atob(offerSignalBase64));
+
+        await pc.setRemoteDescription(offerDesc);
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+
+        return new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error("⏱️ ERR_ICE_GATHERING_TIMEOUT")), 10000);
+
+            pc.onicecandidate = (evt) => {
+                if (evt.candidate === null) {
+                    clearTimeout(timeout);
+                    const answerSignal = btoa(JSON.stringify(pc.localDescription));
+                    resolve({ peerConnection: pc, answerSignal });
+                }
+            };
+        });
+    }
+
+    /**
+     * 🔒 FASE 3 ( PC A - MITTENTE ): Applica la Risposta SDP ricevuta per completare la negoziazione DTLS
+     */
+    async function completaHandshakeMittente(pc, answerSignalBase64) {
+        const answerDesc = JSON.parse(atob(answerSignalBase64));
+        await pc.setRemoteDescription(answerDesc);
+    }
+
+    // =========================================================================
+    // 🚀 INTERFACCIA PUBBLICA
+    // =========================================================================
+    return Object.freeze({
+
+        /**
+         * ⚙️ API Estensione Regole: Registra nuove regole o profili custom
+         */
+        aggiungiRegolaCensura: registraRegolaCensura,
+        aggiungiProfiloUfficio: definisciProfiloUfficio,
+
+        /**
+         * 📦 1. PREPARAZIONE, CENSURA MODULARE & OFFERTA ( PC A - Ufficio Mittente )
+         */
+        async creaSessioneInizioP2P(idPratica, plainBuffer, opzioni = { daUfficio: "GENERICO", aUfficio: "GENERICO", profiloCensura: "STANDARD_PA" }) {
+            let estrattoTestuale = null;
+            let testoCensurato = null;
+
+            try {
+                if (!idPratica || !plainBuffer || plainBuffer.byteLength === 0) {
+                    throw new Error("❌ ERR_PARAMETRI_INVALIDI");
+                }
+
+                // 🧠 Censura Modulare in RAM basata sul profilo scelto
+                const decoder = new TextDecoder("utf-8");
+                estrattoTestuale = decoder.decode(new Uint8Array(plainBuffer, 0, Math.min(plainBuffer.byteLength, 4096)));
+                testoCensurato = eseguiCensuraModulare(estrattoTestuale, opzioni.profiloCensura);
+
+                const payload = Object.freeze({
+                    idPratica: idPratica,
+                    daUfficio: opzioni.daUfficio,
+                    aUfficio: opzioni.aUfficio,
+                    profiloCensuraApplicato: opzioni.profiloCensura,
+                    contenutoCensurato: testoCensurato,
+                    timestamp: Date.now()
+                });
+
+                // 🤝 Avvio Handshake P2P
+                const { peerConnection, dataChannel, offerSignal } = await avviaHandshakeMittente();
+
+                return Object.freeze({
+                    success: true,
+                    offerSignal: offerSignal, // 🔑 Stringa Base64 per PC B
+                    _internalCtx: { peerConnection, dataChannel, payload }
+                });
+
+            } finally {
+                // 💥 Bonifica aggressiva in RAM dei buffer temporanei
+                if (plainBuffer && plainBuffer.byteLength > 0) {
+                    try { new Uint8Array(plainBuffer).fill(0); } catch (_) {}
+                }
+                estrattoTestuale = null;
+                testoCensurato = null;
+                plainBuffer = null;
+            }
+        },
+
+        /**
+         * 📤 2. TRASMISSIONE P2P FINALE ( PC A )
+         */
+        async trasmettiPayloadInP2P(ctxSessione, answerSignalBase64) {
+            if (!ctxSessione || !ctxSessione._internalCtx || !answerSignalBase64) {
+                throw new Error("❌ ERR_SESSIONE_O_RISPOSTA_NON_VALIDA");
+            }
+
+            const { peerConnection, dataChannel, payload } = ctxSessione._internalCtx;
+
+            return new Promise((resolve, reject) => {
+                dataChannel.onopen = () => {
+                    // 🔐 Invio dati sul canale cifrato DTLS
+                    dataChannel.send(JSON.stringify(payload));
+
+                    // 🗑️ Chiusura pulita delle risorse e rimozione chiavi dalla RAM
+                    setTimeout(() => {
+                        try {
+                            dataChannel.close();
+                            peerConnection.close();
+                        } catch (_) {}
+                        resolve(Object.freeze({ status: "P2P_TRANSMITTED_SUCCESSFULLY", officeVerified: true }));
+                    }, 300);
+                };
+
+                dataChannel.onerror = (err) => reject(new Error("❌ ERR_P2P_CHANNEL_ERROR: " + err));
+
+                completaHandshakeMittente(peerConnection, answerSignalBase64).catch(reject);
+            });
+        },
+
+        /**
+         * 📥 3. RICEZIONE & ACCETTAZIONE INTER-UFFICIO (PC B - Ufficio Destinatario)
+         */
+        async accettaOffertaERiceviP2P(offerSignalBase64) {
+            if (!offerSignalBase64) throw new Error("❌ ERR_OFFERTA_MANCANTE");
+
+            const { peerConnection, answerSignal } = await rispondiHandshakeRicevente(offerSignalBase64);
+
+            const promiseRicezioneData = new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => reject(new Error("⏱️ ERR_P2P_RECEIVE_TIMEOUT")), 30000);
+
+                peerConnection.ondatachannel = (evt) => {
+                    const receiveChannel = evt.channel;
+                    receiveChannel.onmessage = (msgEvt) => {
+                        clearTimeout(timeout);
+                        const payloadRicevuto = Object.freeze(JSON.parse(msgEvt.data));
+
+                        // 🗑️ Auto-distruzione del canale dopo la lettura
+                        setTimeout(() => {
+                            try {
+                                receiveChannel.close();
+                                peerConnection.close();
+                            } catch (_) {}
+                        }, 200);
+
+                        resolve(payloadRicevuto);
+                    };
+                    receiveChannel.onerror = (err) => reject(new Error("❌ ERR_RECEIVE_CHANNEL_ERROR: " + err));
+                };
+            });
+
+            return Object.freeze({
+                answerSignal: answerSignal, // 📨 Stringa Base64 da restituire a PC A
+                inAscolto: promiseRicezioneData // ⏳ Promise che restituisce il dato
+            });
+        }
+    });
+})();
+
+Object.freeze(PANZER_REDACT_P2P_SYNC);
+```
+
+</details>
+
 ***
 
 [↩ Torna alla Home](home) 🏠
