@@ -1,11 +1,11 @@
-# 🧞 Capitolo 7 Sezione B:<br>Estensione Architetturale <br> 🔐 Zero-Trust per Moduli Pubblici 🏛️ ( 💡📤 Smart Upload )
+# 🧞 Capitolo 7<br>Sezione B:<br>Estensione Architetturale <br> 🔐 Zero-Trust per Moduli Pubblici 🏛️ ( 💡📤 Smart Upload )
 
 > [!NOTE]
 > 🌀🧪 **Questo Capitolo: Sezione B**
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v1.0
+>       - 🔃 Last Revision: v1.1
 
 ---
 
@@ -224,8 +224,9 @@ Object.freeze(PANZER_AUDIT_DOS_SHIELD);
 
 [↩ Torna alla Home](home) 🏠
 
-👈 📑 **[Capitolo 6:<br>Determina di Adozione Immediata](7-determina)**
- - 🏛️💼 Modello documentale pronto ed esecutivo per i dirigenti della Pubblica Amministrazione.
+👈 🧞 **[Capitolo 7:<br>Estensione Architetturale Zero-Trust 🔐](8-architettura-di-transito)**
+ - 🌀🧪 **Concept: architetturale e framework di sicurezza** per le **Pubbliche Amministrazioni** 🏛️ intenzionate ad adottare il modello.
+
 
 👉 🏛️🚨 **[Capitolo 8: Protezione PA](9-protezione-della-pa)**
  - 📖 Disciplinare Tecnico di Tutela dell'Ente con linee guida 📑 per Affidamenti Esterni.
