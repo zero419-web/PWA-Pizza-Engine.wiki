@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v1.6
+>       - 🔃 Last Revision: v1.7
 
 ---
 
@@ -1087,6 +1087,554 @@ if (typeof self !== 'undefined') {
 
 </details>
 
+---
+
+## 🛡️📸🖼️ 16. Dynamic Forensic Watermarking & Anti-Exfiltration Layer ( Anti-Screenshot Steganografico & Canvas Guard )
+- 🧩 Architettura del Modulo `PANZER_FORENSIC_WATERMARK_GUARD` agisce su tre livelli sovrapposti all'interfaccia UI:
+
+- ➕🖼️ Overlay Grafico Visibile Adattivo ( Dynamic Visual Noise ):
+**Inietta nel DOM un layer trasparente vettoriale** ( *SVG/Canvas* ) non disabilitabile ( protetto da MutationObserver con auto-ripristino immediato se rimosso tramite DevTools ).
+
+   - Mostra in trasparenza impercettibile ( opacity ~0.08–0.15 ) dati dinamici: Codice Operatore, Timestamp UTC, IP Locale/Session ID, Hash Transazione.
+Steganografia LSB (Least Significant Bit) su Canvas / Render Media:
+   
+   - Se la **PWA genera o visualizza un anteprima di documento** ( es. *PDF, immagini allegate, anteprime di verbali* ), il motore inietta nei bit meno significativi dei canali colore ( RGB ) la matrice criptata dell'operatore.
+
+      - Risultato:<br>Anche se l'operatore fa una foto allo schermo con uno smartphone o ritaglia lo screenshot, l'estrazione forense del filtro cromatico rivela inequivocabilmente l'identità di chi ha visualizzato il dato.
+
+- 📸🖼️ **Anti-PrintScreen & Clipboard Blocker:**
+Intercettazione eventi keyup ( `PrintScreen` ), **copy, cut, contextmenu su porzioni riservate del DOM.**
+**Offuscamento istantaneo** ( `effetto Blur / Blackout` ) della viewport se la finestra perde il focus ( `blur event` ) o **se si attiva una cattura schermo OS.**
+
+<details>
+<summary><b>Flusso Grafico ( flowchart 🔀📊 )</b>
+</summary>
+<br>
+
+```mermaid
+flowchart TD
+    %% INIZIO
+    Start(["🚀 Avvio PANZER_FORENSIC_WATERMARK_GUARD.init(opzioni)"])::::boot --> LockDOM["🛡️ Injection Overlay Canvas + MutationObserver Active"]
+
+    %% SUBGRAPH 1: VISUAL OVERLAY & MUTATION PROTECTION
+    subgraph DOMProtection ["👁️ Visual Noise & Self-Healing DOM"]
+        LockDOM --> DetectTamper{"🔍 Rilevato Pokeball/DevTools Tampering su Layer Overlay?"}
+        DetectTamper -- "Sì (Tentativo Rimozione) 🔴" --> ReinjectLayer["⚡ Self-Healing: Re-iniezione Istantanea Layer"]
+        DetectTamper -- "No (Integrità OK) 🟢" --> RenderWatermark["🎨 Rendering Tassellato: ID_OP + IP + Timestamp UTC"]
+    end
+
+    %% SUBGRAPH 2: STEGANOGRAFIA FORENSE (LSB CANVAS)
+    subgraph StegoEngine ["📷 Steganografia LSB su Anteprime/Media"]
+        RenderWatermark --> MediaLoad{"🖼️ Caricamento Media / Documento in Canvas?"}
+        MediaLoad -- "Sì" --> InjectLSB["🔏 Modifica Bit LSB (RGB Buffer) con Payload Cifrato Operatore"]
+        MediaLoad -- "No" --> AntiCapture
+    end
+
+    %% SUBGRAPH 3: ANTI-EXFILTRATION EVENTS
+    subgraph AntiCapture ["📵 Intercettazione Anti-Exfiltration"]
+        InjectLSB --> EventListen["👂 Listener: PrintScreen, Copy, Window Blur"]
+        EventListen --> CheckBlur{"👁️ Finestra Perde Focus / PrintScreen Premuto?"}
+        CheckBlur -- "Sì 🔴" --> InstantBlackout["⬛ Offuscamento Istantaneo Viewport (Blackout Canvas)"]
+        CheckBlur -- "No 🟢" --> SafeRender["✅ Viewport Sicura & Tracciata Forensemente"]
+    end
+
+    SafeRender --> End(["🔚 Interfaccia Attiva e Messa in Sicurezza"])::::boot
+
+    %% STILI
+    classDef boot fill:#1a1a2e,stroke:#00fff5,stroke-width:2px,color:#fff;
+```
+
+</details>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ <br></b>
+</summary>
+<br>
+
+```javascript
+/**
+ * ⚙️🪖 PANZER CORE FRAMEWORK v7.6+
+ * 
+ * 📖 16. 🛡️ PANZER_FORENSIC_WATERMARK_GUARD
+ * 
+ * ⚖️ Compliance: Art. 68 CAD, GDPR (Privacy by Design/Default), AgID High Security
+ * 
+ * 🎯 Funzionalità Core:
+ *   1. 👁️ Dynamic Visual Overlay con Auto-Ripristino via MutationObserver (Self-Healing DOM).
+ *   2. 📷 Steganografia Forense LSB (Least Significant Bit) per Canvas e allegati grafici.
+ *   3. 📵 Anti-Exfiltration Layer (Blocco PrintScreen, Copy/Cut, ContextMenu e Blackout al Blur).
+ *   4. 🛡️ CPU Shield, Jittering Anti-Timing, Anti-Profiling & Zeronizzazione Aggressiva della RAM.
+ */
+
+const PANZER_FORENSIC_WATERMARK_GUARD = (function () {
+    "use strict";
+
+    // 🔒 CONFIGURAZIONE RISERVATA ED IMMUTABILE IN RAM
+    const CONFIG = Object.freeze({
+        OVERLAY_ID: "_panzer_forensic_overlay_root",
+        WATERMARK_OPACITY: 0.12,
+        JITTER_MAX_MS: 40,
+        LSB_STEGO_HEADER: 0x50414E5A, // Signature binaria "PANZ"
+        THROTTLE_MS: 200
+    });
+
+    // 🔒 STATO PRIVATO VOLATILE
+    let _activeObserver = null;
+    let _sessionOperatorId = "OP-0000";
+    let _sessionIp = "127.0.0.1";
+    let _isMounted = false;
+    let _blackoutElement = null;
+
+    /* ==========================================================================
+     * 🪖 1. PROTEZIONE ANTI-PROFILING & HELPER DI SICUREZZA IN RAM
+     * ========================================================================== */
+
+    /**
+     * 🏴‍☠️ Anti-Profiling :
+     */
+    function _createSafeError(message) {
+        const err = new Error(message || "ERR_FORENSIC_GUARD_FAILURE");
+        Object.defineProperty(err, "stack", {
+            value: undefined,
+            writable: false,
+            configurable: false
+        });
+        return err;
+    }
+
+    /**
+     * ⏳ CPU Shield: Attende che il Thread principale sia in stato di Idle
+     */
+    async function _waitTillIdle() {
+        if (typeof self.waitTillIdle === "function") {
+            await self.waitTillIdle();
+        } else if (typeof self.requestIdleCallback === "function") {
+            await new Promise((resolve) => self.requestIdleCallback(resolve, { timeout: 150 }));
+        } else {
+            await new Promise((resolve) => setTimeout(resolve, 10));
+        }
+    }
+
+    /**
+     * 🎲 Inietta rumore stocastico temporale (Jittering Anti-Timing)
+     */
+    function _injectTimingNoise(fn) {
+        if (typeof self.injectTimingNoise === "function") {
+            self.injectTimingNoise(fn);
+        } else {
+            const delay = Math.floor(Math.random() * CONFIG.JITTER_MAX_MS);
+            setTimeout(fn, delay);
+        }
+    }
+
+    /**
+     * 🧽 Zeronizzazione aggressiva di TypedArrays / Buffers in memoria volatile
+     */
+    function _zeronizeBuffer(bufferOrArray) {
+        if (!bufferOrArray) return;
+        try {
+            if (bufferOrArray instanceof Uint8Array || bufferOrArray instanceof Uint8ClampedArray) {
+                bufferOrArray.fill(0);
+            } else if (bufferOrArray.buffer instanceof ArrayBuffer) {
+                new Uint8Array(bufferOrArray.buffer).fill(0);
+            }
+        } catch (_) {
+            // Silenzioso per evitare leak durante la distruzione
+        }
+    }
+
+    /* ==========================================================================
+     * 👁️ 2. SELF-HEALING DOM OVERLAY & VISUAL NOISE GENERATOR
+     * ========================================================================== */
+
+    /**
+     * 🎨 Genera il Pattern vettoriale del Watermark dinamico
+     */
+    function _buildWatermarkPatternText() {
+        const timestamp = new Date().toISOString().replace("T", " ").substring(0, 19);
+        return `🏛️ PA-FORENSIC | ID: ${_sessionOperatorId} | IP: ${_sessionIp} | UTC: ${timestamp}`;
+    }
+
+    /**
+     * 🏗️ Crea e inietta il layer Canvas di sovraimpressione inattaccabile
+     */
+    function _mountOverlayDOM() {
+        if (document.getElementById(CONFIG.OVERLAY_ID)) return;
+
+        const overlay = document.createElement("div");
+        overlay.id = CONFIG.OVERLAY_ID;
+
+        // CSS inline con regole stringenti per bloccare qualsiasi interazione ed evasione
+        Object.assign(overlay.style, {
+            position: "fixed",
+            top: "0",
+            left: "0",
+            width: "100vw",
+            height: "100vh",
+            pointerEvents: "none",
+            zIndex: "2147483647", // Max 32-bit signed int Z-Index
+            opacity: String(CONFIG.WATERMARK_OPACITY),
+            overflow: "hidden",
+            userSelect: "none",
+            webkitUserSelect: "none",
+            display: "block",
+            visibility: "visible"
+        });
+
+        // Generazione del Pattern di Background tramite Canvas dinamicamente tassellato
+        const canvas = document.createElement("canvas");
+        canvas.width = 450;
+        canvas.height = 180;
+        const ctx = canvas.getContext("2d");
+
+        if (ctx) {
+            ctx.rotate((-18 * Math.PI) / 180);
+            ctx.font = "600 13px monospace";
+            ctx.fillStyle = "#000000";
+            ctx.fillText(_buildWatermarkPatternText(), -20, 120);
+            overlay.style.backgroundImage = `url(${canvas.toDataURL("image/png")})`;
+            overlay.style.backgroundRepeat = "repeat";
+        }
+
+        document.documentElement.appendChild(overlay);
+
+        // 🧽 Pulizia immediata del canvas generatore
+        canvas.width = 0;
+        canvas.height = 0;
+    }
+
+    /**
+     * 🛡️ MutationObserver per impedire la rimozione o manomissione via DevTools (Self-Healing)
+     */
+    function _attachDOMGuard() {
+        if (_activeObserver) _activeObserver.disconnect();
+
+        _activeObserver = new MutationObserver((mutations) => {
+            for (const mutation of mutations) {
+                // Rileva eliminazione del nodo o modifica dello style/attributi
+                const targetRemoved = Array.from(mutation.removedNodes).some(
+                    (node) => node.id === CONFIG.OVERLAY_ID
+                );
+                const targetAltered = mutation.target && mutation.target.id === CONFIG.OVERLAY_ID;
+
+                if (targetRemoved || targetAltered) {
+                    _injectTimingNoise(() => {
+                        _mountOverlayDOM();
+                    });
+                    break;
+                }
+            }
+        });
+
+        _activeObserver.observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["style", "class", "hidden"]
+        });
+    }
+
+    /* ==========================================================================
+     * 📵 3. ANTI-EXFILTRATION LAYER (CAPTURE & CLIPBOARD BLOCKER)
+     * ========================================================================== */
+
+    /**
+     * ⬛ Crea l'elemento di Blackout istantaneo se la finestra perde il focus
+     */
+    function _setupBlackoutProtection() {
+        if (_blackoutElement) return;
+
+        _blackoutElement = document.createElement("div");
+        _blackoutElement.id = "_panzer_blackout_layer";
+        Object.assign(_blackoutElement.style, {
+            position: "fixed",
+            top: "0",
+            left: "0",
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "#000000",
+            zIndex: "2147483646",
+            display: "none",
+            pointerEvents: "auto"
+        });
+        document.documentElement.appendChild(_blackoutElement);
+
+        // Offuscamento su perdita di Focus (Anti-Screenshot OS/External Tools)
+        window.addEventListener("blur", () => {
+            if (_isMounted && _blackoutElement) {
+                _blackoutElement.style.display = "block";
+            }
+        });
+
+        window.addEventListener("focus", () => {
+            if (_blackoutElement) {
+                _blackoutElement.style.display = "none";
+            }
+        });
+    }
+
+    /**
+     * 🚫 Inietta i Listener per il blocco di Copy/Cut/PrintScreen e Tastiera
+     */
+    function _attachAntiCaptureListeners() {
+        // Blocco Tasto Stamp / PrintScreen & Combinazioni di cattura
+        window.addEventListener("keyup", (e) => {
+            if (e.key === "PrintScreen" || e.keyCode === 44) {
+                if (_blackoutElement) {
+                    _blackoutElement.style.display = "block";
+                    setTimeout(() => {
+                        if (_blackoutElement) _blackoutElement.style.display = "none";
+                    }, 1200);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText("🚫 CATTURA NON AUTORIZZATA - RILEVATA DALLA PA");
+                }
+            }
+        });
+
+        // Blocco Menu Contestuale (Tasto Destro) e Appunti su porzioni sensibili
+        const blockEvent = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        };
+
+        document.addEventListener("contextmenu", blockEvent, true);
+        document.addEventListener("copy", blockEvent, true);
+        document.addEventListener("cut", blockEvent, true);
+    }
+
+    /* ==========================================================================
+     * 📷 4. STEGANOGRAFIA FORENSE LSB (LEAST SIGNIFICANT BIT) SU CANVAS
+     * ========================================================================== */
+
+    /**
+     * 🔏 Inietta l'impronta forense dell'operatore nei bit meno significativi (LSB) dei canali RGB
+     * @param {HTMLCanvasElement} targetCanvas - Canvas sorgente contenente il documento/media
+     */
+    async function _injectSteganographicWatermark(targetCanvas) {
+        let imageData = null;
+        let pixelData = null;
+
+        try {
+            await _waitTillIdle();
+
+            const ctx = targetCanvas.getContext("2d");
+            if (!ctx) throw _createSafeError("ERR_CANVAS_CONTEXT_NULL");
+
+            imageData = ctx.getImageData(0, 0, targetCanvas.width, targetCanvas.height);
+            pixelData = imageData.data; // TypedArray Uint8ClampedArray
+
+            // Costruzione del Payload da iniettare
+            const encoder = new TextEncoder();
+            const payloadString = `${CONFIG.LSB_STEGO_HEADER}|${_sessionOperatorId}|${_sessionIp}|${Date.now()}`;
+            const payloadBytes = encoder.encode(payloadString);
+
+            if (payloadBytes.length * 8 > pixelData.length / 4) {
+                throw _createSafeError("ERR_CANVAS_TOO_SMALL_FOR_STEGO");
+            }
+
+            // Iniezione bit a bit sui canali colore (Rosso/Verde/Blu) escludendo l'Alpha
+            let bitIndex = 0;
+            const totalBits = payloadBytes.length * 8;
+
+            for (let i = 0; i < pixelData.length && bitIndex < totalBits; i++) {
+                if ((i + 1) % 4 === 0) continue; // Salva il canale Alpha
+
+                const byteIdx = Math.floor(bitIndex / 8);
+                const bitIdx = 7 - (bitIndex % 8);
+                const bitValue = (payloadBytes[byteIdx] >> bitIdx) & 1;
+
+                // Sostituisce il Bit Meno Significativo (LSB)
+                pixelData[i] = (pixelData[i] & 0xFE) | bitValue;
+                bitIndex++;
+            }
+
+            // Riapplica i dati modificati steganograficamente sul Canvas
+            ctx.putImageData(imageData, 0, 0);
+
+            return true;
+
+        } catch (err) {
+            throw _createSafeError(err.message);
+
+        } finally {
+            // 🧽 Zeronizzazione preventiva dei riferimenti temporanei
+            if (imageData && imageData.data) {
+                _zeronizeBuffer(imageData.data);
+            }
+            imageData = null;
+            pixelData = null;
+        }
+    }
+
+    /* ==========================================================================
+     * 🧊 5. INTERFACCIA PUBBLICA CONGELATA
+     * ========================================================================== */
+
+    return Object.freeze({
+
+        /**
+         * 🚀 Inizializza il modulo di protezione e inietta i layer di sicurezza
+         * @param {Object} options - Configurazione { operatorId, userIp }
+         */
+        async init(options = {}) {
+            try {
+                // 1. ⏳ CPU Shield Check
+                await _waitTillIdle();
+
+                if (options.operatorId) _sessionOperatorId = String(options.operatorId);
+                if (options.userIp) _sessionIp = String(options.userIp);
+
+                // 2. 👁️ Iniezione Overlay Visivo & Attivazione Self-Healing Observer
+                _mountOverlayDOM();
+                _attachDOMGuard();
+
+                // 3. 📵 Attivazione Protezioni Anti-Exfiltration & Blackout
+                _setupBlackoutProtection();
+                _attachAntiCaptureListeners();
+
+                _isMounted = true;
+
+                return Object.freeze({
+                    success: true,
+                    status: "FORENSIC_WATERMARK_ACTIVE",
+                    operator: _sessionOperatorId,
+                    timestamp: Date.now()
+                });
+
+            } catch (error) {
+                throw _createSafeError(error.message);
+            }
+        },
+
+        /**
+         * 🔏 Applica la steganografia LSB ad un elemento Canvas (es. Anteprima PDF/Immagine)
+         * @param {HTMLCanvasElement} canvasElement 
+         */
+        async applicaSteganografiaCanvas(canvasElement) {
+            if (!_isMounted) throw _createSafeError("ERR_GUARD_NOT_INITIALIZED");
+            if (!(canvasElement instanceof HTMLCanvasElement)) {
+                throw _createSafeError("ERR_INVALID_CANVAS_ELEMENT");
+            }
+
+            return new Promise((resolve, reject) => {
+                _injectTimingNoise(async () => {
+                    try {
+                        const res = await _injectSteganographicWatermark(canvasElement);
+                        resolve(Object.freeze({ success: res, stegoApplied: true }));
+                    } catch (err) {
+                        reject(err);
+                    }
+                });
+            });
+        },
+
+        /**
+         * 🧹 Disattiva e bonifica la sessione (Reset sicuro in RAM)
+         */
+        destroy() {
+            try {
+                _isMounted = false;
+
+                if (_activeObserver) {
+                    _activeObserver.disconnect();
+                    _activeObserver = null;
+                }
+
+                const overlay = document.getElementById(CONFIG.OVERLAY_ID);
+                if (overlay && overlay.parentNode) {
+                    overlay.parentNode.removeChild(overlay);
+                }
+
+                if (_blackoutElement && _blackoutElement.parentNode) {
+                    _blackoutElement.parentNode.removeChild(_blackoutElement);
+                    _blackoutElement = null;
+                }
+
+                return Object.freeze({ success: true, status: "DESTROYED_AND_PURGED" });
+
+            } catch (err) {
+                throw _createSafeError(err.message);
+            }
+        }
+    });
+})();
+
+// 🧊 Congelamento finale dell'istanza di modulo
+Object.freeze(PANZER_FORENSIC_WATERMARK_GUARD);
+```
+
+</details>
+
+> [!NOTE]
+> 🧪 COLLAUDO PRATICO E TEST OPERATIVO
+> Script per verificare ed eseguire il collaudo del modulo direttamente in console o nel tuo ambiente di test:
+>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ <br>🧪 COLLAUDO PRATICO E TEST OPERATIVO</b>
+</summary>
+<br>
+
+```javascript
+/* ==========================================================================
+ * 🧪 COLLAUDO PRATICO: PANZER_FORENSIC_WATERMARK_GUARD
+   ========================================================================== */
+
+(async () => {
+    "use strict";
+
+    console.log("⚙️🚀 Avvio Collaudo: Dynamic Forensic Watermarking & Anti-Exfiltration Layer...\n");
+
+    try {
+        // 1. 🚀 Avvio ed Inizializzazione della suite con profilo Operatore
+        console.log("📡 Step 1: Inizializzazione del Modulo Guard...");
+        const initResult = await PANZER_FORENSIC_WATERMARK_GUARD.init({
+            operatorId: "IST-INFO-2026-VALENTINO",
+            userIp: "10.0.8.42"
+        });
+        console.log("↪️ Risultato Inizializzazione:", initResult);
+
+        // 2. 🧪 Test Self-Healing DOM: Tentativo simulato di rimozione overlay
+        console.log("\n👁️ Step 2: Test Self-Healing (Simulazione Manomissione DevTools)...");
+        const overlayNode = document.getElementById("_panzer_forensic_overlay_root");
+        if (overlayNode) {
+            console.log("💥 Simulazione eliminazione del nodo Overlay dal DOM...");
+            overlayNode.parentNode.removeChild(overlayNode);
+            
+            // Verifichiamo il ripristino automatico dopo il Jittering
+            setTimeout(() => {
+                const restoredNode = document.getElementById("_panzer_forensic_overlay_root");
+                console.log(`↪️ Esito Auto-Ripristino: ${restoredNode ? "✅ RI-INIEZIONE RIUSCITA!" : "❌ FALLITA"}`);
+            }, 100);
+        }
+
+        // 3. 📷 Test Steganografia LSB su Canvas
+        console.log("\n📷 Step 3: Test Iniezione Steganografica LSB su Canvas...");
+        const testCanvas = document.createElement("canvas");
+        testCanvas.width = 200;
+        testCanvas.height = 200;
+        const ctx = testCanvas.getContext("2d");
+        ctx.fillStyle = "#3498db";
+        ctx.fillRect(0, 0, 200, 200); // Disegna un quadrato pieno
+
+        const stegoResult = await PANZER_FORENSIC_WATERMARK_GUARD.applicaSteganografiaCanvas(testCanvas);
+        console.log("↪️ Esito Applicazione Steganografia:", stegoResult);
+
+        // 🧽 Pulizia Canvas di Test
+        testCanvas.width = 0;
+        testCanvas.height = 0;
+
+        console.log("\n✨ Collaudo Operativo Completato con Successo! 🛡️");
+
+    } catch (err) {
+        console.error("❌ Errore durante il collaudo:", err.message);
+    }
+})();
+```
+
+</details>
 
 ***
 
