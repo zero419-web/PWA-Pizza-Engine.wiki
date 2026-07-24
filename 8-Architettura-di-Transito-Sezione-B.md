@@ -5,7 +5,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v1.7
+>       - 🔃 Last Revision: v2.0
 
 ---
 
@@ -1635,6 +1635,105 @@ Object.freeze(PANZER_FORENSIC_WATERMARK_GUARD);
 ```
 
 </details>
+
+> [!NOTE]
+>  🧪 ESEMPIO DI UTILIZZO DI `PANZER_FORENSIC_WATERMARK_GUARD`
+>
+> Esempio completo e unificato in un unico blocco di codice JavaScript, organizzato in moduli concettuali che illustrano l'intero ciclo di vita: **Inizializzazione, Protezione Steganografica del Canvas e Destroy al Logout.**
+>
+
+<details>
+<summary><b>🔹Code's Example 🎛️ <br> 🧪 ESEMPIO DI UTILIZZO DI PANZER_FORENSIC_WATERMARK_GUARD</b>
+</summary>
+<br>
+
+```javascript
+/**
+ * 🧪 ESEMPIO DI UTILIZZO DI PANZER_FORENSIC_WATERMARK_GUARD
+ * 
+ * Questo script mostra come collegare il modulo all'interfaccia UI in 3 fasi:
+ *   1. 🚀 Avvio automatico al caricamento della pagina (Iniezione & Shield)
+ *   2. 🔏 Applicazione della steganografia LSB su un Canvas contenente documenti sensibili
+ *   3. 🧹 Disattivazione e bonifica della RAM al Logout
+ */
+
+document.addEventListener("DOMContentLoaded", async () => {
+    "use strict";
+
+    /* ==========================================================================
+     * 1. 🚀 INIZIALIZZAZIONE AUTOMATICA ALL'AVVIO / LOGIN
+     * ========================================================================== */
+    try {
+        console.log("⚙️ Avvio protezione forense dell'interfaccia...");
+
+        // Il modulo si inietta nel DOM, attiva il MutationObserver e i blocchi anti-cattura
+        const result = await PANZER_FORENSIC_WATERMARK_GUARD.init({
+            operatorId: "ISTRUTTORE_INFO_VALENTINO",
+            userIp: "10.0.12.88"
+        });
+
+        console.log("✅ Protezione attivata con successo:", result);
+
+    } catch (err) {
+        console.error("❌ Impossibile inizializzare il Watermark Guard:", err.message);
+    }
+
+    /* ==========================================================================
+     * 2. 🔏 PROTEZIONE STEGANOGRAFICA SU UN CANVAS (ES. ANTEPRIMA DOCUMENTI)
+     * ========================================================================== */
+    const renderButton = document.getElementById("btnRenderDocument");
+    const docCanvas = document.getElementById("documentCanvas");
+
+    if (renderButton && docCanvas) {
+        renderButton.addEventListener("click", async () => {
+            try {
+                const ctx = docCanvas.getContext("2d");
+
+                // 🎨 Simulazione rendering di un documento sensibile sul Canvas
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, docCanvas.width, docCanvas.height);
+                ctx.fillStyle = "#2c3e50";
+                ctx.font = "16px sans-serif";
+                ctx.fillText("📄 DOCUMENTO RISERVATO PA - VERBALE DI ISPEZIONE", 20, 40);
+                ctx.fillText("Dati anagrafici e note confidenziali del cittadino...", 20, 80);
+
+                console.log("🖼️ Documento renderizzato. Applicazione impronta steganografica LSB...");
+
+                // 🔏 Iniezione steganografica invisibile nei pixel RGB del Canvas
+                const stegoStatus = await PANZER_FORENSIC_WATERMARK_GUARD.applicaSteganografiaCanvas(docCanvas);
+
+                console.log("✅ Impronta forense iniettata nel Canvas:", stegoStatus);
+                alert("Documento protetto con steganografia forense visibile e invisibile!");
+
+            } catch (err) {
+                console.error("❌ Errore durante l'applicazione della steganografia:", err.message);
+            }
+        });
+    }
+
+    /* ==========================================================================
+     * 3. 🧹 BONIFICA E DISTRUZIONE AL LOGOUT
+     * ========================================================================== */
+    const logoutButton = document.getElementById("btnLogout");
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", () => {
+            console.log("🚪 Chiusura sessione in corso...");
+
+            // Rimuove l'overlay, stacca il MutationObserver e resetta lo stato in RAM
+            const destroyStatus = PANZER_FORENSIC_WATERMARK_GUARD.destroy();
+
+            console.log("🧹 Stato pulizia:", destroyStatus);
+            
+            // Reindirizzamento alla pagina di login
+            window.location.href = "/login.html";
+        });
+    }
+});
+```
+
+</details>
+
 
 ***
 
