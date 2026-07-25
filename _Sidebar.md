@@ -36,6 +36,9 @@
 * 🏛️🔮 **[PA Futuro Digitale](PA-Futuro-Digitale)**
 <sub><br>**🌐🚀 Concept:** Manifesto tecnologico e linee guida d'architettura per l'**Iper Cloud PA 🌩️**</sub>
 
+* 🛡️🏗️ **[Capitolo 10:<br>⚙️🪖 CORE PANZER - UEFI PRE-BOOT GUARD](PoC-MILITARE-PANZER-UEFI-GUARD)**
+<sub><br>**🌀🪖 Advanced Military UEFI Pre-Boot Guard Modulo firmware bare-metal x86_64 progettato per l'ambiente UEFI...**
+
 ---
 
 <sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-a67c52)</sub>
