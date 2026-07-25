@@ -68,3 +68,6 @@ Comprare suite proprietarie e accettare passivamente l'appesantimento delle infr
 👈 🚀☢️ **[Capitolo 9:<br>La Difesa Oltre il Confine 🛰️](PoC-oltre-il-confine)**
  - 🌀🧪 Concept: Sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox* 🔝🫙 per la **salvaguardia dell'integrità del framework:**   
 **Panzer v7+ 🪖**
+
+👉 🛡️🏗️ **[Capitolo 10:<br>⚙️🪖 CORE PANZER - UEFI PRE-BOOT GUARD](PoC-MILITARE-PANZER-UEFI-GUARD)**
+-  🌀🪖 Advanced Military UEFI Pre-Boot Guard Modulo firmware bare-metal x86_64 progettato per l'ambiente UEFI...
