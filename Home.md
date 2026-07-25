@@ -607,3 +607,6 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 
 👉 🏛️🔮 **[PA Futuro Digitale](PA-Futuro-Digitale)**
  - 🌐🚀 **Concept: Manifesto tecnologico** e linee guida d'architettura per l'**Iper Cloud PA 🌩️**, progettato per la sovranità, l'efficienza **🍃 ITC** e la resilienza dello Stato. 🛡️🇮🇹
+
+👉 🛡️🏗️ **[Capitolo 10:<br>⚙️🪖 CORE PANZER - UEFI PRE-BOOT GUARD](PoC-MILITARE-PANZER-UEFI-GUARD)**
+-  🌀🪖 Advanced Military UEFI Pre-Boot Guard Modulo firmware bare-metal x86_64 progettato per l'ambiente UEFI...
