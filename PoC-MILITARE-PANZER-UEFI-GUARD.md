@@ -1,4 +1,5 @@
-# 🛡️🏗️ Capitolo 10: <br> ⚙️🪖 CORE PANZER - UEFI PRE-BOOT GUARD <br> (  PANZER_UEFI_MIL_CORE )
+# 🛡️🏗️ Capitolo 10: <br> ⚙️🪖 CORE PANZER - UEFI PRE-BOOT GUARD
+ - ( `PANZER_UEFI_MIL_CORE` )
 
 > [!NOTE]
 > 🌀🧪 **Questo Capitolo:     
