@@ -145,7 +145,7 @@ build -a X64 -t GCC5 -p MdeModulePkg/MdeModulePkg.dsc -m MdeModulePkg/Applicatio
 > ⚙️🏗️ Se compili in ambiente Windows nativo con **Visual-Studio**, sostituisci `-t GCC5` con la relativa toolchain ( es. `-t VS2019` o `-t VS2022` ).
 >
 
-- 🚀 4. Risultato della Compilazione
+- 🚀 4. Risultato della Compilazione   
 ​Al termine della build senza errori, il **binary UEFI firmato o compilato** sarà disponibile al seguente percorso:
 
 
