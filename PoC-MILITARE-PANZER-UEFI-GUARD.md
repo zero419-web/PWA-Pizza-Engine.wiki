@@ -145,8 +145,9 @@ build -a X64 -t GCC5 -p MdeModulePkg/MdeModulePkg.dsc -m MdeModulePkg/Applicatio
 > ⚙️🏗️ Se compili in ambiente Windows nativo con **Visual-Studio**, sostituisci `-t GCC5` con la relativa toolchain ( es. `-t VS2019` o `-t VS2022` ).
 >
 
-​- 🚀 4. Risultato della Compilazione
+- 🚀 4. Risultato della Compilazione
 ​Al termine della build senza errori, il **binary UEFI firmato o compilato** sarà disponibile al seguente percorso:
+
 
 ```text
 Build/MdeModule/RELEASE_GCC5/X64/PanzerUefiMilCore.efi
@@ -209,7 +210,7 @@ L'invocazione di `CpuDeadLoop()` disabilita le interruzioni e blocca l'esecuzion
 // ----------------------------------------------------------------------------
 // 🔒 COSTANTI E CODICI ERRORE ASETTICI (ANTI-PROFILING)
 // ----------------------------------------------------------------------------
-#define PANZER_MIL_VERSION             L"v7.6-ADVANCED-MIL-2026"
+#define PANZER_MIL_VERSION             L"v0.1-MIL-07-26"
 #define PANZER_2048_KEY_BYTES          256  // 2048 bit
 #define PANZER_GCM_TAG_BYTES           16   // 128 bit GCM Tag
 
