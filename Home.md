@@ -1,3 +1,7 @@
+![LOGO](https://img.shields.io/badge/PWA-1f4e79)
+![LOGO](https://img.shields.io/badge/Service_Worker-FFD700)
+![LOGO](https://img.shields.io/badge/Zero-Trusth-d70000)
+![LOGO](https://img.shields.io/badge/Purple_Team-aa00aa)
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
 ## 📢 Benvenuti nella *Documentazione tecnica Ufficiale !*
@@ -59,7 +63,7 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 
 ## ℹ️ **Introduzione:**<br>⚙️ **CORE: Panzer v7+** 🪖
 
-![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-Logo_SVG-1f4e79)
+![LOGO](https://img.shields.io/badge/Logo-CORE_PANZER_v7+-1f4e79)
 <p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
 
 ---
