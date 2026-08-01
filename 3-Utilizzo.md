@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
+
 # 💡 Capitolo 3: Note Finali ed Esempi di Utilizzo:
 
 - La logica infrastrutturale di questo motore può essere liberamente copiata, estesa e **riutilizzata dai programmatori della PA** per svariati contesti critici.
