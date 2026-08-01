@@ -1,11 +1,15 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Technico-af0000)
+
 # 🛡️🏗️ Capitolo 10: <br> ⚙️🪖 CORE PANZER - UEFI PRE-BOOT GUARD
  - ( `PANZER_UEFI_MIL_CORE` )
 
 > [!NOTE]
 > 🌀🧪 **Questo Capitolo:     
 e Pensato Ad Uso Militare**
->
->    - **è un Concept Architetturale di Sicurezza 🔐** ( *PoC* ).
+> 
+> 🔃 **Last Update :** `v1.2`
+> 
+>    - **📌 è un Concept Architetturale di Sicurezza 🔐** ( *PoC* ).
 >
 >  - 🧩 Il modulo PANZER UEFI Pre-Boot Guard estende i principi di Zero-Trust, **Isolamento e Zero-Trace al livello più profondo dell'hardware:**    
 il firmware UEFI ( `x86_64 Long Mode` ). Eseguito prima del caricamento del sistema operativo ( **Windows/Linux** ), **garantisce che l'ambiente hardware rispetti i requisiti di integrità prima di concedere l'avvio del bootloader.**
