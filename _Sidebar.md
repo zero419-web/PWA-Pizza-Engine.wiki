@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Indice-Documentazione-1f4e79)
+
 ### 🗂️ Indice Rapido Wiki
 
 * 🏠 **[Home](home)**
@@ -41,4 +43,4 @@
 
 ---
 
-<sub>![LOGO](https://img.shields.io/badge/Core_PANZER_v7+-a67c52)</sub>
+<sub>![LOGO](https://img.shields.io/badge/⚙️🪖_-Core_PANZER_v7+-a67c52)</sub>
