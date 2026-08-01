@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo-Technico_/_Legislativo-af00af)
+
 # 🛡️ Capitolo 5: Paradigma Difensivo Avanzato e Logiche di Autodifesa
 
 - 📷🌐 Nel panorama dello sviluppo web classico orientato alla Pubblica Amministrazione, il client ( *il browser del cittadino o dell'operatore* ) viene comunemente considerato un terminale passivo o un ambiente intrinsecamente protetto dalle sandbox native del sistema operativo.
