@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
+
 # 🏛️🚨 Capitolo 8: Protezione PA
 
 > [!NOTE]
