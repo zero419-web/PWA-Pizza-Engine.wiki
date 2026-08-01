@@ -1,6 +1,8 @@
-# 🔥 Capitolo 4: La Prova del Battesimo di Fuoco ( Debug & Log 🐞📊 )
+![LOGO](https://img.shields.io/badge/Capitolo_:-Technico-af0000)
 
-Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite i **DevTools (F12)**, applicando il protocollo di hardening e la sterilizzazione forense dei log ( 🕳️ **Black-Hole** ).
+# 🔥 Capitolo 4: La Prova del Battesimo di Fuoco <br> ( Debug & Log 🐞📊 )
+
+Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite i **DevTools ( F12 )**, applicando il protocollo di hardening e la sterilizzazione forense dei log ( 🕳️ **Black-Hole** ).
 
 > [!WARNING]
 > ➡️ **Falsi Positivi in Debug**:
