@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Technico-af0000)
+
 # 🛡️🚀☢️ Capitolo 9: La Difesa Oltre il Confine <br> (🫙🌐🪝🎯 Sandbox Browser Hook Target)
 
 > [!NOTE]
