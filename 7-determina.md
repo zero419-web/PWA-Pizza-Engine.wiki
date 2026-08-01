@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
+
 # 📑 Capitolo 6: <br> Determina di Adozione Immediata <br> ( *Pronta da Stampare* 🖨️ )
 
 - 📗 Questa pagina nasce per azzerare la burocrazia ed eliminare l'ultimo scoglio che separa **l'Ente Pubblico 🏛️** dall'adozione dell'architettura     
