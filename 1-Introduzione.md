@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
+
 # 📄 Capitolo 1: Introduzione al 🪖 Core Panzer v7+
 
 ## 🎯 Obiettivo del Progetto:
