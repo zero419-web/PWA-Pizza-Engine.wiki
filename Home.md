@@ -2,6 +2,8 @@
 ![LOGO](https://img.shields.io/badge/Service_Worker-FFD700)
 ![LOGO](https://img.shields.io/badge/Zero-Trusth-d70000)
 ![LOGO](https://img.shields.io/badge/Purple_Team-aa00aa)
+![LOGO](https://img.shields.io/badge/Introduzione_:-Manuale_Guida-210387)
+
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
 ## 📢 Benvenuti nella *Documentazione tecnica Ufficiale !*
