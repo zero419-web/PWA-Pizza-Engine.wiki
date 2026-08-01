@@ -1,4 +1,7 @@
-# ⚙️ Capitolo 2: Architettura e Funzionamento ( 🧐 Sotto il cofano )
+![LOGO](https://img.shields.io/badge/-⚙️🪖_FrameWork_CORE_PANZER_v7+-4f4f00)
+![LOGO](https://img.shields.io/badge/Capitolo_:-Technico-af0000)
+
+# ⚙️ Capitolo 2: Architettura e Funzionamento <br> ( 🧐 Sotto il cofano )
 
 - Il funzionamento del Motore <br>🪖 *Panzer v7+* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete, sul protocollo di sterilizzazione forense **🕳️ "Black-Hole"** e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
 
