@@ -1,4 +1,4 @@
-![LOGO](https://img.shields.io/badge/Capitolo-Technico_/_Legislativo-af00af)
+![LOGO](https://img.shields.io/badge/Capitolo_=-Technico_|_Legislativo-af00af)
 
 # 🛡️ Capitolo 5: Paradigma Difensivo Avanzato e Logiche di Autodifesa
 
