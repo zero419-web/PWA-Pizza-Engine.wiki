@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
+
 # 🏛️ Perché la PA deve adottare l'Architettura Panzer v7+
 
 - Per un **Ente Pubblico**, l'adozione dell'architettura basata sul motore core **Panzer v7+** 🪖 ( *di cui l'applicazione* 🍕 `PWA-Pizza-Engine` *costituisce il modulo dimostrativo e di collaudo front-end* ) rappresenta una decisione strategica in linea con le direttive Nazionali ed Europee, ora ulteriormente rafforzata dal protocollo di sterilizzazione forense **🕳️ "Black-Hole"** per la massima protezione del dato sensibile.
