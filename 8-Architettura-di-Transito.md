@@ -606,8 +606,11 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             const { sessionKeyRaw } = await handshakeRes.json();
             const sessionToken = handshakeRes.headers.get('X-Session-Token');
 
+              // 🛠️ Conversione da Hex String a Uint8Array (32 byte reali)
+            const sessionKeyBytes = new Uint8Array(sessionKeyRaw.match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+
             serverSessionKey = await crypto.subtle.importKey(
-                "raw", new TextEncoder().encode(sessionKeyRaw), { name: "AES-GCM" }, false, ["encrypt"]
+                "raw", sessionKeyBytes, { name: "AES-GCM" }, false, ["encrypt"]
             );
 
             // 📥 2. Recupera la risorsa dal bunker cache: Estrazione della risposta stivata in locale
@@ -807,6 +810,10 @@ define('DB_USER', 'rtd_secure_user');
 define('DB_PASS', 'Blindatura_Totale_2026!');
 
 if (session_status() === PHP_SESSION_NONE) {
+ // 🛠️ Storage volatile in Ramdisk (/dev/shm) se disponibile per eludere lo stivaggio su disco fisso
+    if (is_dir('/dev/shm') && is_writable('/dev/shm')) {
+        ini_set('session.save_path', '/dev/shm');
+    }
     session_start([
         'cookie_lifetime' => 0,
         'cookie_secure' => true,
@@ -933,28 +940,39 @@ final class PANZER_SERVER_LAYER {
                 exit;
             }
 
-            // Scomposizione deterministica tramite Header a lunghezza fissa (Primi 4 Byte)
-            if (strlen($decryptedData) < 4) {
-                throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
+            // 🛠️ Parsing adattivo ed elastico del buffer decifrato
+            $jsonDataRaw = null;
+            $binaryAttachment = null;
+            $jsonLength = 0;
+
+            if (strlen($decryptedData) >= 4) {
+                $headerPayload = substr($decryptedData, 0, 4);
+                $unpackData = unpack("Njson_len", $headerPayload);
+                $possibleLength = $unpackData['json_len'] ?? 0;
+
+                // Verifico se è presente un'intestazione di lunghezza valida per il buffer
+                if ($possibleLength > 0 && strlen($decryptedData) >= (4 + $possibleLength)) {
+                    $jsonLength = $possibleLength;
+                    $jsonDataRaw = substr($decryptedData, 4, $jsonLength);
+                    $binaryAttachment = substr($decryptedData, 4 + $jsonLength);
+                }
             }
 
-            // Lettura dell'intero a 32-bit (Big-Endian) per determinare l'esatta lunghezza del JSON
-            $headerPayload = substr($decryptedData, 0, 4);
-            $unpackData = unpack("Njson_len", $headerPayload);
-            $jsonLength = $unpackData['json_len'] ?? 0;
-
-            if ($jsonLength <= 0 || strlen($decryptedData) < (4 + $jsonLength)) {
-                throw new \Exception("CORRUPTED_STRUCTURAL_PAYLOAD");
+            // Fallback: Se assente l'header a 4 byte, isola in base al contenuto effettivo (JSON vs Binario)
+            if ($jsonLength === 0) {
+                $moduloDataObj = json_decode($decryptedData, true);
+                if (json_last_error() === JSON_ERROR_NONE && is_array($moduloDataObj)) {
+                    $jsonDataRaw = $decryptedData;
+                    $binaryAttachment = null;
+                } else {
+                    $jsonDataRaw = json_encode(["dati" => ["tipo" => "RAW_BINARY_PAYLOAD", "size" => strlen($decryptedData)]]);
+                    $binaryAttachment = $decryptedData;
+                }
+            } else {
+                $moduloDataObj = json_decode($jsonDataRaw, true);
             }
 
-            // Taglio millimetrico senza scansione di stringhe estemporanee
-            $jsonDataRaw = substr($decryptedData, 4, $jsonLength);
-            $binaryAttachment = substr($decryptedData, 4 + $jsonLength);
-
-            $moduloDataObj = json_decode($jsonDataRaw, true);
-            if (!isset($moduloDataObj['dati'])) {
-                throw new \Exception("INVALID_FORENSIC_JSON_OBJECT");
-            }
+            $finalJsonData = isset($moduloDataObj['dati']) ? $moduloDataObj['dati'] : $moduloDataObj;
 
             // Connessione e scrittura blindata tramite Prepared Statements nativi
             $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
