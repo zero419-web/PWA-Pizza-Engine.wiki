@@ -2,6 +2,13 @@
 
 # 📄 Capitolo 1: Introduzione al 🪖 Core Panzer v7+
 
+> [!NOTE]
+> 📚🏛️ **Documenti Semplificati** <br> **( RTD / Dipendenti PA ) :**
+> 
+> - 👉 [DOC Sintetico 🇮🇹](https://github.com/zero419-web/PWA-Pizza-Engine/blob/main/Panzer_Simple_DOC_for_PA/PWA_Pizza_Engine_Doc_Sintetico_per_PA.pdf)
+>
+> - 👉 [DOC Sintetico EN 🇬🇧](https://github.com/zero419-web/PWA-Pizza-Engine/blob/main/Panzer_Simple_DOC_for_PA/PWA_Pizza_Engine_Doc_Sintetic_of_PA_ENG.pdf)
+
 ## 🎯 Obiettivo del Progetto:
 
 - ⚙️🌐 La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal ( 🤥 *Lie-Fi* ). 
