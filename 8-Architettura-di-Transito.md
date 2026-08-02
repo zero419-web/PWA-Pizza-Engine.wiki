@@ -702,22 +702,11 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                 encryptedBytes.fill(0);
             }
 
-            // 🧽🔑 AZZERAMENTO CHIAVE DI SESSIONE: Neutralizzazione della chiave opaca in RAM prima dello sgancio
-            if (serverSessionKey) {
-                try {
-                    const zeroBuffer = new Uint8Array(16);
-                    serverSessionKey = await crypto.subtle.importKey(
-                        "raw", zeroBuffer, { name: "AES-GCM" }, false, ["encrypt"]
-                    );
-                    zeroBuffer.fill(0);
-                } catch (e) {}
-            }
-
-            // 🧹🪝 Sgancio totale dei riferimenti fisici per il Garbage Collector
+            // 🧹🪝 Sgancio immediato dei puntatori per il Garbage Collector e de-allocazione RAM
+            serverSessionKey = null;
             plainBuffer = null;
             sessionCipherBuffer = null;
             encryptedBytes = null;
-            serverSessionKey = null;
 
             console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per l'operazione crypto transfer.`);
         }
@@ -794,9 +783,10 @@ sequenceDiagram
  * Implementa: CPU Thermal Shield (timing jitter), Anti-Profiling degli errori e Zeroization perentoria in-place della RAM.
  */
 
-// 🚧🏷️ Sbarramento Rigido Header HTTP d'Ufficio
+// 🚧🏷️ Sbarramento Rigido Header HTTP d'Ufficio ( con Expose Header per CORS )
 header("Access-Control-Allow-Origin: " . ($_SERVER['REQUEST_SCHEME'] ?? 'https') . "://" . ($_SERVER['HTTP_HOST'] ?? 'localhost'));
 header("Access-Control-Allow-Headers: Content-Type, X-Session-Token, X-PWA-Transfer-Token");
+header("Access-Control-Expose-Headers: X-Session-Token, X-PWA-Transfer-Token");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Content-Type: application/json; charset=UTF-8");
 
@@ -972,7 +962,12 @@ final class PANZER_SERVER_LAYER {
                 $moduloDataObj = json_decode($jsonDataRaw, true);
             }
 
-            $finalJsonData = isset($moduloDataObj['dati']) ? $moduloDataObj['dati'] : $moduloDataObj;
+                        // Parsing sicuro ed elastico: risolve sia payload binari puri che strutture JSON dinamiche
+            if (!isset($moduloDataObj) || !is_array($moduloDataObj)) {
+                $finalJsonData = ["tipo" => "RAW_BINARY_PAYLOAD", "size" => strlen($decryptedData)];
+            } else {
+                $finalJsonData = isset($moduloDataObj['dati']) ? $moduloDataObj['dati'] : $moduloDataObj;
+            }
 
             // Connessione e scrittura blindata tramite Prepared Statements nativi
             $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4";
@@ -984,7 +979,7 @@ final class PANZER_SERVER_LAYER {
             $sql = "INSERT INTO moduli_amministrativi (json_strutturato, allegato_binario, data_ricezione, tracking_token) VALUES (:json_data, :allegato, NOW(), :token)";
             $stmt = $pdo->prepare($sql);
 
-            $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati']), \PDO::PARAM_STR);
+            $stmt->bindValue(':json_data', json_encode($finalJsonData, JSON_UNESCAPED_UNICODE), \PDO::PARAM_STR);
             $stmt->bindValue(':allegato', $binaryAttachment, \PDO::PARAM_LOB);
             $stmt->bindValue(':token', $transferToken, \PDO::PARAM_STR);
             $stmt->execute();
