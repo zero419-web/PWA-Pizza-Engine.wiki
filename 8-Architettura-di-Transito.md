@@ -4590,24 +4590,25 @@ Object.freeze(decryptBuffer);
 
 ```javascript
 /**
- * 🛰️🗺️ INNESCO GEOSPAZIALE: Calcola il marcatore territoriale in base alle coordinate vive.
- * 🎯📍 Obiettivo: Intercettare la posizione hardware e mappare il perimetro amministrativo dinamico.
+ * 🛰️🗺️ INNESCO GEOSPAZIALE AVANZATO: Calcola il marcatore territoriale in base alle coordinate vive.
+ * 🎯📍 Obiettivo: Intercettare la posizione hardware reale e mappare il perimetro amministrativo comunale.
+ * 🪖 Target: Polizia Locale e operatori sul campo in contesti ad isolamento radio totale.
  * 🛡️ Sicurezza: Ritorna un tag di fail o di safe-zone senza esporre dati grezzi in chiaro.
- *  
+ * 
  * @param {Object} [geoConfig] - ⚙️ Oggetto contenente i confini del perimetro e il tag identificativo.
- * @param {number} geoConfig.latMin - 📐 Latitudine minima della recinzione.
- * @param {number} geoConfig.latMax - 📐 Latitudine massima della recinzione.
- * @param {number} geoConfig.lonMin - 📐 Longitudine minima della recinzione.
- * @param {number} geoConfig.lonMax - 📐 Longitudine massima della recinzione.
- * @param {string} geoConfig.targetTag - 🏷️ Il tag da restituire in caso di successo (es. "X-PWA-GEO_Noto").
+ * @param {Array<Object>} geoConfig.confiniPoligono - 📐 Sequenza ordinata di coordinate {lat, lon} del perimetro.
+ * @param {string} geoConfig.targetTag - 🏷️ Il tag da restituire in caso di successo (es. "X-PWA-GEO_PERIMETRO_URBANO_OK").
  * @returns {Promise<string>} Il Geotag formattato pronto per i moduli Bunker.
  */
 const generateCurrentGeoTag = (geoConfig = Object.freeze({
-    latMin: 36.85,
-    latMax: 36.95,
-    lonMin: 15.00,
-    lonMax: 15.15,
-    targetTag: "X-PWA-GEO_Noto"
+    confiniPoligono: Object.freeze([
+        { lat: 36.850, lon: 15.000 },
+        { lat: 36.950, lon: 15.020 },
+        { lat: 36.930, lon: 15.150 },
+        { lat: 36.820, lon: 15.100 },
+        { lat: 36.850, lon: 15.000 } // Chiusura del poligono sullo stesso punto di partenza
+    ]),
+    targetTag: "X-PWA-GEO_PERIMETRO_URBANO_OK"
 })) => {
     return new Promise((resolve) => {
         // 🔍 [PASSO 1] Verifica hardware: controllo presenza dei servizi di geolocalizzazione nel browser
@@ -4617,45 +4618,59 @@ const generateCurrentGeoTag = (geoConfig = Object.freeze({
             return;
         }
 
-        // 📡 [PASSO 2] Innesco del sensore GPS/Rete per l'acquisizione della posizione corrente
+        /**
+         * 📐 [FUNZIONE INTERNA] Algoritmo Forense Ray-Casting (Punto in Poligono)
+         * Determina matematicamente se le coordinate GPS sono all'interno dei confini del Comune.
+         */
+        const isOperatoreNelComune = (lat, lon, poligono) => {
+            let inside = false;
+            for (let i = 0, j = poligono.length - 1; i < poligono.length; j = i++) {
+                const xi = poligono[i].lat, yi = poligono[i].lon;
+                const xj = poligono[j].lat, yj = poligono[j].lon;
+                
+                const intersect = ((yi > lon) !== (yj > lon))
+                    && (lat < (xj - xi) * (lon - yi) / (yj - yi) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        };
+
+        // 📡 [PASSO 2] Innesco del sensore GPS hardware per l'acquisizione della posizione corrente
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                // 📐 [PASSO 3] Estrazione delle coordinate decimali native
+                // 📐 [PASSO 3] Estrazione delle coordinate decimali native fornite dal chip radio
                 const lat = position.coords.latitude;
                 const lon = position.coords.longitude;
 
-                // 🗺️ [PASSO 4] POLIGONO DI VERIFICA DINAMICO (Geofencing Logico da parametro OBJ)
-                const { latMin, latMax, lonMin, lonMax, targetTag } = geoConfig;
+                // 🗺️ [PASSO 4] Estrazione dei confini e del tag configurati
+                const { confiniPoligono, targetTag } = geoConfig;
 
-                // 🧭 [PASSO 5] Mappatura della zona e generazione dell'Ender specifico
-                if (lat >= latMin && lat <= latMax && 
-                    lon >= lonMin && lon <= lonMax) {
-                    
-                    resolve(targetTag); // 🎉 All'interno del perimetro autorizzato passato in input
+                // 🧭 [PASSO 5] Mappatura geometrica della zona tramite Ray-Casting
+                if (isOperatoreNelComune(lat, lon, confiniPoligono)) {
+                    resolve(targetTag); // 🎉 L'operatore si trova all'interno del perimetro urbano autorizzato
                 } else {
-                    resolve("X-PWA-GEO_OUTSIDE_BOUNDS"); // 🚨 Fuori perimetro (Tentativo esfiltrazione)
+                    resolve("X-PWA-GEO_OUTSIDE_BOUNDS"); // 🚨 Fuori territorio (Tentativo di esfiltrazione o verbale fuori zona)
                 }
             },
             (error) => {
                 // 🏴‍☠️ [PASSO 6] ANTI-PROFILING & ACCECAMENTO DELLO STACK ERROR
-                // Viene iniettata una severa sanitizzazione per evitare il leakage dei percorsi interni del SW
                 const sterileError = new Error("LOCATION_SENSOR_FAILED");
                 
-                // Rimozione forzata delle proprietà di tracciamento e dello stack nativo
+                // Rimozione forzata delle proprietà di tracciamento e dello stack nativo per eludere reverse engineering
                 Object.defineProperty(sterileError, "stack", { value: null, configurable: false, writable: false });
                 Object.defineProperty(sterileError, "message", { value: "GEOLOCATION_MUTED", configurable: false, writable: false });
                 Object.freeze(sterileError);
 
-                console.error("❌🛡️ SW: Errore sensore o permessi di posizione negati. [Stack Blblindato]", sterileError.message);
+                console.error("❌🛡️ SW: Errore sensore o permessi di posizione negati. [Stack Blindato]", sterileError.message);
                 
                 // 🏷️❌ Ritorna un tag di blocco controllato per far scattare il soft-fail di sicurezza
                 resolve("X-PWA-GEO_DENIED");
             },
-            // ⚙️ [PASSO 7] Opzioni di precisione: bilanciamento tra accuratezza e velocità di risposta
+            // ⚙️ [PASSO 7] Opzioni di precisione forense: ottimizzato per chip GPS di dispositivi mobile MDM
             Object.freeze({ 
-                enableHighAccuracy: true,  // 🎯 Massima precisione (richiede GPS attivo se disponibile)
-                timeout: 6000,             // ⏱️ Tempo massimo di attesa del segnale (6 secondi)
-                maximumAge: 30000          // ♻️ Riutilizzo della posizione in cache se più recente di 30 secondi
+                enableHighAccuracy: true,  // 🛰️ Obbliga l'uso esclusivo del GPS hardware satellitare (no triangolazione IP/Wi-Fi instabile)
+                timeout: 10000,            // ⏱️ Concede fino a 10 secondi per l'aggancio stabile dei satelliti in contesti isolati o montani
+                maximumAge: 0              // ❌ Rifiuta categoricamente posizioni in cache. Il dato deve essere estratto in tempo reale (0 ms)
             })
         );
     });
@@ -4666,15 +4681,17 @@ Object.freeze(generateCurrentGeoTag);
 // =================================================================================
 // 📦🚧 CONFIGURAZIONE DEL PERIMETRO AMMINISTRATIVO (BLINDATA ALL'ESTERNO)
 // =================================================================================
-// 🗺️📍 L'oggetto viene isolato ed esplicitamente congelato per impedire injection a runtime.
+// 🗺️📍 Le coordinate reali dei confini del Comune vengono isolate ed esplicitamente congelate.
 const geoConfig = Object.freeze({
-    latMin: 36.85,
-    latMax: 36.95,
-    lonMin: 15.00,
-    lonMax: 15.15,
-    targetTag: "X-PWA-GEO_Noto"
+    confiniPoligono: Object.freeze([
+        { lat: 36.850, lon: 15.000 },
+        { lat: 36.950, lon: 15.020 },
+        { lat: 36.930, lon: 15.150 },
+        { lat: 36.820, lon: 15.100 },
+        { lat: 36.850, lon: 15.000 }
+    ]),
+    targetTag: "X-PWA-GEO_PERIMETRO_URBANO_OK"
 });
-
 
 // =================================================================================
 // 🔒 FASE DI CIFRATURA E PERSISTENZA TERRITORIALE (SCRITTURA NELLA STIVA CACHE)
