@@ -3725,9 +3725,10 @@ sequenceDiagram
  * Implementa: CPU Thermal Shield (timing jitter), Anti-Profiling degli errori e Zeroization in-place della RAM.
  */
 
-// 🚧🏷️ Sbarramento Rigido Header HTTP d'Ufficio
+// 🚧🏷️ Sbarramento Rigido Header HTTP d'Ufficio (con Expose Header per CORS)
 header("Access-Control-Allow-Origin: " . ($_SERVER['REQUEST_SCHEME'] ?? 'https') . "://" . ($_SERVER['HTTP_HOST'] ?? 'localhost'));
 header("Access-Control-Allow-Headers: Content-Type, X-Session-Token, X-PWA-Transfer-Token");
+header("Access-Control-Expose-Headers: X-Session-Token, X-PWA-Transfer-Token");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Content-Type: application/json; charset=UTF-8");
 
@@ -3938,9 +3939,9 @@ final class PANZER_SERVER_LAYER {
             
             $stmt = $pdo->prepare($sql);
 
-            $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati']), \PDO::PARAM_STR);
+            $stmt->bindValue(':json_data', json_encode($moduloDataObj['dati'], JSON_UNESCAPED_UNICODE), \PDO::PARAM_STR);
             $stmt->bindValue(':allegato', $binaryAttachment, \PDO::PARAM_LOB);
-            $stmt->bindValue(':ai_report', json_encode($reportAiObj), \PDO::PARAM_STR);
+            $stmt->bindValue(':ai_report', json_encode($reportAiObj, JSON_UNESCAPED_UNICODE), \PDO::PARAM_STR);
             $stmt->bindValue(':token', $transferToken, \PDO::PARAM_STR);
             $stmt->execute();
 
