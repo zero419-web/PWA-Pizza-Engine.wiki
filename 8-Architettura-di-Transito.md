@@ -7,7 +7,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v7.4
+>       - 🔃 Last Revision: v7.6
 
 ---
 
@@ -3455,12 +3455,14 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
             const handshakeRes = await fetch(`${CONFIG.ROOT}api/crypto-handshake`, { method: 'POST' });
             if (!handshakeRes.ok) return false;
 
-            // 🔑⏱️ Chiave di sessione: Estrazione dei parametri effimeri ed importazione volatile AES-GCM
+            // 🔑⏱️ Chiave di sessione: Conversion dall'Hex (64 char) ai 32 byte binari reali per AES-256
             const { sessionKeyRaw } = await handshakeRes.json();
             const sessionToken = handshakeRes.headers.get('X-Session-Token');
 
+            const keyBytes = Uint8Array.from(sessionKeyRaw.match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+
             serverSessionKey = await crypto.subtle.importKey(
-                "raw", new TextEncoder().encode(sessionKeyRaw), { name: "AES-GCM" }, false, ["encrypt"]
+                "raw", keyBytes, { name: "AES-GCM" }, false, ["encrypt"]
             );
 
             // 📥 2. Recupera la risorsa dal bunker cache: Estrazione della risposta stivata in locale
