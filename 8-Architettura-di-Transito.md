@@ -3624,25 +3624,14 @@ const PANZER_CRYPTO_TRANSFER = Object.freeze({
                 encryptedBytes.fill(0);
             }
 
-            // 🧽🔑 AZZERAMENTO CHIAVE DI SESSIONE: Neutralizzazione della chiave opaca in RAM prima dello sgancio
-            if (serverSessionKey) {
-                try {
-                    const zeroBuffer = new Uint8Array(16);
-                    serverSessionKey = await crypto.subtle.importKey(
-                        "raw", zeroBuffer, { name: "AES-GCM" }, false, ["encrypt"]
-                    );
-                    zeroBuffer.fill(0);
-                } catch (e) {}
-            }
-
-            // 🧹🪝 Sgancio totale dei riferimenti fisici per il Garbage Collector
+           // 🧹🪝 Sgancio immediato dei puntatori per il Garbage Collector e de-allocazione RAM
+            serverSessionKey = null;
             plainBuffer = null;
             combinedPlainBuffer = null;
             jsonBytes = null;
             aiReportBytes = null;
             sessionCipherBuffer = null;
             encryptedBytes = null;
-            serverSessionKey = null;
 
             console.log(`🛡🧹️ SW: Bonifica RAM eseguita d'ufficio per l'operazione crypto-transfer. 🤝`);
         }
