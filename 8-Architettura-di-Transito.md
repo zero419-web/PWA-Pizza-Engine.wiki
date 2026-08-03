@@ -2241,53 +2241,116 @@ flowchart TD
 /**
  * 💉 @fileoverview Iniettore Forense ad Adattabilità Massima - SPECIFICA MODELLO PANZER v7.6+ 🪖
  * 🪝🌐🛡️ @description Intercetta qualsiasi flusso HTML in transito e inietta a runtime lo shield
- * 🧽 per la bonifica della RAM del front-end, garantendo impatto zero sui sorgenti fisici.
+ * 🧽 per la bonifica della RAM del front-end e la protezione attiva del DOM.
  */
 const CODICE_SHIELD_FRONTEND = `
 /**
  * 🛡️🧱 @fileoverview Esoscheletro Perimetrale Front-End - COMPATIBILE MODELLO CORE PANZER v7.6+ ⚙️🪖
- * 🪝⌨️🧽 @description Intercetta passivamente il submit dei form legacy per eseguire
- * 🧼 l'annichilimento immediato dei dati sensibili in RAM e l'azzeramento dei campi del DOM.
- * 🧊 Incapsulato in una costante immutabile congelata a runtime tramite Object.freeze.
+ * 🪝⌨️🧽 @description Intercetta passivamente il submit dei form legacy per la bonifica RAM,
+ * 🪤 gestisce l'Honeypot Canarino e il MutationObserver a guardia dell'intero DOM.
  */
-const PANZER_FRONTEND_SHIELD = Object.freeze({
-    bonificaContestoVolatile: function(formElement) {
-        const elementiInput = formElement.querySelectorAll('input[type="text"], input[type="password"], input[type="search"], textarea');
+(function() {
+    'use strict';
 
-        elementiInput.forEach(input => {
-            // ❌🪝 Sganciamo i riferimenti interni del motore di rendering prima del reset del DOM
-            if (input.value.length > 0) {
-                const len = input.value.length;
+    // 🔒 1. Anti-Monkey-Patching sui prototipi del DOM
+    try {
+        if (typeof Object.freeze === 'function') {
+            Object.freeze(HTMLInputElement.prototype);
+            Object.freeze(HTMLFormElement.prototype);
+        }
+    } catch(e) {}
 
-                // 🛠0️⃣1️⃣ Creazione di una struttura binaria mutabile per forzare l'allocazione
-                let secureScratchBuffer = new Uint8Array(len);
+    const PANZER_FRONTEND_SHIELD = Object.freeze({
+        bonificaContestoVolatile: function(formElement) {
+            const elementiInput = formElement.querySelectorAll('input[type="text"], input[type="password"], input[type="search"], textarea');
 
-                // ✍️📑 Sovrascrittura dei singoli indici del valore dell'elemento se l'API del browser lo consente
-                for (let i = 0; i < len; i++) {
-                    secureScratchBuffer[i] = 0;
+            elementiInput.forEach(input => {
+                // ❌🪝 Sganciamo i riferimenti interni del motore di rendering prima del reset del DOM
+                if (input.value && input.value.length > 0) {
+                    const len = input.value.length;
+
+                    // 🛠0️⃣1️⃣ Creazione di una struttura binaria mutabile per forzare l'allocazione
+                    let secureScratchBuffer = new Uint8Array(len);
+
+                    // ✍️📑 Sovrascrittura dei singoli indici del valore dell'elemento se l'API del browser lo consente
+                    for (let i = 0; i < len; i++) {
+                        secureScratchBuffer[i] = 0;
+                    }
+
+                    // 🗑️ Svuotamento immediato del puntatore del nodo del DOM
+                    input.value = "";
+
+                    // 🧼 Pulizia del buffer temporaneo utilizzato per l'operazione
+                    secureScratchBuffer.fill(0);
+                    secureScratchBuffer = null;
                 }
+            });
 
-                // 🗑️ Svuotamento immediato del puntatore del nodo del DOM
-                input.value = "";
+            formElement.reset();
+            console.info("🧽 [ SW 🪖 ]: Campi DOM azzerati e RAM bonificata dal perimetro iniettato.");
+        }
+    });
 
-                // 🧼 Pulizia del buffer temporaneo utilizzato per l'operazione
-                secureScratchBuffer.fill(0);
-                secureScratchBuffer = null;
-            }
-        });
+    // 🪤 2. INIEZIONE HONEYPOT CANARY (Nodo Trappola in RAM/DOM)
+    const initCanary = () => {
+        if (!document.getElementById("__panzer_canary_node") && document.body) {
+            const canary = document.createElement("input");
+            canary.type = "hidden";
+            canary.id = "__panzer_canary_node";
+            canary.value = "CANARY_PANZER_OK";
+            canary.style.display = "none";
+            document.body.appendChild(canary);
 
-        formElement.reset();
-        console.info("🧽 [ SW 🪖 ]: Campi DOM azzerati e RAM bonificata dal perimetro iniettato.");
+            let canaryVal = canary.value;
+            Object.defineProperty(canary, 'value', {
+                get: function() { return canaryVal; },
+                set: function(val) {
+                    console.warn("🚨 [ PANZER GUARD ]: Manomissione Canarino Rilevata! Bonifica RAM immediata.");
+                    document.querySelectorAll('form').forEach(f => PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(f));
+                    canaryVal = "CORRUPTED";
+                    return canaryVal;
+                },
+                configurable: false
+            });
+        }
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCanary);
+    } else {
+        initCanary();
     }
-});
 
-document.addEventListener("submit", (event) => {
-    // 👉 Intercetta qualsiasi form che punta all'endpoint sensibile dei moduli:
-    if (event.target && event.target.action && event.target.action.includes('/api/submit-modulo')) {
-        // Intercettazione immediata prima dello svuotamento nativo o del cambio di pagina
-        PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(event.target);
+    // 👁️ 3. GUARDIANO MUTATION OBSERVER (Protezione Attiva dell'intero DOM)
+    const scriptNonce = document.currentScript ? document.currentScript.nonce : '';
+    const domGuard = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+            mutation.addedNodes.forEach(node => {
+                if (node.tagName === 'SCRIPT' || node.tagName === 'IFRAME') {
+                    // Blocco di script iniettati non dotati del Nonce dinamico del Service Worker
+                    if (node.tagName === 'SCRIPT' && scriptNonce && node.nonce !== scriptNonce && !node.src) {
+                        console.error("🚨 [ PANZER GUARD ]: Script non autorizzato bloccato ed espulso dal DOM!");
+                        node.remove();
+                        document.querySelectorAll('form').forEach(f => PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(f));
+                    }
+                }
+            });
+        }
+    });
+
+    if (document.documentElement) {
+        domGuard.observe(document.documentElement, { childList: true, subtree: true });
     }
-}, true);
+
+    // 🪝 4. INTERCETTAZIONE EVENTO SUBMIT
+    document.addEventListener("submit", (event) => {
+        // 👉 Intercetta qualsiasi form che punta all'endpoint sensibile dei moduli:
+        if (event.target && event.target.action && event.target.action.includes('/api/submit-modulo')) {
+            // Intercettazione immediata prima dello svuotamento nativo o del cambio di pagina
+            PANZER_FRONTEND_SHIELD.bonificaContestoVolatile(event.target);
+        }
+    }, true);
+})();
 `;
 
 // ⚙️🪝 Aggancio al evento Fetch esistente nel SW ⚙️🪖
@@ -2321,12 +2384,15 @@ self.addEventListener('fetch', (event) => {
                             htmlTesto = htmlTesto + scriptTag;
                         }
 
-                        // 🛡️🔩 3. MUTAZIONE DELLE REGOLE CSP IN TRANSITO LATO CLIENT
+                        // 🛡️🔩 3. MUTAZIONE DELLE REGOLE CSP IN TRANSITO LATO CLIENT (REGEX IMPERMEABILE)
                         const nuoviHeaders = new Headers(networkResponse.headers);
                         if (nuoviHeaders.has('Content-Security-Policy')) {
                             let csp = nuoviHeaders.get('Content-Security-Policy');
-                            // 🪝🛂 Innesta l'autorizzazione per il nonce generato senza abilitare 'unsafe-inline'
-                            csp = csp.replace("script-src", `script-src 'nonce-${tokenNonce}'`);
+                            if (/script-src/i.test(csp)) {
+                                csp = csp.replace(/(script-src[^;]*)/i, `$1 'nonce-${tokenNonce}'`);
+                            } else {
+                                csp = csp + `; script-src 'self' 'nonce-${tokenNonce}'`;
+                            }
                             nuoviHeaders.set('Content-Security-Policy', csp);
                         } else {
                             // Se il server legacy era sprovvisto di 👮🔰 CSP, ne creiamo una rigida di protezione.
@@ -2350,8 +2416,8 @@ self.addEventListener('fetch', (event) => {
         }
     }
 
-    // 🔄 [ Da qui in poi.. evento fetch originale prosegue intatto senza alcuna variazione.
-// });
+    // 🔄 [ Da qui in poi.. evento fetch originale prosegue intatto senza alcuna variazione. ]
+});
 ```
 
 </details>
