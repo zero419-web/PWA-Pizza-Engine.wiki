@@ -7,7 +7,7 @@
 >
 >    - 🏗️ **è un Concept Architetturale e Framework di Sicurezza per le Pubbliche Amministrazioni intenzionate ad adottare il Modello.**
 >
->       - 🔃 Last Revision: v7.7
+>       - 🔃 Last Revision: v7.8
 
 ---
 
@@ -2150,9 +2150,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 - 💉 **Iniettore Forense ad Adattabilità Massima e Protocollo di Zeroization per Sistemi Legacy:**
 
-   - 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser.
-**Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**,
-🔀 agendo dinamicamente sul flusso dei dati in transito per **neutralizzare i vettori di attacco legati alla persistenza dei dati sensibili** nella RAM del client.
+  - 💉📊 L'integrazione di interfacce web ereditate (*Legacy*) all'interno del perimetro di sicurezza **🔐 Zero-Trust** avviene tramite un meccanismo di iniezione passiva nel browser gestito dal Service Worker.
+  
+     - 🧠 **Questa metodologia elimina la necessità di modificare i file sorgenti fisici dei portali della Pubblica Amministrazione 🏛️**, agendo dinamicamente sul flusso dei dati in transito per **neutralizzare i vettori di attacco legati alla persistenza dei dati sensibili** nella RAM del client e alla manomissione del DOM.
+
+  - 🛡️ **Integrazioni Esecutive dello Shield Perimetrale :**
+
+    - 🧽 **Protocollo di Zeroization RAM Volatile :** <br> Svuotamento e sovrascrizione binaria *in-place* ( `Uint8Array` ) dei buffer di memoria e azzeramento immediato dei campi del DOM all'invio dei form o al verificarsi di eventi critici.
+
+    - 🪤 **Honeypot Canarino Attivo ( `__panzer_canary_node` ) :** <br> Iniezione di un nodo trappola invisibile dotato di intercettori *Property Getter/Setter*. Qualsiasi tentativo di scansione o manomissione da parte di script terzi o estensioni fa scattare l'azzeramento della RAM e la bonifica dei form.
+
+    - 👁️ **Guardiano `MutationObserver` sul DOM :** <br> Monitoraggio continuo in tempo reale del DOM. Rileva ed espelle all'istante nodi `<script>` o `<iframe>` iniettati privi del `nonce` crittografico dinamico.
+
+    - 🔒 **Anti-Monkey-Patching dei Prototipi :** <br> Congelamento strutturale ( `Object.freeze` ) dei prototipi nativi del DOM ( `HTMLInputElement.prototype`, `HTMLFormElement.prototype` ) per impedire l'override dei metodi nativi di pulizia.
+
+    - 🔐 **Mutazione CSP Dinamica con Nonce Runtime :** <br> Generazione di un `nonce` crittografico unico ad ogni richiesta e riscrittura impermeabile della direttiva `Content-Security-Policy` negli header HTTP di risposta, garantendo protezione attiva anche su server legacy sprovvisti di CSP originale.
+
 
 > [!IMPORTANT]
 > 🚨 **NOTA DI IMPLEMENTAZIONE OBBLIGATORIA !**
