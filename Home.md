@@ -10,7 +10,7 @@
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
->   - **📚 Wiki:** `v2.5.0`
+>   - **📚 Wiki:** `v2.5.2`
 
 ### `⚙️ il CORE = Service Worker`<br>**( SW )** di questa *PWA =*<br>`Progressive Web App`   
 Applica la filosofia:        
@@ -578,6 +578,9 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 ***
 
 ## 🗂️ Indice Rapido delle Pagine
+
+👉 📄 **[Capitolo 0: Scheda di Adozione e Metriche di Resilienza Tecnica](0-Metriche-di-Resilienza)**
+- **📈 Impatto e Validazione Empirica**
 
 👉 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
  - 👨‍⚖️📜 Analisi dei **requisiti legali, conformità al CAD (Art. 68/69)** e filosofia dello **sviluppo 🍦 Vanilla JS** senza framework esterni.
