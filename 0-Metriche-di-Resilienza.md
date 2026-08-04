@@ -1,3 +1,5 @@
+![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
+
 # 📊 Scheda di Adozione e Metriche di Resilienza Tecnica
 
 > [!NOTE]
@@ -96,3 +98,11 @@ Nessun vincolo verso fornitori specifici. Totale sovranità sui sorgenti da part
 💡 **Conclusione Tecnica:**  
 > Il progetto combina una **validazione empirica straordinaria da parte della community** ( oltre 1.300 clonazioni e 2.600 visualizzazioni ) con il rispetto rigoroso dei framework normativi ( AgID / CAD ) e di sicurezza ( ACN ). 
 Risulta pertanto un candidato ideale per il riuso e l'adozione strategica all'interno delle infrastrutture della Pubblica Amministrazione.
+
+---
+
+[↩ Torna alla Home](home) 🏠
+
+
+👉 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
+ - 👨‍⚖️📜 Analisi dei **requisiti legali, conformità al CAD (Art. 68/69)** e filosofia dello **sviluppo 🍦 Vanilla JS** senza framework esterni.
