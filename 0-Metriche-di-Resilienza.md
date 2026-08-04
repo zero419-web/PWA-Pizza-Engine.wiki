@@ -1,6 +1,6 @@
 ![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
 
-# 📊 Scheda di Adozione e Metriche di Resilienza Tecnica
+# 📊 Capitolo 0 : <br> Scheda di Adozione e Metriche di Resilienza Tecnica
 
 > [!NOTE]
 > **📄 Documento Ufficiale di Impatto e Validazione Empirica**  
@@ -67,13 +67,10 @@ Nessun vincolo verso fornitori specifici. Totale sovranità sui sorgenti da part
    * 🗑️ Eliminazione totale della superficie d'attacco derivante da vulnerabilità transitive della catena di fornitura.
 
 * 🔎 **Auditabilità Integrale del Codice**:
- 
   * 🍦 Codice Vanilla JS 100% leggibile, ispezionabile e privo di componenti "scatola nera".
-  
   * 🎯 Perfettamente aderente ai requisiti dell'**Agenzia per la Cybersicurezza Nazionale ( ACN )** per i sistemi del Perimetro di Sicurezza Nazionale Cibernetica.
 
 * 🛡️ **Principio Zero-Trust Client-Side**:
-
   * Validazione dei dati, sanitizzazione e integrità dell'applicazione gestite nativamente lato client.
 
 ---
@@ -87,17 +84,17 @@ Nessun vincolo verso fornitori specifici. Totale sovranità sui sorgenti da part
   * Gestione e sincronizzazione dei dati differita e sicura al ripristino del canale di comunicazione.
 
 * 💻 **Footprint Tecnologico Minimo**:
-
   * Esecuzione ad altissime prestazioni su qualsiasi dispositivo ( terminali datati, tablet, workstation da campo) senza sovraccarichi hardware.
 
 ---
 
-## 📋 5. Sintesi ed Impatto per i Revisori Tecnic
+## 📋 5. Sintesi ed Impatto per i Revisori Tecnici...
 
->
-💡 **Conclusione Tecnica:**  
+> [!TIP]
+> **Conclusione Tecnica :**  
 > Il progetto combina una **validazione empirica straordinaria da parte della community** ( oltre 1.300 clonazioni e 2.600 visualizzazioni ) con il rispetto rigoroso dei framework normativi ( AgID / CAD ) e di sicurezza ( ACN ). 
 Risulta pertanto un candidato ideale per il riuso e l'adozione strategica all'interno delle infrastrutture della Pubblica Amministrazione.
+>
 
 ---
 
