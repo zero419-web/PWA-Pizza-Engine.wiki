@@ -3,7 +3,7 @@
 # 🛡️ Capitolo 5: Paradigma Difensivo Avanzato e Logiche di Autodifesa
 
 - 📷🌐 Nel panorama dello sviluppo web classico orientato alla Pubblica Amministrazione, il client ( *il browser del cittadino o dell'operatore* ) viene comunemente considerato un terminale passivo o un ambiente intrinsecamente protetto dalle sandbox native del sistema operativo.
-   - **⚙️ Core Panzer v7.6+ 🪖 ribalta radicalmente questo assunto**, introducendo il protocollo **🕳️ "Black-Hole"** di sterilizzazione forense per elevare la difesa 🔐 **Zero-Trust.**
+   - `apartire da:` **⚙️ Core Panzer v7.6+ 🪖 ribalta radicalmente questo assunto**, introducendo il protocollo **🕳️ "Black-Hole"** di sterilizzazione forense per elevare la difesa 🔐 **Zero-Trust.**
 
 - ⚙️ Il framework adotta una filosofia 🔐 *Zero Trust* spinta alle estreme conseguenze applicative, presumendo che l'ambiente d'esecuzione locale sia **☣️ ostile per definizione**. Il codice client-side è strutturato per resistere a tentativi di reverse engineering, manipolazione dello stato logico in memoria RAM, esfiltrazione dei dati dallo storage o tentativi di deviazione del flusso di esecuzione ( *hooking* 🪝🏴‍☠️ ).
 
@@ -11,7 +11,7 @@
 
 ## 🛠️ 1. Ingegneria Inversa del Rischio: Dal Low-Level al Web Native
 
-- La sicurezza di *Core Panzer v7+ 🪖* non si basa su astrazioni documentali, ma sulla comprensione fisica dei vettori di vulnerabilità 🎯.
+- La sicurezza di *Core Panzer v7.x+ 🪖* non si basa su astrazioni documentali, ma sulla comprensione fisica dei vettori di vulnerabilità 🎯.
 
 - I classici paradigmi di compromissione a basso livello vengono intercettati e neutralizzati a runtime tramite istruzioni native in 🍦 Vanilla JavaScript:
 
@@ -21,20 +21,20 @@
 
 - Nel contesto PWA 📲, questo si traduce nel tentativo di **iniettare script malevoli (XSS avanzati o estensioni malevole del browser)** per modificare le funzioni di validazione del client.
 
-- 🛡️ **Schermatura Panzer v7+ 🪖:** Controllo di integrità atomico guidato dal Service Worker immutabile. Ogni transizione di stato logico dell'applicazione è deterministica e isolata dal contesto globale del window object.
+- 🛡️ **Schermatura Panzer v7.x+ 🪖:** Controllo di integrità atomico guidato dal Service Worker immutabile. Ogni transizione di stato logico dell'applicazione è deterministica e isolata dal contesto globale del window object.
 
 ### 🟥 Vettore: Esfiltrazione dalla RAM / Storage Carving 🗄️
 
 - I software che centralizzano le sessioni sul server o salvano dati in chiaro nei cookie o nel LocalStorage espongono l'utente al furto dei token e delle informazioni sensibili residenti fisicamente sul disco.
 
-- 🛡️ **Schermatura Panzer v7.6+ 🪖:** Implementazione dell'approccio *Zero-Knowledge* potenziato.
+- 🛡️ **Schermatura Panzer `apartire da:` v7.6+ 🪖:** Implementazione dell'approccio *Zero-Knowledge* potenziato.
 I dati risiedono in locale all'interno di `IndexedDB` cifrati con 🔑 **AES-GCM (256 bit)**.
    - 🧼 Ogni buffer di memoria in transito viene bonificato forzatamente tramite <code>Uint8Array.fill(0)</code> post-elaborazione.
    - In caso di eccezioni, il protocollo <b>🕳️ Black-Hole</b> anonimizza l'errore per impedire che i dettagli tecnici (es. indirizzi di memoria) impedendo di fornire vettori di attacco per l'esfiltrazione.
 
 ---
 
-## 🧪 2. Il Canarino Volatile 🐤 ( *Atomic Integrity Control & 🕳️ Black-Hole - 🪖 v7.6+* )
+## 🧪 2. Il Canarino Volatile 🐤 ( *Atomic Integrity Control & 🕳️ Black-Hole - 🪖 `apartire da:` v7.6+* )
 
 - 🔍 Per rilevare manipolazioni della **RAM** o tentativi di manomissione, il framework utilizza la **Canary String** 💎. 
 
