@@ -1,5 +1,7 @@
 ![LOGO](https://img.shields.io/badge/Capitolo_:-Technico-af0000)
 
+![AutoIt](https://img.shields.io/badge/AutoIt-v3-00599E?logo=autoit&logoColor=white)
+
 # 🛡️🚀☢️ Capitolo 9: La Difesa Oltre il Confine <br> (🫙🌐🪝🎯 Sandbox Browser Hook Target)
 
 > [!NOTE]
