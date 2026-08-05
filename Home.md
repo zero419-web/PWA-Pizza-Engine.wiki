@@ -13,7 +13,7 @@
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
->   - **📚 Wiki:** `v2.5.6`
+>   - **📚 Wiki:** `v2.5.7`
 
 ### `⚙️ il CORE = Service Worker`<br>**( SW )** di questa *PWA =*<br>`Progressive Web App`   
 Applica la filosofia:        
@@ -77,7 +77,7 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 > ℹ️ **Stato del Progetto**:
 >   - `( Stable )`
 >     - **Service Worker:**
->       - ⚙️ **CORE:** `🪖 Panzer v7.6+`
+>       - ⚙️ **CORE:** `🪖 Panzer v7.7+`
 > - 📄 **Licenza**:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
@@ -542,7 +542,7 @@ mindmap
     - 🟣 **Purple-Team Driven** 🦾
 
 - 🫡 Il nome riflette fedelmente la filosofia ingegneristica del   
-⚙️ core: **🪖 Panzer** la *versione 7.6+* è un motore **🛡️ Corazzato** progettato per la **Resilienza applicativa istituzionale 🏛️**, privo di fronzoli o dipendenze esterne    
+⚙️ core: **🪖 Panzer** la *versione 7.x+* è un motore **🛡️ Corazzato** progettato per la **Resilienza applicativa istituzionale 🏛️**, privo di fronzoli o dipendenze esterne    
 ( **Zero-Framework** 🚫📦 ).
   
 - 🔢 Opera secondo una rigida dottrina di     
