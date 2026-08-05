@@ -1,4 +1,4 @@
-![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
+![LOGO](https://img.shields.io/badge/Capitolo_:-Informativo-1fa479)
 
 # 📊 Capitolo 0 : <br> Scheda di Adozione e Metriche di Resilienza Tecnica
 
@@ -7,7 +7,8 @@
 >
 > **⚙️ Progetto :** PWA 🍕 Pizza Engine — Architettura Open-Source Stateful per la Pubblica Amministrazione
 >  
-> **📜 Licenza :** EUPL v1.2 ( *European Union Public Licence* )  
+> **📜 Licenza :** EUPL v1.2 ( *European Union Public Licence* ) 
+> 
 > **🎯 Ambito :** Software Sovrano | Cybersecurity PA | Business Continuity  
 >
 
