@@ -17,44 +17,49 @@
 
 | Indicatore | Dettaglio / Standard |
 | :--- | :--- |
-| ⚖️ **Licenza Open Source** | **EUPL 1.2** (Riuso PA ai sensi del CAD Art. 69) |
+| ⚖️ **Licenza Open Source** | **EUPL v1.2** ( Riuso PA ai sensi del CAD Art. 69) |
 | 🏛️ **Normativa Reference** | **CAD Art. 68 & 69** — Linee Guida AgID sul Riuso |
-| 🛡️ **Cybersecurity Framework** | Conforme direttive **ACN** (Supply Chain Security & NIS2) |
-| ⚡ **Stack Tecnologico** | **Vanilla JS / HTML5 / CSS3** (Zero dipendenze esterne / Zero pacchetti npm) |
+| 🛡️ **Cybersecurity Framework** | Conforme direttive **ACN** ( Supply Chain Security & NIS2 ) |
+| ⚡ **Stack Tecnologico** | **Vanilla JS / HTML5 / CSS3** ( Zero dipendenze esterne / Zero pacchetti npm ) |
 | 🌐 **Pattern Architetturale** | PWA Stateful *Offline-First* con Sync Differito |
 
 ---
 
 ## 📈 1. Metriche di Adozione e Traffico ( GitHub & Community )
 
-*Periodo di Rilevazione: 15 Giugno – Agosto*
+**Periodo di Rilevazione :** `15/06/2026 – 04/08/2026`
 
 ### 📊 Tabella Consolidata delle Metriche
 
 | Metrica Analizzata | Valore Rilevato | Note Tecniche & Significato |
 | :--- | :---: | :--- |
-| 👁️ **Visualizzazioni Totali (Views)** | **~2.678+** | Interazioni dirette con la documentazione e i sorgenti |
-| 📦 **Clonazioni Totali (Git Clones)** | **~1.331+** | Download effettivi del repository per test e integrazione |
+| 👁️ **Visualizzazioni Totali ( Views )** | **~2.678+** | Interazioni dirette con la documentazione e i sorgenti |
+| 📦 **Clonazioni Totali ( Git Clones )** | **~1.331+** | Download effettivi del repository per test e integrazione |
 | 🔄 **Media Cloni per Utente Unico** | **~2,5** | Indice di utilizzo continuativo e test in ambienti sandbox/locali |
 | 🔍 **Media Visite per Utente Unico** | **~98,1** | Indice di ispezione approfondita del codice e della Wiki |
 
-### 🌐 Fonti di Traffico Qualificato (Referring Sites)
-* 🇮🇹 **Developers Italia (Forum Italia)** — Discussione tecnica aperta ed ecosistema PA.
+---
+
+### 🌐 Fonti di Traffico Qualificato ( Referring Sites ) :
+* 🇮🇹 **Developers Italia ( Forum Italia )** — Discussione tecnica aperta ed ecosistema PA.
+
 * 💼 **LinkedIn** — Outreach istituzionale e ingegneria del software.
+
 * 🐙 **GitHub Direct & Search** — Navigazione diretta della community dev.
 
 ---
 
 ## 🏛️ 2. Conformità Normativa e Strategica PA
 
-* 📜 **CAD Art. 68 (Valutazione Comparativa)**: 
-Il software nativo elimina i costi d'acquisto, la manutenzione di licenze proprietarie e i vincoli d'infrastruttura.
+* 📜 **CAD Art. 68 ( Valutazione Comparativa ) :** 
+Il software nativo **elimina** i costi d'acquisto, **la manutenzione di licenze proprietarie** e i vincoli infrastrutturali.
 
-* ♻️ **CAD Art. 69 (Riuso del Software)**: 
-Il rilascio in licenza **EUPL 1.2** garantisce la piena trasferibilità e riutilizzabilità tra Pubbliche Amministrazioni senza costi d'uscita.
+* ♻️ **CAD Art. 69 ( Riuso del Software ) :**
+Il rilascio in licenza **🇪🇺 EUPL v1.2** garantisce la piena **trasferibilità e riutilizzabilità** tra Pubbliche Amministrazioni **senza costi d'uscita.**
 
 * 🔓 **Zero Vendor Lock-in**: 
-Nessun vincolo verso fornitori specifici. Totale sovranità sui sorgenti da parte dell'amministrazione titolare.
+Nessun vincolo verso fornitori specifici.       
+**Totale sovranità sui sorgenti da parte dell'amministrazione titolare.**
 
 ---
 
