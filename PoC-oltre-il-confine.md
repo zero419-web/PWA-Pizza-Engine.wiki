@@ -17,9 +17,9 @@
 
 ##  📖 Il presente documento definisce la procedura tecnica per l'implementazione:
 
-- dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox 🔝🫙* per la salvaguardia dell'integrità del     framework **Panzer v7.6+ 🪖**.
+- dell'**A4 Sentinel 🚀☢️**, sistema di difesa attiva progettato per operare in modalità *Out-of-Sandbox 🔝🫙* per la salvaguardia dell'integrità del     framework **Panzer v7.x+ 🪖**.
      
-- Il sistema è una **🌀🧪 Proof of Concept (PoC)** concepita per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **sandbox browser limitata**, estendendo la sua resilienza oltre i confini del processo di navigazione.
+- Il sistema è una **🌀🧪 Proof of Concept ( PoC )** concepita per **proteggere un framework JavaScript** che, per sua natura, risiede all'interno di una **sandbox browser limitata**, estendendo la sua resilienza oltre i confini del processo di navigazione.
 
 ## 🕵️🪱 **Analisi della Minaccia e Difesa:**
 
@@ -41,7 +41,7 @@
 ## ⚙️🔠 Specifica Tecnica<br>DNA_signed 🧬 : 
 
 - ✒️ La firma di validazione a 🔑 **1024-bit** è il parametro di autenticazione univoco tra il        
-**⚙️🪖 CORE: Panzer v7.6+** e il  
+**⚙️🪖 CORE: Panzer v7.x+** e il  
 🐺 Watchdog **A4 Sentinel 🚀☢️**.
 
 > [!CAUTION]
@@ -50,13 +50,13 @@
 > 🛠️ SPECIFICHE OPERATIVE:
 >
 > 📜 Questo script è stato ingegnerizzato esclusivamente per scopi di **Difesa Asimmetrica Civile** e protezione dell'integrità runtime per il nucleo del applicativo PWA ( 🍕 *Pizza Engine* ),    
-> Il **⚙️🪖 CORE: Panzer v7.6+**    
+> Il **⚙️🪖 CORE: Panzer v7.x+**    
 > Opera secondo le seguenti specifiche tecniche:
-> - ⚔️🔄🛡️ **Behavioral Pattern (Dual-Use):**    
-> Lo script effettua chiamate cicliche per l'ispezione della tabella dei processi di sistema e implementa routine di sbarramento (*Process Termination*). Questa tecnica è classificata come **Dual-Use**: legittima se usata come modulo **❌🔍 Anti-Tamper/DLP** proprietario per impedire il dump della RAM 📤, intrusiva se valutata fuori dal contesto simbiotico del *Panzer v7+* 🪖
+> - ⚔️🔄🛡️ **Behavioral Pattern ( Dual-Use ) :**    
+> Lo script effettua chiamate cicliche per l'ispezione della tabella dei processi di sistema e implementa routine di sbarramento ( *Process Termination* ). Questa tecnica è classificata come **Dual-Use**: legittima se usata come modulo **❌🔍 Anti-Tamper/DLP** proprietario per impedire il dump della RAM 📤, intrusiva se valutata fuori dal contesto simbiotico del *Panzer v7.x+* 🪖
 >
 > - ❌🕵️ ⏳ **Anti-Debugging & Jittering:**     
-> Implementa controlli stocastici runtime per rilevare l'aggancio di debugger abusivi 🔍🪝 (es. *Cheat Engine, OllyDbg, x64dbg* ) o **strumenti di ispezione forense non autorizzati** sui processi associati al browser.
+> Implementa controlli stocastici runtime per rilevare l'aggancio di debugger abusivi 🔍🪝 ( es. *Cheat Engine, OllyDbg, x64dbg* ) o **strumenti di ispezione forense non autorizzati** sui processi associati al browser.
 >
 > - 💥🧽 **Kinetic Mitigation / Zeroization:**    
 > Al rilevamento di una deviazione Geometrica 📐 della Memoria o di una firma alterata ( `$DNA_signed` ) ❌🔏, lo script agisce come **✂️ Vettore cinetico forzando la chiusura immediata dell'istanza e l'azzeramento dei puntatori in RAM 🧹**, prevenendo attacchi di tipo *Race Condition* o *Memory Dumping*.
