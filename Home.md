@@ -579,7 +579,7 @@ Un *software indurito 🪨* al massimo dal suo stesso creatore secondo la dura l
 
 ## 🗂️ Indice Rapido delle Pagine
 
-👉 📄 **[Capitolo 0: Scheda di Adozione e Metriche di Resilienza Tecnica](0-Metriche-di-Resilienza)**
+👉 📊 **[Capitolo 0: Scheda di Adozione e Metriche di Resilienza Tecnica](0-Metriche-di-Resilienza)**
 - **📈 Impatto e Validazione Empirica**
 
 👉 📄 **[Capitolo 1:<br>Introduzione alla PWA ed EUPL-1.2](1-introduzione)**
