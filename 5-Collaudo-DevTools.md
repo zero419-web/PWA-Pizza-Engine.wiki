@@ -2,7 +2,7 @@
 
 # 🔥 Capitolo 4: La Prova del Battesimo di Fuoco <br> ( Debug & Log 🐞📊 )
 
-Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite i **DevTools ( F12 )**, applicando il protocollo di hardening e la sterilizzazione forense dei log ( 🕳️ **Black-Hole** ).
+Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.x+* all'interno delle infrastrutture della Pubblica Amministrazione richiedono un monitoraggio rigoroso tramite i **DevTools ( F12 )**, applicando il protocollo di hardening e la sterilizzazione forense dei log ( 🕳️ **Black-Hole** ).
 
 > [!WARNING]
 > ➡️ **Falsi Positivi in Debug**:
@@ -11,7 +11,7 @@ Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno d
 > ⚠️ **Configurazione**: `getNetworkProfile` richiede monitoraggio RTT. Non disabilitare le API di rete.
 
 > [!CAUTION]
-> 🛑 **NOTA: ⚙️🪖 Panzer v7.6+**: Non alterare le costanti di cifratura *var `encryptionKey` ** o le soglie `minAbsoluteByte` in fase di runtime;
+> 🛑 **NOTA: ⚙️🪖 Panzer v7.x+**: Non alterare le costanti di cifratura *var `encryptionKey` ** o le soglie `minAbsoluteByte` in fase di runtime;
 > il protocollo 🕳️ Black-Hole interpretando la manipolazione come tentata iniezione, attiverà automaticamente la Purga Atomica.
 
 ***
@@ -23,7 +23,7 @@ Il collaudo e la manutenzione del motore *⚙️🪖 Panzer v7.6+* all'interno d
 <summary><b>🔹📄 Log</b></summary>
 <br>
 
-| Alcuni esempi di Log di Console ( SW Panzer v7+ 🪖) | ▶️ Innesco Operativo |
+| Alcuni esempi di Log di Console ( SW Panzer v7.x+ 🪖) | ▶️ Innesco Operativo |
 | :--- | :--- |
 | `📦🛡️ SW: Risorsa validata e salvata: ${targetUrl}` | Successo cache. |
 | `💾🛡️ SW: Risorsa estratta dal, ${targetCache}` | Decrittazione in RAM. |
@@ -155,7 +155,7 @@ La scrittura dei file pesanti fallisce generando un'eccezione, ma la console mos
 </details>
 
 <details>
-<summary><b>🔹3. 🗝️ Test di Violazione per Chiave Rimossa ( NOVITÁ v7.6+ 🪖 )</b></summary>
+<summary><b>🔹3. 🗝️ Test di Violazione per Chiave Rimossa ( NOVITÁ dalla v7.6+ 🪖 )</b></summary>
 <br>🔹 <b>Obiettivo Forense:</b> Verificare la reazione autonoma del <b>Service Worker</b> in caso di <b>🔑❌💾 Rimozione dolosa della chiave master dal disco</b>, distinguendo tra rallentamenti hardware (I/O Throttle) e attacchi reali.
 <br><br>
 🔹 <b>Procedura Operativa di Test:</b>
