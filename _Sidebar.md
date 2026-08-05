@@ -5,7 +5,7 @@
 * 🏠 **[Home](home)**
 <sub><br>**📑 Pagina principale del Progetto**</sub>
 
-* 📄 **[Capitolo 0: Scheda di Adozione e Metriche di Resilienza Tecnica](0-Metriche-di-Resilienza)**
+* 📊 **[Capitolo 0: Scheda di Adozione e Metriche di Resilienza Tecnica](0-Metriche-di-Resilienza)**
 <sub><br>**📈 Impatto e Validazione Empirica**</sub>
 
 * 📄 **[Capitolo 1: Introduzione](1-introduzione)**
