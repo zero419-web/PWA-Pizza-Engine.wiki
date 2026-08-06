@@ -166,34 +166,34 @@ graph TD
 
 ## 🔍 Validazione Strict via SW Forensics (`isValidBlob`):
 
-- ⚔️ Per sventare attacchi di *🍄 Cache Poisoning*, iniezioni di vettori malevoli, pagine ingannevoli di *captive portal* o la corruzione dei flussi telematici, ogni risorsa binaria viene intercettata e sottoposta a una validazione sequenziale e rigorosa ( *Strict DNA Check* 🧬 ) su 3️⃣ livelli indipendenti prima dell'ammissione e della cifratura nella stiva del Bunker:
+- ⚔️ Per sventare attacchi di *🍄 Cache Poisoning*, iniezioni di vettori malevoli, pagine ingannevoli di *captive portal* o la corruzione dei flussi telematici, ogni risorsa binaria viene intercettata e sottoposta a una validazione sequenziale e rigorosa ( *Strict DNA Check* 🧬 ) sui livelli di sicurezza prima dell'ammissione e della cifratura nella stiva del Bunker:
 
 <details>
 <summary><b>🔹 ⚖️📐 Controllo Dimensionale e Tolleranza:</b></summary>
 <br>
 
-Verifica in tempo reale della consistenza del file. Il motore computa la dimensione minima richiesta incrociando i dati nominali del server con i parametri di sbarramento e le soglie di tolleranza dinamica definite nella mappatura macroscopica del `CONFIG.minSizeMap`. Se il payload scende sotto il limite assoluto di sicurezza (`minAbsoluteByte`), l'asset viene rigettato d'ufficio prima di allocare RAM per l'analisi binaria.
+Verifica in tempo reale della consistenza del file. Il motore computa la dimensione minima richiesta incrociando i dati nominali del server con i parametri di sbarramento e le soglie di tolleranza dinamica definite nella mappatura macroscopica del `CONFIG.minSizeMap` (con soglia minima standard fissata a **2 KB / 2048 byte** per i documenti PDF e formati correlati). Se il payload scende sotto il limite assoluto di sicurezza (`minAbsoluteByte`), l'asset viene rigettato d'ufficio prima di allocare RAM per l'analisi binaria.
 </details>
 
 <details>
-<summary><b>🔹 🧬 HEAD: Firma Magica di Apertura (Magic Numbers):</b></summary>
+<summary><b>🔹 🧬 HEAD: Firma Magica di Apertura & Buste Crittografiche (Magic Numbers & CAdES):</b></summary>
 <br>
 
-Ispezione forense del segmento iniziale del file. Tramite l'estrazione dei primi byte binari convertiti in stringa esadecimale, il motore verifica la corrispondenza biometrica del DNA del file interfacciandosi con il dizionario statico `magicNumbers.header`. Questo scomparto blocca istantaneamente i tentativi di *MIME-sniffing* e il camuffamento di codice eseguibile mascherato da risorsa statica o immagine.
+Ispezione forense del segmento iniziale del file (estesa fino a **4096 byte**). Tramite l'estrazione dei byte binari convertiti in stringa esadecimale e testuale, il motore verifica la corrispondenza del DNA del file interfacciandosi con il dizionario `magicNumbers.header` e le firme supportate (`supportedSignatures`), garantendo la compatibilità universale con PDF nativi, file firmati in formato CAdES (`.p7m` / PKCS#7 con sequenze ASN.1 DER `3082`/`3081`) e bloccando istantaneamente tentativi di *MIME-sniffing* o camuffamento di codice eseguibile.
 </details>
 
 <details>
-<summary><b>🔹 ⚓ TAIL: Firma Magica di Chiusura (Anti-Append Attacks):</b></summary>
+<summary><b>🔹 ⚓ TAIL: Firma Magica di Chiusura (Anti-Append Attacks & PAdES):</b></summary>
 <br>
 
-Ispezione forense del segmento terminale del file. Il motore esegue un campionamento chirurgico degli ultimi 128 byte (`blob.slice(-128)`) per intercettare attacchi di sovrascrittura o accodamento di payload arbitrari (*Append Attacks*). Nei formati grafici verifica la presenza dei marcatori standard (es. `IEND` per PNG, `EOI` per JPEG), mentre nei documenti digitali analizza la coda per rilevare la firma internazionale `%%EOF`, garantendo piena compatibilità con i PDF firmati digitalmente in formato PAdES e a incremento strutturale.
+Ispezione forense del segmento terminale del file. Il motore esegue un campionamento chirurgico degli ultimi **4096 byte** (`maxFooterBytes`) per intercettare attacchi di sovrascrittura o accodamento di payload arbitrari (*Append Attacks*). Nei formati grafici verifica la presenza dei marcatori standard (es. `IEND` per PNG, `EOI` per JPEG), mentre nei documenti digitali analizza la coda per rilevare la firma internazionale `%%EOF`, garantendo piena compatibilità con i PDF firmati digitalmente in formato PAdES e a incremento strutturale.
 </details>
 
 <details>
-<summary><b>🔹 ☣️ BODY: Analisi Euristica Anti-Script 📜 ( Specifico PDF 📄 ):</b></summary>
+<summary><b>🔹 ☣️ BODY: Analisi Euristica Anti-Script 📜 & Stream Compressi ( Specifico PDF 📄 ):</b></summary>
 <br>
 
-Ispezione euristica profonda eseguita sul corpo dei documenti digitali. Qualora il flusso appartenga alla macro-area dei PDF, l'intero buffer viene mappato dall'API nativa `TextDecoder` e scansionato alla ricerca di vettori di deviazione logica e macro-istruzioni eseguibili pericolose (es. `/JavaScript`, `/JS`, `/Launch`, `/OpenAction`). Se viene individuato anche un singolo pattern non conforme definito nel perimetro della sezione, l'ammissione viene negata d'autorità.
+Ispezione euristica profonda eseguita sul corpo dei documenti digitali. Qualora il flusso appartenga alla macro-area dei PDF, l'intero buffer viene mappato, scansionato tramite macchina a stati e decodificato (inclusi gli stream compressi come `/flatedecode` e `/lzwdecode`) alla ricerca di vettori di deviazione logica e macro-istruzioni eseguibili pericolose definiti in `CONFIG.pdf` (es. `/JavaScript`, `/JS`, `/Launch`, `/OpenAction`). Se viene individuato anche un singolo pattern non conforme, l'ammissione viene negata d'autorità.
 </details>
 
 <details>
