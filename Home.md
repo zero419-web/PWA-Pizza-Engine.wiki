@@ -13,7 +13,7 @@
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
->   - **📚 Wiki:** `v2.5.7`
+>   - **📚 Wiki:** `v2.5.8`
 
 ### `⚙️ il CORE = Service Worker`<br>**( SW )** di questa *PWA =*<br>`Progressive Web App`   
 Applica la filosofia:        
@@ -66,10 +66,10 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 
 ---
 
-## ℹ️ **Introduzione:**<br>⚙️ **CORE: Panzer v7+** 🪖
+## ℹ️ **Introduzione:**<br>⚙️ **CORE: Panzer v7.x+** 🪖
 
-![LOGO](https://img.shields.io/badge/Logo-CORE_PANZER_v7+-1f4e79)
-<p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7+ Core Logo"></p>
+![LOGO](https://img.shields.io/badge/Logo-CORE_PANZER_v7.x+-1f4e79)
+<p align="center"><img src="https://raw.githubusercontent.com/zero419-web/PWA-Pizza-Engine/main/sw_logo.svg" width="200" alt="Panzer v7.x+ Core Logo"></p>
 
 ---
 
@@ -77,7 +77,7 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 > ℹ️ **Stato del Progetto**:
 >   - `( Stable )`
 >     - **Service Worker:**
->       - ⚙️ **CORE:** `🪖 Panzer v7.7+`
+>       - ⚙️ **CORE:** `🪖 Panzer v7.8+`
 > - 📄 **Licenza**:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
@@ -127,7 +127,7 @@ Il ciclo di vita degli eventi di fetch è segregato all'interno del Fetch Strict
 
 - 🇮🇹🏛️ **Indipendenza e Longevità Istituzionale (CAD & AgID).**
 
-Il ⚙️🪖 motore **Panzer v7+** è ingegnerizzato seguendo il principio di sovranità tecnologica:
+Il ⚙️🪖 motore **Panzer v7.x+** è ingegnerizzato seguendo il principio di sovranità tecnologica:
 
 - **🟢 Zero Vendor Lock-in:** 100% codice nativo Vanilla JS. 🍦   
 L'assenza totale di librerie o framework di terze parti azzera la superficie d'attacco sulla Supply Chain ⛓️, **garantendo conformità assoluta all'Art. 69 del CAD per il riuso software nella PA** e superando i rigidi capitolati di ispezione e censimento su **Developers Italia.**
@@ -447,7 +447,7 @@ async function svuotaCodaLogDallaCache() {
 
 ```mermaid
 timeline
-    title ⚡ Ciclo Operativo di 🍕 PWA-Pizza-Engine (⚙️ Core: 🪖 panzer v7+) 📦
+    title ⚡ Ciclo Operativo di 🍕 PWA-Pizza-Engine (⚙️ Core: 🪖 panzer v7.x+) 📦
     Fase 1 : 🌐 Caricamento della Root : ⚙️ Identificazione di CONFIG.ROOT : 🚷 Intercettazione Proxy Globale
     Fase 2 : 🔄 Attivazione del SW : 🔬 deepVaultValidation : 🛡️ Canary Check (Vettore KANARY) : 🔐 Sblocco Master Key AES-GCM
     Fase 3 : 📱 Navigazione Utente : 🚥 getNetworkProfile (Analisi RTT/Downlink) : 🏎️ Fetch asincrona parallela
@@ -504,7 +504,7 @@ Isolamento logico stringente tra l'area protetta dei file di sistema (`📦🛡�
 
 ```mermaid
 mindmap
-  root((⚙️ Core: 🪖 Panzer v7.3+))
+  root((⚙️ Core: 🪖 Panzer dalla v7.3+))
     🌐 Scope Globale
       ⚙️ CONFIG.ROOT
       🚷 Intercettazione Proxy
