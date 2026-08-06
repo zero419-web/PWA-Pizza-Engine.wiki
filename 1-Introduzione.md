@@ -1,6 +1,6 @@
 ![LOGO](https://img.shields.io/badge/Capitolo_:-Legislativo-1f4e79)
 
-# 📄 Capitolo 1: Introduzione al 🪖 Core Panzer v7+
+# 📄 Capitolo 1: <br> Introduzione al 🪖 Core Panzer v7.x+
 
 > [!NOTE]
 > 📚🏛️ **Documenti Semplificati** <br> **( RTD / Dipendenti PA ) :**
@@ -13,7 +13,7 @@
 
 - ⚙️🌐 La stragrande maggioranza delle applicazioni web della Pubblica Amministrazione fallisce o restituisce errori bloccanti non appena la connessione internet dell'ufficio subisce un micro-taglio, un rallentamento o fenomeni di captive portal ( 🤥 *Lie-Fi* ). 
 
-- 🍕 `PWA-Pizza-Engine` ( Potenziato dal Core **Panzer v7+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai 🚫💥**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client ( *edge computing* ), azzerando il debito tecnologico e blindando l'integrità del dato contro ogni profilo di minaccia.
+- 🍕 `PWA-Pizza-Engine` <br> ( Potenziato dal Core **Panzer v7.x+** 🪖 ) nasce per dimostrare che è possibile programmare interfacce pubbliche resilienti che **non crashano mai 🚫💥**, spostando il baricentro dell'applicazione e delle routine di sicurezza direttamente sul client ( *edge computing* ), azzerando il debito tecnologico e blindando l'integrità del dato contro ogni profilo di minaccia.
 
 ***
 
@@ -28,7 +28,7 @@
 
 <details>
 <summary><b>🔹 ⚙️🚷 Cos'è il Service Worker (SW) e l'Erogazione Polimorfa:</b></summary>
-<br>È un "operatore invisibile" che lavora in background nel browser del dipendente, agendo come un vero e proprio Proxy di rete isolato. Nella versione <b>🪖 Panzer v7.6</b>, questo assistente esegue un'<b>Erogazione Polimorfa</b> basata su profili hardware: misura istante per istante la qualità della connessione, commuta istantaneamente sul cassetto blindato locale (<b>Stale-While-Revalidate</b>) in caso di degrado e applica il protocollo di sicurezza <b>"🕳️ Black-Hole"</b> per la sterilizzazione forense di ogni eccezione operativa.
+<br>È un "operatore invisibile" che lavora in background nel browser del dipendente, agendo come un vero e proprio Proxy di rete isolato. Dalla versione <b>🪖 Panzer v7.6+</b>, questo assistente esegue un'<b>Erogazione Polimorfa 🎭</b> basata su profili hardware: misura istante per istante la qualità della connessione, commuta istantaneamente sul cassetto blindato locale (<b>Stale-While-Revalidate</b>) in caso di degrado e applica il protocollo di sicurezza <b>"🕳️ Black-Hole"</b> per la sterilizzazione forense di ogni eccezione operativa.
 </details>
 
 <details>
