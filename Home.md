@@ -82,14 +82,15 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
 > - 🏛️ **PA Compliance**:
->   - 📜 AgID / CAD Art. 68-69.
+>   - 📜 **AgID / CAD Art.** `68-69.`
+>   - 📜 **GDPR Art.** `5 / 25 / 32`
 >
 > - 🔒 **Security**:
 >   - 🔐 Zero-Trust
 >   - 🔑 AES-GCM 256-bit
 >   - 🫙 RAM Isolation 🧹
 >   - 🐤 Canary String 💎
->   - 🔬 SW Forensics 🕵️
+>   - 🔬🧬 SW Forensics 🕵️
 >   - ❌⏱️ Anti-Timing Attack
 >   - 🚫🕳️🏴‍☠️ Anti-Profiling
 >
@@ -115,11 +116,11 @@ Nelle architetture **PWA tradizionali**, il Service Worker si fida cecamente del
       - ⚙️ Il motore implementa una 🏁 gara asincrona contro un ⏱️ timeout casuale **calcolato sul reale stress della CPU.**  
 Questo meccanismo esclude i falsi positivi causati da freeze hardware dell'I/O e intercetta all'istante le **rimozioni dolose dei record** eseguite tramite manipolazione a caldo.
 
-- 🔬🕵️ **SW Forensics** ( *Ispezione Binaria Sequenziale* ):
+- 🔬🕵️ **SW Forensics** <br> ( *Ispezione Binaria Sequenziale* ):
    - 📦🚀 Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare, la validazione forense prima di ricevere il visto di conformità 📄🪪:
       - 1 ( 🚫🔖👃 *Anti-MIME-Sniffing* ).
       - 2 ( 🚫🪝⚔️ *Anti-Append Attack* ).
-      - 3 ( 🕵️⚙️📄 *Analisi Euristica PDF* ).
+      - 3 ( 🕵️⚙️📄 *Analisi Euristica PDF* ). <br><br> ℹ️ **Nota:** `migliorata dalla versione 7.8+ di Panzer 🪖.`
 
 - 🫙🔀 Isolamento Compartimentato dei Flussi e Continuità Cautelativa
 Il ciclo di vita degli eventi di fetch è segregato all'interno del Fetch Strict Layer, un'architettura di instradamento a 5 sezioni indipendenti.
