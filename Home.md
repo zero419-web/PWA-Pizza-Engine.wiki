@@ -77,7 +77,7 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 > ℹ️ **Stato del Progetto**:
 >   - `( Stable )`
 >     - **Service Worker:**
->       - ⚙️ **CORE:** `🪖 Panzer v7.8+`
+>       - ⚙️ **CORE:** `🪖 Panzer v7.9+`
 > - 📄 **Licenza**:
 >   - 🇪🇺📜 👉 [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
@@ -126,7 +126,7 @@ Questo meccanismo esclude i falsi positivi causati da freeze hardware dell'I/O e
 Il ciclo di vita degli eventi di fetch è segregato all'interno del Fetch Strict Layer, un'architettura di instradamento a 5 sezioni indipendenti.
    - 🔀🌐 I flussi telematici vengono normalizzati, depurati dai parametri di query ed instradati dinamicamente in base alla telemetria hardware del segnale di rete.
 
-- 🇮🇹🏛️ **Indipendenza e Longevità Istituzionale (CAD & AgID).**
+- 🇮🇹🏛️ **Indipendenza e Longevità Istituzionale ( CAD & AgID ).**
 
 Il ⚙️🪖 motore **Panzer v7.x+** è ingegnerizzato seguendo il principio di sovranità tecnologica:
 
@@ -481,7 +481,7 @@ Il codice è interamente conforme al modello di riuso software ( 📜 *Art. 69 C
 <br>
 🔹 🌐🏎️ Network-First con Race Condition: Massima freschezza dei dati in tempo reale, regolata da timeout dinamici (da 15 a 120 secondi) calcolati dall'algoritmo `getNetworkProfile` in base alla qualità della connessione (RTT e downlink).
 <br><br>
-🔹 🕵️‍♂️🔬 SW Forensics (Ispezione Binaria Sequenziale) Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare tre scomparti stagni di validazione forense prima di ricevere il visto di conformità 📄🪪:
+🔹 🕵️‍♂️🔬 SW Forensics ( Ispezione Binaria Sequenziale ) Ogni risorsa in transito verso il Cache Storage o verso il rendering a schermo deve superare tre scomparti stagni di validazione forense prima di ricevere il visto di conformità 📄🪪:
 
 - Fase 1 ( HEAD - Anti-MIME-Sniffing ): Analisi crittografica dei primi byte dell'asset per l'estrazione e la verifica dei Magic Numbers (firme esadecimali immutabili). Se l'estensione dichiarata non coincide con la struttura binaria reale, il flusso viene troncato.
 
