@@ -1,5 +1,5 @@
 ![LOGO](https://img.shields.io/badge/Indice-Documentazione-1f4e79)
-![Wiki Index](https://img.shields.io/badge/Documentation-⚙️🪖_CORE_Panzer_v7+-0052CC?style=for-the-badge&logo=gitbook&logoColor=white)
+![Wiki Index](https://img.shields.io/badge/Documentation-⚙️🪖_CORE_Panzer_v7.x+-0052CC?style=for-the-badge&logo=gitbook&logoColor=white)
 
 ### 🗂️ Indice Rapido Wiki
 
@@ -47,4 +47,4 @@
 
 ---
 
-<sub>![LOGO](https://img.shields.io/badge/-⚙️🪖-333333)![LOGO](https://img.shields.io/badge/-CORE_PANZER_v7+-a67c52)</sub>
+<sub>![LOGO](https://img.shields.io/badge/-⚙️🪖-333333)![LOGO](https://img.shields.io/badge/-CORE_PANZER_v7.x+-a67c52)</sub>
