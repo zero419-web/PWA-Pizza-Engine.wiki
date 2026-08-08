@@ -14,7 +14,7 @@ sul territorio italiano 🇮🇹, soggetti a **forte digital divide**, barriere 
 
 <details>
 <summary><b>🔹 🪖 Soluzione Panzer v7+:</b></summary>
-<br>🔹 L'operatore apre la PWA dal tablet d'ordinanza. La routine di instradamento <code>assegnaFlussoPolimorfo</code> intercetta la connettività degradata.
+<br>🔹 L'operatore apre la PWA dal tablet d'ordinanza. La routine di instradamento <code>🎭 assegnaFlussoPolimorfo</code> intercetta la connettività degradata.
 <br><br>
 🔹 ⏳❌ Il sistema commuta d'ufficio sul flusso <code>Stale-While-Revalidate (SWR)</code>, erogando l'interfaccia dalla stiva locale.
 <br><br>
