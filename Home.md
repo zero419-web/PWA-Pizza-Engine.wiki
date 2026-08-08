@@ -1,10 +1,3 @@
-![LOGO](https://img.shields.io/badge/PWA-1f4e79)
-![LOGO](https://img.shields.io/badge/Service_Worker-FFD700)
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?logo=javascript&logoColor=F7DF1E)
-![HTML5](https://img.shields.io/badge/HTML-5-E34F26?logo=html5&logoColor=white)
-![LOGO](https://img.shields.io/badge/Zero--Trusth-d70000)
-![LOGO](https://img.shields.io/badge/Purple_Team-aa00aa)
-<br>
 ![LOGO](https://img.shields.io/badge/Introduzione_:-Manuale_Guida-210387)
 
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
