@@ -23,3 +23,29 @@
 ![NIS2 Ready](https://img.shields.io/badge/EU_Directive_📜🇪🇺-NIS2_Ready-003366?style=flat)
 
 ![Wiki Index](https://img.shields.io/badge/Documentation-⚙️🪖_CORE_Panzer_v7.x+-0052CC?style=for-the-badge&logo=gitbook&logoColor=white)
+
+## 👤 Autore : <br> **Valentino Aglianò**
+- 📌 Perito Industriale <br> **Informatico** ( *2013* )
+
+- 🏥 Production Case Study <br> ( *2014 - 2018* )<br> Sanità Pubblica ( ASP8 SR ).<br>
+**📲 APP Gestionale Turnistica Infermieristica :**
+   - 🛡️ **Security:** <br> Cifratura *SQLite via DLL*, `💾 Dongle USB Hardware Binding con Auto-Kill su WMI`, 🍇 RBAC granulare.
+
+   - ⚡🔋 **Stack:** <br> Engine `AutoIt3 + UI HTML4/CSS/JS + DB SQLite`.
+
+   - 📊 **Reliability:** <br> Operatività ininterrotta senza downtime sul campo in ambiente ospedaliero.
+
+- 👩‍💻 Istruttore Informatico: <br> Qualificatosi *Idoneo nel Concorso Nazionale ASMEL 2025* per **Profili IT della Pubblica Amministrazione.**
+
+- ⚙️🛡️ Specialista in ingegneria difensiva, architetture PWA in Bunker Mode e cyber security applicata <br> ( 🟣 Purple Team: bilanciamento tra mentalità offensiva Red team 🔴, e blindatura il Blue Team 🔵 ).
+
+## ⚖️ Licenza :
+- ⚙️📑 Progetto rilasciato sotto licenza **🇪🇺 EUPL v1.2**. <br> La legalità del riuso, la trasparenza del codice e la conformità ai framework normativi dell'Unione Europea sono garantiti. Consulta il file [`LICENSE`](LICENSE.md).
+
+### 📊 Stato del Progetto e Inserimento a Catalogo
+
+🕵️🗂️ Il monitoraggio dell'indicizzazione e l'evoluzione dei requisiti sono tracciati pubblicamente:
+
+- 🐙 **Repository Sorgente:** Ospitato su `GitHub` con pipeline pronte per il deployment.
+
+- 📣 **Canale di Validazione:** Tracciato tramite la [ `Issue ufficiale di inserimento nel catalogo di Developers Italia.` ](https://github.com/italia/developers.italia.it/issues/1678)
