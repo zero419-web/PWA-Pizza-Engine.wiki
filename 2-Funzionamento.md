@@ -1,12 +1,12 @@
 ![LOGO](https://img.shields.io/badge/-⚙️🪖_FrameWork_CORE_PANZER_v7+-4f4f00)
 ![LOGO](https://img.shields.io/badge/Capitolo_:-Technico-af0000)
 
-# ⚙️ Capitolo 2: Architettura e Funzionamento <br> ( 🧐 Sotto il cofano )
+# ⚙️ Capitolo 2 : Architettura e Funzionamento <br> ( 🧐 Sotto il cofano )
 
-- Il funzionamento del Motore <br>🪖 *Panzer v7+* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete, sul protocollo di sterilizzazione forense **🕳️ "Black-Hole"** e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
+- Il funzionamento del Motore <br>🪖 *Panzer v7.x+* si basa sull'**Isolamento dei Flussi**, sull'**Erogazione Polimorfa 🔀🎭** basata sui profili hardware della rete, sul protocollo di sterilizzazione forense **🕳️ "Black-Hole"** e su pilastri di sicurezza 🔐 "Zero-Trust" progettati per garantire la massima tolleranza ai guasti.
 
 > [!NOTE]
-> 🔀🎭 Il **Regolatore di Flusso Polimorfo** si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` (**SWR**) in base ai *profili hardware*.
+> 🔀🎭 Il **Regolatore di Flusso Polimorfo** si attiva a ogni singola richiesta dell'utente tramite la routine `assegnaFlussoPolimorfo`, decidendo in tempo reale se instradare la richiesta via `Network-First` o `Stale-While-Revalidate` ( **SWR** ) in base ai *profili hardware*.
 
 > [!WARNING]
 > 🚨 In caso di fallimento del test crittografico a runtime sul Canary Data (`CONFIG.vaultCanaryText`), il Service Worker attiva la routine distruttiva di Emergency Wipe, cancellando l'intera stiva per prevenire violazioni di tipo Cache Poisoning o corruzioni strutturali.
@@ -17,7 +17,7 @@
 
 ## ⚖️ Analisi Comparativa: 
 - Standard Minimi di Sicurezza
-  - 🏦 PA ( 🥊Vs🥊 ) 🪖 Panzer v7+
+  - 🏦 PA ( 🥊Vs🥊 ) 🪖 Panzer v7.x+
 
 
 ```mermaid
@@ -46,8 +46,8 @@ graph LR
     PA --> PA_TELE[📊 Telemetria e Log]:::pa
     PA_TELE --> PA_TELE_VULN[💬 Log di debug dispersi e attivi in produzione<br>Briciole di pane informative per reverse engineering]:::pa
 
-    %% Ramo Architettura Panzer v7+
-    ROOT --> PZ[🪖 Motore Panzer v7.6<br>Architettura Zero-Trust Resiliente]:::panzer
+    %% Ramo Architettura Panzer v7.x+
+    ROOT --> PZ[🪖 Motore Panzer v7.x+<br>Architettura Zero-Trust Resiliente]:::panzer
     
     PZ --> PZ_MEM[🧠 Gestione Memoria Volatile]:::panzer
     PZ_MEM --> PZ_MEM_SEC[🔐 <b>Zero-Trust Memory:</b> Sovrascrittura dei buffer<br>con fill = 0 e purga atomica ☢️ immediata dei dati]:::panzer
@@ -64,14 +64,14 @@ graph LR
 
 ***
 
-### ⚡ Strategia di Fetch: Regolatore di Flusso Polimorfo a 5 Sezioni:
+### ⚡ Strategia di Fetch : Regolatore di Flusso 🎭 Polimorfo a `5` Sezioni :
 
 - ⚙️ Il motore adotta un algoritmo dinamico gestito dalla routine   
 🔀🎭 `assegnaFlussoPolimorfo` per scongiurare il blocco dell'interfaccia in caso di connettività degradata ( *fenomeno della "Lie-Fi"* ), orchestrato dai parametri di `CONFIG.networkResilient.profiles` e strutturato in **5 Sezioni operative distinte**:
 
 <details>
-<summary><b>🔹 🚥🌐 Profilazione Hardware della Rete (`assegnaFlussoPolimorfo`):</b></summary>
-<br>Il sistema calcola in tempo reale un punteggio di efficienza basato sui parametri hardware di <code>navigator.connection</code> (downlink e RTT), commutando istantaneamente la strategia di erogazione e mappando i limiti estratti dal dizionario dei profili:
+<summary><b>🔹 🚥🌐 Profilazione Hardware della Rete ( `assegnaFlussoPolimorfo` ) :</b></summary>
+<br>Il sistema calcola in tempo reale un punteggio di efficienza basato sui parametri hardware di <code>navigator.connection</code> ( downlink e RTT ), commutando istantaneamente la strategia di erogazione e mappando i limiti estratti dal dizionario dei profili :
 <br><br>
 
 | 📡 Profilo Rete | 📊 Limite Parallelismo (`limit`) | ⏳ Timeout di Connessione (`timeout`) | 🔀🎭 Strategia ed Erogazione Polimorfa |
@@ -147,67 +147,67 @@ graph TD
 ```
 
 ***
-### 🔄 Ciclo di Sincronizzazione Intelligente (`sync`):
+### 🔄 Ciclo di Sincronizzazione Intelligente ( `sync` ) :
 
-- 📣 Attivato tramite messaggistica IPC dall'evento INIT_DB, il motore di sincronizzazione esegue una bonifica e un allineamento predittivo degli asset tramite logiche combinate:
+- 📣 Attivato tramite messaggistica **IPC** dall'evento `INIT_DB`, il motore di sincronizzazione esegue una bonifica e un allineamento predittivo degli asset tramite logiche combinate :
 
 <details>
-<summary><b>🔹🚦 Controllo dei Vincoli del Profilo:</b></summary>
-<br>Il motore interroga `getNetworkProfile`. Se il profilo è *Verylow*, il ciclo impone un blocco preventivo (`syncAbortController.abort()`) per non saturare la banda degradata dell'utente.
+<summary><b>🔹🚦 Controllo dei Vincoli del Profilo :</b></summary>
+<br>Il motore interroga `getNetworkProfile`. Se il profilo è *Verylow*, il ciclo impone un blocco preventivo ( `syncAbortController.abort()` ) per non saturare la banda degradata dell'utente.
 </details>
 <details>
-<summary><b>🔹📥🏭 Download in Parallelo Limitato:</b></summary>
-<br>🔹 Se il profilo lo consente, il motore avvia lo scaricamento delle risorse, rispettando il tetto massimo di file simultanei (limit). L'attesa dei download eseguiti a blocchi paralleli, è legata a un dispositivo di sblocco immediato tramite Promise.race competitivo agganciato al segnale di abort. Al minimo comando di annullamento, l'esecuzione si interrompe all'istante, neutralizzando i memory leak e sbloccando i thread su dispositivi mobili datati.
+<summary><b>🔹📥🏭 Download in Parallelo Limitato :</b></summary>
+<br>🔹 Se il profilo lo consente, il motore avvia lo scaricamento delle risorse, rispettando il tetto massimo di file simultanei ( limit ). <br> L'attesa dei download eseguiti a blocchi paralleli, è legata a un dispositivo di sblocco immediato tramite `Promise.race` competitivo agganiato al segnale di abort. <br> Al minimo comando di annullamento, l'esecuzione si interrompe all'istante, neutralizzando i memory leak e sbloccando i thread su dispositivi mobili datati.
 <br><br>
-🔹 Qualsiasi interruzione lancia un errore controllato (throw) verso un unico catch globale, che si occupa di azzerare in sicurezza lo stato operativo (isSyncing = false). Al termine del ciclo, il sistema espone nei log il conteggio reale e veritiero delle sole risorse effettivamente scaricate ex-novo da rete rispetto a quelle lette dalla cache.
+🔹 Qualsiasi interruzione lancia un errore controllato ( throw ) verso un unico catch globale, che si occupa di azzerare in sicurezza lo stato operativo ( isSyncing = false ). Al termine del ciclo, il sistema espone nei log il conteggio reale e veritiero delle sole risorse effettivamente scaricate ex-novo da rete rispetto a quelle lette dalla cache.
 </details>
 
 ***
 
-## 🔍 Validazione Strict via SW Forensics (`isValidBlob`):
+## 🔍 Validazione Strict via SW Forensics ( `isValidBlob` ) :
 
 - ⚔️ Per sventare attacchi di *🍄 Cache Poisoning*, iniezioni di vettori malevoli, pagine ingannevoli di *captive portal* o la corruzione dei flussi telematici, ogni risorsa binaria viene intercettata e sottoposta a una validazione sequenziale e rigorosa ( *Strict DNA Check* 🧬 ) sui livelli di sicurezza prima dell'ammissione e della cifratura nella stiva del Bunker:
 
 <details>
-<summary><b>🔹 ⚖️📐 Controllo Dimensionale e Tolleranza:</b></summary>
+<summary><b>🔹 ⚖️📐 Controllo Dimensionale e Tolleranza :</b></summary>
 <br>
 
-Verifica in tempo reale della consistenza del file. Il motore computa la dimensione minima richiesta incrociando i dati nominali del server con i parametri di sbarramento e le soglie di tolleranza dinamica definite nella mappatura macroscopica del `CONFIG.minSizeMap` (con soglia minima standard fissata a **2 KB / 2048 byte** per i documenti PDF e formati correlati). Se il payload scende sotto il limite assoluto di sicurezza (`minAbsoluteByte`), l'asset viene rigettato d'ufficio prima di allocare RAM per l'analisi binaria.
+Verifica in tempo reale della consistenza del file. Il motore computa la dimensione minima richiesta incrociando i dati nominali del server con i parametri di sbarramento e le soglie di tolleranza dinamica definite nella mappatura macroscopica del `CONFIG.minSizeMap` ( con soglia minima standard fissata a **2 KB / 2048 byte** per i documenti PDF e formati correlati ). Se il payload scende sotto il limite assoluto di sicurezza ( `minAbsoluteByte` ), l'asset viene rigettato d'ufficio prima di allocare RAM per l'analisi binaria.
 </details>
 
 <details>
-<summary><b>🔹 🧬 HEAD: Firma Magica di Apertura & Buste Crittografiche (Magic Numbers & CAdES):</b></summary>
+<summary><b>🔹 🧬 HEAD : Firma Magica di Apertura & Buste Crittografiche ( Magic Numbers & CAdES ):</b></summary>
 <br>
 
-Ispezione forense del segmento iniziale del file (estesa fino a **4096 byte**). Tramite l'estrazione dei byte binari convertiti in stringa esadecimale e testuale, il motore verifica la corrispondenza del DNA del file interfacciandosi con il dizionario `magicNumbers.header` e le firme supportate (`supportedSignatures`), garantendo la compatibilità universale con PDF nativi, file firmati in formato CAdES (`.p7m` / PKCS#7 con sequenze ASN.1 DER `3082`/`3081`) e bloccando istantaneamente tentativi di *MIME-sniffing* o camuffamento di codice eseguibile.
+Ispezione forense del segmento iniziale del file ( estesa fino a **4096 byte** ). Tramite l'estrazione dei byte binari convertiti in stringa esadecimale e testuale, il motore verifica la corrispondenza del DNA del file interfacciandosi con il dizionario `magicNumbers.header` e le firme supportate (`supportedSignatures` ), garantendo la compatibilità universale con PDF nativi, file firmati in formato CAdES (`.p7m` / PKCS#7 con sequenze ASN.1 DER `3082`/`3081`) e bloccando istantaneamente tentativi di *MIME-sniffing* o camuffamento di codice eseguibile.
 </details>
 
 <details>
-<summary><b>🔹 ⚓ TAIL: Firma Magica di Chiusura (Anti-Append Attacks & PAdES):</b></summary>
+<summary><b>🔹 ⚓ TAIL : Firma Magica di Chiusura ( Anti-Append Attacks & PAdES ) :</b></summary>
 <br>
 
-Ispezione forense del segmento terminale del file. Il motore esegue un campionamento chirurgico degli ultimi **4096 byte** (`maxFooterBytes`) per intercettare attacchi di sovrascrittura o accodamento di payload arbitrari (*Append Attacks*). Nei formati grafici verifica la presenza dei marcatori standard (es. `IEND` per PNG, `EOI` per JPEG), mentre nei documenti digitali analizza la coda per rilevare la firma internazionale `%%EOF`, garantendo piena compatibilità con i PDF firmati digitalmente in formato PAdES e a incremento strutturale.
+Ispezione forense del segmento terminale del file. Il motore esegue un campionamento chirurgico degli ultimi **4096 byte** ( `maxFooterBytes` ) per intercettare attacchi di sovrascrittura o accodamento di payload arbitrari ( *Append Attacks* ). Nei formati grafici verifica la presenza dei marcatori standard (es. `IEND` per PNG, `EOI` per JPEG), mentre nei documenti digitali analizza la coda per rilevare la firma internazionale `%%EOF`, garantendo piena compatibilità con i PDF firmati digitalmente in formato PAdES e a incremento strutturale.
 </details>
 
 <details>
-<summary><b>🔹 ☣️ BODY: Analisi Euristica Anti-Script 📜 & Stream Compressi ( Specifico PDF 📄 ):</b></summary>
+<summary><b>🔹 🪵 BODY : Analisi Euristica Anti-Script 📜 & Stream Compressi ( Specifico PDF 📄 ) :</b></summary>
 <br>
 
-Ispezione euristica profonda eseguita sul corpo dei documenti digitali. Qualora il flusso appartenga alla macro-area dei PDF, l'intero buffer viene mappato, scansionato tramite macchina a stati e decodificato (inclusi gli stream compressi come `/flatedecode` e `/lzwdecode`) alla ricerca di vettori di deviazione logica e macro-istruzioni eseguibili pericolose definiti in `CONFIG.pdf` (es. `/JavaScript`, `/JS`, `/Launch`, `/OpenAction`). Se viene individuato anche un singolo pattern non conforme, l'ammissione viene negata d'autorità.
+🕵️ Ispezione euristica profonda eseguita sul corpo dei documenti digitali. Qualora il flusso appartenga alla macro-area dei PDF, l'intero buffer viene mappato, scansionato tramite macchina a stati e decodificato ( inclusi gli stream compressi come `/flatedecode` e `/lzwdecode` ) alla ricerca di vettori di deviazione la logica e macro-istruzioni eseguibili pericolose definiti in `CONFIG.pdf` ( es. `/JavaScript`, `/JS`, `/Launch`, `/OpenAction` ecc... ). Se viene individuato anche un singolo pattern non conforme, l'ammissione viene negata d'autorità.
 </details>
 
 <details>
-<summary><b>🔹 ⏳💤 Ottimizzazione Adattiva CPU ( Thermal Shield 🌡️🛡️):</b></summary>
+<summary><b>🔹 ⏳💤 Ottimizzazione Adattiva CPU ( Thermal Shield 🌡️🛡️ ) :</b></summary>
 <br>
 
-Scudo termico e bilanciamento dei carichi hardware a tutela del thread di rete. Prima di avviare l'elaborazione pesante dell'analisi euristica del corpo dei PDF, la funzione invoca la routine `waitTillIdle`. Il sistema calcola lo sfasamento reale (*drift*) dell'Event Loop del Service Worker e introduce una micro-pausa dinamica proporzionale allo stress della CPU, garantendo la fluidità assoluta delle richieste di rete concorrenti e la prevenzione del logoramento hardware.
+Scudo termico e bilanciamento dei carichi hardware a tutela del thread di rete. Prima di avviare l'elaborazione pesante dell'analisi euristica del corpo dei PDF, la funzione invoca la routine `waitTillIdle`. Il sistema calcola lo sfasamento reale ( *drift* ) dell'Event Loop del Service-Worker e introduce una micro-pausa dinamica proporzionale allo stress della CPU, garantendo la fluidità assoluta delle richieste di rete concorrenti e la prevenzione del logoramento hardware.
 </details>
 
 <details>
-<summary><b>🔹 🧼 Bonifica Ermetica della Memoria Volatile:</b></summary>
+<summary><b>🔹 🧼 Bonifica Ermetica della Memoria Volatile :</b></summary>
 <br>
 
-Protocollo di azzeramento anti-ispezione della memoria. Per prevenire attacchi di *Memory Inspection* o dump del processo del browser, il ciclo di vita della funzione è blindato da un blocco di chiusura perentorio `finally`. Indipendentemente dall'esito del controllo o da eventuali eccezioni, tutti i buffer allocati in RAM per l'ispezione (`headBuffer`, `tailBuffer`, `fullBuffer`) vengono rasi al suolo e sovrascritti fisicamente tramite l'invocazione nativa del metodo `.fill(0)`.
+Protocollo di azzeramento anti-ispezione della memoria. <br> Per prevenire attacchi di *Memory Inspection* o dump del processo del browser, il ciclo di vita della funzione è blindato da un blocco di chiusura perentorio `finally`. Indipendentemente dall'esito del controllo o da eventuali eccezioni, tutti i buffer allocati in RAM per l'ispezione ( `headBuffer`, `tailBuffer`, `fullBuffer` ) vengono rasi al suolo e sovrascritti fisicamente tramite l'invocazione nativa del metodo `.fill(0)`.
 </details>
 
 ```mermaid
@@ -286,26 +286,26 @@ graph LR
 ```
 
 ***
-### 📦 Gestione dei Magazzini e della Memoria (Crittografia AES-GCM):
+### 📦 Gestione dei Magazzini e della Memoria ( Crittografia AES-GCM ) :
 
-- ⚙️ Il sistema opera una separazione netta dello storage logico locale, tracciato nei log di console con marcatori dedicati e protetto da crittografia hardware-assisted:
+- ⚙️ Il sistema opera una separazione netta dello storage logico locale, tracciato nei log di console con marcatori dedicati e protetto da crittografia hardware-assisted :
 
 > [!IMPORTANT]
-> ➡️ **Sicurezza Volatile in RAM & Protocollo Black-Hole 🕳️**:
+> ➡️ **Sicurezza Volatile in RAM & Protocollo Black-Hole 🕳️ :**
 >
-> - 🔑 La **Master Key** è un'istanza crittografica non esportabile **(extractable: false)** isolata nello stato di runtime.
-> - 🕳️ **Protocollo Black-Hole ( 🪖  v7.6+ ):** Ogni anomalia runtime viene catturata, sterilizzata. Non vengono esposti **stack trace o dettagli tecnici nella console**: ogni evento critico è anonimizzato in un oggetto `SecurityOrchestrationError`.
+> - 🔑 La **Master Key** è un'istanza crittografica non esportabile **( extractable: false )** isolata nello stato di runtime.
+> - 🕳️ **Protocollo Black-Hole ( dalla v7.6+ 🪖 ) :** Ogni anomalia runtime viene catturata, sterilizzata. <br> Non vengono esposti **stack trace o dettagli tecnici nella console** : ogni evento critico è anonimizzato in un oggetto `SecurityOrchestrationError`.
 > 
-> - 🧼 **Pacchetti Binari** 📦0️⃣1️⃣, i buffer temporanei di transito vengono sovrascritti **forzatamente tramite Uint8Array.fill(0)** 🧹 per eliminare ogni residuo crittografico o dato in chiaro dalla **RAM del browser** (Anti-Memory Inspection 🧼❌🕵️).
+> - 🧼 **Pacchetti Binari** 📦0️⃣1️⃣, i buffer temporanei di transito vengono sovrascritti **forzatamente tramite Uint8Array.fill(0)** 🧹 per eliminare ogni residuo crittografico o dato in chiaro dalla **RAM del browser** ( Anti-Memory Inspection 🧼❌🕵️ ).
 
 <details>
-<summary><b>🔹📦🛡 (Bunker), (mappato in `CONFIG.cacheName`</b></summary>
-<br>Area protetta per i file core e d'infrastruttura dell'applicazione. Le risorse destinate a questa stiva subiscono una cifratura simmetrica 🔑 AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo, 🧼 pulisce la RAM e serve il file iniettando l'header personalizzato X-PWA-Source: Bunker-Decrypted.
+<summary><b>🔹📦🛡 ( Bunker ), mappato in `CONFIG.cacheName`</b></summary>
+<br>Area protetta per i file core e d'infrastruttura dell'applicazione. Le risorse destinate a questa stiva subiscono una cifratura simmetrica 🔑 AES-GCM a 256 bit. In fase di lettura offline, il Service Worker estrae l'ArrayBuffer, esegue la decrittazione al volo, 🧼 pulisce la RAM e serve il file iniettando l'header personalizzato X-PWA-Source : Bunker-Decrypted.
 </details>
 
 <details>
-<summary><b>🔹📦🔓 (Magazzino), (mappato in `CONFIG.userCacheName`</b></summary>
-<br>Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal <b>Time-To-Live</b> definito in CONFIG.userCacheTTL (pari a 7 giorni 📅).
+<summary><b>🔹📦🔓 ( Magazzino ), mappato in `CONFIG.userCacheName`</b></summary>
+<br>Area sussidiaria per le risorse utente dinamiche, volatili e non cifrate, vincolate a una data di scadenza controllata dal <b>Time-To-Live</b> ( TTL ), definito in CONFIG.userCacheTTL ( pari a 7 giorni 📅 ).
 </details>
 
 ```mermaid
