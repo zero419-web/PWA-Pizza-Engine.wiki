@@ -41,7 +41,7 @@ Pertanto, il presente capitolo funge da **🚧 Sbarramento Tecnico d'Ufficio �
 
 - ⚠️ **Specifica :** È vietato lasciare tracce di plaintext, credenziali, token o chiavi di cifratura all'interno della RAM del client o del server dopo il completamento della transazione HTTP.
 
-- 🚨 **Obbligo contrattuale :** Il fornitore deve implementare cicli espliciti di azzeramento dei buffer in memoria nativa ( es. `.fill(0)` su ArrayBuffer lato client e `str_repeat("\0")` lato server ) prima di rilasciare le variabili al Garbage Collector.
+- 🚨 **Obbligo contrattuale :** Il fornitore deve implementare cicli espliciti di azzeramento dei buffer in memoria nativa ( es. `.fill(0)` su ArrayBuffer lato client e `$buffer[$i] = "\0"` lato server ) prima di rilasciare le variabili al Garbage Collector.
 
 ### 🚨 REQ-02 : Integrità Strutturale via "Canarino Crittografico" ( 🚫💉 Anti-Tampering )
 
