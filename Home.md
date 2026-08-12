@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
->   - **📚 Wiki:** `v2.5.9`
+>   - **📚 Wiki:** `v2.6.0`
 
 ### `⚙️ il CORE = Service Worker`<br>**( SW )** di questa *PWA =*<br>`Progressive Web App`   
 Applica la filosofia:        
@@ -71,7 +71,7 @@ La presente documentazione utilizza la terminologia standard del paradigma:
 >   - `( Stable )`
 >     - **Service Worker :**
 >       - ⚙️ **CORE:** 
->         - `🪖 Panzer v7.9+`
+>         - `🪖 Panzer v7.9.1+`
 > - 📄 **Licenza :**
 >   - 🇪🇺📜 👉 [EUPL v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
 >
