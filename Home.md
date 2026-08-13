@@ -16,6 +16,10 @@ alla connettività di rete 📡🌐, garantendo l'isolamento dei
 
 ---
 
+
+> [!NOTE]
+> La demo live serve per provare immediatamente: la resilienza, la modalità bunker, ecc...
+> 
 <h2 align="center">
  <a href="https://zero419-web.github.io/PWA-Pizza-Engine/">
   <strong>
