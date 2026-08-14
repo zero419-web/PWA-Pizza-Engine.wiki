@@ -26,8 +26,10 @@
 
 ## 👉 👤 [Autore : <br> Valentino Aglianò](https://github.com/zero419-web/PWA-Pizza-Engine#-autore---valentino-aglian%C3%B2)
 
-## [👉 ⚖️ Licenza](https://github.com/zero419-web/PWA-Pizza-Engine/blob/main/LICENSE.md)
+## [👉 ⚖️ Licenza](https://github.com/zero419-web/PWA-Pizza-Engine?tab=License-1-ov-file#%E2%84%B9%EF%B8%8F--eupl-v12---european-union-public-licence)
 
 ### [👉 📊 Stato del Progetto e Inserimento a Catalogo](https://github.com/zero419-web/PWA-Pizza-Engine/wiki#-stato-del-progetto-e-inserimento-a-catalogo)
+
+## [👉 🛡️👮 Security Policy](https://github.com/zero419-web/PWA-Pizza-Engine?tab=security-ov-file#%EF%B8%8F-security-policy)
 
 ## [👉 🗂️ Indice Rapido delle Pagine](https://github.com/zero419-web/PWA-Pizza-Engine/wiki#%EF%B8%8F-indice-rapido-delle-pagine)
