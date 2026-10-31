@@ -375,48 +375,61 @@ graph LR
 
 ```mermaid
 graph TD
-    subgraph FLUSSO_FETCH [📡 1. Evento Fetch: Gestione Richieste Client]
-        A[📱 Richiesta Utente / Browser] --> B[🎛️ Proxy SW CONFIG.ROOT]
-        B --> C[🧬 assegnaFlussoPolimorfo]
-        C -->|Profilo Canale Rilevato| D{📡 checkRealOnline: C'È RETE?}
+    subgraph FETCH_EVENT ["📡 Evento Fetch: Intercettazione Richiesta Client"]
+        A["📱 Richiesta Client (FetchEvent)"] --> B["🔍 Parsing URL & Normalizzazione (cleanPath)"]
+        B --> C["🛡️ Filtri di Sicurezza (Schema, Metodo, Origin)"]
         
-        D -->|⚡ SÌ| E[📥 Fetch con Timeout e Retries]
-        E -->|🟢 Risposta Server OK| F[✅ RILASCIO IMMEDIATO al Frontend]
-        E -->|🟢 Risposta Server OK| G[⚙️ Operazione Asincrona in BACKGROUND]
+        C -->|No| D["⏩ Ignora / Delega al Browser"]
+        C -->|Sì| E["🛠️ Controllo /favicon.ico"]
         
-        G --> H_async{🔬 DNA Check via CONFIG.minSizeMap & Magic Numbers Hex}
-        H_async -->|📐 Superato| I{🛡️ shouldBeEncrypted: Asset Core?}
-        I -->|🎯 SÌ| J[🔐 Cifratura AES-GCM + Salva in CONFIG.cacheName 📦🛡️]
-        I -->|🚯 NO| K[🗄️ Salva in CONFIG.userCacheName 📦🔓]
-        H_async -->|❌ Fallito/Corrotto| L[🚷 Ignora Risposta / Non Salvare]
-
-        D -->|🐢 NO / Timeout / Lie-Fi| M[🏴 Bunker Mode Fallback]
-        M --> N{🔍 Match in Cache trovato?}
-        N -->|🎯 SÌ| O{🕵️‍♂️ X-PWA-Encrypted == true?}
-        O -->|🎯 SÌ| P[🛡️ verifyVaultIntegrity + decryptBuffer]
-        P -->|🟢 Successo| Q[🔓 Rilascia file decifrato Bunker-Decrypted + 🧹 Bonifica fill]
-        P -->|❌ Errore/Manomissione| R[🚨 Wipe CONFIG.cacheName & CONFIG.userCacheName]
-        O -->|🚯 NO| S[📦 Rilascia file in chiaro da CONFIG.userCacheName]
-        N -->|❌ NO| T{🖼️ Richiesta Immagine o HTML?}
-        T -->|🎯 SÌ| U[📜 Eroga CONFIG.fallbackImage o Error Page 503 Sterile]
-        T -->|🚯 NO| V[❌ Ritorna Errore Plain Text Offline 503]
+        E -->|Sì| F["Response 204 (No Content)"]
+        E -->|No| G["🗄️ Apertura Cache (Bunker / Magazzino)"]
+        
+        G --> H["📦 Verifica Esistenza Cache (existsInMain / cached)"]
+        
+        H --> I["🧬 Valuta assegnaFlussoPolimorfo"]
+        
+        I --> J["🎯 Strategia Esecutiva Rilevata"]
+        
+        %% SCENARIO 1: SWR
+        J -->|SWR| K["⚡ Attiva SWR_SAVE in background (event.waitUntil)"]
+        K --> L["🌐 checkRealOnline fetch"]
+        L -->|Sì| M["📥 fetch() di Rete con Timeout & AbortController"]
+        M -->|OK 200 / 404| N["💉 injectSecurityHeaders()"]
+        N --> O["⚙️ processAndStore() asincrono in background (Valutazione & Cifratura)"]
+        M -->|Crash / Timeout| P["Response 504 (Network Error Fallback)"]
+        
+        %% SCENARIO 2: NETWORK FIRST
+        J -->|NetworkFirst| Q["🚧 Controllo Sbarramento (!isLogicEnabled || isSyncing)"]
+        Q -->|Sì| R["🌐 Fetch immediato da Web + injectSecurityHeaders"]
+        Q -->|No| S["⏳ waitTillIdle() + Esecuzione NetworkFirst & Save Background"]
+        S --> M
+        
+        %% CACHE HIT / FALLBACK LAYER
+        I --> T["🗄️ Risorsa Trovata in Cache (cached)"]
+        
+        T -->|Sì| U["🔐 Verifica X-PWA-Encrypted == true"]
+        U -->|Sì| V["🔑 verifyVaultIntegrity() + decryptBuffer()"]
+        V -->|Successo| W["🔓 Rilascia Response Decrittata (Bunker-Decrypted)"]
+        V -->|Errore| X["🚨 Elimina risorsa corrotta + Response 403/404"]
+        U -->|No| Y["📦 Rilascia Cache in chiaro (Magazzino)"]
+        
+        T -->|No| Z["🛸 Tentativo Ricerca Variante Alt (.webp, .jpg, .png)"]
+        Z -->|Trovata| AA["📥 Eroga Risorsa Variante"]
+        Z -->|Non Trovata| AB["🖼️ Controllo Tipo (Immagine o HTML)"]
+        
+        AB -->|Immagine| AC["🖼️ Eroga Placeholder / BROKEN_BLOB"]
+        AB -->|HTML| AD["🖥️ generateErrorPage (Pagina 503 Sterile)"]
+        AB -->|Altro| AE["📡 checkRealOnline fetch"]
+        AE -->|Online| AF["Response 503 (Service Unavailable)"]
+        AE -->|Offline| AG["Response 503 (Offline nativo)"]
     end
 
-    subgraph FLUSSO_SYNC [🏭 2. Evento Sync: Allineamento e Pre-Cache]
-        X[🔌 Trigger Event: INIT_DB / Connessione Ripristinata] --> Y[🧬 assegnaFlussoPolimorfo]
-        Y --> Z{🎛️ Profilo == Verylow?}
-        Z -->|🚨 SÌ| AA[🛑 syncAbortController.abort: Blocco Preventivo Sync]
-        Z -->|🚯 NO| AB[🔎 Universal Object Scanner: Profondità 12 livelli]
-        AB --> AC[📊 Download varianti estensione controllato]
-        AC --> H_async
-    end
-
-    style B fill:#1f4e79,stroke:#fff,stroke-width:2px,color:#fff
-    style F fill:#2e75b6,stroke:#fff,stroke-width:2px,color:#fff
-    style G fill:#7f7f7f,stroke:#fff,stroke-width:1px,stroke-dasharray: 5 5,color:#fff
-    style M fill:#c00000,stroke:#fff,stroke-width:2px,color:#fff
-    style AA fill:#a5a5a5,stroke:#000,stroke-width:1px,color:#000
-    style J fill:#70ad47,stroke:#fff,stroke-width:1px,color:#fff
+    style A fill:#1f4e79,stroke:#fff,stroke-width:2px,color:#fff
+    style I fill:#2e75b6,stroke:#fff,stroke-width:2px,color:#fff
+    style W fill:#70ad47,stroke:#fff,stroke-width:1px,color:#fff
+    style X fill:#c00000,stroke:#fff,stroke-width:2px,color:#fff
+    style AD fill:#c00000,stroke:#fff,stroke-width:2px,color:#fff
 ```
 
 ***
