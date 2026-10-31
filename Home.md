@@ -3,10 +3,20 @@
 # 📚 Wiki Ufficiale:<br>🍕 PWA-Pizza-Engine
 
 ## 📢 Benvenuti nella *Documentazione tecnica Ufficiale !*
+> [!IMPORTANT]
+> 🌐 Compatibilità Motore di Rendering
+> 
+> **ℹ️ Nota:** 
+> 
+>    - Il progetto è progettato e ottimizzato per l'esecuzione nativa in ambienti basati su motore
+>       - **🌐 Google Chrome / Chromium** ( motore di rendering **Blink** ).
+> 
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
 >   - **📚 Wiki:** `v2.6.3`
+
+Per garantire le massime performance, la stabilità dell'archiviazione offline, la crittografia AES-GCM e il comportamento deterministico del Service Worker previsti dall'architettura Core Panzer, si raccomanda l'utilizzo di browser basati su Chromium.
 
 ### `⚙️ il CORE = Service Worker`<br>**( SW )** di questa *PWA =*<br>`Progressive Web App`   
 Applica la filosofia:        
