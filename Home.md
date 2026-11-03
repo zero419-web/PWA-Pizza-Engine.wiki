@@ -9,15 +9,16 @@
 > **ℹ️ Nota:** 
 > 
 >    - 🏗️ Il progetto è ottimizzato per l'esecuzione nativa in ambienti basati su motore :
->       - **🌐 Google Chrome / Chromium** 
->           - ⚙️ Motore: **js V8**
+>       - **🌐 Google Chrome / Chromium ✅** 
+>           - ⚙️ Motore: **js `V8` 🆗**
+>       - **🧭 Safari Improved ☑️**
 > 
 > - ⚠️ **Nota:** Altri motori `js` possono non essere compatibili...
 >
 
 > [!NOTE]
 > ℹ️ **Stato della Documentazione**:
->   - **📚 Wiki:** `v2.6.3`
+>   - **📚 Wiki:** `v2.6.4`
 
 Per garantire le massime performance, la stabilità dell'archiviazione offline, la crittografia AES-GCM e il comportamento deterministico del Service Worker previsti dall'architettura Core Panzer, si raccomanda l'utilizzo di browser basati su Chromium.
 
