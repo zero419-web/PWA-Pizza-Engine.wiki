@@ -395,7 +395,7 @@ graph TD
         J -->|SWR| K["⚡ Attiva SWR_SAVE in background (event.waitUntil)"]
         K --> L["🌐 checkRealOnline fetch"]
         L -->|Sì| M["📥 fetch() di Rete con Timeout & AbortController"]
-        M -->|OK 200 / 404| N["💉 injectSecurityHeaders()"]
+        M -->|OK 200 | N["💉 injectSecurityHeaders()"]
         N --> O["⚙️ processAndStore() asincrono in background (Valutazione & Cifratura)"]
         M -->|Crash / Timeout| P["Response 504 (Network Error Fallback)"]
         
